@@ -93,22 +93,24 @@ Regeln fürs Balancing:
 Jede Sitzung baut auf demselben Stand auf: Quellcode im GitHub-Repository, diese Spielbibel als Vorgabe, Tests im Emulator per Screenshot.
 
 - **Basis:** pokeemerald-expansion (Stand 14.12.2026), kompiliert mit arm-none-eabi-gcc. Ausgabe: Stille\_Kueste\_vX.Y.gba.
-- **Repository:** Alle Änderungen als Commits mit kurzer deutscher Beschreibung. Jede ausgelieferte Version bekommt ein Tag (v0.3, v0.4 …).
+- **Repository:** Alle Änderungen als Commits mit kurzer deutscher Beschreibung. Die Version steht in der Commit-Nachricht (v0.3, v0.4 …); Tags lehnt der Proxy ab.
 - **Sprache:** Alle Texte, die der Spieler sieht, auf Deutsch. Pokémon-, Attacken- und Item-Namen mit den offiziellen deutschen Namen. Textzeilen höchstens 32 Zeichen, damit nichts über den Rand läuft.
 - **Karten:** Neue Karten mit Tilesets aus Smaragd (General plus passendes Secondary). Jede neue Karte wird gerendert und im Emulator begangen, bevor sie als fertig gilt.
 - **Variablen und Flags:** Nur ungenutzte Einträge verwenden und hier eintragen. Belegt: VAR\_DEWFORD\_TOWN\_STATE (Intro-Szene), VAR\_UNUSED\_0x404E (Strand-Szene), FLAG\_UNUSED\_0x020 (Marin am Strand).
+- **Namen (v0.4):** Pokémon-, Attacken-, Item- und Fähigkeitsnamen kommen aus den PokeAPI-Tabellen (github.com/PokeAPI/pokeapi, data/v2/csv) und werden mit `tools/claude/tr_names.py ROOT CSV_DIR` eingesetzt. Grenzen: Pokémon 12, Fähigkeiten 16, Items 19 Zeichen; Kürzungen stehen im Skript (z. B. „Fähigkeitspflaster“, „Tera-Stück Unlicht“). Typen, Wesen, Beschreibungen und Menüs sind noch englisch (Paket Aufräumen). Die alphabetische Pokédex-Sortierung folgt noch den englischen Namen.
+- **Build:** `tools/compresSmol/` war durch `.gitignore` nicht im Repository und ist seit v0.4 aus pokeemerald-expansion nachgetragen (mit `git add -f`).
 - **Platzhalter:** Solange eigene Karten fehlen, werden Smaragd-Karten umbenannt (Faustauhaven = Grauwasser). Platzhalter stehen in der Tabelle der Orte als solche markiert.
 - **Testen:** Vor jeder Auslieferung einmal vom Spielstart bis zur neuen Szene durchspielen. Neue Szenen werden mit Screenshots belegt.
 - **Fertig heißt:** baut fehlerfrei, läuft im Emulator, alle sichtbaren Texte deutsch, Stand in dieser Bibel aktualisiert.
 
 ## Roadmap und Aufgabenpakete
 
-Bis zur fertigen Demo fehlen 8 Pakete; jedes ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
+Bis zur fertigen Demo fehlen 7 Pakete; jedes ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
 
 - [x] v0.1 Grundbuild mit pokeemerald-expansion
 - [x] v0.2 Deutsches Intro und Startszene zu Hause
 - [x] v0.3 Strand, Krabby, erster Rivalenkampf, Kern-Übersetzung
-- [ ] v0.4 Übersetzung: alle Pokémon-, Attacken-, Item- und Fähigkeitsnamen auf Deutsch
+- [x] v0.4 Übersetzung: alle Pokémon-, Attacken-, Item- und Fähigkeitsnamen auf Deutsch (1061 Pokémon, 882 Attacken, 305 Fähigkeiten, 732 Items; englisch geblieben: G-Dyna-Attacken und rund 15 Items aus Legenden: Arceus und Karmesin/Purpur-DLC ohne Eintrag in der Quelle)
 - [ ] v0.5 Eigene Karte Grauwasser statt Faustauhaven, Szene am Abend, Boot und Logbuch
 - [ ] v0.6 Klippenpfad mit Trainern und Versammlung der TIEFE
 - [ ] v0.7 Nebelgrotte mit Opfergaben und Bosskampf
