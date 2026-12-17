@@ -1,5 +1,5 @@
 #!/bin/bash
-E=/home/claude/tools/emu.sh
+E="$(dirname "$0")/emu.sh"
 $E start "$1"; sleep 6; $E key Return; sleep 2; $E key Return; sleep 2; $E key x; sleep 6
 for i in $(seq 1 26); do $E key x; sleep 1.5; done; $E key Return; sleep 1; $E key x; sleep 2.5
 for i in $(seq 1 14); do $E key x; sleep 1.5; done; sleep 3
