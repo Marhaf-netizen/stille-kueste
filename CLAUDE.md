@@ -16,7 +16,7 @@ Story, Orte, Figuren, Balancing und die Roadmap mit den Aufgabenpaketen.
 5. Fertig heißt: baut fehlerfrei, läuft im Emulator, Texte deutsch.
 6. In `docs/SPIELBIBEL.md` das Paket abhaken, neu belegte Variablen und Flags
    unter „Technik und Konventionen“ eintragen, Stand der Orte aktualisieren.
-7. Commit mit kurzer deutscher Nachricht, Tag `vX.Y`, push auf `main`.
+7. Commit mit kurzer deutscher Nachricht (Version im Text, z. B. „v0.4: …“), push auf `main`. Tags werden vom Proxy abgelehnt, daher keine Tags.
 8. Die gebaute ROM als `Stille_Kueste_vX.Y.gba` an den Nutzer schicken
    und in 3–5 Sätzen sagen, was neu ist und was offen blieb.
 
