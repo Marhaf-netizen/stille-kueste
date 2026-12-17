@@ -1,0 +1,132 @@
+# Die Stille Küste – Spielbibel
+
+Dec 17, 2026 · @Marhaf
+
+## Überblick
+
+„Die Stille Küste“ ist ein düsterer Pokémon-Hack auf GBA, in dem ein Jugendlicher das Verschwinden seines Vaters aufklärt. Basis ist pokeemerald-expansion, gespielt wird in einer eigenen Küstenregion auf Deutsch.
+
+**Pitch:** Aus dem Fischerdorf Grauwasser verschwinden Fischer auf See. Zurück kommen nur ihre Pokémon, allein an den Strand gespült. Eine Sekte namens DIE TIEFE predigt, das Meer fordere Opfer und gebe zurück, was man ihm schenkt. Dein bester Freund Marin glaubt ihr, und du bist mit dem Krabby deines Vaters auf der Suche nach der Wahrheit.
+
+**Ton:** ernst, melancholisch, unheimlich, aber nicht brutal. Gewalt und Tod werden angedeutet, nie gezeigt. Humor gibt es, aber leise.
+
+**Kernideen:**
+
+- Verlust statt Abenteuerlust: Der Spieler bricht auf, weil jemand fehlt, nicht um Champion zu werden.
+- Der Rivale ist kein Angeber, sondern ein Freund, der in die Sekte abrutscht.
+- Das Meer ist die eigentliche Bedrohung: Nebel, Stille, „singendes Wasser“.
+- Pokémon aus allen Generationen, ausgewählt nach Küste, Meer und Unheimlichem.
+- Klassisches Gerüst: Orden, Arenen, Rivalenkämpfe, böses Team.
+
+## Region und Orte der Demo
+
+Die Demo spielt im südlichen Zipfel der Stillen Küste und umfasst 6 Karten vom Fischerdorf bis zur ersten Arena. Der Weg führt von Grauwasser über die Klippen nach Ankerbrück.
+
+| Karte | Art | Inhalt | Verbunden mit | Stand |
+| --- | --- | --- | --- | --- |
+| Grauwasser | Dorf | Haus des Spielers, Pokémon-Center, Steg mit leerem Boot des Vaters | Strand (West), Klippenpfad (Nord) | Platzhalter (Faustauhaven) |
+| Grauwasser-Strand | Strand | Fundort von Krabby, hohes Gras, Fischer, erste Begegnung mit Marin | Grauwasser (Ost) | fertig (v0.3) |
+| Klippenpfad | Route | Schmaler Weg an den Klippen, 3 Trainer, Versammlungsplatz der TIEFE | Grauwasser (Süd), Nebelgrotte, Ankerbrück (Nord) | offen |
+| Nebelgrotte | Höhle | Feuchte Grotte unter den Klippen, versteckte Opfergaben, Abkürzung | Klippenpfad | offen |
+| Ankerbrück | Hafenstadt | Pokémon-Center, Laden, Labor von Prof. Klipp, Leuchtturm-Arena | Klippenpfad (Süd) | offen |
+| Leuchtturm | Arena | Erste Arena, Rätsel mit Lichtstrahlen, Arenaleiterin Edda | Ankerbrück | offen |
+
+Nach der Demo geht die Region nach Norden weiter: Moorland, eine versunkene Stadt bei Ebbe und die Insel, auf der DIE TIEFE ihren Tempel hat. Diese Teile werden erst nach der Demo geplant.
+
+## Figuren
+
+Sieben Figuren tragen die Demo. Jede hat eine klare Haltung zum Meer und zur TIEFE.
+
+| Figur | Rolle | Haltung und Ziel | Pokémon | Sprite (vorläufig) |
+| --- | --- | --- | --- | --- |
+| Spieler | Sohn oder Tochter des verschwundenen Fischers | Will wissen, was mit dem Vater passiert ist | Krabby (vom Vater) | Brendan / May |
+| Mutter | Witwe auf Zeit, hält das Haus zusammen | Hat Angst um das Kind, misstraut der TIEFE | – | Mom |
+| Prof. Klipp | Meeresforscher in Ankerbrück | Sucht eine natürliche Erklärung für die Stille im Meer | später Lapras | Birch |
+| Marin | Bester Freund, Rivale | Sein Onkel war auf demselben Boot; er will glauben, dass die TIEFE ihn zurückbringt | Skwovet, später Wasser- und Geist-Pokémon | Wally |
+| Die Tiefe | Sekte in grauen Kutten | Opfert dem Meer Pokémon und Gegenstände, rekrutiert Verzweifelte | Shellos, Frillish, Mareanie | Team-Aqua-Rüpel in Grau, ohne Logo (fertig), Klasse TIEFE-JÜNGER |
+| Der Prophet | Anführer der TIEFE, taucht in der Demo nur als Stimme auf | Glaubt, ein uraltes Pokémon im Meer verlange Opfer | unbekannt | offen |
+| Edda | Leuchtturmwärterin und erste Arenaleiterin | Hat das Licht in der Unfallnacht brennen lassen und fühlt sich schuldig | Flug: Wingull, Rookidee, Pelipper | offen |
+
+Marins Abrutschen ist der emotionale Kern: In jedem Rivalenkampf ist er ein Stück mehr in der TIEFE, sichtbar an Pokémon, Kleidung und Wortwahl.
+
+## Story der Demo
+
+Die Demo dauert etwa 45 Minuten und endet mit dem ersten Orden und einem Cliffhanger auf dem Leuchtturm. Szenen 1–3 sind gebaut, ab Szene 4 ist alles offen.
+
+1. **Intro (fertig):** Prof. Klipp erzählt von der Stille im Meer und den verschwundenen Fischern. Name und Geschlecht werden gewählt.
+2. **Zuhause (fertig):** Die Mutter erzählt, dass das Boot seit drei Wochen fehlt. Das Krabby des Vaters wurde angespült und schließt sich dem Spieler an.
+3. **Strand (fertig):** Marin steht am Fundort, spricht über seinen Onkel und die TIEFE und fordert den Spieler heraus. Danach verrät er, dass er abends zur Versammlung geht.
+4. **Grauwasser am Abend:** Das Dorf ist leer, alle sind an den Klippen. Die Mutter bittet den Spieler, Marin zurückzuholen. Am Steg liegt das leere Boot des Vaters mit einem Hinweis: ein Logbuch mit der letzten Position.
+5. **Klippenpfad:** Drei Trainer, darunter ein Novize der TIEFE. Oben die Versammlung: Der Prophet spricht nur als Stimme aus dem Nebel. Marin legt seinen Lieblingsgegenstand ins Wasser. Der Spieler wird entdeckt und muss gegen zwei Rüpel kämpfen.
+6. **Nebelgrotte:** Flucht durch die Grotte. Dort liegen hunderte Opfergaben, darunter die Mütze des Vaters. Ein verwildertes Pokémon greift an, erster richtiger Bosskampf.
+7. **Ankerbrück:** Prof. Klipp gibt Pokédex und Laufschuhe, erklärt die Messwerte: Das Meer wird kälter und leiser, als würde etwas Großes darunter atmen.
+8. **Leuchtturm-Arena:** Rätsel mit Lichtstrahlen, dann Kampf gegen Edda. Nach dem Sieg gesteht sie, dass sie in der Unglücksnacht ein zweites Licht auf dem Meer gesehen hat.
+9. **Cliffhanger:** Von der Leuchtturmspitze sieht der Spieler das Boot der TIEFE auslaufen, mit Marin an Bord. Ende der Demo.
+
+## Pokémon, Trainer und Balancing
+
+Die Demo bleibt zwischen Level 3 und 14; Edda hat als Ass ein Pelipper auf Level 14. Wilde Pokémon passen zum jeweiligen Ort: Küste, Klippen, Höhle.
+
+| Ort | Wilde Pokémon | Level |
+| --- | --- | --- |
+| Grauwasser-Strand | Wingull, Shellos, Corphish, Wiglett, Skwovet, Buizel, Dwebble | 3–5 |
+| Klippenpfad | Rookidee, Nickit, Wingull, Rockruff, Spoink | 5–8 |
+| Nebelgrotte | Zubat, Greavard, Binacle, Shellder, selten Frillish | 7–10 |
+| Wasser (später mit Surfer) | Tentacool, Finizen, Wailmer | 10–15 |
+
+| Kampf | Gegner | Level |
+| --- | --- | --- |
+| Marin am Strand | Skwovet | 5 |
+| Novize der TIEFE | Shellos | 7 |
+| Zwei Rüpel an den Klippen | Mareanie, Nickit | 8–9 |
+| Boss in der Nebelgrotte | verwildertes Dhelmise oder Sableye | 11 |
+| Edda | Wingull, Rookidee, Pelipper | 12–14 |
+
+Regeln fürs Balancing:
+
+- Jeder Pflichtkampf ist mit dem Krabby allein schaffbar, wenn der Spieler ein wenig trainiert.
+- Eine Elektro- oder Gestein-Option gibt es vor Edda, damit Flug-Pokémon kein Krabby-Monokampf werden (z. B. Rockruff am Klippenpfad).
+- Erfahrungs- und Geldwerte bleiben auf Gen-9-Standard der Expansion.
+
+## Technik und Konventionen
+
+Jede Sitzung baut auf demselben Stand auf: Quellcode im GitHub-Repository, diese Spielbibel als Vorgabe, Tests im Emulator per Screenshot.
+
+- **Basis:** pokeemerald-expansion (Stand 14.12.2026), kompiliert mit arm-none-eabi-gcc. Ausgabe: Stille\_Kueste\_vX.Y.gba.
+- **Repository:** Alle Änderungen als Commits mit kurzer deutscher Beschreibung. Jede ausgelieferte Version bekommt ein Tag (v0.3, v0.4 …).
+- **Sprache:** Alle Texte, die der Spieler sieht, auf Deutsch. Pokémon-, Attacken- und Item-Namen mit den offiziellen deutschen Namen. Textzeilen höchstens 32 Zeichen, damit nichts über den Rand läuft.
+- **Karten:** Neue Karten mit Tilesets aus Smaragd (General plus passendes Secondary). Jede neue Karte wird gerendert und im Emulator begangen, bevor sie als fertig gilt.
+- **Variablen und Flags:** Nur ungenutzte Einträge verwenden und hier eintragen. Belegt: VAR\_DEWFORD\_TOWN\_STATE (Intro-Szene), VAR\_UNUSED\_0x404E (Strand-Szene), FLAG\_UNUSED\_0x020 (Marin am Strand).
+- **Platzhalter:** Solange eigene Karten fehlen, werden Smaragd-Karten umbenannt (Faustauhaven = Grauwasser). Platzhalter stehen in der Tabelle der Orte als solche markiert.
+- **Testen:** Vor jeder Auslieferung einmal vom Spielstart bis zur neuen Szene durchspielen. Neue Szenen werden mit Screenshots belegt.
+- **Fertig heißt:** baut fehlerfrei, läuft im Emulator, alle sichtbaren Texte deutsch, Stand in dieser Bibel aktualisiert.
+
+## Roadmap und Aufgabenpakete
+
+Bis zur fertigen Demo fehlen 8 Pakete; jedes ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
+
+- [x] v0.1 Grundbuild mit pokeemerald-expansion
+- [x] v0.2 Deutsches Intro und Startszene zu Hause
+- [x] v0.3 Strand, Krabby, erster Rivalenkampf, Kern-Übersetzung
+- [ ] v0.4 Übersetzung: alle Pokémon-, Attacken-, Item- und Fähigkeitsnamen auf Deutsch
+- [ ] v0.5 Eigene Karte Grauwasser statt Faustauhaven, Szene am Abend, Boot und Logbuch
+- [ ] v0.6 Klippenpfad mit Trainern und Versammlung der TIEFE
+- [ ] v0.7 Nebelgrotte mit Opfergaben und Bosskampf
+- [ ] v0.8 Ankerbrück mit Labor, Poké-Center und Laden
+- [ ] v0.9 Leuchtturm-Arena mit Rätsel und Edda
+- [ ] v1.0 Cliffhanger, Balancing-Durchlauf, Demo-Release
+- [ ] Aufräumen: alle übrigen Smaragd-Texte und -Figuren in benutzten Karten ersetzen
+
+Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden.
+
+## Offene Entscheidungen
+
+Fünf Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
+
+| Frage | Vorschlag | Alternativen |
+| --- | --- | --- |
+| Typ der ersten Arena | Flug (Edda im Leuchtturm) | Geist, Wasser, Gestein |
+| Name der Hafenstadt | Ankerbrück | eigener Vorschlag |
+| Sprites für TIEFE und Prophet | Entschieden: graue Team-Aqua-Sprites; Prophet noch offen | eigene Sprites aus freien Community-Quellen |
+| Name des Rivalen | Marin | eigener Vorschlag |
+| Musik | Smaragd-Stücke passend ausgewählt | eigene Kompositionen (viel Aufwand) |
