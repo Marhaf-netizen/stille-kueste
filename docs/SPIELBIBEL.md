@@ -24,7 +24,7 @@ Die Demo spielt im südlichen Zipfel der Stillen Küste und umfasst 6 Karten vom
 
 | Karte | Art | Inhalt | Verbunden mit | Stand |
 | --- | --- | --- | --- | --- |
-| Grauwasser | Dorf | Haus des Spielers, Pokémon-Center, Steg mit leerem Boot des Vaters | Strand (West), Klippenpfad (Nord) | Platzhalter (Faustauhaven) |
+| Grauwasser | Dorf | Haus des Spielers, Pokémon-Center, Marins Haus, verschlossenes Nachbarhaus, Steg mit leerem Boot des Vaters | Strand (West), Klippenpfad (Nord) | fertig (v0.5, eigene Karte); Nordausgang endet bis v0.6 mit Hinweis |
 | Grauwasser-Strand | Strand | Fundort von Krabby, hohes Gras, Fischer, erste Begegnung mit Marin | Grauwasser (Ost) | fertig (v0.3) |
 | Klippenpfad | Route | Schmaler Weg an den Klippen, 3 Trainer, Versammlungsplatz der TIEFE | Grauwasser (Süd), Nebelgrotte, Ankerbrück (Nord) | offen |
 | Nebelgrotte | Höhle | Feuchte Grotte unter den Klippen, versteckte Opfergaben, Abkürzung | Klippenpfad | offen |
@@ -51,12 +51,12 @@ Marins Abrutschen ist der emotionale Kern: In jedem Rivalenkampf ist er ein Stü
 
 ## Story der Demo
 
-Die Demo dauert etwa 45 Minuten und endet mit dem ersten Orden und einem Cliffhanger auf dem Leuchtturm. Szenen 1–3 sind gebaut, ab Szene 4 ist alles offen.
+Die Demo dauert etwa 45 Minuten und endet mit dem ersten Orden und einem Cliffhanger auf dem Leuchtturm. Szenen 1–4 sind gebaut, ab Szene 5 ist alles offen.
 
 1. **Intro (fertig):** Prof. Klipp erzählt von der Stille im Meer und den verschwundenen Fischern. Name und Geschlecht werden gewählt.
 2. **Zuhause (fertig):** Die Mutter erzählt, dass das Boot seit drei Wochen fehlt. Das Krabby des Vaters wurde angespült und schließt sich dem Spieler an.
 3. **Strand (fertig):** Marin steht am Fundort, spricht über seinen Onkel und die TIEFE und fordert den Spieler heraus. Danach verrät er, dass er abends zur Versammlung geht.
-4. **Grauwasser am Abend:** Das Dorf ist leer, alle sind an den Klippen. Die Mutter bittet den Spieler, Marin zurückzuholen. Am Steg liegt das leere Boot des Vaters mit einem Hinweis: ein Logbuch mit der letzten Position.
+4. **Grauwasser am Abend (fertig):** Das Dorf ist leer, alle sind an den Klippen. Die Mutter bittet den Spieler, Marin zurückzuholen. Am Steg liegt das leere Boot des Vaters mit einem Hinweis: ein Logbuch mit der letzten Position.
 5. **Klippenpfad:** Drei Trainer, darunter ein Novize der TIEFE. Oben die Versammlung: Der Prophet spricht nur als Stimme aus dem Nebel. Marin legt seinen Lieblingsgegenstand ins Wasser. Der Spieler wird entdeckt und muss gegen zwei Rüpel kämpfen.
 6. **Nebelgrotte:** Flucht durch die Grotte. Dort liegen hunderte Opfergaben, darunter die Mütze des Vaters. Ein verwildertes Pokémon greift an, erster richtiger Bosskampf.
 7. **Ankerbrück:** Prof. Klipp gibt Pokédex und Laufschuhe, erklärt die Messwerte: Das Meer wird kälter und leiser, als würde etwas Großes darunter atmen.
@@ -96,22 +96,25 @@ Jede Sitzung baut auf demselben Stand auf: Quellcode im GitHub-Repository, diese
 - **Repository:** Alle Änderungen als Commits mit kurzer deutscher Beschreibung. Die Version steht in der Commit-Nachricht (v0.3, v0.4 …); Tags lehnt der Proxy ab.
 - **Sprache:** Alle Texte, die der Spieler sieht, auf Deutsch. Pokémon-, Attacken- und Item-Namen mit den offiziellen deutschen Namen. Textzeilen höchstens 32 Zeichen, damit nichts über den Rand läuft.
 - **Karten:** Neue Karten mit Tilesets aus Smaragd (General plus passendes Secondary). Jede neue Karte wird gerendert und im Emulator begangen, bevor sie als fertig gilt.
-- **Variablen und Flags:** Nur ungenutzte Einträge verwenden und hier eintragen. Belegt: VAR\_DEWFORD\_TOWN\_STATE (Intro-Szene), VAR\_UNUSED\_0x404E (Strand-Szene), FLAG\_UNUSED\_0x020 (Marin am Strand).
+- **Variablen und Flags:** Nur ungenutzte Einträge verwenden und hier eintragen. Belegt: VAR\_DEWFORD\_TOWN\_STATE (Intro-Szene), VAR\_UNUSED\_0x404E (Story-Fortschritt: 0 Tag, 1 nach Marin/Abend, 2 Abend in Grauwasser gesehen, 3 Mutter hat gesprochen, 4 Logbuch gelesen), FLAG\_UNUSED\_0x020 (Marin am Strand), FLAG\_UNUSED\_0x021 (gesetzt = Mutter und Boot im Dorf versteckt, Abendfiguren), FLAG\_UNUSED\_0x022 (gesetzt = Dorfbewohner tagsüber und Mutter im Haus versteckt).
 - **Namen (v0.4):** Pokémon-, Attacken-, Item- und Fähigkeitsnamen kommen aus den PokeAPI-Tabellen (github.com/PokeAPI/pokeapi, data/v2/csv) und werden mit `tools/claude/tr_names.py ROOT CSV_DIR` eingesetzt. Grenzen: Pokémon 12, Fähigkeiten 16, Items 19 Zeichen; Kürzungen stehen im Skript (z. B. „Fähigkeitspflaster“, „Tera-Stück Unlicht“). Typen, Wesen, Beschreibungen und Menüs sind noch englisch (Paket Aufräumen). Die alphabetische Pokédex-Sortierung folgt noch den englischen Namen.
 - **Build:** `tools/compresSmol/` war durch `.gitignore` nicht im Repository und ist seit v0.4 aus pokeemerald-expansion nachgetragen (mit `git add -f`).
+- **Grauwasser (v0.5):** Eigene Karte MAP\_GRAUWASSER (Layout LAYOUT\_GRAUWASSER, 20×20, Tilesets General + Dewford), gezeichnet auf Basis von Faustauhaven ohne Halle und Arena. Innenräume weiter aus Faustauhaven: Spielerhaus = DewfordTown\_House2, Marins Haus = DewfordTown\_House1, Pokémon-Center = DewfordTown\_PokemonCenter\_1F (Heilort HEAL\_LOCATION\_DEWFORD\_TOWN zeigt jetzt auf Grauwasser). Faustauhaven selbst ist nicht mehr erreichbar.
+- **Tageszeit:** Die Expansion färbt Außenkarten nach Uhrzeit (OW\_ENABLE\_DNS). Für Story-Szenen setzt `special SetStoryHoursOverride` (VAR\_0x8004 = Stunde) die Uhrzeit fest; Grauwasser und Strand rufen `Grauwasser_EventScript_SetTime` beim Laden auf: 12 Uhr vor dem Marin-Kampf, 20 Uhr (Abend) danach.
+- **Testskript:** `tools/claude/replay_to_evening.sh ROM` spielt bis Grauwasser am Abend (verliert der Spieler gegen Marin, landet er im Pokémon-Center und muss den Kampf wiederholen).
 - **Platzhalter:** Solange eigene Karten fehlen, werden Smaragd-Karten umbenannt (Faustauhaven = Grauwasser). Platzhalter stehen in der Tabelle der Orte als solche markiert.
 - **Testen:** Vor jeder Auslieferung einmal vom Spielstart bis zur neuen Szene durchspielen. Neue Szenen werden mit Screenshots belegt.
 - **Fertig heißt:** baut fehlerfrei, läuft im Emulator, alle sichtbaren Texte deutsch, Stand in dieser Bibel aktualisiert.
 
 ## Roadmap und Aufgabenpakete
 
-Bis zur fertigen Demo fehlen 7 Pakete; jedes ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
+Bis zur fertigen Demo fehlen 6 Pakete; jedes ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
 
 - [x] v0.1 Grundbuild mit pokeemerald-expansion
 - [x] v0.2 Deutsches Intro und Startszene zu Hause
 - [x] v0.3 Strand, Krabby, erster Rivalenkampf, Kern-Übersetzung
 - [x] v0.4 Übersetzung: alle Pokémon-, Attacken-, Item- und Fähigkeitsnamen auf Deutsch (1061 Pokémon, 882 Attacken, 305 Fähigkeiten, 732 Items; englisch geblieben: G-Dyna-Attacken und rund 15 Items aus Legenden: Arceus und Karmesin/Purpur-DLC ohne Eintrag in der Quelle)
-- [ ] v0.5 Eigene Karte Grauwasser statt Faustauhaven, Szene am Abend, Boot und Logbuch
+- [x] v0.5 Eigene Karte Grauwasser statt Faustauhaven, Szene am Abend, Boot und Logbuch
 - [ ] v0.6 Klippenpfad mit Trainern und Versammlung der TIEFE
 - [ ] v0.7 Nebelgrotte mit Opfergaben und Bosskampf
 - [ ] v0.8 Ankerbrück mit Labor, Poké-Center und Laden
@@ -123,7 +126,7 @@ Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden.
 
 ## Offene Entscheidungen
 
-Fünf Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
+Sechs Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
 
 | Frage | Vorschlag | Alternativen |
 | --- | --- | --- |
@@ -132,3 +135,4 @@ Fünf Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmel
 | Sprites für TIEFE und Prophet | Entschieden: graue Team-Aqua-Sprites; Prophet noch offen | eigene Sprites aus freien Community-Quellen |
 | Name des Rivalen | Marin | eigener Vorschlag |
 | Musik | Smaragd-Stücke passend ausgewählt | eigene Kompositionen (viel Aufwand) |
+| Marin-Kampf am Strand zu schwer? Im Test verlor Krabby (nur Aquaknarre, Silberblick, Härtner) 3 von 5 Mal gegen Raffel Lv 5 | im Balancing-Durchlauf (v1.0) prüfen, z. B. Raffel auf Lv 4 oder Krabby mit Lv 6 | sofort ändern; so lassen (Niederlage führt nur ins Pokémon-Center) |

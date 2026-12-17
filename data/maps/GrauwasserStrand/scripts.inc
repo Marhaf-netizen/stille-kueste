@@ -32,12 +32,11 @@ GrauwasserStrand_EventScript_Marin::
 	fadedefaultbgm
 	msgbox GrauwasserStrand_Text_Sunset, MSGBOX_DEFAULT
 	closemessage
-	fadescreen FADE_TO_BLACK
+	delay 30
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_UNUSED_0x022
 	clearflag FLAG_UNUSED_0x021
 	delay 60
-	fadescreen FADE_FROM_BLACK
 	msgbox GrauwasserStrand_Text_Evening, MSGBOX_DEFAULT
 	releaseall
 	end
