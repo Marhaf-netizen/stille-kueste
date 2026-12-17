@@ -1,0 +1,369 @@
+{
+  "id": "MAP_GRAUWASSER",
+  "name": "Grauwasser",
+  "layout": "LAYOUT_GRAUWASSER",
+  "music": "MUS_DEWFORD",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_DEWFORD_TOWN",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_GRAUWASSER_STRAND",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "local_id": "LOCALID_GRAUWASSER_WOMAN",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "x": 7,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 1,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Grauwasser_EventScript_Woman",
+      "flag": "FLAG_UNUSED_0x022"
+    },
+    {
+      "local_id": "LOCALID_GRAUWASSER_FISHER",
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 14,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Grauwasser_EventScript_Fisher",
+      "flag": "FLAG_UNUSED_0x022"
+    },
+    {
+      "local_id": "LOCALID_GRAUWASSER_BOY",
+      "graphics_id": "OBJ_EVENT_GFX_BOY_1",
+      "x": 8,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Grauwasser_EventScript_Boy",
+      "flag": "FLAG_UNUSED_0x022"
+    },
+    {
+      "local_id": "LOCALID_GRAUWASSER_MOM",
+      "graphics_id": "OBJ_EVENT_GFX_MOM",
+      "x": 7,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Grauwasser_EventScript_Mom",
+      "flag": "FLAG_UNUSED_0x021"
+    },
+    {
+      "local_id": "LOCALID_GRAUWASSER_BOAT",
+      "graphics_id": "OBJ_EVENT_GFX_MR_BRINEYS_BOAT",
+      "x": 12,
+      "y": 8,
+      "elevation": 1,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Grauwasser_EventScript_Boat",
+      "flag": "FLAG_UNUSED_0x021"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 10,
+      "elevation": 0,
+      "dest_map": "MAP_DEWFORD_TOWN_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_DEWFORD_TOWN_HOUSE2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_DEWFORD_TOWN_HOUSE1",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 6,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 7,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 9,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 10,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 11,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 12,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 0,
+      "y": 13,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "1",
+      "script": "Grauwasser_EventScript_Evening"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "4",
+      "script": "Grauwasser_EventScript_NorthEnd"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "4",
+      "script": "Grauwasser_EventScript_NorthEnd"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "4",
+      "script": "Grauwasser_EventScript_NorthEnd"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "4",
+      "script": "Grauwasser_EventScript_NorthEnd"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "4",
+      "script": "Grauwasser_EventScript_NorthEnd"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Grauwasser_EventScript_TownSign"
+    },
+    {
+      "type": "sign",
+      "x": 4,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Common_EventScript_ShowPokemonCenterSign"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Common_EventScript_ShowPokemonCenterSign"
+    },
+    {
+      "type": "sign",
+      "x": 7,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Grauwasser_EventScript_NeighborDoor"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Grauwasser_EventScript_Boat"
+    }
+  ]
+}

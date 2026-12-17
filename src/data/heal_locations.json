@@ -122,7 +122,7 @@
     },
     {
       "id": "HEAL_LOCATION_DEWFORD_TOWN",
-      "map": "MAP_DEWFORD_TOWN",
+      "map": "MAP_GRAUWASSER",
       "x": 2,
       "y": 11,
       "respawn_map": "MAP_DEWFORD_TOWN_POKEMON_CENTER_1F",

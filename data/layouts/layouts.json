@@ -9334,6 +9334,17 @@
       "border_filepath": "data/layouts/GrauwasserStrand/border.bin",
       "blockdata_filepath": "data/layouts/GrauwasserStrand/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GRAUWASSER",
+      "name": "Grauwasser_Layout",
+      "width": 20,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Grauwasser/border.bin",
+      "blockdata_filepath": "data/layouts/Grauwasser/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

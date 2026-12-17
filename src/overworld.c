@@ -4032,3 +4032,15 @@ static void Task_OvwldCredits_WaitFade(u8 taskId)
         DestroyTask(taskId);
     }
 }
+
+// Die Stille Kueste: Tageszeit fuer Story-Szenen festlegen (VAR_0x8004 = Stunde, 0 = echte Uhr)
+void SetStoryHoursOverride(void)
+{
+    struct TimeBlendSettings cachedBlend = gTimeBlend;
+    SetTimeOfDay(gSpecialVar_0x8004);
+    UpdateTimeOfDay(TRUE);
+    // sofort einfaerben (z. B. nach "Weiter"), nicht erst beim naechsten Minutentakt
+    if (!gPaletteFade.active && MapHasNaturalLight(gMapHeader.mapType)
+     && memcmp(&cachedBlend, &gTimeBlend, sizeof(gTimeBlend)) != 0)
+        ApplyWeatherColorMapIfIdle(gWeatherPtr->colorMapIndex);
+}
