@@ -9345,6 +9345,17 @@
       "border_filepath": "data/layouts/Grauwasser/border.bin",
       "blockdata_filepath": "data/layouts/Grauwasser/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KLIPPENPFAD",
+      "name": "Klippenpfad_Layout",
+      "width": 20,
+      "height": 46,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Klippenpfad/border.bin",
+      "blockdata_filepath": "data/layouts/Klippenpfad/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

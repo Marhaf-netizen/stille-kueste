@@ -18,6 +18,11 @@
       "map": "MAP_GRAUWASSER_STRAND",
       "offset": 0,
       "direction": "left"
+    },
+    {
+      "map": "MAP_KLIPPENPFAD",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -208,12 +213,84 @@
     },
     {
       "type": "trigger",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "2",
+      "script": "Grauwasser_EventScript_NorthHome"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "3",
+      "script": "Grauwasser_EventScript_NorthNotYet"
+    },
+    {
+      "type": "trigger",
       "x": 6,
       "y": 1,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
-      "var_value": "4",
-      "script": "Grauwasser_EventScript_NorthEnd"
+      "var_value": "0",
+      "script": "Grauwasser_EventScript_NorthDay"
     },
     {
       "type": "trigger",
@@ -221,26 +298,8 @@
       "y": 1,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
-      "var_value": "2",
-      "script": "Grauwasser_EventScript_NorthHome"
-    },
-    {
-      "type": "trigger",
-      "x": 7,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "3",
-      "script": "Grauwasser_EventScript_NorthNotYet"
-    },
-    {
-      "type": "trigger",
-      "x": 7,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "4",
-      "script": "Grauwasser_EventScript_NorthEnd"
+      "var_value": "0",
+      "script": "Grauwasser_EventScript_NorthDay"
     },
     {
       "type": "trigger",
@@ -248,26 +307,8 @@
       "y": 1,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
-      "var_value": "2",
-      "script": "Grauwasser_EventScript_NorthHome"
-    },
-    {
-      "type": "trigger",
-      "x": 8,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "3",
-      "script": "Grauwasser_EventScript_NorthNotYet"
-    },
-    {
-      "type": "trigger",
-      "x": 8,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "4",
-      "script": "Grauwasser_EventScript_NorthEnd"
+      "var_value": "0",
+      "script": "Grauwasser_EventScript_NorthDay"
     },
     {
       "type": "trigger",
@@ -275,26 +316,8 @@
       "y": 1,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
-      "var_value": "2",
-      "script": "Grauwasser_EventScript_NorthHome"
-    },
-    {
-      "type": "trigger",
-      "x": 9,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "3",
-      "script": "Grauwasser_EventScript_NorthNotYet"
-    },
-    {
-      "type": "trigger",
-      "x": 9,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "4",
-      "script": "Grauwasser_EventScript_NorthEnd"
+      "var_value": "0",
+      "script": "Grauwasser_EventScript_NorthDay"
     },
     {
       "type": "trigger",
@@ -302,26 +325,8 @@
       "y": 1,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
-      "var_value": "2",
-      "script": "Grauwasser_EventScript_NorthHome"
-    },
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "3",
-      "script": "Grauwasser_EventScript_NorthNotYet"
-    },
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "4",
-      "script": "Grauwasser_EventScript_NorthEnd"
+      "var_value": "0",
+      "script": "Grauwasser_EventScript_NorthDay"
     }
   ],
   "bg_events": [

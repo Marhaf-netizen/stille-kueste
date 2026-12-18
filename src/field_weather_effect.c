@@ -9,6 +9,7 @@
 #include "constants/region_map_sections.h"
 #include "constants/weather.h"
 #include "constants/songs.h"
+#include "constants/rtc.h"
 #include "constants/rgb.h"
 #include "sound.h"
 #include "sprite.h"
@@ -1406,7 +1407,11 @@ void FogHorizontal_Main(void)
         CreateFogHorizontalSprites();
         if (gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL)
         {
-            Weather_SetTargetBlendCoeffs(12, 8, 3);
+            // Die Stille Kueste: abends duennerer Nebel, sonst ueberstrahlt er die Nachtfarben
+            if (OW_ENABLE_DNS && gTimeOfDay >= TIME_EVENING)
+                Weather_SetTargetBlendCoeffs(6, 11, 3);
+            else
+                Weather_SetTargetBlendCoeffs(12, 8, 3);
             UpdateShadowColor(RGB_GRAY);
         }
         else

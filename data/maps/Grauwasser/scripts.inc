@@ -1,7 +1,7 @@
 @ Grauwasser – Fischerdorf (v0.5)
 @ VAR_UNUSED_0x404E: 0 = Tag, 1 = nach Marin (Abend beginnt),
 @                    2 = Abend gesehen, 3 = Mutter hat gesprochen,
-@                    4 = Logbuch gelesen
+@                    4 = Logbuch gelesen, 5 und 6: siehe Klippenpfad
 @ FLAG_UNUSED_0x021: gesetzt = Mutter und Boot (Abend) versteckt
 @ FLAG_UNUSED_0x022: gesetzt = Dorfbewohner (Tag) und Mutter im Haus versteckt
 
@@ -52,6 +52,7 @@ Grauwasser_EventScript_Evening::
 Grauwasser_EventScript_Mom::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 6, Grauwasser_EventScript_MomAfterAssembly
 	goto_if_ge VAR_UNUSED_0x404E, 4, Grauwasser_EventScript_MomAfterLog
 	goto_if_ge VAR_UNUSED_0x404E, 3, Grauwasser_EventScript_MomRepeat
 	msgbox Grauwasser_Text_Mom1, MSGBOX_DEFAULT
@@ -67,6 +68,11 @@ Grauwasser_EventScript_MomRepeat::
 
 Grauwasser_EventScript_MomAfterLog::
 	msgbox Grauwasser_Text_MomAfterLog, MSGBOX_DEFAULT
+	release
+	end
+
+Grauwasser_EventScript_MomAfterAssembly::
+	msgbox Grauwasser_Text_MomAfterAssembly, MSGBOX_DEFAULT
 	release
 	end
 
@@ -99,7 +105,7 @@ Grauwasser_EventScript_BoatAgain::
 	releaseall
 	end
 
-@ Nordrand: Klippenpfad (Karte folgt in v0.6)
+@ Nordrand: Der Klippenpfad ist erst nach dem Logbuch offen
 Grauwasser_EventScript_NorthHome::
 	lockall
 	msgbox Grauwasser_Text_NorthHome, MSGBOX_DEFAULT
@@ -110,9 +116,9 @@ Grauwasser_EventScript_NorthNotYet::
 	msgbox Grauwasser_Text_NorthNotYet, MSGBOX_DEFAULT
 	goto Grauwasser_EventScript_StepBack
 
-Grauwasser_EventScript_NorthEnd::
+Grauwasser_EventScript_NorthDay::
 	lockall
-	msgbox Grauwasser_Text_NorthEnd, MSGBOX_DEFAULT
+	msgbox Grauwasser_Text_NorthDay, MSGBOX_DEFAULT
 Grauwasser_EventScript_StepBack:
 	closemessage
 	applymovement LOCALID_PLAYER, Grauwasser_Movement_StepBack
@@ -189,6 +195,13 @@ Grauwasser_Text_MomAfterLog:
 	.string "Geh, {PLAYER}. Hol Marin.\n"
 	.string "Und komm mir heil zurück.$"
 
+Grauwasser_Text_MomAfterAssembly:
+	.string "MUTTER: Marin ist mit ihnen\n"
+	.string "gegangen…?\p"
+	.string "Dann hat ihn die TIEFE.\p"
+	.string "Gib ihn nicht auf, {PLAYER}.\n"
+	.string "Er würde dich auch suchen.$"
+
 Grauwasser_Text_Boat1:
 	.string "Das Boot deines Vaters.\p"
 	.string "Die Netze sind fort.\n"
@@ -241,11 +254,11 @@ Grauwasser_Text_NorthNotYet:
 	.string "Erst zum Steg.\n"
 	.string "Das Boot deines Vaters…$"
 
-Grauwasser_Text_NorthEnd:
-	.string "Oben an den Klippen flackern\n"
-	.string "Fackeln im Nebel.\p"
-	.string "Hier endet Version 0.5.\n"
-	.string "Der Klippenpfad folgt bald.$"
+Grauwasser_Text_NorthDay:
+	.string "Der Klippenpfad. Dort oben\n"
+	.string "treffen sich die Kutten.\p"
+	.string "MUTTER hat verboten, allein\n"
+	.string "dort hinaufzugehen.$"
 
 Grauwasser_Text_Woman:
 	.string "Seit das Boot weg ist, fährt\n"

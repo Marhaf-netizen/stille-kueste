@@ -62,11 +62,11 @@ static void UpdateStairsMovement(s16, s16, s16*, s16*, s16*);
 static void Task_StairWarp(u8);
 static void ForceStairsMovement(u32, s16*, s16*);
 
-static const u8 sText_PlayerScurriedFromSafari[] = _("{PLAYER} scurried away,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
-static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nprotecting the exhausted and fainted\nPOKéMON from further harm…\p");
-static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} scurried back home, protecting\nthe exhausted and fainted POKéMON from\nfurther harm…\p");
-static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} scurried to a POKéMON CENTER,\nto regroup and reconsider the battle\nstrategy…\p");
-static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} scurried back home, to regroup\nand reconsider the battle strategy…\p");
+static const u8 sText_PlayerScurriedFromSafari[] = _("{PLAYER} eilte davon, um das\nerschöpfte Team vor weiterem\nSchaden zu bewahren…\p");
+static const u8 sText_PlayerScurriedToCenter[] = _("{PLAYER} eilte ins POKéMON-CENTER,\num das erschöpfte Team vor\nweiterem Schaden zu bewahren…\p");
+static const u8 sText_PlayerScurriedBackHome[] = _("{PLAYER} eilte nach Hause, um das\nerschöpfte Team vor weiterem\nSchaden zu bewahren…\p");
+static const u8 sText_PlayerRegroupCenter[] = _("{PLAYER} eilte ins POKéMON-CENTER,\num neue Kraft zu sammeln und den\nKampf zu überdenken…\p");
+static const u8 sText_PlayerRegroupHome[] = _("{PLAYER} eilte nach Hause, um neue\nKraft zu sammeln und den Kampf zu\nüberdenken…\p");
 
 // data[0] is used universally by tasks in this file as a state for switches
 #define tState       data[0]
