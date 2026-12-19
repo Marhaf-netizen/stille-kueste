@@ -462,6 +462,28 @@ const u16 gTilesetPalettes_Cave[][16] =
     INCGFX_U16("data/tilesets/secondary/cave/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Nebelgrotte[] = INCGFX_U32("data/tilesets/secondary/nebelgrotte/tiles.png", ".4bpp.fastSmol", "-num_tiles 465 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Nebelgrotte[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/nebelgrotte/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_PokemonSchool[] = INCGFX_U32("data/tilesets/secondary/pokemon_school/tiles.png", ".4bpp.fastSmol", "-num_tiles 278 -Wnum_tiles");
 
 const u16 gTilesetPalettes_PokemonSchool[][16] =

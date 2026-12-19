@@ -1,6 +1,7 @@
 @ Klippenpfad (v0.6) – Szene 5: Versammlung der TIEFE
 @ VAR_UNUSED_0x404E: 4 = Logbuch gelesen, 5 = Versammlung gesehen und entdeckt,
-@                    6 = beide Rüpel besiegt, Marin ist mit der TIEFE gegangen
+@                    6 = beide Rüpel besiegt, Marin ist mit der TIEFE gegangen,
+@                    7 bis 9: siehe Nebelgrotte
 @ FLAG_UNUSED_0x023: gesetzt = Figuren der Versammlung versteckt
 @ FLAG_UNUSED_0x024, 0x025: Tränke am Wegrand eingesammelt
 
@@ -12,11 +13,17 @@ Klippenpfad_MapScripts::
 
 Klippenpfad_OnTransition:
 	call Grauwasser_EventScript_SetTime
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	call_if_lt VAR_TEMP_1, 35, Klippenpfad_EventScript_SetFog
 	clearflag FLAG_UNUSED_0x023
 	goto_if_lt VAR_UNUSED_0x404E, 6, Klippenpfad_EventScript_End
 	setflag FLAG_UNUSED_0x023
 Klippenpfad_EventScript_End:
 	end
+
+Klippenpfad_EventScript_SetFog:
+	setweather WEATHER_FOG_HORIZONTAL
+	return
 
 Klippenpfad_OnResume:
 	call Grauwasser_EventScript_SetTime
@@ -236,10 +243,24 @@ Klippenpfad_Movement_MarinTurn:
 	step_end
 
 @ ---------------------------------------------------------------
-@ Eingang der Nebelgrotte (Karte folgt in v0.7)
-Klippenpfad_EventScript_Grotto::
+@ Flucht: nach der Versammlung bis zum Bosskampf kein Weg zurück ins Dorf.
+@ Wer nach einer Niederlage von unten kommt, darf hinauf.
+Klippenpfad_EventScript_NoWayBack::
 	lockall
-	msgbox Klippenpfad_Text_Grotto, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_ne VAR_RESULT, DIR_SOUTH, Klippenpfad_EventScript_NoWayBackEnd
+	msgbox Klippenpfad_Text_NoWayBack, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Klippenpfad_Movement_WalkUp
+	waitmovement 0
+Klippenpfad_EventScript_NoWayBackEnd:
+	releaseall
+	end
+
+@ Nordende: Ankerbrück folgt in v0.8
+Klippenpfad_EventScript_North::
+	lockall
+	msgbox Klippenpfad_Text_North, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Klippenpfad_Movement_StepBack
 	waitmovement 0
@@ -248,6 +269,10 @@ Klippenpfad_EventScript_Grotto::
 
 Klippenpfad_Movement_StepBack:
 	walk_down
+	step_end
+
+Klippenpfad_Movement_WalkUp:
+	walk_up
 	step_end
 
 Klippenpfad_EventScript_Basin::
@@ -408,11 +433,18 @@ Klippenpfad_Text_Gone:
 	.string "Links oben in der Felswand ist\n"
 	.string "ein dunkler Spalt. Eine Grotte.$"
 
-Klippenpfad_Text_Grotto:
-	.string "Kalte, feuchte Luft strömt aus\n"
-	.string "der NEBELGROTTE.\p"
-	.string "Hier endet Version 0.6.\n"
-	.string "Die Grotte folgt bald.$"
+Klippenpfad_Text_NoWayBack:
+	.string "Unten am Pfad schwanken\n"
+	.string "Laternen. Die TIEFE sucht dich.\p"
+	.string "Dort hinunter geht es nicht.\n"
+	.string "Bleibt nur die Grotte.$"
+
+Klippenpfad_Text_North:
+	.string "Im Norden streicht ein Licht\n"
+	.string "durch den Nebel. Der LEUCHTTURM\l"
+	.string "von ANKERBRÜCK.\p"
+	.string "Hier endet Version 0.7.\n"
+	.string "ANKERBRÜCK folgt bald.$"
 
 Klippenpfad_Text_Basin:
 	.string "Ein Becken voll Meerwasser.\n"

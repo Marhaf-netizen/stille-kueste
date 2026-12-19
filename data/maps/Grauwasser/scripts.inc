@@ -1,7 +1,8 @@
 @ Grauwasser – Fischerdorf (v0.5)
 @ VAR_UNUSED_0x404E: 0 = Tag, 1 = nach Marin (Abend beginnt),
 @                    2 = Abend gesehen, 3 = Mutter hat gesprochen,
-@                    4 = Logbuch gelesen, 5 und 6: siehe Klippenpfad
+@                    4 = Logbuch gelesen, 5 und 6: siehe Klippenpfad,
+@                    7 bis 9: siehe Nebelgrotte
 @ FLAG_UNUSED_0x021: gesetzt = Mutter und Boot (Abend) versteckt
 @ FLAG_UNUSED_0x022: gesetzt = Dorfbewohner (Tag) und Mutter im Haus versteckt
 
@@ -52,6 +53,7 @@ Grauwasser_EventScript_Evening::
 Grauwasser_EventScript_Mom::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 9, Grauwasser_EventScript_MomCap
 	goto_if_ge VAR_UNUSED_0x404E, 6, Grauwasser_EventScript_MomAfterAssembly
 	goto_if_ge VAR_UNUSED_0x404E, 4, Grauwasser_EventScript_MomAfterLog
 	goto_if_ge VAR_UNUSED_0x404E, 3, Grauwasser_EventScript_MomRepeat
@@ -73,6 +75,11 @@ Grauwasser_EventScript_MomAfterLog::
 
 Grauwasser_EventScript_MomAfterAssembly::
 	msgbox Grauwasser_Text_MomAfterAssembly, MSGBOX_DEFAULT
+	release
+	end
+
+Grauwasser_EventScript_MomCap::
+	msgbox Grauwasser_Text_MomCap, MSGBOX_DEFAULT
 	release
 	end
 
@@ -201,6 +208,15 @@ Grauwasser_Text_MomAfterAssembly:
 	.string "Dann hat ihn die TIEFE.\p"
 	.string "Gib ihn nicht auf, {PLAYER}.\n"
 	.string "Er würde dich auch suchen.$"
+
+Grauwasser_Text_MomCap:
+	.string "Du zeigst MUTTER die Mütze.\p"
+	.string "Sie hält sie lange fest und\n"
+	.string "sagt kein Wort.\p"
+	.string "MUTTER: Die hat er nie\n"
+	.string "abgesetzt. Nie.\p"
+	.string "Behalt du sie, {PLAYER}. Dann\n"
+	.string "kannst du sie ihm geben.$"
 
 Grauwasser_Text_Boat1:
 	.string "Das Boot deines Vaters.\p"

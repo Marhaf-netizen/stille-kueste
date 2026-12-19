@@ -224,8 +224,122 @@
       "flag": "0"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_NEBELGROTTE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_NEBELGROTTE",
+      "dest_warp_id": "1"
+    }
+  ],
   "coord_events": [
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "6",
+      "script": "Klippenpfad_EventScript_NoWayBack"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "6",
+      "script": "Klippenpfad_EventScript_NoWayBack"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "7",
+      "script": "Klippenpfad_EventScript_NoWayBack"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "7",
+      "script": "Klippenpfad_EventScript_NoWayBack"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "8",
+      "script": "Klippenpfad_EventScript_NoWayBack"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 19,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "8",
+      "script": "Klippenpfad_EventScript_NoWayBack"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "9",
+      "script": "Klippenpfad_EventScript_North"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "9",
+      "script": "Klippenpfad_EventScript_North"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "9",
+      "script": "Klippenpfad_EventScript_North"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "9",
+      "script": "Klippenpfad_EventScript_North"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "9",
+      "script": "Klippenpfad_EventScript_North"
+    },
     {
       "type": "trigger",
       "x": 6,
@@ -261,15 +375,6 @@
       "var": "VAR_UNUSED_0x404E",
       "var_value": "5",
       "script": "Klippenpfad_EventScript_AgainRight"
-    },
-    {
-      "type": "trigger",
-      "x": 5,
-      "y": 9,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "6",
-      "script": "Klippenpfad_EventScript_Grotto"
     },
     {
       "type": "weather",

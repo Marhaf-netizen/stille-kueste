@@ -208,6 +208,7 @@ gStdScripts_End::
 	.include "data/maps/GrauwasserStrand/scripts.inc"
 	.include "data/maps/Grauwasser/scripts.inc"
 	.include "data/maps/Klippenpfad/scripts.inc"
+	.include "data/maps/Nebelgrotte/scripts.inc"
 	.include "data/maps/LavaridgeTown_HerbShop/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_1F/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_B1F/scripts.inc"

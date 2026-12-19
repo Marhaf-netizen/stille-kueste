@@ -623,6 +623,9 @@ void BattleSetup_StartLegendaryBattle(void)
     default:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_LEGEND);
         break;
+    case SPECIES_SABLEYE: // Die Stille Kueste: Boss der Nebelgrotte
+        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_REGI);
+        break;
     case SPECIES_MEW:
         CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_VS_MEW);
         break;
@@ -725,6 +728,7 @@ static void CB2_EndWildBattle(void)
 
 static void CB2_EndScriptedWildBattle(void)
 {
+    FlagClear(WE_FLAG_NO_RUNNING); // Die Stille Kueste: Bosskampf ohne Flucht und Fang ist vorbei
     CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
     ResetOamRange(0, 128);
 
@@ -779,7 +783,7 @@ enum BattleEnvironments BattleSetup_GetEnvironmentId(void)
         return BATTLE_ENVIRONMENT_GRASS;
     if (MetatileBehavior_IsLongGrass(tileBehavior))
         return BATTLE_ENVIRONMENT_LONG_GRASS;
-    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior))
+    if (MetatileBehavior_IsSandOrDeepSand(tileBehavior) && gMapHeader.mapType != MAP_TYPE_UNDERGROUND)
         return BATTLE_ENVIRONMENT_SAND;
 
     switch (gMapHeader.mapType)

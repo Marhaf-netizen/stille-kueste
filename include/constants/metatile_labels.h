@@ -122,6 +122,9 @@
 #define METATILE_BuildingFrlg_PCOff  0x062
 #define METATILE_BuildingFrlg_PCOn   0x063
 
+// gTileset_Nebelgrotte (siehe tools/claude/gen_nebelgrotte.py)
+#define METATILE_Nebelgrotte_Sand                        0x39E
+
 // gTileset_Cave
 #define METATILE_Cave_CrackedFloor                       0x22F
 #define METATILE_Cave_CrackedFloor_Hole                  0x206

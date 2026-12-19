@@ -42,7 +42,7 @@ Ergebnis: `pokeemerald.gba` (32 MB).
   Screenshot nach `/home/claude/shots/NAME.png`. `emu.sh stop` beendet alles.
 - `replay_to_beach.sh ROM` spielt Intro und Startszene automatisch durch
   (Timing kann abweichen, mit Screenshots kontrollieren).
-- `headless/durchspielen.py` spielt ohne Fenster in ca. 1 Minute alles durch
+- `headless/durchspielen.py` spielt ohne Fenster in wenigen Minuten alles durch
   (Bauanleitung in `headless/gba.py`); bevorzugt vor `emu.sh` nutzen.
 - `render_map.py ROOT LAYOUT_ID OUT.png [--grid]` rendert eine Karte;
   `--grid` markiert Kollisionen rot.

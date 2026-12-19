@@ -36,6 +36,7 @@ rect(0, 5, 15, 9, 'r', 4); rect(0, 5, 14, 8, 'r', 5); rect(0, 5, 14, 7, 'r', 6)
 # --- Nordstueck Richtung Ankerbrueck (noch nicht erreichbar) ---
 rect(3, 0, 12, 4, 'g', 3); rect(13,0,13,4,'g',3)
 rect(0, 0, 2, 4, 'r', 4); rect(0, 0, 1, 4, 'r', 5)
+rect(0, 0, 8, 1, 'r', 4); rect(0, 0, 7, 0, 'r', 5)     # Felswand mit zweitem Grottenausgang (v0.7)
 
 EDGE = {  # L R  BL B BR  TL T TR
  'g': (0x070, 0x072, 0x078, 0x079, 0x07A, 0x068, 0x069, 0x06A),
@@ -92,6 +93,7 @@ for i, m in enumerate((0x190, 0x170, 0x170, 0x192)): put(9 + i, 13, m)
 for i in range(4): put(9 + i, 14, 0x002, 0)
 # Grotteneingang
 put(5, 8, 0x064); put(5, 9, 0x0A7, 0)
+put(5, 0, 0x064); put(5, 1, 0x0A7, 0)                  # Ausgang Nord
 
 for (x, y), (m, c) in T.items():
     o = out[y * W + x]; o[0] = m; o[1] = c

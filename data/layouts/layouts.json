@@ -9356,6 +9356,17 @@
       "border_filepath": "data/layouts/Klippenpfad/border.bin",
       "blockdata_filepath": "data/layouts/Klippenpfad/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEBELGROTTE",
+      "name": "Nebelgrotte_Layout",
+      "width": 24,
+      "height": 51,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Nebelgrotte",
+      "border_filepath": "data/layouts/Nebelgrotte/border.bin",
+      "blockdata_filepath": "data/layouts/Nebelgrotte/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

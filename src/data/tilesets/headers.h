@@ -250,6 +250,17 @@ const struct Tileset gTileset_Cave =
     .callback = InitTilesetAnim_Cave,
 };
 
+const struct Tileset gTileset_Nebelgrotte =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Nebelgrotte,
+    .palettes = gTilesetPalettes_Nebelgrotte,
+    .metatiles = gMetatiles_Nebelgrotte,
+    .metatileAttributes = gMetatileAttributes_Nebelgrotte,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PokemonSchool =
 {
     .isCompressed = TRUE,
