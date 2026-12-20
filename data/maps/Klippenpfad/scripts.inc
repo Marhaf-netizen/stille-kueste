@@ -257,20 +257,6 @@ Klippenpfad_EventScript_NoWayBackEnd:
 	releaseall
 	end
 
-@ Nordende: Ankerbrück folgt in v0.8
-Klippenpfad_EventScript_North::
-	lockall
-	msgbox Klippenpfad_Text_North, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Klippenpfad_Movement_StepBack
-	waitmovement 0
-	releaseall
-	end
-
-Klippenpfad_Movement_StepBack:
-	walk_down
-	step_end
-
 Klippenpfad_Movement_WalkUp:
 	walk_up
 	step_end
@@ -438,13 +424,6 @@ Klippenpfad_Text_NoWayBack:
 	.string "Laternen. Die TIEFE sucht dich.\p"
 	.string "Dort hinunter geht es nicht.\n"
 	.string "Bleibt nur die Grotte.$"
-
-Klippenpfad_Text_North:
-	.string "Im Norden streicht ein Licht\n"
-	.string "durch den Nebel. Der LEUCHTTURM\l"
-	.string "von ANKERBRÜCK.\p"
-	.string "Hier endet Version 0.7.\n"
-	.string "ANKERBRÜCK folgt bald.$"
 
 Klippenpfad_Text_Basin:
 	.string "Ein Becken voll Meerwasser.\n"

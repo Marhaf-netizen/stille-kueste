@@ -9367,6 +9367,17 @@
       "border_filepath": "data/layouts/Nebelgrotte/border.bin",
       "blockdata_filepath": "data/layouts/Nebelgrotte/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_ANKERBRUECK",
+      "name": "Ankerbrueck_Layout",
+      "width": 32,
+      "height": 39,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ankerbrueck",
+      "border_filepath": "data/layouts/Ankerbrueck/border.bin",
+      "blockdata_filepath": "data/layouts/Ankerbrueck/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

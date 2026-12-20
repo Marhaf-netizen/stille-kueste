@@ -457,6 +457,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_Slateport
     },
     {
+        .metatileNum = METATILE_Slateport_Door,
+        .tileset = &gTileset_Ankerbrueck,
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_Slateport,
+        .palettes = sDoorAnimPalettes_Slateport
+    },
+    {
         .metatileNum = METATILE_Dewford_Door,
         .tileset = &gTileset_Dewford,
         .sound = DOOR_SOUND_NORMAL,

@@ -68,6 +68,9 @@ const u16 gMetatileAttributes_Cave[] = INCBIN_U16("data/tilesets/secondary/cave/
 const u16 gMetatiles_Nebelgrotte[] = INCBIN_U16("data/tilesets/secondary/nebelgrotte/metatiles.bin");
 const u16 gMetatileAttributes_Nebelgrotte[] = INCBIN_U16("data/tilesets/secondary/nebelgrotte/metatile_attributes.bin");
 
+const u16 gMetatiles_Ankerbrueck[] = INCBIN_U16("data/tilesets/secondary/ankerbrueck/metatiles.bin");
+const u16 gMetatileAttributes_Ankerbrueck[] = INCBIN_U16("data/tilesets/secondary/ankerbrueck/metatile_attributes.bin");
+
 const u16 gMetatiles_PokemonSchool[] = INCBIN_U16("data/tilesets/secondary/pokemon_school/metatiles.bin");
 const u16 gMetatileAttributes_PokemonSchool[] = INCBIN_U16("data/tilesets/secondary/pokemon_school/metatile_attributes.bin");
 

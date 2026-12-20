@@ -18,6 +18,11 @@
       "map": "MAP_GRAUWASSER",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_ANKERBRUECK",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -294,51 +299,6 @@
       "var": "VAR_UNUSED_0x404E",
       "var_value": "8",
       "script": "Klippenpfad_EventScript_NoWayBack"
-    },
-    {
-      "type": "trigger",
-      "x": 9,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "9",
-      "script": "Klippenpfad_EventScript_North"
-    },
-    {
-      "type": "trigger",
-      "x": 10,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "9",
-      "script": "Klippenpfad_EventScript_North"
-    },
-    {
-      "type": "trigger",
-      "x": 11,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "9",
-      "script": "Klippenpfad_EventScript_North"
-    },
-    {
-      "type": "trigger",
-      "x": 12,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "9",
-      "script": "Klippenpfad_EventScript_North"
-    },
-    {
-      "type": "trigger",
-      "x": 13,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_UNUSED_0x404E",
-      "var_value": "9",
-      "script": "Klippenpfad_EventScript_North"
     },
     {
       "type": "trigger",

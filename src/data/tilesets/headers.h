@@ -261,6 +261,17 @@ const struct Tileset gTileset_Nebelgrotte =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Ankerbrueck =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Ankerbrueck,
+    .palettes = gTilesetPalettes_Ankerbrueck,
+    .metatiles = gMetatiles_Ankerbrueck,
+    .metatileAttributes = gMetatileAttributes_Ankerbrueck,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PokemonSchool =
 {
     .isCompressed = TRUE,

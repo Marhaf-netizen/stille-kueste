@@ -209,6 +209,8 @@ gStdScripts_End::
 	.include "data/maps/Grauwasser/scripts.inc"
 	.include "data/maps/Klippenpfad/scripts.inc"
 	.include "data/maps/Nebelgrotte/scripts.inc"
+	.include "data/maps/Ankerbrueck/scripts.inc"
+	.include "data/maps/Ankerbrueck_Labor/scripts.inc"
 	.include "data/maps/LavaridgeTown_HerbShop/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_1F/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_B1F/scripts.inc"
@@ -1178,6 +1180,11 @@ Common_EventScript_ShowPokemartSign::
 	msgbox gText_PokemartSign, MSGBOX_SIGN
 	end
 
+@ Obergeschoss der Center (Funkclub) gibt es im Hack nicht
+Common_EventScript_UpstairsClosed::
+	msgbox Common_Text_UpstairsClosed, MSGBOX_NPC
+	end
+
 Common_EventScript_ShowPokemonCenterSign::
 	msgbox gText_PokemonCenterSign, MSGBOX_SIGN
 	end
@@ -1364,13 +1371,19 @@ Common_EventScript_PlayerHandedOverTheItem::
 	.include "data/text/move_relearner.inc"
 
 @ The below and surf.inc could be split into some text/notices.inc
+Common_Text_UpstairsClosed::
+	.string "Das Obergeschoss ist gesperrt.\p"
+	.string "Unser Funkgerät empfängt nichts\n"
+	.string "mehr. Nur noch Rauschen.\p"
+	.string "Es klingt fast wie Wellen.$"
+
 gText_PokemartSign::
-	.string "“Selected items for your convenience!”\n"
-	.string "POKéMON MART$"
+	.string "“Alles für die Reise!”\n"
+	.string "POKéMON-MARKT$"
 
 gText_PokemonCenterSign::
-	.string "“Rejuvenate your tired partners!”\n"
-	.string "POKéMON CENTER$"
+	.string "“Ruhe für müde POKéMON!”\n"
+	.string "POKéMON-CENTER$"
 
 gText_MomOrDadMightLikeThisProgram::
 	.string "{STR_VAR_1} might like this program.\n"

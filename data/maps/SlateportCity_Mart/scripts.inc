@@ -19,9 +19,9 @@ SlateportCity_Mart_Pokemart:
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_AWAKENING
 	.2byte ITEM_REPEL
-	.2byte ITEM_HARBOR_MAIL
+	.2byte ITEM_REVIVE
 	pokemartlistend
 
 SlateportCity_Mart_EventScript_BlackBelt::
@@ -33,14 +33,13 @@ SlateportCity_Mart_EventScript_Man::
 	end
 
 SlateportCity_Mart_Text_SomeItemsOnlyAtMart:
-	.string "The MARKET does have some interesting\n"
-	.string "merchandise.\p"
-	.string "But there are some items you can only\n"
-	.string "get at a POKéMON MART.$"
+	.string "Die Kutten haben alle Seile und\n"
+	.string "Laternen gekauft. Alle.\p"
+	.string "Wozu braucht man so viel Seil?$"
 
 SlateportCity_Mart_Text_GreatBallIsBetter:
-	.string "A GREAT BALL is better than a POKé BALL\n"
-	.string "at catching POKéMON.\p"
-	.string "With this, I should be able to get that\n"
-	.string "elusive POKéMON…$"
-
+	.string "Ein SUPERBALL fängt besser als\n"
+	.string "ein POKéBALL.\p"
+	.string "Ich decke mich ein. Wer weiß,\n"
+	.string "wann die nächste Lieferung\l"
+	.string "kommt. Es fährt ja keiner mehr.$"

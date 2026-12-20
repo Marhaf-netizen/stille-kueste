@@ -30,9 +30,9 @@
     },
     {
       "id": "HEAL_LOCATION_SLATEPORT_CITY",
-      "map": "MAP_SLATEPORT_CITY",
-      "x": 19,
-      "y": 20,
+      "map": "MAP_ANKERBRUECK",
+      "x": 5,
+      "y": 10,
       "respawn_map": "MAP_SLATEPORT_CITY_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SLATEPORT_NURSE"
     },

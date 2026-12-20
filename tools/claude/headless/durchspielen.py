@@ -1,4 +1,4 @@
-# Spielt die Demo ohne Fenster vom Intro bis zum Ende von v0.7 durch (wenige Minuten).
+# Spielt die Demo ohne Fenster vom Intro bis zum Ende von v0.8 durch (wenige Minuten).
 # Screenshots landen in /home/claude/shots. usage: durchspielen.py [ROM]
 import sys, random
 from gba import *
@@ -86,7 +86,24 @@ while g.var(STORY) < 9:
 g.run(60); g.shot('nach_boss')
 item(21, 29, RIGHT, 0x2A); cave(21, 39); g.step(DOWN); g.run(40); g.shot('stufe'); print('Abkuerzung', g.pos())
 spring(); cave(5, 4); cross(UP, 'Klippenpfad'); g.run(60); g.shot('nordstueck'); status('Nordstueck')
-g.goto(10, 2); g.step(UP); g.run(30); g.shot('ende'); g.mash(); status('Ende v0.7')
+
+# --- Ankerbrueck (v0.8) ---
+def door(x, y, ziel): g.goto(x, y); cross(UP, ziel); g.run(60)
+def out(x, y): g.goto(x, y); cross(DOWN, 'Ankerbrueck'); g.run(60)
+def talk(x, y, k, name=None):
+    g.goto(x, y); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 110)
+    if name: g.shot(name)
+    g.mash()
+g.goto(10, 0); cross(UP, 'Ankerbrueck'); g.shot('ankerbrueck'); status('Ankerbrueck')
+g.goto(11, 25); g.step(UP); g.run(30); g.mash(shots=('kai', 10)); status('Klipp am Kai')
+door(15, 17, 'Ankerbrueck_Labor'); g.mash(shots=('labor', 12)); status('Labor')
+print('Pokedex', g.flag(0x861), 'Laufschuhe', g.flag(0x8C0))
+out(6, 12); door(14, 10, 'SlateportCity_House'); talk(4, 5, UP); print('Wiebke', g.flag(0x2F)); out(3, 7)
+door(5, 10, 'SlateportCity_PokemonCenter_1F'); talk(7, 4, UP, 'center'); out(7, 8)
+door(5, 17, 'SlateportCity_Mart'); out(3, 7)
+talk(19, 10, UP); talk(3, 21, UP); print('Items', g.flag(0x2D), g.flag(0x2E))
+talk(26, 13, UP, 'leuchtturm'); status('Ende v0.8')
+g.goto(10, 38); cross(DOWN, 'Klippenpfad'); g.run(60)
 
 # Rueckweg: durch die Grotte ins Dorf, Mutter sieht die Muetze
 cave_exit = lambda: (cave(13, 46), g.step(DOWN), [cross(DOWN, 'Klippenpfad') for _ in range(1)])

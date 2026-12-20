@@ -31,8 +31,6 @@
 
 static bool32 CheckPyramidBagHasItem(enum Item itemId, u16 count);
 static bool32 CheckPyramidBagHasSpace(enum Item itemId, u16 count);
-static const u8 *GetItemPluralName(enum Item);
-static bool32 DoesItemHavePluralName(enum Item);
 static void NONNULL BagPocket_CompactItems(struct BagPocket *pocket);
 static enum Item SanitizeItemId(enum Item itemId);
 static enum Item SanitizeBagItemId(enum Item itemId);
@@ -163,7 +161,6 @@ u8 *CopyItemName(enum Item itemId, u8 *dst)
     return StringCopy(dst, GetItemName(itemId));
 }
 
-const u8 sText_s[] =_("s");
 
 u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity)
 {
@@ -171,14 +168,19 @@ u8 *CopyItemNameHandlePlural(enum Item itemId, u8 *dst, u32 quantity)
     {
         return StringCopy(dst, GetItemName(itemId));
     }
-    else if (DoesItemHavePluralName(itemId))
-    {
-        return StringCopy(dst, GetItemPluralName(itemId));
-    }
     else
     {
+        // Deutsche Mehrzahl: -ball -> -baelle, -trank -> -traenke, -e -> -en, sonst unveraendert
+        // (.pluralName in items.h ist noch englisch und wird nicht benutzt)
         u8 *end = StringCopy(dst, GetItemName(itemId));
-        return StringCopy(end, sText_s);
+        u32 len = end - dst;
+        if (len >= 4 && StringCompareN(end - 4, COMPOUND_STRING("ball"), 4) == 0)
+            return StringCopy(end - 3, COMPOUND_STRING("älle"));
+        if (len >= 5 && StringCompareN(end - 4, COMPOUND_STRING("rank"), 4) == 0)
+            return StringCopy(end - 3, COMPOUND_STRING("änke"));
+        if (end[-1] == CHAR_e)
+            return StringCopy(end, COMPOUND_STRING("n"));
+        return end;
     }
 }
 
@@ -813,16 +815,6 @@ const u8 *GetItemName(enum Item itemId)
 u32 GetItemPrice(enum Item itemId)
 {
     return gItemsInfo[SanitizeItemId(itemId)].price;
-}
-
-static bool32 DoesItemHavePluralName(enum Item itemId)
-{
-    return gItemsInfo[SanitizeItemId(itemId)].pluralName != NULL;
-}
-
-static const u8 *GetItemPluralName(enum Item itemId)
-{
-    return gItemsInfo[SanitizeItemId(itemId)].pluralName;
 }
 
 const u8 *GetItemEffect(enum Item itemId)
