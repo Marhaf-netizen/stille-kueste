@@ -4,7 +4,7 @@ import subprocess, struct, json, re, os
 from collections import deque
 A, B, SEL, START, RIGHT, LEFT, UP, DOWN = 1, 2, 4, 8, 16, 32, 64, 128
 ROOT = os.path.abspath(os.path.dirname(__file__) + '/../../..')
-SHOTS = '/home/claude/shots'
+SHOTS = os.environ.get('SHOTS', '/home/claude/shots')
 
 class Game:
     varoff, flagoff = 0x139C, 0x1270   # SaveBlock1.vars / .flags
@@ -25,8 +25,8 @@ class Game:
     def mem(self, a, n): return bytes.fromhex(self.cmd(f'm {a:x} {n}'))
     def u(self, a, n): return int.from_bytes(self.mem(a, n), 'little')
     def shot(self, name):
-        self.cmd(f's /tmp/s.ppm')
-        subprocess.run(['convert', '/tmp/s.ppm', '-filter', 'point', '-resize', '200%', f'{SHOTS}/{name}.png'])
+        self.cmd(f's {SHOTS}/s.ppm')
+        subprocess.run(['convert', f'{SHOTS}/s.ppm', '-filter', 'point', '-resize', '200%', f'{SHOTS}/{name}.png'])
     def save(self, n=0): self.cmd(f'S {n}')
     def load(self, n=0): self.cmd(f'L {n}')
     def intro(self):

@@ -261,6 +261,17 @@ const struct Tileset gTileset_Nebelgrotte =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Leuchtturm =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Leuchtturm,
+    .palettes = gTilesetPalettes_Leuchtturm,
+    .metatiles = gMetatiles_Leuchtturm,
+    .metatileAttributes = gMetatileAttributes_Leuchtturm,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Ankerbrueck =
 {
     .isCompressed = TRUE,

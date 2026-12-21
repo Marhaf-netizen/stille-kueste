@@ -9378,6 +9378,17 @@
       "border_filepath": "data/layouts/Ankerbrueck/border.bin",
       "blockdata_filepath": "data/layouts/Ankerbrueck/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LEUCHTTURM",
+      "name": "Leuchtturm_Layout",
+      "width": 13,
+      "height": 19,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_Leuchtturm",
+      "border_filepath": "data/layouts/Leuchtturm/border.bin",
+      "blockdata_filepath": "data/layouts/Leuchtturm/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

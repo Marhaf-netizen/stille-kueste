@@ -1,0 +1,122 @@
+// Die Stille Kueste: Lichtstrahl-Raetsel in der Leuchtturm-Arena (v0.9).
+// Die Lampe an der Westwand schickt einen Strahl nach Osten. Fuenf Spiegel lassen sich
+// zwischen "/" und "\" drehen (ein Bit je Spiegel in VAR_LEUCHTTURM_SPIEGEL). Trifft der
+// Strahl die Linse im Gitter, ist das Raetsel geloest. Karte und Metatiles erzeugt
+// tools/claude/gen_leuchtturm.py; Positionen und Nummern muessen mit dem Skript uebereinstimmen.
+#include "global.h"
+#include "event_data.h"
+#include "fieldmap.h"
+#include "constants/flags.h"
+#include "constants/vars.h"
+
+#define VAR_LEUCHTTURM_SPIEGEL  VAR_UNUSED_0x4083
+#define FLAG_LEUCHTTURM_OFFEN   FLAG_UNUSED_0x030
+
+#define MT_STRAHL       0x240   // + Maske
+#define MT_SPIEGEL_A    0x250   // "/" + Maske
+#define MT_SPIEGEL_B    0x260   // "\" + Maske
+#define MT_GITTER_ZU    0x270
+#define MT_GITTER_OFFEN 0x271
+
+enum { N = 1, O = 2, S = 4, W = 8 };
+
+#define BREITE 13
+#define X_MIN 1
+#define X_MAX 11
+#define Y_MIN 7
+#define Y_MAX 17
+
+static const u8 sLampe[2] = {0, 13};
+static const u8 sGitter[2] = {6, 6};
+static const u8 sSpiegel[][2] = {{9, 15}, {5, 15}, {6, 10}, {9, 13}, {5, 10}};
+static const u8 sFaesser[][2] = {{4, 14}, {9, 11}};
+
+static s32 FindeSpiegel(s32 x, s32 y)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sSpiegel); i++)
+        if (sSpiegel[i][0] == x && sSpiegel[i][1] == y)
+            return i;
+    return -1;
+}
+
+static bool32 IstFass(s32 x, s32 y)
+{
+    u32 i;
+    for (i = 0; i < ARRAY_COUNT(sFaesser); i++)
+        if (sFaesser[i][0] == x && sFaesser[i][1] == y)
+            return TRUE;
+    return FALSE;
+}
+
+static u8 Kante(s32 dx, s32 dy)
+{
+    if (dx > 0) return O;
+    if (dx < 0) return W;
+    if (dy > 0) return S;
+    return N;
+}
+
+// Strahl verfolgen, Masken eintragen, gibt TRUE zurueck, wenn die Linse getroffen wird
+static bool32 VerfolgeStrahl(u8 masken[][BREITE], u16 zustand)
+{
+    s32 x = sLampe[0], y = sLampe[1], dx = 1, dy = 0, t, schritte;
+    for (schritte = 0; schritte < 200; schritte++)
+    {
+        s32 i;
+        x += dx;
+        y += dy;
+        if (x == sGitter[0] && y == sGitter[1])
+            return TRUE;
+        if (x < X_MIN || x > X_MAX || y < Y_MIN || y > Y_MAX || IstFass(x, y))
+            return FALSE;
+        masken[y][x] |= Kante(-dx, -dy);
+        i = FindeSpiegel(x, y);
+        if (i >= 0)
+        {
+            if (zustand & (1 << i))     // "\"
+                t = dx, dx = dy, dy = t;
+            else                        // "/"
+                t = dx, dx = -dy, dy = -t;
+        }
+        masken[y][x] |= Kante(dx, dy);
+    }
+    return FALSE;
+}
+
+void Leuchtturm_ZeichneStrahl(void)
+{
+    u8 masken[Y_MAX + 1][BREITE] = {0};
+    u16 zustand = VarGet(VAR_LEUCHTTURM_SPIEGEL);
+    bool32 treffer = VerfolgeStrahl(masken, zustand);
+    s32 x, y;
+
+    for (y = Y_MIN; y <= Y_MAX; y++)
+    {
+        for (x = X_MIN; x <= X_MAX; x++)
+        {
+            s32 i = FindeSpiegel(x, y);
+            u16 mt;
+            if (IstFass(x, y))
+                continue;
+            if (i >= 0)
+                mt = ((zustand & (1 << i)) ? MT_SPIEGEL_B : MT_SPIEGEL_A) + masken[y][x] + MAPGRID_IMPASSABLE;
+            else if (masken[y][x])
+                mt = MT_STRAHL + masken[y][x];
+            else
+                mt = gMapHeader.mapLayout->map[x + y * gMapHeader.mapLayout->width];
+            MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, mt);
+        }
+    }
+    if (FlagGet(FLAG_LEUCHTTURM_OFFEN))
+        MapGridSetMetatileIdAt(sGitter[0] + MAP_OFFSET, sGitter[1] + MAP_OFFSET, MT_GITTER_OFFEN);
+    else
+        MapGridSetMetatileIdAt(sGitter[0] + MAP_OFFSET, sGitter[1] + MAP_OFFSET, MT_GITTER_ZU + MAPGRID_IMPASSABLE);
+    gSpecialVar_Result = treffer;
+}
+
+// VAR_0x8004 = Nummer des Spiegels
+void Leuchtturm_DreheSpiegel(void)
+{
+    VarSet(VAR_LEUCHTTURM_SPIEGEL, VarGet(VAR_LEUCHTTURM_SPIEGEL) ^ (1 << gSpecialVar_0x8004));
+}

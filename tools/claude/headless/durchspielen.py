@@ -1,4 +1,4 @@
-# Spielt die Demo ohne Fenster vom Intro bis zum Ende von v0.8 durch (wenige Minuten).
+# Spielt die Demo ohne Fenster vom Intro bis zum Ende von v0.9 durch (wenige Minuten).
 # Screenshots landen in /home/claude/shots. usage: durchspielen.py [ROM]
 import sys, random
 from gba import *
@@ -103,6 +103,36 @@ door(5, 10, 'SlateportCity_PokemonCenter_1F'); talk(7, 4, UP, 'center'); out(7, 
 door(5, 17, 'SlateportCity_Mart'); out(3, 7)
 talk(19, 10, UP); talk(3, 21, UP); print('Items', g.flag(0x2D), g.flag(0x2E))
 talk(26, 13, UP, 'leuchtturm'); status('Ende v0.8')
+
+# --- Leuchtturm-Arena (v0.9) ---
+BADGE1 = 0x860 + 7
+def tower():                                   # von Ankerbrueck (auch nach Niederlage) in den Leuchtturm
+    while g.map() != 'Leuchtturm':
+        if g.map() != 'Ankerbrueck': out(7, 8)
+        g.goto(26, 13); g.step(UP); g.run(60); g.mash(shots=('turm_ankunft', 8))
+def mirror(x, y, k, name=None):              # Spiegel von (x,y) aus in Richtung k anstossen
+    g.goto(x, y); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+    if name: g.shot(name)
+    g.mash()
+tower(); status('Leuchtturm'); g.shot('turm_start')
+g.goto(8, 16); talk(8, 16, DOWN, 'jost')
+mirror(8, 13, RIGHT, 'spiegel_falsch'); mirror(8, 13, RIGHT)         # Spiegel 3 hin und zurueck
+mirror(5, 16, UP, 'spiegel_1'); mirror(9, 12, DOWN, 'spiegel_geloest')
+print('Gitter offen', g.flag(0x30), 'Spiegel', g.var(0x4083))
+mirror(9, 12, DOWN, 'spiegel_fest')
+g.cmd('F /tmp/vor_edda.state')                # fuer edda_test.py
+import edda_hilfe
+n = 0
+while not g.flag(BADGE1):                      # Felsgrab wie von Jost gelehrt; ab Versuch 4 Abkuerzung Lv 16
+    n += 1; tower(); edda_hilfe.install(g, 16 if n > 3 else 0)
+    g.goto(6, 7)
+    for _ in range(4): g.step(UP)
+    g.run(10); g.key(A); g.mash(shots=('edda', 10)); status(f'Edda Versuch {n}' + (' (Lv 16 simuliert)' if n > 3 else ''))
+g.choose = lambda: Game.choose(g)
+g.run(30); g.shot('nach_edda'); print('Orden', g.flag(BADGE1), 'TM', g.flag(0xAA))
+for _ in range(4): g.step(DOWN)                # durchs offene Gitter zurueck nach Ankerbrueck
+g.goto(6, 17); cross(DOWN, 'Ankerbrueck'); g.run(60); g.shot('tor_von_aussen'); status('Ende v0.9')
+door(5, 10, 'SlateportCity_PokemonCenter_1F'); talk(7, 4, UP); out(7, 8)    # heilen vor dem Rueckweg
 g.goto(10, 38); cross(DOWN, 'Klippenpfad'); g.run(60)
 
 # Rueckweg: durch die Grotte ins Dorf, Mutter sieht die Muetze

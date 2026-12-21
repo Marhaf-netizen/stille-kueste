@@ -211,6 +211,7 @@ gStdScripts_End::
 	.include "data/maps/Nebelgrotte/scripts.inc"
 	.include "data/maps/Ankerbrueck/scripts.inc"
 	.include "data/maps/Ankerbrueck_Labor/scripts.inc"
+	.include "data/maps/Leuchtturm/scripts.inc"
 	.include "data/maps/LavaridgeTown_HerbShop/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_1F/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_B1F/scripts.inc"

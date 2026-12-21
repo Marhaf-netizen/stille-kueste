@@ -134,17 +134,18 @@ Ankerbrueck_EventScript_NorthSign::
 	msgbox Ankerbrueck_Text_NorthSign, MSGBOX_SIGN
 	end
 
-@ Das Tor wird in v0.9 zum Warp in die Arena (Metatile hat schon das Tür-Verhalten)
+@ Das Tor ist seit v0.9 ein Warp in die Arena; das Schild liest man von unten
 Ankerbrueck_EventScript_Lighthouse::
-	lockall
-	msgbox Ankerbrueck_Text_LighthouseSign, MSGBOX_DEFAULT
-	goto_if_ge VAR_UNUSED_0x404E, 11, Ankerbrueck_EventScript_LighthouseEnd
-	msgbox Ankerbrueck_Text_LighthouseClosed, MSGBOX_DEFAULT
-	releaseall
+	msgbox Ankerbrueck_Text_LighthouseSign, MSGBOX_SIGN
 	end
 
-Ankerbrueck_EventScript_LighthouseEnd:
-	msgbox Ankerbrueck_Text_LighthouseEnd, MSGBOX_DEFAULT
+@ Vor dem Besuch bei Prof. Klipp (Story 10) bleibt das Tor zu
+Ankerbrueck_EventScript_LighthouseTooEarly::
+	lockall
+	msgbox Ankerbrueck_Text_LighthouseClosed, MSGBOX_DEFAULT
+	closemessage
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
 	releaseall
 	end
 
@@ -239,11 +240,6 @@ Ankerbrueck_Text_LighthouseSign:
 Ankerbrueck_Text_LighthouseClosed:
 	.string "Das Tor ist verschlossen.\p"
 	.string "Drinnen dreht sich etwas,\n"
-	.string "langsam und gleichmäßig.$"
-
-Ankerbrueck_Text_LighthouseEnd:
-	.string "Du klopfst. Weit oben bleibt\n"
-	.string "jemand stehen.\p"
-	.string "Dann gehen die Schritte weiter.\p"
-	.string "Hier endet Version 0.8.\n"
-	.string "Die ARENA folgt bald.$"
+	.string "langsam und gleichmäßig.\p"
+	.string "PROF. KLIPP wartet im INSTITUT.\n"
+	.string "Erst einmal dorthin.$"

@@ -637,3 +637,5 @@ gSpecials::
 	def_special StickerManGetBragFlags
 	def_special CheckAddCoins
 	def_special SetStoryHoursOverride
+	def_special Leuchtturm_ZeichneStrahl
+	def_special Leuchtturm_DreheSpiegel

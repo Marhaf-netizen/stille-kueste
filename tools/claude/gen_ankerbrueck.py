@@ -190,7 +190,7 @@ for my in range(8):
                 ids.append(tile(t) | 12 << 12 if any(t) else 0)
         if not any(ids): continue
         tuer = (mx, my) == (2, 7)
-        M[TX + mx, TY + my] = [512 + len(mts), 1, 0]
+        M[TX + mx, TY + my] = [512 + len(mts), 0 if tuer else 1, 0]      # Tor seit v0.9 begehbar
         mts.append(grund(0x170 if TY + my < 8 else 0x245 if TY + my == 8 else 0x202) + ids)
         att.append(0x1000 | (att[0x32A - 512] & 0xFF if tuer else 0))
         if tuer: print('Leuchtturm-Tor: Metatile', hex(511 + len(mts)), 'bei', (TX + mx, TY + my))
