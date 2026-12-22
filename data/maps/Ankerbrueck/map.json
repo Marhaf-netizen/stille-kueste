@@ -45,7 +45,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Ankerbrueck_EventScript_OldMan",
+      "script": "Zufall_EventScript_AnkerAlter",
       "flag": "0"
     },
     {
@@ -58,7 +58,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Ankerbrueck_EventScript_Fisher",
+      "script": "Zufall_EventScript_AnkerFischer",
       "flag": "0"
     },
     {
@@ -71,7 +71,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Ankerbrueck_EventScript_Girl",
+      "script": "Zufall_EventScript_AnkerMaedchen",
       "flag": "0"
     },
     {
@@ -84,7 +84,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Ankerbrueck_EventScript_Woman",
+      "script": "Zufall_EventScript_AnkerFrau",
       "flag": "0"
     },
     {
@@ -97,7 +97,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Ankerbrueck_EventScript_Wingull",
+      "script": "Zufall_EventScript_AnkerWingull",
       "flag": "0"
     },
     {

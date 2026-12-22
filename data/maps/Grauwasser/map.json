@@ -37,7 +37,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Grauwasser_EventScript_Woman",
+      "script": "Zufall_EventScript_GrauwasserFrau",
       "flag": "FLAG_UNUSED_0x022"
     },
     {
@@ -51,7 +51,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Grauwasser_EventScript_Fisher",
+      "script": "Zufall_EventScript_GrauwasserFischer",
       "flag": "FLAG_UNUSED_0x022"
     },
     {
@@ -65,7 +65,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Grauwasser_EventScript_Boy",
+      "script": "Zufall_EventScript_GrauwasserJunge",
       "flag": "FLAG_UNUSED_0x022"
     },
     {

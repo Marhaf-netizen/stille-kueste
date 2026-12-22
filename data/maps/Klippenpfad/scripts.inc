@@ -33,17 +33,17 @@ Klippenpfad_OnResume:
 @ Trainer am Weg
 Klippenpfad_EventScript_Hinnerk::
 	trainerbattle_single TRAINER_ANDREW, Klippenpfad_Text_HinnerkIntro, Klippenpfad_Text_HinnerkDefeat
-	msgbox Klippenpfad_Text_HinnerkPost, MSGBOX_AUTOCLOSE
+	goto Zufall_EventScript_Hinnerk
 	end
 
 Klippenpfad_EventScript_Ole::
 	trainerbattle_single TRAINER_DEVAN, Klippenpfad_Text_OleIntro, Klippenpfad_Text_OleDefeat
-	msgbox Klippenpfad_Text_OlePost, MSGBOX_AUTOCLOSE
+	goto Zufall_EventScript_Ole
 	end
 
 Klippenpfad_EventScript_Novize::
 	trainerbattle_single TRAINER_GRUNT_PETALBURG_WOODS, Klippenpfad_Text_NovizeIntro, Klippenpfad_Text_NovizeDefeat
-	msgbox Klippenpfad_Text_NovizePost, MSGBOX_AUTOCLOSE
+	goto Zufall_EventScript_Novize
 	end
 
 Klippenpfad_EventScript_Sign::

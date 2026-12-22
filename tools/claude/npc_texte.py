@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Aufräumen: Zufallstexte für Figuren, die nicht kämpfen (und für besiegte Trainer).
+
+Jede Figur bekommt einen Satz an passenden Texten; beim Ansprechen wählt das Spiel einen davon
+zufällig (`random`). Story-abhängige Figuren haben je Story-Stand (VAR_UNUSED_0x404E) einen
+eigenen Satz. Das Skript schreibt data/scripts/zufallstexte.inc und trägt die neuen Skripte in
+die map.json-Dateien (bzw. die Trainer-Skripte am Klippenpfad) ein.
+
+Text-Schreibweise: '|' = neue Textbox, Zeilen werden automatisch auf 30 Zeichen umbrochen.
+usage: npc_texte.py ROOT
+"""
+import sys, json, re, textwrap
+root = sys.argv[1]
+STORY = 'VAR_UNUSED_0x404E'
+
+# Figur: (Karte, Name im map.json-Skript oder None, Schrei, {ab Story: [Texte]})
+F = {}
+def fig(name, karte, alt, saetze, schrei=None, kampf=False):
+    F[name] = dict(karte=karte, alt=alt, saetze=saetze, schrei=schrei, kampf=kampf)
+
+# ---------------------------------------------------------------- Grauwasser
+fig('GrauwasserFrau', 'Grauwasser', 'Grauwasser_EventScript_Woman', {0: [
+    'Seit das Boot weg ist, fährt keiner mehr raus.|Die Männer sitzen nur noch am Steg und starren aufs Wasser.',
+    'Ich habe heute Morgen Brot gebacken. Für sechs.|Dabei sind wir nur noch drei.',
+    'Die Möwen kommen nicht mehr bis ins Dorf. Früher haben sie uns die Fische geklaut.|Ich vermisse sogar das.',
+    'Deine Mutter ist stark. Stärker als wir alle.|Pass trotzdem auf sie auf.',
+]})
+fig('GrauwasserFischer', 'Grauwasser', 'Grauwasser_EventScript_Fisher', {0: [
+    'Drei Wochen. Kein Wrack, keine Planke, gar nichts.|Als hätte das Meer sie einfach verschluckt.',
+    'Ich flicke Netze, die keiner mehr auswirft.|Was soll ich sonst mit meinen Händen machen?',
+    'Das Wasser hat die falsche Farbe. Zu dunkel für diese Jahreszeit.',
+    'Dein Vater hat nie ein Wetter falsch gelesen. Nie.|Es war kein Sturm, das sage ich dir.',
+]})
+fig('GrauwasserJunge', 'Grauwasser', 'Grauwasser_EventScript_Boy', {0: [
+    'Meine Schwester sagt, oben an den Klippen treffen sich die Leute in den grauen Kutten.|Ich darf da nicht hin.',
+    'Ich habe am Strand eine Muschel gefunden. Wenn man reinhört, ist es ganz still.|Sonst rauscht es doch immer.',
+    'Wenn ich groß bin, werde ich Leuchtturmwärter. Dann geht keiner mehr verloren.',
+    'Spielst du mit mir Fangen? Nein? Keiner will mehr spielen.',
+]})
+fig('StrandFischer', 'GrauwasserStrand', 'GrauwasserStrand_EventScript_Fisher', {0: [
+    'Seit drei Wochen beißt kein einziger Fisch mehr an.|Und nachts… da singt das Wasser. Ich schwör\'s dir.',
+    'Ich sitze hier jeden Tag. Vielleicht spült das Meer noch etwas an.|Irgendwas. Irgendwen.',
+    'Im hohen Gras laufen wilde POKéMON herum. Ein bisschen Training schadet deinem KRABBY nicht.',
+    'Hörst du das? Nein?|Genau. Keine einzige Welle.',
+]})
+
+# ---------------------------------------------------------------- Marins Haus
+fig('MarinVater', 'DewfordTown_House1', 'DewfordTown_House1_EventScript_Man', {
+    0: ['Mein Bruder ist mit deinem Vater rausgefahren.|Marins Onkel. Ich hätte mitfahren sollen.',
+        'Ich war heute schon dreimal am Steg. Als ob das was ändert.',
+        'Marin redet kaum noch mit mir. Nur noch über das Meer.'],
+    1: ['Diese Kutten versprechen den Leuten, was sie hören wollen.|Und Marin hört ihnen zu.',
+        'Wenn du ihn siehst, sag ihm, dass ich nicht böse bin.|Er soll nur heimkommen.'],
+    6: ['Marin ist mit ihnen gegangen? Mit den Kutten?|…Danke, dass du es mir sagst.',
+        'Ich habe seinen Teller trotzdem hingestellt.'],
+})
+fig('MarinMutter', 'DewfordTown_House1', 'DewfordTown_House1_EventScript_Woman', {
+    0: ['MARINS MUTTER: Marin ist wieder unten am Strand.|Jeden Tag steht er dort, wo sie das KRABBY gefunden haben.',
+        'MARINS MUTTER: Möchtest du Tee? Er ist kalt geworden. Ich vergesse ihn ständig.',
+        'MARINS MUTTER: Ihr zwei wart früher unzertrennlich. Bleib bei ihm, ja?'],
+    1: ['MARINS MUTTER: Marin ist nicht nach Hause gekommen.|Bitte bring ihn zurück, bevor er etwas Dummes tut.',
+        'MARINS MUTTER: Er hat sein Holzboot mitgenommen. Das vom Onkel.|Warum nur?'],
+    6: ['MARINS MUTTER: Ich lasse die Tür offen. Jede Nacht.',
+        'MARINS MUTTER: Wenn du ihn findest, sag ihm, dass wir warten.'],
+})
+fig('Zigzachs', 'DewfordTown_House1', 'DewfordTown_House1_EventScript_Zigzagoon', {0: [
+    'ZIGZACHS: Guguuh!',
+    'ZIGZACHS schnüffelt an deinen Schuhen. Sie riechen nach Meer.',
+    'ZIGZACHS legt sich vor die Tür. Es wartet auf jemanden.',
+]}, schrei='SPECIES_ZIGZAGOON')
+
+# ---------------------------------------------------------------- Pokémon-Center Grauwasser
+fig('CenterGrauwasserFrau', 'DewfordTown_PokemonCenter_1F', 'DewfordTown_PokemonCenter_1F_EventScript_PokefanF', {0: [
+    'Früher war es hier voll mit Fischern und ihren POKéMON.|Jetzt kommen nur noch die, die am Strand angespült werden.',
+    'Die Schwester schläft kaum noch. Sie hört nachts das Wasser.',
+    'Ich komme nur her, weil es hier warm ist. Und hell.',
+]})
+fig('CenterGrauwasserMann', 'DewfordTown_PokemonCenter_1F', 'DewfordTown_PokemonCenter_1F_EventScript_Man', {0: [
+    'Die Schwester sagt, die POKéMON aus dem Meer sind seltsam still.|Als hätten sie vor etwas Angst.',
+    'Wenn dein KRABBY müde ist, bring es her. Die Schwester nimmt nichts dafür.',
+    'Ich warte auf meinen WINGULL. Es ist vorgestern nicht heimgekommen.',
+]})
+
+# ---------------------------------------------------------------- Ankerbrück
+fig('AnkerAlter', 'Ankerbrueck', 'Ankerbrueck_EventScript_OldMan', {0: [
+    'Vier alte Schiffsanker halten unsere Brücke. Daher der Name.|Hundert Jahre lang hat sie in jeder Nacht geknarrt.|Jetzt höre ich nichts mehr. Ich kann nicht schlafen.',
+    'Mein Großvater hat erzählt, das Meer hätte schon einmal geschwiegen.|Damals kamen die Fischer auch nicht zurück.',
+    'Junge Leute rennen heute immer. Schau dir lieber an, wohin du läufst.',
+]})
+fig('AnkerFischer', 'Ankerbrueck', 'Ankerbrueck_EventScript_Fisher', {0: [
+    'Die Kutten haben gestern ein Boot gekauft. Bar bezahlt.|Die Scheine waren nass.|Keiner hier fährt noch raus. Und die kaufen ein Boot.',
+    'Meine Angel liegt seit Tagen im Wasser. Nicht mal ein Zupfen.',
+    'Das Wasser am Kai ist so klar, dass man bis auf den Grund sieht.|Da unten bewegt sich nichts.',
+]})
+fig('AnkerMaedchen', 'Ankerbrueck', 'Ankerbrueck_EventScript_Girl', {0: [
+    'Bei den Kutten war ein Junge. Er hat aufs Wasser gestarrt.|Er hat immer dasselbe gesagt: “Er kommt zurück.”|Wen hat er denn gemeint?',
+    'Ich zähle die Schiffe im Hafen. Es sind immer dieselben.',
+    'Prof. KLIPP misst jeden Tag das Wasser. Er sagt, es wird kälter.|Ich hab meinen Schal schon an.',
+]})
+fig('AnkerFrau', 'Ankerbrueck', 'Ankerbrueck_EventScript_Woman', {0: [
+    'EDDA war seit dem Unglück nicht mehr unten.|Ich stelle ihr das Essen vor die Tür. Sie sagt nie etwas.|Nur das Licht brennt. Immer. Sogar am Tag.',
+    'Der Laden hat kaum noch Ware. Es fährt ja kein Schiff mehr.',
+    'Wenn du in den Leuchtturm gehst, grüß JOST von mir.|Er putzt die Linsen, als hinge sein Leben daran.',
+]}, )
+fig('AnkerWingull', 'Ankerbrueck', 'Ankerbrueck_EventScript_Wingull', {0: [
+    'WINGULL: Kriii…|Es schaut aufs Meer hinaus, aber es fliegt nicht los.',
+    'WINGULL: Kriii!|Es putzt sich die Federn und schaut dich schief an.',
+    'WINGULL: …|Es duckt sich, als würde draußen ein Sturm aufziehen.',
+]}, schrei='SPECIES_WINGULL')
+fig('Nils', 'Ankerbrueck_Labor', 'Ankerbrueck_Labor_EventScript_Nils', {0: [
+    'NILS: Wir pflegen hier POKéMON, die angespült wurden.|Sie schlafen viel. Aber alle dreiundvierzig Sekunden heben sie den Kopf.|Alle. Zur selben Zeit.',
+    'NILS: Der Professor schläft im Labor. Ich bringe ihm Kaffee.|Er trinkt ihn nie.',
+    'NILS: Ich habe die Messkurven neu gezeichnet. Sie sehen aus wie Atemzüge.',
+]})
+
+# ---------------------------------------------------------------- Ankerbrück innen
+fig('CenterAnkerMatrose', 'SlateportCity_PokemonCenter_1F', 'SlateportCity_PokemonCenter_1F_EventScript_Sailor', {0: [
+    'Mein Schiff liegt seit drei Wochen fest. Kein Kapitän will hinaus.|Bei Windstille singt das Wasser. Ich schwöre es dir.',
+    'Auf See lernt man, dem Wasser zu vertrauen.|Ich weiß nicht mehr, ob ich das noch kann.',
+    'Das Funkgerät oben rauscht nur noch. Ich habe es abgeschaltet.',
+]})
+fig('CenterAnkerFrau', 'SlateportCity_PokemonCenter_1F', 'SlateportCity_PokemonCenter_1F_EventScript_Woman', {0: [
+    'EDDAS POKéMON kommen von oben. Mein Team hat sie kaum berührt.|Gestein oder Elektro hilft gegen alles, was fliegt.',
+    'Nimm genug Tränke mit in den Turm. EDDA macht keine halben Sachen.',
+    'Die Spiegel im Leuchtturm? JOST weiß, wie sie gehen. Frag ihn.',
+]})
+fig('LadenKaempfer', 'SlateportCity_Mart', 'SlateportCity_Mart_EventScript_BlackBelt', {0: [
+    'Die Kutten haben alle Seile und Laternen gekauft. Alle.|Wozu braucht man so viel Seil?',
+    'Ich trainiere jeden Morgen am Kai. Das Wasser ist so still, dass man sich darin sieht.',
+    'Ein Supertrank zur rechten Zeit hat schon manchen Kampf gedreht.',
+]})
+fig('LadenMann', 'SlateportCity_Mart', 'SlateportCity_Mart_EventScript_Man', {0: [
+    'Ein SUPERBALL fängt besser als ein POKéBALL.|Ich decke mich ein. Wer weiß, wann die nächste Lieferung kommt.',
+    'Schutz hält wilde POKéMON fern. Nützlich, wenn man nur schnell durch will.',
+    'Die Preise sind gestiegen. Kein Schiff, keine Ware.',
+]})
+fig('WiebkesTochter', 'SlateportCity_House', 'SlateportCity_House_EventScript_Girl', {0: [
+    'Papa hat gesagt, er findet immer heim, wenn der Turm leuchtet.|Der Turm leuchtet doch.',
+    'Ich male ein Bild für Papa. Ein Boot mit ganz vielen Lichtern.',
+    'Mama weint, wenn sie denkt, dass ich schlafe.',
+]})
+
+# ---------------------------------------------------------------- besiegte Trainer am Klippenpfad
+fig('Hinnerk', 'Klippenpfad', 'Klippenpfad_Text_HinnerkPost', {0: [
+    'HINNERK: Dein Vater und ich haben zwanzig Jahre gefischt.|Nie war das Meer so still.',
+    'HINNERK: Ich angle hier oben, weil unten nichts mehr beißt. Hier oben auch nicht.',
+    'HINNERK: Wenn du deinen Vater findest, sag ihm, er schuldet mir noch ein Bier.',
+]}, kampf=True)
+fig('Ole', 'Klippenpfad', 'Klippenpfad_Text_OlePost', {0: [
+    'OLE: Mein WUFFELS hat keine Angst vor Vögeln. Gestein ist gut gegen alles, was fliegt.|Im Gras hier oben leben wilde. Fang dir eins, es hilft dir.',
+    'OLE: Ich wandere jeden Tag bis zur Grotte und zurück. Weiter traue ich mich nicht.',
+    'OLE: Oben am Pfad liegt manchmal etwas Nützliches im Gras. Halt die Augen offen.',
+]}, kampf=True)
+fig('Novize', 'Klippenpfad', 'Klippenpfad_Text_NovizePost', {0: [
+    'Sie haben gesagt, ich sehe meinen Bruder wieder.|Ich muss nur genug geben.',
+    'Die Kutte kratzt. Aber man gewöhnt sich daran, sagen sie.',
+    'Der Prophet spricht nie laut. Trotzdem hört man ihn überall.',
+]}, kampf=True)
+
+# ---------------------------------------------------------------- Ausgabe
+def wrap(t, w=30):
+    seiten = []
+    for s in t.split('|'):
+        zeilen = textwrap.wrap(s, w, break_long_words=False)
+        out = zeilen[0]
+        for i, z in enumerate(zeilen[1:]): out += ('\\n' if i == 0 else '\\l') + z
+        seiten.append(out)
+    return '\\p'.join(seiten)
+def string(t):
+    s = wrap(t) + '$'
+    return ''.join(f'\t.string "{p}"\n' for p in re.split(r'(?<=\\[npl])', s) if p)
+
+out = ['@ Erzeugt von tools/claude/npc_texte.py (Aufräumen). Nicht von Hand ändern.\n']
+for name, f in F.items():
+    L = f'Zufall_EventScript_{name}'
+    out.append(f'{L}::\n\tlock\n\tfaceplayer\n')
+    if f['schrei']: out.append(f'\tplaymoncry {f["schrei"]}, CRY_MODE_NORMAL\n')
+    stufen = sorted(f['saetze'], reverse=True)
+    for st in stufen:
+        if st: out.append(f'\tgoto_if_ge {STORY}, {st}, {L}_ab{st}\n')
+        else: out.append(f'\tgoto {L}_ab0\n')
+    for st in stufen:
+        texte = f['saetze'][st]
+        out.append(f'{L}_ab{st}:\n\trandom {len(texte)}\n')
+        for i in range(1, len(texte)): out.append(f'\tgoto_if_eq VAR_RESULT, {i}, {L}_ab{st}_{i}\n')
+        for i in range(len(texte)):
+            out.append(f'{L}_ab{st}_{i}:\n' if i else '')
+            out.append(f'\tmsgbox Zufall_Text_{name}_{st}_{i}, MSGBOX_DEFAULT\n')
+            if f['schrei']: out.append('\twaitmoncry\n')
+            out.append('\trelease\n\tend\n')
+    out.append('\n')
+for name, f in F.items():
+    for st, texte in f['saetze'].items():
+        for i, t in enumerate(texte):
+            for z in re.split(r'\\[npl]', wrap(t)):
+                assert len(z) <= 32, (name, z)
+            out.append(f'Zufall_Text_{name}_{st}_{i}:\n{string(t)}\n')
+open(root + '/data/scripts/zufallstexte.inc', 'w').write(''.join(out))
+
+# Karten und Trainer-Skripte umhängen
+for name, f in F.items():
+    if f['kampf']:
+        p = f'{root}/data/maps/{f["karte"]}/scripts.inc'; s = open(p).read()
+        alt = f'\tmsgbox {f["alt"]}, MSGBOX_AUTOCLOSE\n'
+        if alt in s: s = s.replace(alt, f'\tgoto Zufall_EventScript_{name}\n'); open(p, 'w').write(s)
+        continue
+    p = f'{root}/data/maps/{f["karte"]}/map.json'; j = json.load(open(p))
+    for o in j['object_events']:
+        if o['script'] == f['alt']: o['script'] = f'Zufall_EventScript_{name}'
+    open(p, 'w').write(json.dumps(j, indent=2) + '\n')
+es = root + '/data/event_scripts.s'; s = open(es).read()
+if 'zufallstexte.inc' not in s:
+    s = s.replace('\t.include "data/maps/Leuchtturmspitze/scripts.inc"\n', '\t.include "data/maps/Leuchtturmspitze/scripts.inc"\n\t.include "data/scripts/zufallstexte.inc"\n')
+    assert 'zufallstexte.inc' in s
+    open(es, 'w').write(s)
+print(len(F), 'Figuren,', sum(len(t) for f in F.values() for t in f['saetze'].values()), 'Texte')

@@ -1,0 +1,969 @@
+@ Erzeugt von tools/claude/npc_texte.py (Aufräumen). Nicht von Hand ändern.
+Zufall_EventScript_GrauwasserFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_GrauwasserFrau_ab0
+Zufall_EventScript_GrauwasserFrau_ab0:
+	random 4
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_GrauwasserFrau_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_GrauwasserFrau_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_GrauwasserFrau_ab0_3
+	msgbox Zufall_Text_GrauwasserFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserFrau_ab0_1:
+	msgbox Zufall_Text_GrauwasserFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserFrau_ab0_2:
+	msgbox Zufall_Text_GrauwasserFrau_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserFrau_ab0_3:
+	msgbox Zufall_Text_GrauwasserFrau_0_3, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_GrauwasserFischer::
+	lock
+	faceplayer
+	goto Zufall_EventScript_GrauwasserFischer_ab0
+Zufall_EventScript_GrauwasserFischer_ab0:
+	random 4
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_GrauwasserFischer_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_GrauwasserFischer_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_GrauwasserFischer_ab0_3
+	msgbox Zufall_Text_GrauwasserFischer_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserFischer_ab0_1:
+	msgbox Zufall_Text_GrauwasserFischer_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserFischer_ab0_2:
+	msgbox Zufall_Text_GrauwasserFischer_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserFischer_ab0_3:
+	msgbox Zufall_Text_GrauwasserFischer_0_3, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_GrauwasserJunge::
+	lock
+	faceplayer
+	goto Zufall_EventScript_GrauwasserJunge_ab0
+Zufall_EventScript_GrauwasserJunge_ab0:
+	random 4
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_GrauwasserJunge_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_GrauwasserJunge_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_GrauwasserJunge_ab0_3
+	msgbox Zufall_Text_GrauwasserJunge_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserJunge_ab0_1:
+	msgbox Zufall_Text_GrauwasserJunge_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserJunge_ab0_2:
+	msgbox Zufall_Text_GrauwasserJunge_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_GrauwasserJunge_ab0_3:
+	msgbox Zufall_Text_GrauwasserJunge_0_3, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_StrandFischer::
+	lock
+	faceplayer
+	goto Zufall_EventScript_StrandFischer_ab0
+Zufall_EventScript_StrandFischer_ab0:
+	random 4
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_StrandFischer_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_StrandFischer_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_StrandFischer_ab0_3
+	msgbox Zufall_Text_StrandFischer_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StrandFischer_ab0_1:
+	msgbox Zufall_Text_StrandFischer_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StrandFischer_ab0_2:
+	msgbox Zufall_Text_StrandFischer_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StrandFischer_ab0_3:
+	msgbox Zufall_Text_StrandFischer_0_3, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_MarinVater::
+	lock
+	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 6, Zufall_EventScript_MarinVater_ab6
+	goto_if_ge VAR_UNUSED_0x404E, 1, Zufall_EventScript_MarinVater_ab1
+	goto Zufall_EventScript_MarinVater_ab0
+Zufall_EventScript_MarinVater_ab6:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_MarinVater_ab6_1
+	msgbox Zufall_Text_MarinVater_6_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinVater_ab6_1:
+	msgbox Zufall_Text_MarinVater_6_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinVater_ab1:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_MarinVater_ab1_1
+	msgbox Zufall_Text_MarinVater_1_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinVater_ab1_1:
+	msgbox Zufall_Text_MarinVater_1_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinVater_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_MarinVater_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_MarinVater_ab0_2
+	msgbox Zufall_Text_MarinVater_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinVater_ab0_1:
+	msgbox Zufall_Text_MarinVater_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinVater_ab0_2:
+	msgbox Zufall_Text_MarinVater_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_MarinMutter::
+	lock
+	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 6, Zufall_EventScript_MarinMutter_ab6
+	goto_if_ge VAR_UNUSED_0x404E, 1, Zufall_EventScript_MarinMutter_ab1
+	goto Zufall_EventScript_MarinMutter_ab0
+Zufall_EventScript_MarinMutter_ab6:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_MarinMutter_ab6_1
+	msgbox Zufall_Text_MarinMutter_6_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinMutter_ab6_1:
+	msgbox Zufall_Text_MarinMutter_6_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinMutter_ab1:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_MarinMutter_ab1_1
+	msgbox Zufall_Text_MarinMutter_1_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinMutter_ab1_1:
+	msgbox Zufall_Text_MarinMutter_1_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinMutter_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_MarinMutter_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_MarinMutter_ab0_2
+	msgbox Zufall_Text_MarinMutter_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinMutter_ab0_1:
+	msgbox Zufall_Text_MarinMutter_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_MarinMutter_ab0_2:
+	msgbox Zufall_Text_MarinMutter_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Zigzachs::
+	lock
+	faceplayer
+	playmoncry SPECIES_ZIGZAGOON, CRY_MODE_NORMAL
+	goto Zufall_EventScript_Zigzachs_ab0
+Zufall_EventScript_Zigzachs_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Zigzachs_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Zigzachs_ab0_2
+	msgbox Zufall_Text_Zigzachs_0_0, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+Zufall_EventScript_Zigzachs_ab0_1:
+	msgbox Zufall_Text_Zigzachs_0_1, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+Zufall_EventScript_Zigzachs_ab0_2:
+	msgbox Zufall_Text_Zigzachs_0_2, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Zufall_EventScript_CenterGrauwasserFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterGrauwasserFrau_ab0
+Zufall_EventScript_CenterGrauwasserFrau_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterGrauwasserFrau_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_CenterGrauwasserFrau_ab0_2
+	msgbox Zufall_Text_CenterGrauwasserFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterGrauwasserFrau_ab0_1:
+	msgbox Zufall_Text_CenterGrauwasserFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterGrauwasserFrau_ab0_2:
+	msgbox Zufall_Text_CenterGrauwasserFrau_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterGrauwasserMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterGrauwasserMann_ab0
+Zufall_EventScript_CenterGrauwasserMann_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterGrauwasserMann_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_CenterGrauwasserMann_ab0_2
+	msgbox Zufall_Text_CenterGrauwasserMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterGrauwasserMann_ab0_1:
+	msgbox Zufall_Text_CenterGrauwasserMann_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterGrauwasserMann_ab0_2:
+	msgbox Zufall_Text_CenterGrauwasserMann_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_AnkerAlter::
+	lock
+	faceplayer
+	goto Zufall_EventScript_AnkerAlter_ab0
+Zufall_EventScript_AnkerAlter_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_AnkerAlter_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_AnkerAlter_ab0_2
+	msgbox Zufall_Text_AnkerAlter_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerAlter_ab0_1:
+	msgbox Zufall_Text_AnkerAlter_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerAlter_ab0_2:
+	msgbox Zufall_Text_AnkerAlter_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_AnkerFischer::
+	lock
+	faceplayer
+	goto Zufall_EventScript_AnkerFischer_ab0
+Zufall_EventScript_AnkerFischer_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_AnkerFischer_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_AnkerFischer_ab0_2
+	msgbox Zufall_Text_AnkerFischer_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerFischer_ab0_1:
+	msgbox Zufall_Text_AnkerFischer_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerFischer_ab0_2:
+	msgbox Zufall_Text_AnkerFischer_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_AnkerMaedchen::
+	lock
+	faceplayer
+	goto Zufall_EventScript_AnkerMaedchen_ab0
+Zufall_EventScript_AnkerMaedchen_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_AnkerMaedchen_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_AnkerMaedchen_ab0_2
+	msgbox Zufall_Text_AnkerMaedchen_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerMaedchen_ab0_1:
+	msgbox Zufall_Text_AnkerMaedchen_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerMaedchen_ab0_2:
+	msgbox Zufall_Text_AnkerMaedchen_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_AnkerFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_AnkerFrau_ab0
+Zufall_EventScript_AnkerFrau_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_AnkerFrau_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_AnkerFrau_ab0_2
+	msgbox Zufall_Text_AnkerFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerFrau_ab0_1:
+	msgbox Zufall_Text_AnkerFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_AnkerFrau_ab0_2:
+	msgbox Zufall_Text_AnkerFrau_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_AnkerWingull::
+	lock
+	faceplayer
+	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
+	goto Zufall_EventScript_AnkerWingull_ab0
+Zufall_EventScript_AnkerWingull_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_AnkerWingull_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_AnkerWingull_ab0_2
+	msgbox Zufall_Text_AnkerWingull_0_0, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+Zufall_EventScript_AnkerWingull_ab0_1:
+	msgbox Zufall_Text_AnkerWingull_0_1, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+Zufall_EventScript_AnkerWingull_ab0_2:
+	msgbox Zufall_Text_AnkerWingull_0_2, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Zufall_EventScript_Nils::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Nils_ab0
+Zufall_EventScript_Nils_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Nils_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Nils_ab0_2
+	msgbox Zufall_Text_Nils_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Nils_ab0_1:
+	msgbox Zufall_Text_Nils_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Nils_ab0_2:
+	msgbox Zufall_Text_Nils_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterAnkerMatrose::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterAnkerMatrose_ab0
+Zufall_EventScript_CenterAnkerMatrose_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterAnkerMatrose_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_CenterAnkerMatrose_ab0_2
+	msgbox Zufall_Text_CenterAnkerMatrose_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterAnkerMatrose_ab0_1:
+	msgbox Zufall_Text_CenterAnkerMatrose_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterAnkerMatrose_ab0_2:
+	msgbox Zufall_Text_CenterAnkerMatrose_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterAnkerFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterAnkerFrau_ab0
+Zufall_EventScript_CenterAnkerFrau_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterAnkerFrau_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_CenterAnkerFrau_ab0_2
+	msgbox Zufall_Text_CenterAnkerFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterAnkerFrau_ab0_1:
+	msgbox Zufall_Text_CenterAnkerFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterAnkerFrau_ab0_2:
+	msgbox Zufall_Text_CenterAnkerFrau_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenKaempfer::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenKaempfer_ab0
+Zufall_EventScript_LadenKaempfer_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenKaempfer_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LadenKaempfer_ab0_2
+	msgbox Zufall_Text_LadenKaempfer_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenKaempfer_ab0_1:
+	msgbox Zufall_Text_LadenKaempfer_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenKaempfer_ab0_2:
+	msgbox Zufall_Text_LadenKaempfer_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenMann_ab0
+Zufall_EventScript_LadenMann_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenMann_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LadenMann_ab0_2
+	msgbox Zufall_Text_LadenMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenMann_ab0_1:
+	msgbox Zufall_Text_LadenMann_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenMann_ab0_2:
+	msgbox Zufall_Text_LadenMann_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_WiebkesTochter::
+	lock
+	faceplayer
+	goto Zufall_EventScript_WiebkesTochter_ab0
+Zufall_EventScript_WiebkesTochter_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_WiebkesTochter_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_WiebkesTochter_ab0_2
+	msgbox Zufall_Text_WiebkesTochter_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_WiebkesTochter_ab0_1:
+	msgbox Zufall_Text_WiebkesTochter_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_WiebkesTochter_ab0_2:
+	msgbox Zufall_Text_WiebkesTochter_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Hinnerk::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Hinnerk_ab0
+Zufall_EventScript_Hinnerk_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hinnerk_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Hinnerk_ab0_2
+	msgbox Zufall_Text_Hinnerk_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hinnerk_ab0_1:
+	msgbox Zufall_Text_Hinnerk_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hinnerk_ab0_2:
+	msgbox Zufall_Text_Hinnerk_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Ole::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Ole_ab0
+Zufall_EventScript_Ole_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Ole_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Ole_ab0_2
+	msgbox Zufall_Text_Ole_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Ole_ab0_1:
+	msgbox Zufall_Text_Ole_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Ole_ab0_2:
+	msgbox Zufall_Text_Ole_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Novize::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Novize_ab0
+Zufall_EventScript_Novize_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Novize_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Novize_ab0_2
+	msgbox Zufall_Text_Novize_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Novize_ab0_1:
+	msgbox Zufall_Text_Novize_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Novize_ab0_2:
+	msgbox Zufall_Text_Novize_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_Text_GrauwasserFrau_0_0:
+	.string "Seit das Boot weg ist, fährt\n"
+	.string "keiner mehr raus.\p"
+	.string "Die Männer sitzen nur noch am\n"
+	.string "Steg und starren aufs Wasser.$"
+
+Zufall_Text_GrauwasserFrau_0_1:
+	.string "Ich habe heute Morgen Brot\n"
+	.string "gebacken. Für sechs.\p"
+	.string "Dabei sind wir nur noch drei.$"
+
+Zufall_Text_GrauwasserFrau_0_2:
+	.string "Die Möwen kommen nicht mehr\n"
+	.string "bis ins Dorf. Früher haben sie\l"
+	.string "uns die Fische geklaut.\p"
+	.string "Ich vermisse sogar das.$"
+
+Zufall_Text_GrauwasserFrau_0_3:
+	.string "Deine Mutter ist stark.\n"
+	.string "Stärker als wir alle.\p"
+	.string "Pass trotzdem auf sie auf.$"
+
+Zufall_Text_GrauwasserFischer_0_0:
+	.string "Drei Wochen. Kein Wrack, keine\n"
+	.string "Planke, gar nichts.\p"
+	.string "Als hätte das Meer sie einfach\n"
+	.string "verschluckt.$"
+
+Zufall_Text_GrauwasserFischer_0_1:
+	.string "Ich flicke Netze, die keiner\n"
+	.string "mehr auswirft.\p"
+	.string "Was soll ich sonst mit meinen\n"
+	.string "Händen machen?$"
+
+Zufall_Text_GrauwasserFischer_0_2:
+	.string "Das Wasser hat die falsche\n"
+	.string "Farbe. Zu dunkel für diese\l"
+	.string "Jahreszeit.$"
+
+Zufall_Text_GrauwasserFischer_0_3:
+	.string "Dein Vater hat nie ein Wetter\n"
+	.string "falsch gelesen. Nie.\p"
+	.string "Es war kein Sturm, das sage\n"
+	.string "ich dir.$"
+
+Zufall_Text_GrauwasserJunge_0_0:
+	.string "Meine Schwester sagt, oben an\n"
+	.string "den Klippen treffen sich die\l"
+	.string "Leute in den grauen Kutten.\p"
+	.string "Ich darf da nicht hin.$"
+
+Zufall_Text_GrauwasserJunge_0_1:
+	.string "Ich habe am Strand eine\n"
+	.string "Muschel gefunden. Wenn man\l"
+	.string "reinhört, ist es ganz still.\p"
+	.string "Sonst rauscht es doch immer.$"
+
+Zufall_Text_GrauwasserJunge_0_2:
+	.string "Wenn ich groß bin, werde ich\n"
+	.string "Leuchtturmwärter. Dann geht\l"
+	.string "keiner mehr verloren.$"
+
+Zufall_Text_GrauwasserJunge_0_3:
+	.string "Spielst du mit mir Fangen?\n"
+	.string "Nein? Keiner will mehr\l"
+	.string "spielen.$"
+
+Zufall_Text_StrandFischer_0_0:
+	.string "Seit drei Wochen beißt kein\n"
+	.string "einziger Fisch mehr an.\p"
+	.string "Und nachts… da singt das\n"
+	.string "Wasser. Ich schwör's dir.$"
+
+Zufall_Text_StrandFischer_0_1:
+	.string "Ich sitze hier jeden Tag.\n"
+	.string "Vielleicht spült das Meer noch\l"
+	.string "etwas an.\p"
+	.string "Irgendwas. Irgendwen.$"
+
+Zufall_Text_StrandFischer_0_2:
+	.string "Im hohen Gras laufen wilde\n"
+	.string "POKéMON herum. Ein bisschen\l"
+	.string "Training schadet deinem KRABBY\l"
+	.string "nicht.$"
+
+Zufall_Text_StrandFischer_0_3:
+	.string "Hörst du das? Nein?\p"
+	.string "Genau. Keine einzige Welle.$"
+
+Zufall_Text_MarinVater_0_0:
+	.string "Mein Bruder ist mit deinem\n"
+	.string "Vater rausgefahren.\p"
+	.string "Marins Onkel. Ich hätte\n"
+	.string "mitfahren sollen.$"
+
+Zufall_Text_MarinVater_0_1:
+	.string "Ich war heute schon dreimal am\n"
+	.string "Steg. Als ob das was ändert.$"
+
+Zufall_Text_MarinVater_0_2:
+	.string "Marin redet kaum noch mit mir.\n"
+	.string "Nur noch über das Meer.$"
+
+Zufall_Text_MarinVater_1_0:
+	.string "Diese Kutten versprechen den\n"
+	.string "Leuten, was sie hören wollen.\p"
+	.string "Und Marin hört ihnen zu.$"
+
+Zufall_Text_MarinVater_1_1:
+	.string "Wenn du ihn siehst, sag ihm,\n"
+	.string "dass ich nicht böse bin.\p"
+	.string "Er soll nur heimkommen.$"
+
+Zufall_Text_MarinVater_6_0:
+	.string "Marin ist mit ihnen gegangen?\n"
+	.string "Mit den Kutten?\p"
+	.string "…Danke, dass du es mir sagst.$"
+
+Zufall_Text_MarinVater_6_1:
+	.string "Ich habe seinen Teller\n"
+	.string "trotzdem hingestellt.$"
+
+Zufall_Text_MarinMutter_0_0:
+	.string "MARINS MUTTER: Marin ist\n"
+	.string "wieder unten am Strand.\p"
+	.string "Jeden Tag steht er dort, wo\n"
+	.string "sie das KRABBY gefunden haben.$"
+
+Zufall_Text_MarinMutter_0_1:
+	.string "MARINS MUTTER: Möchtest du\n"
+	.string "Tee? Er ist kalt geworden. Ich\l"
+	.string "vergesse ihn ständig.$"
+
+Zufall_Text_MarinMutter_0_2:
+	.string "MARINS MUTTER: Ihr zwei wart\n"
+	.string "früher unzertrennlich. Bleib\l"
+	.string "bei ihm, ja?$"
+
+Zufall_Text_MarinMutter_1_0:
+	.string "MARINS MUTTER: Marin ist nicht\n"
+	.string "nach Hause gekommen.\p"
+	.string "Bitte bring ihn zurück, bevor\n"
+	.string "er etwas Dummes tut.$"
+
+Zufall_Text_MarinMutter_1_1:
+	.string "MARINS MUTTER: Er hat sein\n"
+	.string "Holzboot mitgenommen. Das vom\l"
+	.string "Onkel.\p"
+	.string "Warum nur?$"
+
+Zufall_Text_MarinMutter_6_0:
+	.string "MARINS MUTTER: Ich lasse die\n"
+	.string "Tür offen. Jede Nacht.$"
+
+Zufall_Text_MarinMutter_6_1:
+	.string "MARINS MUTTER: Wenn du ihn\n"
+	.string "findest, sag ihm, dass wir\l"
+	.string "warten.$"
+
+Zufall_Text_Zigzachs_0_0:
+	.string "ZIGZACHS: Guguuh!$"
+
+Zufall_Text_Zigzachs_0_1:
+	.string "ZIGZACHS schnüffelt an deinen\n"
+	.string "Schuhen. Sie riechen nach\l"
+	.string "Meer.$"
+
+Zufall_Text_Zigzachs_0_2:
+	.string "ZIGZACHS legt sich vor die\n"
+	.string "Tür. Es wartet auf jemanden.$"
+
+Zufall_Text_CenterGrauwasserFrau_0_0:
+	.string "Früher war es hier voll mit\n"
+	.string "Fischern und ihren POKéMON.\p"
+	.string "Jetzt kommen nur noch die, die\n"
+	.string "am Strand angespült werden.$"
+
+Zufall_Text_CenterGrauwasserFrau_0_1:
+	.string "Die Schwester schläft kaum\n"
+	.string "noch. Sie hört nachts das\l"
+	.string "Wasser.$"
+
+Zufall_Text_CenterGrauwasserFrau_0_2:
+	.string "Ich komme nur her, weil es\n"
+	.string "hier warm ist. Und hell.$"
+
+Zufall_Text_CenterGrauwasserMann_0_0:
+	.string "Die Schwester sagt, die\n"
+	.string "POKéMON aus dem Meer sind\l"
+	.string "seltsam still.\p"
+	.string "Als hätten sie vor etwas\n"
+	.string "Angst.$"
+
+Zufall_Text_CenterGrauwasserMann_0_1:
+	.string "Wenn dein KRABBY müde ist,\n"
+	.string "bring es her. Die Schwester\l"
+	.string "nimmt nichts dafür.$"
+
+Zufall_Text_CenterGrauwasserMann_0_2:
+	.string "Ich warte auf meinen WINGULL.\n"
+	.string "Es ist vorgestern nicht\l"
+	.string "heimgekommen.$"
+
+Zufall_Text_AnkerAlter_0_0:
+	.string "Vier alte Schiffsanker halten\n"
+	.string "unsere Brücke. Daher der Name.\p"
+	.string "Hundert Jahre lang hat sie in\n"
+	.string "jeder Nacht geknarrt.\p"
+	.string "Jetzt höre ich nichts mehr.\n"
+	.string "Ich kann nicht schlafen.$"
+
+Zufall_Text_AnkerAlter_0_1:
+	.string "Mein Großvater hat erzählt,\n"
+	.string "das Meer hätte schon einmal\l"
+	.string "geschwiegen.\p"
+	.string "Damals kamen die Fischer auch\n"
+	.string "nicht zurück.$"
+
+Zufall_Text_AnkerAlter_0_2:
+	.string "Junge Leute rennen heute\n"
+	.string "immer. Schau dir lieber an,\l"
+	.string "wohin du läufst.$"
+
+Zufall_Text_AnkerFischer_0_0:
+	.string "Die Kutten haben gestern ein\n"
+	.string "Boot gekauft. Bar bezahlt.\p"
+	.string "Die Scheine waren nass.\p"
+	.string "Keiner hier fährt noch raus.\n"
+	.string "Und die kaufen ein Boot.$"
+
+Zufall_Text_AnkerFischer_0_1:
+	.string "Meine Angel liegt seit Tagen\n"
+	.string "im Wasser. Nicht mal ein\l"
+	.string "Zupfen.$"
+
+Zufall_Text_AnkerFischer_0_2:
+	.string "Das Wasser am Kai ist so klar,\n"
+	.string "dass man bis auf den Grund\l"
+	.string "sieht.\p"
+	.string "Da unten bewegt sich nichts.$"
+
+Zufall_Text_AnkerMaedchen_0_0:
+	.string "Bei den Kutten war ein Junge.\n"
+	.string "Er hat aufs Wasser gestarrt.\p"
+	.string "Er hat immer dasselbe gesagt:\n"
+	.string "“Er kommt zurück.”\p"
+	.string "Wen hat er denn gemeint?$"
+
+Zufall_Text_AnkerMaedchen_0_1:
+	.string "Ich zähle die Schiffe im\n"
+	.string "Hafen. Es sind immer\l"
+	.string "dieselben.$"
+
+Zufall_Text_AnkerMaedchen_0_2:
+	.string "Prof. KLIPP misst jeden Tag\n"
+	.string "das Wasser. Er sagt, es wird\l"
+	.string "kälter.\p"
+	.string "Ich hab meinen Schal schon an.$"
+
+Zufall_Text_AnkerFrau_0_0:
+	.string "EDDA war seit dem Unglück\n"
+	.string "nicht mehr unten.\p"
+	.string "Ich stelle ihr das Essen vor\n"
+	.string "die Tür. Sie sagt nie etwas.\p"
+	.string "Nur das Licht brennt. Immer.\n"
+	.string "Sogar am Tag.$"
+
+Zufall_Text_AnkerFrau_0_1:
+	.string "Der Laden hat kaum noch Ware.\n"
+	.string "Es fährt ja kein Schiff mehr.$"
+
+Zufall_Text_AnkerFrau_0_2:
+	.string "Wenn du in den Leuchtturm\n"
+	.string "gehst, grüß JOST von mir.\p"
+	.string "Er putzt die Linsen, als hinge\n"
+	.string "sein Leben daran.$"
+
+Zufall_Text_AnkerWingull_0_0:
+	.string "WINGULL: Kriii…\p"
+	.string "Es schaut aufs Meer hinaus,\n"
+	.string "aber es fliegt nicht los.$"
+
+Zufall_Text_AnkerWingull_0_1:
+	.string "WINGULL: Kriii!\p"
+	.string "Es putzt sich die Federn und\n"
+	.string "schaut dich schief an.$"
+
+Zufall_Text_AnkerWingull_0_2:
+	.string "WINGULL: …\p"
+	.string "Es duckt sich, als würde\n"
+	.string "draußen ein Sturm aufziehen.$"
+
+Zufall_Text_Nils_0_0:
+	.string "NILS: Wir pflegen hier\n"
+	.string "POKéMON, die angespült wurden.\p"
+	.string "Sie schlafen viel. Aber alle\n"
+	.string "dreiundvierzig Sekunden heben\l"
+	.string "sie den Kopf.\p"
+	.string "Alle. Zur selben Zeit.$"
+
+Zufall_Text_Nils_0_1:
+	.string "NILS: Der Professor schläft im\n"
+	.string "Labor. Ich bringe ihm Kaffee.\p"
+	.string "Er trinkt ihn nie.$"
+
+Zufall_Text_Nils_0_2:
+	.string "NILS: Ich habe die Messkurven\n"
+	.string "neu gezeichnet. Sie sehen aus\l"
+	.string "wie Atemzüge.$"
+
+Zufall_Text_CenterAnkerMatrose_0_0:
+	.string "Mein Schiff liegt seit drei\n"
+	.string "Wochen fest. Kein Kapitän will\l"
+	.string "hinaus.\p"
+	.string "Bei Windstille singt das\n"
+	.string "Wasser. Ich schwöre es dir.$"
+
+Zufall_Text_CenterAnkerMatrose_0_1:
+	.string "Auf See lernt man, dem Wasser\n"
+	.string "zu vertrauen.\p"
+	.string "Ich weiß nicht mehr, ob ich\n"
+	.string "das noch kann.$"
+
+Zufall_Text_CenterAnkerMatrose_0_2:
+	.string "Das Funkgerät oben rauscht nur\n"
+	.string "noch. Ich habe es\l"
+	.string "abgeschaltet.$"
+
+Zufall_Text_CenterAnkerFrau_0_0:
+	.string "EDDAS POKéMON kommen von oben.\n"
+	.string "Mein Team hat sie kaum\l"
+	.string "berührt.\p"
+	.string "Gestein oder Elektro hilft\n"
+	.string "gegen alles, was fliegt.$"
+
+Zufall_Text_CenterAnkerFrau_0_1:
+	.string "Nimm genug Tränke mit in den\n"
+	.string "Turm. EDDA macht keine halben\l"
+	.string "Sachen.$"
+
+Zufall_Text_CenterAnkerFrau_0_2:
+	.string "Die Spiegel im Leuchtturm?\n"
+	.string "JOST weiß, wie sie gehen. Frag\l"
+	.string "ihn.$"
+
+Zufall_Text_LadenKaempfer_0_0:
+	.string "Die Kutten haben alle Seile\n"
+	.string "und Laternen gekauft. Alle.\p"
+	.string "Wozu braucht man so viel Seil?$"
+
+Zufall_Text_LadenKaempfer_0_1:
+	.string "Ich trainiere jeden Morgen am\n"
+	.string "Kai. Das Wasser ist so still,\l"
+	.string "dass man sich darin sieht.$"
+
+Zufall_Text_LadenKaempfer_0_2:
+	.string "Ein Supertrank zur rechten\n"
+	.string "Zeit hat schon manchen Kampf\l"
+	.string "gedreht.$"
+
+Zufall_Text_LadenMann_0_0:
+	.string "Ein SUPERBALL fängt besser als\n"
+	.string "ein POKéBALL.\p"
+	.string "Ich decke mich ein. Wer weiß,\n"
+	.string "wann die nächste Lieferung\l"
+	.string "kommt.$"
+
+Zufall_Text_LadenMann_0_1:
+	.string "Schutz hält wilde POKéMON\n"
+	.string "fern. Nützlich, wenn man nur\l"
+	.string "schnell durch will.$"
+
+Zufall_Text_LadenMann_0_2:
+	.string "Die Preise sind gestiegen.\n"
+	.string "Kein Schiff, keine Ware.$"
+
+Zufall_Text_WiebkesTochter_0_0:
+	.string "Papa hat gesagt, er findet\n"
+	.string "immer heim, wenn der Turm\l"
+	.string "leuchtet.\p"
+	.string "Der Turm leuchtet doch.$"
+
+Zufall_Text_WiebkesTochter_0_1:
+	.string "Ich male ein Bild für Papa.\n"
+	.string "Ein Boot mit ganz vielen\l"
+	.string "Lichtern.$"
+
+Zufall_Text_WiebkesTochter_0_2:
+	.string "Mama weint, wenn sie denkt,\n"
+	.string "dass ich schlafe.$"
+
+Zufall_Text_Hinnerk_0_0:
+	.string "HINNERK: Dein Vater und ich\n"
+	.string "haben zwanzig Jahre gefischt.\p"
+	.string "Nie war das Meer so still.$"
+
+Zufall_Text_Hinnerk_0_1:
+	.string "HINNERK: Ich angle hier oben,\n"
+	.string "weil unten nichts mehr beißt.\l"
+	.string "Hier oben auch nicht.$"
+
+Zufall_Text_Hinnerk_0_2:
+	.string "HINNERK: Wenn du deinen Vater\n"
+	.string "findest, sag ihm, er schuldet\l"
+	.string "mir noch ein Bier.$"
+
+Zufall_Text_Ole_0_0:
+	.string "OLE: Mein WUFFELS hat keine\n"
+	.string "Angst vor Vögeln. Gestein ist\l"
+	.string "gut gegen alles, was fliegt.\p"
+	.string "Im Gras hier oben leben wilde.\n"
+	.string "Fang dir eins, es hilft dir.$"
+
+Zufall_Text_Ole_0_1:
+	.string "OLE: Ich wandere jeden Tag bis\n"
+	.string "zur Grotte und zurück. Weiter\l"
+	.string "traue ich mich nicht.$"
+
+Zufall_Text_Ole_0_2:
+	.string "OLE: Oben am Pfad liegt\n"
+	.string "manchmal etwas Nützliches im\l"
+	.string "Gras. Halt die Augen offen.$"
+
+Zufall_Text_Novize_0_0:
+	.string "Sie haben gesagt, ich sehe\n"
+	.string "meinen Bruder wieder.\p"
+	.string "Ich muss nur genug geben.$"
+
+Zufall_Text_Novize_0_1:
+	.string "Die Kutte kratzt. Aber man\n"
+	.string "gewöhnt sich daran, sagen sie.$"
+
+Zufall_Text_Novize_0_2:
+	.string "Der Prophet spricht nie laut.\n"
+	.string "Trotzdem hört man ihn überall.$"
+
