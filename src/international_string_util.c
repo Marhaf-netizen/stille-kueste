@@ -85,7 +85,7 @@ int Intl_GetListMenuWidth(const struct ListMenuTemplate *listMenu)
 void CopyMonCategoryText(enum Species species, u8 *dest)
 {
     u8 *str = StringCopy(dest, GetSpeciesCategory(species));
-    *str = CHAR_SPACE;
+    *str = CHAR_HYPHEN; // Die Stille Kueste: „Krabben-POKéMON“
     StringCopy(str + 1, gText_Pokemon);
 }
 

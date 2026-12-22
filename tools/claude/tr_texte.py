@@ -179,3 +179,50 @@ for m in list(re.finditer(r'\[NATURE_([A-Z]+)\] =\s*\{\s*\.name = COMPOUND_STRIN
     de = natde.get(m.group(1).lower())
     if de: s = s.replace(m.group(0), m.group(0).replace(f'COMPOUND_STRING("{m.group(2)}")', f'COMPOUND_STRING("{de}")')); k += 1
 open(p, 'w').write(s); print('Wesen', k)
+
+# ---------------------------------------------------------------- Pokédex: Kategorie und Eintrag
+GWN = [int(x) for x in re.findall(r'\d+', re.search(r'gFontNormalLatinGlyphWidths\[\] = \{([^}]*)\}', open(root + '/src/fonts.c').read()).group(1))]
+def pxn(t): return sum(GWN[CM[c]] if c in CM and CM[c] < len(GWN) else 6 for c in t)
+def wrap_n(t, breite):
+    z, akt = [], ''
+    for wort in t.split(' '):
+        neu = (akt + ' ' + wort).strip()
+        if pxn(neu) <= breite: akt = neu
+        else: z.append(akt); akt = wort
+    return [x for x in z + [akt] if x]
+genus = {r['pokemon_species_id']: r['genus'] for r in rows('pokemon_species_names') if r['local_language_id'] == DE}
+vg = {r['id']: r['version_group_id'] for r in rows('versions')}
+dex = collections.defaultdict(list)
+for r in rows('pokemon_species_flavor_text'):
+    if r['language_id'] == DE:
+        v = r['version_id']; rang = 0 if v == '9' else 100 - int(v)     # Smaragd zuerst, dann die neuesten
+        dex[r['species_id']].append((rang, clean(r['flavor_text'])))
+nat = {}
+for l in open(root + '/include/constants/pokedex.h'):
+    m = re.match(r'\s*NATIONAL_DEX_(\w+),?', l)
+    if m and m.group(1) not in nat: nat[m.group(1)] = len(nat)        # NATIONAL_DEX_NONE = 0
+import glob
+nk = nd = 0; lang = []
+for p in sorted(glob.glob(root + '/src/data/pokemon/species_info/gen_*_families.h')):
+    s = open(p).read()
+    def block(m):
+        global nk, nd
+        b = m.group(0)
+        num = re.search(r'\.natDexNum = NATIONAL_DEX_(\w+)', b)
+        if not num or num.group(1) not in nat: return b
+        sid = str(nat[num.group(1)])
+        g = genus.get(sid, '').replace('-Pokémon', '').replace(' Pokémon', '').strip()
+        if g and len(g) <= 16 and all(c in CM for c in g):
+            b, k = re.subn(r'\.categoryName = _\("[^"]*"\)', f'.categoryName = _("{g}")', b, count=1); nk += k
+        elif g: lang.append(g)
+        kand = sorted(dex.get(sid, []))
+        for _, t in kand:
+            w = wrap_n(t, 222)
+            if len(w) <= 4:
+                neu = '.description = COMPOUND_STRING(\n' + '\n'.join('            "' + z + ('\\n' if i < len(w) - 1 else '') + '"' for i, z in enumerate(w)) + ')'
+                b, k = re.subn(r'\.description = COMPOUND_STRING\((?:\s*"(?:[^"\\]|\\.)*")+\)', lambda _: neu, b, count=1); nd += k
+                break
+        return b
+    s = re.sub(r'\n    \[SPECIES_\w+\]\s*=\s*\{.*?\n    \},', block, s, flags=re.S)
+    open(p, 'w').write(s)
+print('Pokédex: Kategorien', nk, 'Einträge', nd, 'zu lange Kategorien', len(lang), lang[:8])
