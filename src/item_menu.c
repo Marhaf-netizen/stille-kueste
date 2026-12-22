@@ -1045,7 +1045,8 @@ static void PrintItemDescription(int itemIndex)
         str = gStringVar4;
     }
     FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
-    BagMenu_Print(WIN_DESCRIPTION, FONT_NORMAL, str, 3, 1, 0, 0, 0, COLORID_NORMAL);
+    // Die Stille Kueste: lange deutsche Texte in schmalerer Schrift
+    BagMenu_Print(WIN_DESCRIPTION, GetFontIdToFit(str, FONT_NORMAL, 0, 14 * 8 - 4), str, 3, 1, 0, 0, 0, COLORID_NORMAL);
 }
 
 static void BagMenu_PrintCursor(u8 listTaskId, u8 colorIndex)

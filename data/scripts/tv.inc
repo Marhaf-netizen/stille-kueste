@@ -1,4 +1,5 @@
 EventScript_TV::
+	goto Zufall_EventScript_Fernseher
 	lockall
 	incrementgamestat GAME_STAT_WATCHED_TV
 	special ResetTVShowState

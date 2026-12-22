@@ -15,8 +15,12 @@ STORY = 'VAR_UNUSED_0x404E'
 
 # Figur: (Karte, Name im map.json-Skript oder None, Schrei, {ab Story: [Texte]})
 F = {}
-def fig(name, karte, alt, saetze, schrei=None, kampf=False):
-    F[name] = dict(karte=karte, alt=alt, saetze=saetze, schrei=schrei, kampf=kampf)
+def fig(name, karte, alt, saetze, schrei=None, kampf=False, moebel=False):
+    F[name] = dict(karte=karte, alt=alt, saetze=saetze, schrei=schrei, kampf=kampf, moebel=moebel)
+
+# Moebel und Fernseher: ersetzen die Smaragd-Skripte (Label `alt`, Datei `karte`) durch goto
+def moebel(name, datei, alt, texte):
+    fig(name, datei, alt, {0: texte}, moebel=True)
 
 # ---------------------------------------------------------------- Grauwasser
 fig('GrauwasserFrau', 'Grauwasser', 'Grauwasser_EventScript_Woman', {0: [
@@ -157,6 +161,48 @@ fig('Novize', 'Klippenpfad', 'Klippenpfad_Text_NovizePost', {0: [
     'Der Prophet spricht nie laut. Trotzdem hört man ihn überall.',
 ]}, kampf=True)
 
+# ---------------------------------------------------------------- Möbel, Regale, Fernseher (in allen Häusern)
+moebel('Bilderbuecher', 'data/scripts/check_furniture.inc', 'EventScript_PictureBookShelf', [
+    'Bilderbücher über POKéMON. Auf einem Buch steht: “Das Meer und seine Kinder”.',
+    'Ein Bilderbuch über einen Leuchtturm, der nie ausgeht. Die Seiten sind abgegriffen.',
+    'Bilderbücher. In einem ist ein KRABBY mit Bleistift dazugemalt.',
+])
+moebel('Buecher', 'data/scripts/check_furniture.inc', 'EventScript_BookShelf', [
+    'Bücher über Knoten, Gezeiten und Wetterzeichen.',
+    'Ein altes Logbuch. Die letzten Seiten sind leer.',
+    '“Sagen der Stillen Küste”. Ein Lesezeichen steckt beim Kapitel über das singende Wasser.',
+    'Ein Kochbuch. Fast jedes Rezept beginnt mit: “Man nehme einen frischen Fisch.”',
+])
+moebel('CenterRegal', 'data/scripts/check_furniture.inc', 'EventScript_PokemonCenterBookShelf', [
+    'Zeitschriften. “KÜSTENBOTE: Kein Fang seit drei Wochen”.',
+    'Ein Ratgeber: “Erste Hilfe für angespülte POKéMON”.',
+    'Alte Hefte über Kämpfe. Auf einem Titelbild jubelt EDDA mit ihrem PELIPPER.',
+])
+moebel('Vase', 'data/scripts/check_furniture.inc', 'EventScript_Vase', [
+    'Eine Vase mit getrockneten Strandblumen.',
+    'In der Vase stecken Möwenfedern statt Blumen.',
+])
+moebel('Muelleimer', 'data/scripts/check_furniture.inc', 'EventScript_EmptyTrashCan', [
+    'Der Mülleimer ist leer.',
+    'Im Mülleimer liegt nur ein zerrissener Zettel: “…KOMM HEIM…”',
+])
+moebel('LadenRegal', 'data/scripts/check_furniture.inc', 'EventScript_ShopShelf', [
+    'Die Regale sind halb leer. Es kommt kaum noch Ware.',
+    'Ganz hinten im Regal liegen noch ein paar Tränke.',
+    'Ein Schild: “Seile und Laternen ausverkauft.”',
+])
+moebel('Bauplan', 'data/scripts/check_furniture.inc', 'EventScript_Blueprint', [
+    'Ein Bauplan für ein Boot. Jemand hat “NIE FERTIG” darüber geschrieben.',
+    'Ein Plan der Küste mit vielen Kreuzen auf dem Wasser.',
+])
+moebel('Fernseher', 'data/scripts/tv.inc', 'EventScript_TV', [
+    'Im Fernsehen: “Weiter keine Spur von den vermissten Fischern aus GRAUWASSER.”',
+    'Im Fernsehen läuft der Wetterbericht: “Windstille an der ganzen Küste. Wie seit Wochen.”',
+    'Ein Quiz im Fernsehen. Die Frage: “Wie viele Arme hat ein TENTACOOL?” Keiner weiß es.',
+    'Rauschen. Dann ganz kurz eine Stimme: “…das Meer gibt zurück…” Dann wieder Rauschen.',
+    'Eine Kochsendung. Heute ohne Fisch.',
+])
+
 # ---------------------------------------------------------------- Ausgabe
 def wrap(t, w=30):
     seiten = []
@@ -173,7 +219,8 @@ def string(t):
 out = ['@ Erzeugt von tools/claude/npc_texte.py (Aufräumen). Nicht von Hand ändern.\n']
 for name, f in F.items():
     L = f'Zufall_EventScript_{name}'
-    out.append(f'{L}::\n\tlock\n\tfaceplayer\n')
+    if f['moebel']: out.append(f'{L}::\n\tlockall\n')
+    else: out.append(f'{L}::\n\tlock\n\tfaceplayer\n')
     if f['schrei']: out.append(f'\tplaymoncry {f["schrei"]}, CRY_MODE_NORMAL\n')
     stufen = sorted(f['saetze'], reverse=True)
     for st in stufen:
@@ -187,7 +234,8 @@ for name, f in F.items():
             out.append(f'{L}_ab{st}_{i}:\n' if i else '')
             out.append(f'\tmsgbox Zufall_Text_{name}_{st}_{i}, MSGBOX_DEFAULT\n')
             if f['schrei']: out.append('\twaitmoncry\n')
-            out.append('\trelease\n\tend\n')
+            if f['alt'] == 'EventScript_TV': out.append('\tspecial TurnOffTVScreen\n')
+            out.append('\treleaseall\n\tend\n' if f['moebel'] else '\trelease\n\tend\n')
     out.append('\n')
 for name, f in F.items():
     for st, texte in f['saetze'].items():
@@ -199,6 +247,12 @@ open(root + '/data/scripts/zufallstexte.inc', 'w').write(''.join(out))
 
 # Karten und Trainer-Skripte umhängen
 for name, f in F.items():
+    if f['moebel']:
+        p = f'{root}/{f["karte"]}'; s = open(p).read(); kopf = f'{f["alt"]}::\n'
+        neu = f'{kopf}\tgoto Zufall_EventScript_{name}\n'
+        if neu not in s:
+            assert kopf in s, f['alt']; s = s.replace(kopf, neu, 1); open(p, 'w').write(s)
+        continue
     if f['kampf']:
         p = f'{root}/data/maps/{f["karte"]}/scripts.inc'; s = open(p).read()
         alt = f'\tmsgbox {f["alt"]}, MSGBOX_AUTOCLOSE\n'

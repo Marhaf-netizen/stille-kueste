@@ -531,6 +531,163 @@ Zufall_EventScript_Novize_ab0_2:
 	release
 	end
 
+Zufall_EventScript_Bilderbuecher::
+	lockall
+	goto Zufall_EventScript_Bilderbuecher_ab0
+Zufall_EventScript_Bilderbuecher_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Bilderbuecher_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Bilderbuecher_ab0_2
+	msgbox Zufall_Text_Bilderbuecher_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Bilderbuecher_ab0_1:
+	msgbox Zufall_Text_Bilderbuecher_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Bilderbuecher_ab0_2:
+	msgbox Zufall_Text_Bilderbuecher_0_2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_Buecher::
+	lockall
+	goto Zufall_EventScript_Buecher_ab0
+Zufall_EventScript_Buecher_ab0:
+	random 4
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Buecher_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Buecher_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Buecher_ab0_3
+	msgbox Zufall_Text_Buecher_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Buecher_ab0_1:
+	msgbox Zufall_Text_Buecher_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Buecher_ab0_2:
+	msgbox Zufall_Text_Buecher_0_2, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Buecher_ab0_3:
+	msgbox Zufall_Text_Buecher_0_3, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_CenterRegal::
+	lockall
+	goto Zufall_EventScript_CenterRegal_ab0
+Zufall_EventScript_CenterRegal_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterRegal_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_CenterRegal_ab0_2
+	msgbox Zufall_Text_CenterRegal_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_CenterRegal_ab0_1:
+	msgbox Zufall_Text_CenterRegal_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_CenterRegal_ab0_2:
+	msgbox Zufall_Text_CenterRegal_0_2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_Vase::
+	lockall
+	goto Zufall_EventScript_Vase_ab0
+Zufall_EventScript_Vase_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Vase_ab0_1
+	msgbox Zufall_Text_Vase_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Vase_ab0_1:
+	msgbox Zufall_Text_Vase_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_Muelleimer::
+	lockall
+	goto Zufall_EventScript_Muelleimer_ab0
+Zufall_EventScript_Muelleimer_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Muelleimer_ab0_1
+	msgbox Zufall_Text_Muelleimer_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Muelleimer_ab0_1:
+	msgbox Zufall_Text_Muelleimer_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_LadenRegal::
+	lockall
+	goto Zufall_EventScript_LadenRegal_ab0
+Zufall_EventScript_LadenRegal_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenRegal_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LadenRegal_ab0_2
+	msgbox Zufall_Text_LadenRegal_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_LadenRegal_ab0_1:
+	msgbox Zufall_Text_LadenRegal_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_LadenRegal_ab0_2:
+	msgbox Zufall_Text_LadenRegal_0_2, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_Bauplan::
+	lockall
+	goto Zufall_EventScript_Bauplan_ab0
+Zufall_EventScript_Bauplan_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Bauplan_ab0_1
+	msgbox Zufall_Text_Bauplan_0_0, MSGBOX_DEFAULT
+	releaseall
+	end
+Zufall_EventScript_Bauplan_ab0_1:
+	msgbox Zufall_Text_Bauplan_0_1, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Zufall_EventScript_Fernseher::
+	lockall
+	goto Zufall_EventScript_Fernseher_ab0
+Zufall_EventScript_Fernseher_ab0:
+	random 5
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Fernseher_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Fernseher_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Fernseher_ab0_3
+	goto_if_eq VAR_RESULT, 4, Zufall_EventScript_Fernseher_ab0_4
+	msgbox Zufall_Text_Fernseher_0_0, MSGBOX_DEFAULT
+	special TurnOffTVScreen
+	releaseall
+	end
+Zufall_EventScript_Fernseher_ab0_1:
+	msgbox Zufall_Text_Fernseher_0_1, MSGBOX_DEFAULT
+	special TurnOffTVScreen
+	releaseall
+	end
+Zufall_EventScript_Fernseher_ab0_2:
+	msgbox Zufall_Text_Fernseher_0_2, MSGBOX_DEFAULT
+	special TurnOffTVScreen
+	releaseall
+	end
+Zufall_EventScript_Fernseher_ab0_3:
+	msgbox Zufall_Text_Fernseher_0_3, MSGBOX_DEFAULT
+	special TurnOffTVScreen
+	releaseall
+	end
+Zufall_EventScript_Fernseher_ab0_4:
+	msgbox Zufall_Text_Fernseher_0_4, MSGBOX_DEFAULT
+	special TurnOffTVScreen
+	releaseall
+	end
+
 Zufall_Text_GrauwasserFrau_0_0:
 	.string "Seit das Boot weg ist, fährt\n"
 	.string "keiner mehr raus.\p"
@@ -966,4 +1123,113 @@ Zufall_Text_Novize_0_1:
 Zufall_Text_Novize_0_2:
 	.string "Der Prophet spricht nie laut.\n"
 	.string "Trotzdem hört man ihn überall.$"
+
+Zufall_Text_Bilderbuecher_0_0:
+	.string "Bilderbücher über POKéMON. Auf\n"
+	.string "einem Buch steht: “Das Meer\l"
+	.string "und seine Kinder”.$"
+
+Zufall_Text_Bilderbuecher_0_1:
+	.string "Ein Bilderbuch über einen\n"
+	.string "Leuchtturm, der nie ausgeht.\l"
+	.string "Die Seiten sind abgegriffen.$"
+
+Zufall_Text_Bilderbuecher_0_2:
+	.string "Bilderbücher. In einem ist ein\n"
+	.string "KRABBY mit Bleistift\l"
+	.string "dazugemalt.$"
+
+Zufall_Text_Buecher_0_0:
+	.string "Bücher über Knoten, Gezeiten\n"
+	.string "und Wetterzeichen.$"
+
+Zufall_Text_Buecher_0_1:
+	.string "Ein altes Logbuch. Die letzten\n"
+	.string "Seiten sind leer.$"
+
+Zufall_Text_Buecher_0_2:
+	.string "“Sagen der Stillen Küste”. Ein\n"
+	.string "Lesezeichen steckt beim\l"
+	.string "Kapitel über das singende\l"
+	.string "Wasser.$"
+
+Zufall_Text_Buecher_0_3:
+	.string "Ein Kochbuch. Fast jedes\n"
+	.string "Rezept beginnt mit: “Man nehme\l"
+	.string "einen frischen Fisch.”$"
+
+Zufall_Text_CenterRegal_0_0:
+	.string "Zeitschriften. “KÜSTENBOTE:\n"
+	.string "Kein Fang seit drei Wochen”.$"
+
+Zufall_Text_CenterRegal_0_1:
+	.string "Ein Ratgeber: “Erste Hilfe für\n"
+	.string "angespülte POKéMON”.$"
+
+Zufall_Text_CenterRegal_0_2:
+	.string "Alte Hefte über Kämpfe. Auf\n"
+	.string "einem Titelbild jubelt EDDA\l"
+	.string "mit ihrem PELIPPER.$"
+
+Zufall_Text_Vase_0_0:
+	.string "Eine Vase mit getrockneten\n"
+	.string "Strandblumen.$"
+
+Zufall_Text_Vase_0_1:
+	.string "In der Vase stecken\n"
+	.string "Möwenfedern statt Blumen.$"
+
+Zufall_Text_Muelleimer_0_0:
+	.string "Der Mülleimer ist leer.$"
+
+Zufall_Text_Muelleimer_0_1:
+	.string "Im Mülleimer liegt nur ein\n"
+	.string "zerrissener Zettel: “…KOMM\l"
+	.string "HEIM…”$"
+
+Zufall_Text_LadenRegal_0_0:
+	.string "Die Regale sind halb leer. Es\n"
+	.string "kommt kaum noch Ware.$"
+
+Zufall_Text_LadenRegal_0_1:
+	.string "Ganz hinten im Regal liegen\n"
+	.string "noch ein paar Tränke.$"
+
+Zufall_Text_LadenRegal_0_2:
+	.string "Ein Schild: “Seile und\n"
+	.string "Laternen ausverkauft.”$"
+
+Zufall_Text_Bauplan_0_0:
+	.string "Ein Bauplan für ein Boot.\n"
+	.string "Jemand hat “NIE FERTIG”\l"
+	.string "darüber geschrieben.$"
+
+Zufall_Text_Bauplan_0_1:
+	.string "Ein Plan der Küste mit vielen\n"
+	.string "Kreuzen auf dem Wasser.$"
+
+Zufall_Text_Fernseher_0_0:
+	.string "Im Fernsehen: “Weiter keine\n"
+	.string "Spur von den vermissten\l"
+	.string "Fischern aus GRAUWASSER.”$"
+
+Zufall_Text_Fernseher_0_1:
+	.string "Im Fernsehen läuft der\n"
+	.string "Wetterbericht: “Windstille an\l"
+	.string "der ganzen Küste. Wie seit\l"
+	.string "Wochen.”$"
+
+Zufall_Text_Fernseher_0_2:
+	.string "Ein Quiz im Fernsehen. Die\n"
+	.string "Frage: “Wie viele Arme hat ein\l"
+	.string "TENTACOOL?” Keiner weiß es.$"
+
+Zufall_Text_Fernseher_0_3:
+	.string "Rauschen. Dann ganz kurz eine\n"
+	.string "Stimme: “…das Meer gibt\l"
+	.string "zurück…” Dann wieder Rauschen.$"
+
+Zufall_Text_Fernseher_0_4:
+	.string "Eine Kochsendung. Heute ohne\n"
+	.string "Fisch.$"
 
