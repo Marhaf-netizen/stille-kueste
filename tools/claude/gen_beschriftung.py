@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Aufräumen: deutsche Beschriftungen in Grafiken (Laden „GELD“).
+Kleine 5-Pixel-Schrift im Stil der Originalgrafik: Füllfarben oben/mitte/unten, Umriss, Schatten.
+usage: gen_beschriftung.py ROOT
+"""
+import sys
+from PIL import Image
+root = sys.argv[1]
+F = {  # 5 Zeilen, '#' = Pixel
+ 'G': ['.###', '#...', '#.##', '#..#', '.###'], 'E': ['####', '#...', '###.', '#...', '####'],
+ 'L': ['#...', '#...', '#...', '#...', '####'], 'D': ['###.', '#..#', '#..#', '#..#', '###.'],
+}
+def schreibe(img, text, x0, y0, farben, umriss, schatten):
+    w, h = img.size; pix = set(); x = x0
+    for ch in text:
+        for r, zeile in enumerate(F[ch]):
+            for c, z in enumerate(zeile):
+                if z == '#': pix.add((x + c, y0 + r))
+        x += len(F[ch][0]) + 1
+    for (px, py) in pix:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                q = (px + dx, py + dy)
+                if q not in pix and 0 <= q[0] < w and 0 <= q[1] < h: img.putpixel(q, umriss)
+    for (px, py) in pix:
+        q = (px + 1, py + 1)
+        if q not in pix and img.getpixel(q) == 0: img.putpixel(q, schatten)
+    for (px, py) in pix: img.putpixel((px, py), farben[min(py - y0, 4)])
+p = root + '/graphics/shop/money.png'
+im = Image.open(p); neu = Image.new('P', im.size, 0); neu.putpalette(im.getpalette())
+schreibe(neu, 'GELD', 5, 4, [14, 14, 12, 12, 13], 6, 2)
+neu.save(p, bits=4, transparency=None) if False else neu.save(p)
+print('GELD geschrieben')
+
+# ---------------------------------------------------------------- Texte in der Spielschrift (FONT_NORMAL)
+import re
+FONT = Image.open(root + '/graphics/fonts/latin_normal.png')
+_f = open(root + '/src/fonts.c').read()
+GW = [int(x) for x in re.findall(r'\d+', re.search(r'gFontNormalLatinGlyphWidths\[\] = \{([^}]*)\}', _f).group(1))]
+CM = {}
+for l in open(root + '/charmap.txt', encoding='utf-8'):
+    mm = re.match(r"'(.)'\s*=\s*([0-9A-F]{2})\s*$", l)
+    if mm and mm.group(1) not in CM: CM[mm.group(1)] = int(mm.group(2), 16)
+CM['é'] = CM.get('é', 0x1B)
+def breite(t): return sum(GW[CM[c]] for c in t)
+def text(img, t, box, bg, fg, sh, oben, align='mitte', rand=0):
+    """box = (x0, y0, x1, y1) wird mit bg gefuellt; oben = y der Glyphenzelle (16 hoch)."""
+    x0, y0, x1, y1 = box
+    for y in range(y0, y1 + 1):
+        for x in range(x0, x1 + 1): img.putpixel((x, y), bg)
+    w = breite(t); x = x0 + ((x1 - x0 + 1 - w) // 2 if align == 'mitte' else 0)
+    assert w <= x1 - x0 + 1, (t, w, x1 - x0 + 1)
+    for c in t:
+        g = CM[c]; gx, gy = g % 16 * 16, g // 16 * 16
+        for yy in range(16):
+            for xx in range(GW[g]):
+                v = FONT.getpixel((gx + xx, gy + yy))
+                if v in (1, 2) and y0 - rand <= oben + yy <= y1 and x + xx <= x1:
+                    img.putpixel((x + xx, oben + yy), fg if v == 1 else sh)
+        x += GW[g]
+
+p = root + '/graphics/pokedex/menu.png'; im = Image.open(p)
+f, d, c = 15, 13, 12
+text(im, 'ORT', (8, 19, 50, 30), c, f, d, 18)
+text(im, 'RUF', (51, 19, 84, 30), c, f, d, 18)
+text(im, 'GRÖSSE', (85, 19, 127, 30), c, f, d, 18)
+text(im, 'ZURÜCK', (17, 34, 58, 47), 7, 9, 5, 34, 'links')
+text(im, 'ZURÜCK', (62, 35, 102, 46), 11, 15, 2, 34, rand=1)
+for i, t in enumerate(['ZUR LISTE', 'ANFANG', 'ENDE']):
+    text(im, t, (0, 48 + 16 * i, 71, 63 + 16 * i), 13, 9, 5, 48 + 16 * i, 'links')
+for i, t in enumerate(['ZUM POKéDEX', 'SCHLIESSEN']):
+    text(im, t, (0, 96 + 16 * i, 87, 111 + 16 * i), 13, 9, 5, 96 + 16 * i, 'links')
+im.save(p); print('Pokédex-Menü beschriftet')
+
+# ---------------------------------------------------------------- Leuchtorden im Trainerpass (statt Steinorden)
+ORDEN = [
+    '................',
+    '..f....ff....f..',
+    '...f..f11f..f...',
+    '.....f1111f.....',
+    'ff...f1ff1f...ff',
+    '....ffffffff....',
+    '.....f2112f.....',
+    '.....f2112f.....',
+    '....f344444f....',
+    '.....f2112f.....',
+    '....f221123f....',
+    '....f344444f....',
+    '...f22211233f...',
+    '..f2222112333f..',
+    '..ffffffffffff..',
+    '................',
+]
+p = root + '/graphics/trainer_card/badges.png'; im = Image.open(p)
+for y, z in enumerate(ORDEN):
+    for x, ch in enumerate(z): im.putpixel((x, y), 0 if ch == '.' else int(ch, 16))
+im.save(p); print('Leuchtorden gezeichnet')

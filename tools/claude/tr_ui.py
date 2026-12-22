@@ -66,7 +66,7 @@ T = {
     'gText_ItemThrownAway': '{STR_VAR_1}\nwurde weggeworfen.{PAUSE_UNTIL_PRESS}',
     'gText_TeachWhichPokemon2': 'Welches POKéMON lernt es?', 'gText_MoveToWhere': 'Wohin damit?',
     'gText_TeachWhichPokemon': 'Welches POKéMON lernt es?', 'gText_UseOnWhichPokemon': 'Bei welchem POKéMON?',
-    'gText_GiveToWhichPokemon': 'Welchem POKéMON geben?', 'gText_DoWhatWithPokemon': 'Was tun mit {PKMN}?',
+    'gText_GiveToWhichPokemon': 'Welchem POKéMON geben?', 'gText_DoWhatWithPokemon': 'Was tun mit dem POKéMON?',
     'gText_NothingToCut': 'Hier gibt es nichts zu zerschneiden.',
     'gText_CantSurfHere': 'Hier kannst du nicht surfen.', 'gText_AlreadySurfing': 'Du surfst schon.',
     'gText_CantUseHere': 'Das geht hier nicht.', 'gText_RestoreWhichMove': 'Welche Attacke auffüllen?',

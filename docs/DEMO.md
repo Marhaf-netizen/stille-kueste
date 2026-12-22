@@ -1,4 +1,4 @@
-# Die Stille Küste – Demo v1.0
+# Die Stille Küste – Demo v1.1
 
 Ein düsterer, deutscher Pokémon-Hack für den Game Boy Advance auf Basis von pokeemerald-expansion.
 Die Demo dauert etwa 45 Minuten: vom Fischerdorf Grauwasser bis zum ersten Orden und einem
@@ -6,7 +6,7 @@ Cliffhanger auf dem Leuchtturm von Ankerbrück.
 
 ## Spielen
 
-Die Datei `Stille_Kueste_v1.0.gba` in einem GBA-Emulator öffnen (getestet mit mGBA). Neues Spiel
+Die Datei `Stille_Kueste_v1.1.gba` in einem GBA-Emulator öffnen (getestet mit mGBA). Neues Spiel
 beginnen; ältere Spielstände und Savestates aus Vorversionen passen nicht.
 
 ## Inhalt
@@ -27,9 +27,10 @@ wird der Kampf zur Glückssache.
 
 ## Bekannte Lücken
 
-- Einige Menüs und Texte sind noch englisch (Pokédex-Einträge, „MONEY“ im Laden,
-  Item-Beschreibungen, PC-Lagerung, übrige Trainerklassen).
-- Der Orden im Trainerpass zeigt noch die Grafik des Steinordens.
-- Beim Spielstart flackert zu Hause kurz ein Streifen im Bild.
+- Einige Beschriftungen sind noch als englische Grafik im Spiel: im Bericht (PROFILE, TYPE,
+  ABILITY …), im Trainerpass (TRAINER CARD, BADGES), im Pokédex (SEEN, OWN, HOENN, SEARCH, MENU)
+  und die Typ-Symbole.
+- Seltene Kampftexte und Beschreibungen von Attacken, Items und Fähigkeiten, die in der Demo nicht
+  vorkommen, sind teils noch englisch.
 
 Diese Punkte stehen im Paket „Aufräumen“ der Spielbibel (`docs/SPIELBIBEL.md`).
