@@ -9389,6 +9389,17 @@
       "border_filepath": "data/layouts/Leuchtturm/border.bin",
       "blockdata_filepath": "data/layouts/Leuchtturm/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LEUCHTTURMSPITZE",
+      "name": "Leuchtturmspitze_Layout",
+      "width": 26,
+      "height": 14,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Ankerbrueck",
+      "border_filepath": "data/layouts/Leuchtturmspitze/border.bin",
+      "blockdata_filepath": "data/layouts/Leuchtturmspitze/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

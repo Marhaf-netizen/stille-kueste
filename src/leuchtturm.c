@@ -6,6 +6,8 @@
 #include "global.h"
 #include "event_data.h"
 #include "fieldmap.h"
+#include "palette.h"
+#include "constants/rgb.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
 
@@ -119,4 +121,27 @@ void Leuchtturm_ZeichneStrahl(void)
 void Leuchtturm_DreheSpiegel(void)
 {
     VarSet(VAR_LEUCHTTURM_SPIEGEL, VarGet(VAR_LEUCHTTURM_SPIEGEL) ^ (1 << gSpecialVar_0x8004));
+}
+
+// v1.0, Turmspitze: das gruene Licht auf dem Meer. VAR_0x8004 = Staerke 1..16 (Mischung zu Gruen),
+// 0 = Farben wiederherstellen. Gemischt wird von den Farben vor dem ersten Aufruf aus (samt Abendtoenung);
+// die Paletten 13-15 (Textfenster) bleiben unberuehrt.
+#define GRUEN_PALETTEN (PALETTES_ALL & ~0xE000)
+static EWRAM_DATA u16 sFarbenVorher[PLTT_BUFFER_SIZE] = {0};
+static EWRAM_DATA bool8 sGruenAktiv = FALSE;
+
+void Leuchtturm_GruenesLicht(void)
+{
+    if (gSpecialVar_0x8004)
+    {
+        if (!sGruenAktiv)
+            CpuCopy16(gPlttBufferFaded, sFarbenVorher, sizeof(sFarbenVorher));
+        sGruenAktiv = TRUE;
+        BlendPalettesFine(GRUEN_PALETTEN, sFarbenVorher, gPlttBufferFaded, gSpecialVar_0x8004, RGB(6, 27, 15));
+    }
+    else if (sGruenAktiv)
+    {
+        CpuCopy16(sFarbenVorher, gPlttBufferFaded, sizeof(sFarbenVorher));
+        sGruenAktiv = FALSE;
+    }
 }

@@ -1,10 +1,20 @@
 @ Leuchtturm-Arena (v0.9): Lichtstrahl-Raetsel und Kampf gegen EDDA.
 @ Strahl und Spiegel zeichnet src/leuchtturm.c (Spiegelzustand in VAR_UNUSED_0x4083,
 @ FLAG_UNUSED_0x030 = Gitter offen). Story: 12 Leuchtturm betreten, 13 Edda besiegt.
+@ Seit v1.0 fuehrt die Treppe (6,1) auf die Turmspitze (MAP_LEUCHTTURMSPITZE).
 Leuchtturm_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Leuchtturm_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Leuchtturm_OnLoad
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Leuchtturm_OnFrame
 	.byte 0
+
+@ Nach dem Sieg steht Edda neben der Treppe zur Laterne (v1.0)
+Leuchtturm_OnTransition:
+	goto_if_unset FLAG_BADGE01_GET, Leuchtturm_EventScript_TransEnde
+	setobjectxyperm LOCALID_LEUCHTTURM_EDDA, 5, 2
+	setobjectmovementtype LOCALID_LEUCHTTURM_EDDA, MOVEMENT_TYPE_FACE_RIGHT
+Leuchtturm_EventScript_TransEnde:
+	end
 
 Leuchtturm_OnLoad:
 	special Leuchtturm_ZeichneStrahl
@@ -122,9 +132,19 @@ Leuchtturm_EventScript_EddaBesiegt::
 	call_if_eq VAR_RESULT, TRUE, Leuchtturm_EventScript_TMErhalten
 	msgbox Leuchtturm_Text_Gestaendnis, MSGBOX_DEFAULT
 	setvar VAR_UNUSED_0x404E, 13
-	msgbox Leuchtturm_Text_Ende, MSGBOX_DEFAULT
+	msgbox Leuchtturm_Text_Hinauf, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LEUCHTTURM_EDDA, Leuchtturm_Movement_ZurSeite
+	waitmovement 0
+	setobjectxyperm LOCALID_LEUCHTTURM_EDDA, 5, 2
+	setobjectmovementtype LOCALID_LEUCHTTURM_EDDA, MOVEMENT_TYPE_FACE_RIGHT
 	release
 	end
+
+Leuchtturm_Movement_ZurSeite:
+	walk_left
+	face_right
+	step_end
 
 Leuchtturm_EventScript_TMErhalten::
 	setflag FLAG_RECEIVED_TM_AERIAL_ACE
@@ -134,8 +154,14 @@ Leuchtturm_EventScript_TMErhalten::
 Leuchtturm_EventScript_EddaDanach::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 14, Leuchtturm_EventScript_EddaNachSpitze
 	msgbox Leuchtturm_Text_EddaDanach, MSGBOX_DEFAULT
-	msgbox Leuchtturm_Text_Ende, MSGBOX_DEFAULT
+	msgbox Leuchtturm_Text_Hinauf, MSGBOX_DEFAULT
+	release
+	end
+
+Leuchtturm_EventScript_EddaNachSpitze::
+	msgbox Leuchtturm_Text_EddaNachSpitze, MSGBOX_DEFAULT
 	release
 	end
 
@@ -284,9 +310,15 @@ Leuchtturm_Text_EddaDanach:
 	.string "nicht wiedergekommen.\p"
 	.string "Noch nicht.$"
 
-Leuchtturm_Text_Ende:
-	.string "Hier endet Version 0.9.\n"
-	.string "Die Turmspitze folgt bald.$"
+Leuchtturm_Text_Hinauf:
+	.string "EDDA: Geh hinauf zur Laterne.\n"
+	.string "Von dort sieht man den ganzen\l"
+	.string "Hafen. Ich komme gleich nach.$"
+
+Leuchtturm_Text_EddaNachSpitze:
+	.string "EDDA: Ich halte das Licht an.\n"
+	.string "Jede Nacht, bis sie zurück\l"
+	.string "sind. Alle.$"
 
 Leuchtturm_Text_Statue:
 	.string "LEUCHTTURM VON ANKERBRÜCK\n"

@@ -16,6 +16,7 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_LEUCHTTURM_EDDA",
       "graphics_id": "OBJ_EVENT_GFX_WINONA",
       "x": 6,
       "y": 2,
@@ -56,6 +57,13 @@
       "elevation": 0,
       "dest_map": "MAP_ANKERBRUECK",
       "dest_warp_id": "5"
+    },
+    {
+      "x": 6,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_LEUCHTTURMSPITZE",
+      "dest_warp_id": "0"
     }
   ],
   "coord_events": [],

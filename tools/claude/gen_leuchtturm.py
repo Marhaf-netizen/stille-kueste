@@ -31,7 +31,7 @@ for y in range(H):
 for x in range(W):
     put(x, 0, 0x206)
     put(x, 1, 0x20E)
-put(6, 1, 0x274, 1, 0)
+put(6, 1, 0x274, 0, 3)                                  # Treppe zur Laterne (v1.0 begehbar)
 row2 = [0x215, 0x202, 0x203, 0x203, 0x208, 0x209, 0x20A, 0x20B, 0x20C, 0x203, 0x203, 0x203, 0x217]
 row3 = [0x216, 0x201, 0x201, 0x201, 0x210, 0x211, 0x212, 0x213, 0x214, 0x201, 0x201, 0x201, 0x201]
 for x in range(W): put(x, 2, row2[x]); put(x, 3, row3[x])
@@ -158,7 +158,7 @@ mts.append(under(0x229) + top(gate(False))); att.append(0x1000)
 mts.append(FLOOR + top(gate(True))); att.append(0x1000)
 mts.append(under(0x223) + top(lamp())); att.append(0x1000)
 mts.append(FLOOR + top(barrel())); att.append(0x1000)
-mts.append(under(0x20E) + top(stairs())); att.append(0x1000)
+mts.append(under(0x20E) + top(stairs())); att.append(0x1060)   # MB_NON_ANIMATED_DOOR
 assert len(mts) == 0x75 and len(tiles) <= 512, (hex(len(mts)), len(tiles))
 
 # ---------------------------------------------------------------- Dateien schreiben

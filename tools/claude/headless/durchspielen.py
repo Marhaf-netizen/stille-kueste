@@ -1,4 +1,4 @@
-# Spielt die Demo ohne Fenster vom Intro bis zum Ende von v0.9 durch (wenige Minuten).
+# Spielt die Demo ohne Fenster vom Intro bis zum Ende (v1.0: Turmspitze) durch (wenige Minuten).
 # Screenshots landen in /home/claude/shots. usage: durchspielen.py [ROM]
 import sys, random
 from gba import *
@@ -26,7 +26,7 @@ def heal():
     if g.map() == 'Grauwasser': g.goto(2, 11); cross(UP, 'DewfordTown_PokemonCenter_1F')
     g.goto(7, 4); g.step(UP); g.key(A); g.mash(); back()
 def safe(x, y):                                # laufen, auch ueber Niederlagen hinweg
-    while not g.goto(x, y):
+    while g.map() != 'Klippenpfad' or not g.goto(x, y):
         if g.map() != 'Klippenpfad': back()
 def train(level):
     while True:
@@ -61,7 +61,7 @@ def enter():                                   # von ueberall in die Grotte
         if g.map() != 'Klippenpfad': back()
         if g.goto(5, 10): cross(UP, 'Nebelgrotte')
 def cave(x, y):                                # laufen in der Grotte, auch ueber Niederlagen hinweg
-    while not g.goto(x, y):
+    while g.map() != 'Nebelgrotte' or not g.goto(x, y):
         if g.map() != 'Nebelgrotte': print('  Niederlage in der Grotte', g.battles[-1]); enter()
 def spring(): cave(6, 46); g.step(UP); g.key(A); g.run(30); g.mash()
 def train_cave(level):
@@ -85,7 +85,9 @@ while g.var(STORY) < 9:
     if g.map() != 'Nebelgrotte': enter(); spring()
 g.run(60); g.shot('nach_boss')
 item(21, 29, RIGHT, 0x2A); cave(21, 39); g.step(DOWN); g.run(40); g.shot('stufe'); print('Abkuerzung', g.pos())
-spring(); cave(5, 4); cross(UP, 'Klippenpfad'); g.run(60); g.shot('nordstueck'); status('Nordstueck')
+spring()
+while g.map() != 'Klippenpfad': cave(5, 4); cross(UP, 'Klippenpfad')
+g.run(60); g.shot('nordstueck'); status('Nordstueck')
 
 # --- Ankerbrueck (v0.8) ---
 def door(x, y, ziel): g.goto(x, y); cross(UP, ziel); g.run(60)
@@ -130,7 +132,14 @@ while not g.flag(BADGE1):                      # Felsgrab wie von Jost gelehrt; 
     g.run(10); g.key(A); g.mash(shots=('edda', 10)); status(f'Edda Versuch {n}' + (' (Lv 16 simuliert)' if n > 3 else ''))
 g.choose = lambda: Game.choose(g)
 g.run(30); g.shot('nach_edda'); print('Orden', g.flag(BADGE1), 'TM', g.flag(0xAA))
-for _ in range(4): g.step(DOWN)                # durchs offene Gitter zurueck nach Ankerbrueck
+g.cmd('F /tmp/nach_edda.state')
+
+# --- Turmspitze, Cliffhanger (v1.0) ---
+g.goto(6, 2); g.step(UP); g.run(60); status('Turmspitze')
+g.mash(shots=('spitze', 6)); g.shot('spitze_ende'); status('Ende der Demo')
+print('Boot versteckt', g.flag(0x31), 'Edda oben versteckt', g.flag(0x32))
+g.cmd('F /tmp/spitze.state'); g.goto(10, 3); g.step(UP); g.run(80); g.mash(); status('wieder unten'); g.shot('wieder_unten')
+for _ in range(5): g.step(DOWN)                # durchs offene Gitter zurueck nach Ankerbrueck
 g.goto(6, 17); cross(DOWN, 'Ankerbrueck'); g.run(60); g.shot('tor_von_aussen'); status('Ende v0.9')
 door(5, 10, 'SlateportCity_PokemonCenter_1F'); talk(7, 4, UP); out(7, 8)    # heilen vor dem Rueckweg
 g.goto(10, 38); cross(DOWN, 'Klippenpfad'); g.run(60)

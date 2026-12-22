@@ -639,3 +639,4 @@ gSpecials::
 	def_special SetStoryHoursOverride
 	def_special Leuchtturm_ZeichneStrahl
 	def_special Leuchtturm_DreheSpiegel
+	def_special Leuchtturm_GruenesLicht
