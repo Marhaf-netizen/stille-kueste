@@ -9358,6 +9358,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_DEICHWEG",
+      "name": "Deichweg_Layout",
+      "width": 24,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Deichweg/border.bin",
+      "blockdata_filepath": "data/layouts/Deichweg/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_NEBELGROTTE",
       "name": "Nebelgrotte_Layout",
       "width": 24,

@@ -96,7 +96,10 @@ stamp(13, 13, [[0x310, 0x311, 0x312, 0x2FB, 0x313, 0x314], [0x318, 0x319, 0x31A,
                [0x320, 0x321, 0x322, 0x322, 0x323, 0x324], [0x328, 0x329, 0x32A, 0x32A, 0x32B, 0x32C],
                [0x330, 0x331, 0x332, 0x332, 0x333, 0x334]], {0x32A, 0x332})                          # Institut
 for x in (15, 16): M[x, 17][2] = 3                     # Stufen vor dem Institut
-for x in range(8, 13): put(x, 5, 0x148 if x == 8 else 0x14A if x == 12 else 0x149)                  # Absperrung Norden
+for x in (8, 12): put(x, 5, 0x148 if x == 8 else 0x14A)                                         # Pfosten der Absperrung; die Latten
+# dazwischen setzt Ankerbrueck_OnLoad bis Story 15 per setmetatile (seit v1.4 ist die Strasse offen)
+for y in range(7):                                     # Sandweg aus General: vom Deichweg aus sichtbar (Kartenuebergang)
+    for i, x in enumerate((9, 10, 11)): put(x, y, 0x120 + i, 0, 3)
 for x, y in ((8, 7), (12, 16), (8, 20), (12, 13)): put(x, y, 0x003)                                 # Schilder: Norden, Institut, Stadt
 put(12, 13, 0x243)
 for x, y in ((12, 14), (12, 12), (3, 13), (3, 14), (3, 15), (17, 8), (17, 7), (18, 8), (18, 7)): put(x, y, 0x243)

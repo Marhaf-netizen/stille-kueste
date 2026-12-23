@@ -29,11 +29,13 @@ Grauwasser_OnResume:
 	call Grauwasser_EventScript_SetTime
 	end
 
-@ Tageszeit folgt der Story, nicht der Uhr: Tag 12 Uhr, Abend 20 Uhr
+@ Tageszeit folgt der Story, nicht der Uhr: Tag 12 Uhr, Abend 20 Uhr, ab Akt 1 (15) Morgen 9 Uhr
 Grauwasser_EventScript_SetTime::
 	setvar VAR_0x8004, 12
 	goto_if_lt VAR_UNUSED_0x404E, 1, Grauwasser_EventScript_SetTimeApply
 	setvar VAR_0x8004, 20
+	goto_if_lt VAR_UNUSED_0x404E, 15, Grauwasser_EventScript_SetTimeApply
+	setvar VAR_0x8004, 9
 Grauwasser_EventScript_SetTimeApply:
 	special SetStoryHoursOverride
 	return

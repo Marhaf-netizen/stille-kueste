@@ -169,3 +169,7 @@ g.goto(10, 38); cross(DOWN, 'Klippenpfad'); g.run(60)
 cave_exit = lambda: (cave(13, 46), g.step(DOWN), [cross(DOWN, 'Klippenpfad') for _ in range(1)])
 g.goto(5, 2); cross(UP, 'Nebelgrotte'); cave_exit(); status('Grotte verlassen')
 g.goto(6, 18) and g.goto(8, 45); cross(DOWN, 'Grauwasser'); g.goto(7, 10); g.step(UP); g.key(A); g.mash(shots=('mutter', 10)); status('Mutter')
+
+
+# --- Akt 1 (ab v1.4): eigenes Skript, startet vom Zustand auf der Turmspitze ---
+import akt1; akt1.run(g)

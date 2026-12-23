@@ -531,6 +531,101 @@ Zufall_EventScript_Novize_ab0_2:
 	release
 	end
 
+Zufall_EventScript_Harm::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Harm_ab0
+Zufall_EventScript_Harm_ab0:
+	random 4
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Harm_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Harm_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Harm_ab0_3
+	msgbox Zufall_Text_Harm_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Harm_ab0_1:
+	msgbox Zufall_Text_Harm_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Harm_ab0_2:
+	msgbox Zufall_Text_Harm_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Harm_ab0_3:
+	msgbox Zufall_Text_Harm_0_3, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Klaas::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Klaas_ab0
+Zufall_EventScript_Klaas_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Klaas_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Klaas_ab0_2
+	msgbox Zufall_Text_Klaas_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Klaas_ab0_1:
+	msgbox Zufall_Text_Klaas_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Klaas_ab0_2:
+	msgbox Zufall_Text_Klaas_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Frieda::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Frieda_ab0
+Zufall_EventScript_Frieda_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Frieda_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Frieda_ab0_2
+	msgbox Zufall_Text_Frieda_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Frieda_ab0_1:
+	msgbox Zufall_Text_Frieda_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Frieda_ab0_2:
+	msgbox Zufall_Text_Frieda_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Gerd::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Gerd_ab0
+Zufall_EventScript_Gerd_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Gerd_ab0_1
+	msgbox Zufall_Text_Gerd_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Gerd_ab0_1:
+	msgbox Zufall_Text_Gerd_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Jan::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Jan_ab0
+Zufall_EventScript_Jan_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Jan_ab0_1
+	msgbox Zufall_Text_Jan_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Jan_ab0_1:
+	msgbox Zufall_Text_Jan_0_1, MSGBOX_DEFAULT
+	release
+	end
+
 Zufall_EventScript_Bilderbuecher::
 	lockall
 	goto Zufall_EventScript_Bilderbuecher_ab0
@@ -1123,6 +1218,80 @@ Zufall_Text_Novize_0_1:
 Zufall_Text_Novize_0_2:
 	.string "Der Prophet spricht nie laut.\n"
 	.string "Trotzdem hört man ihn überall.$"
+
+Zufall_Text_Harm_0_0:
+	.string "HARM: Ich bin der Schäfer\n"
+	.string "hier. Vierzig Jahre auf diesem\l"
+	.string "Deich.\p"
+	.string "Pass auf meine WOLLY auf.$"
+
+Zufall_Text_Harm_0_1:
+	.string "HARM: Letzte Woche fehlten\n"
+	.string "zwei Schafe. Am Morgen lag nur\l"
+	.string "Wolle am Wasser.\p"
+	.string "Graue Wolle. Grauer als meine.$"
+
+Zufall_Text_Harm_0_2:
+	.string "HARM: Die WOLLY wollen nicht\n"
+	.string "mehr ans Watt. Sie stehen nur\l"
+	.string "noch am Zaun und gucken nach\l"
+	.string "Norden.$"
+
+Zufall_Text_Harm_0_3:
+	.string "HARM: Früher hat das Moorlicht\n"
+	.string "von FENNHUSEN die ganze Nacht\l"
+	.string "gebrannt. Man konnte danach\l"
+	.string "die Uhr stellen.$"
+
+Zufall_Text_Klaas_0_0:
+	.string "KLAAS: Das Watt da draußen war\n"
+	.string "voller Leben. Jetzt ist es\l"
+	.string "tot.$"
+
+Zufall_Text_Klaas_0_1:
+	.string "KLAAS: Bei Ebbe hört man\n"
+	.string "manchmal Glocken. Weit\l"
+	.string "draußen. Ich hab mir das nicht\l"
+	.string "eingebildet.$"
+
+Zufall_Text_Klaas_0_2:
+	.string "KLAAS: Scheiß Kutten. Die\n"
+	.string "kaufen jedes Boot, das\l"
+	.string "schwimmt.$"
+
+Zufall_Text_Frieda_0_0:
+	.string "FRIEDA: Entschuldige. Ich sehe\n"
+	.string "überall nur noch graue Kutten.$"
+
+Zufall_Text_Frieda_0_1:
+	.string "FRIEDA: Mein VOLTILAMM\n"
+	.string "leuchtet nachts. Dann haben\l"
+	.string "die Schafe weniger Angst.$"
+
+Zufall_Text_Frieda_0_2:
+	.string "FRIEDA: Opa HARM sagt, wenn\n"
+	.string "das Moorlicht wieder brennt,\l"
+	.string "kommen auch die Möwen zurück.$"
+
+Zufall_Text_Gerd_0_0:
+	.string "GERD: Meine Vögel schauen nur\n"
+	.string "noch nach Norden. Zum Moor.$"
+
+Zufall_Text_Gerd_0_1:
+	.string "GERD: Ein MEIKRO fürchtet sich\n"
+	.string "vor nichts. Aber aufs Meer\l"
+	.string "fliegt es nicht mehr.$"
+
+Zufall_Text_Jan_0_0:
+	.string "JAN: Mein Vater sagt, die\n"
+	.string "TIEFE sind Arschlöcher. Stimmt\l"
+	.string "das?$"
+
+Zufall_Text_Jan_0_1:
+	.string "JAN: Ich geh doch nicht zur\n"
+	.string "TIEFE. Die nehmen einem die\l"
+	.string "POKéMON weg, sagt meine\l"
+	.string "Mutter.$"
 
 Zufall_Text_Bilderbuecher_0_0:
 	.string "Bilderbücher über POKéMON. Auf\n"

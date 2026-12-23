@@ -161,6 +161,32 @@ fig('Novize', 'Klippenpfad', 'Klippenpfad_Text_NovizePost', {0: [
     'Der Prophet spricht nie laut. Trotzdem hört man ihn überall.',
 ]}, kampf=True)
 
+# ---------------------------------------------------------------- Deichweg (v1.4)
+fig('Harm', 'Deichweg', 'Deichweg_EventScript_Harm', {0: [
+    'HARM: Ich bin der Schäfer hier. Vierzig Jahre auf diesem Deich.|Pass auf meine WOLLY auf.',
+    'HARM: Letzte Woche fehlten zwei Schafe. Am Morgen lag nur Wolle am Wasser.|Graue Wolle. Grauer als meine.',
+    'HARM: Die WOLLY wollen nicht mehr ans Watt. Sie stehen nur noch am Zaun und gucken nach Norden.',
+    'HARM: Früher hat das Moorlicht von FENNHUSEN die ganze Nacht gebrannt. Man konnte danach die Uhr stellen.',
+]})
+fig('Klaas', 'Deichweg', 'Deichweg_Text_KlaasPost', {0: [
+    'KLAAS: Das Watt da draußen war voller Leben. Jetzt ist es tot.',
+    'KLAAS: Bei Ebbe hört man manchmal Glocken. Weit draußen. Ich hab mir das nicht eingebildet.',
+    'KLAAS: Scheiß Kutten. Die kaufen jedes Boot, das schwimmt.',
+]}, kampf=True)
+fig('Frieda', 'Deichweg', 'Deichweg_Text_FriedaPost', {0: [
+    'FRIEDA: Entschuldige. Ich sehe überall nur noch graue Kutten.',
+    'FRIEDA: Mein VOLTILAMM leuchtet nachts. Dann haben die Schafe weniger Angst.',
+    'FRIEDA: Opa HARM sagt, wenn das Moorlicht wieder brennt, kommen auch die Möwen zurück.',
+]}, kampf=True)
+fig('Gerd', 'Deichweg', 'Deichweg_Text_GerdPost', {0: [
+    'GERD: Meine Vögel schauen nur noch nach Norden. Zum Moor.',
+    'GERD: Ein MEIKRO fürchtet sich vor nichts. Aber aufs Meer fliegt es nicht mehr.',
+]}, kampf=True)
+fig('Jan', 'Deichweg', 'Deichweg_Text_JanPost', {0: [
+    'JAN: Mein Vater sagt, die TIEFE sind Arschlöcher. Stimmt das?',
+    'JAN: Ich geh doch nicht zur TIEFE. Die nehmen einem die POKéMON weg, sagt meine Mutter.',
+]}, kampf=True)
+
 # ---------------------------------------------------------------- Möbel, Regale, Fernseher (in allen Häusern)
 moebel('Bilderbuecher', 'data/scripts/check_furniture.inc', 'EventScript_PictureBookShelf', [
     'Bilderbücher über POKéMON. Auf einem Buch steht: “Das Meer und seine Kinder”.',

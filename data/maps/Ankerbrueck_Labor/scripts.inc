@@ -7,6 +7,7 @@ Ankerbrueck_Labor_MapScripts::
 
 Ankerbrueck_Labor_OnFrame:
 	map_script_2 VAR_UNUSED_0x404E, 10, Ankerbrueck_Labor_EventScript_Scene
+	map_script_2 VAR_UNUSED_0x404E, 14, Ankerbrueck_Labor_EventScript_Morgen
 	.2byte 0
 
 Ankerbrueck_Labor_EventScript_Scene::
@@ -93,8 +94,51 @@ Ankerbrueck_Labor_Movement_WalkIn:
 Ankerbrueck_Labor_EventScript_Klipp::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 15, Ankerbrueck_Labor_EventScript_KlippNorden
 	msgbox Ankerbrueck_Labor_Text_KlippRepeat, MSGBOX_DEFAULT
 	release
+	end
+
+Ankerbrueck_Labor_EventScript_KlippNorden::
+	msgbox Ankerbrueck_Labor_Text_KlippNorden, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------
+@ v1.4, Akt 1 Szene 1: Morgen danach. Klipp zeigt die Leuchtfeuer-Karte, Edda funkt.
+@ VAR_UNUSED_0x404E: 14 = Demo-Ende (Szene beim Betreten), 15 = Karte und Funkspruch
+Ankerbrueck_Labor_EventScript_Morgen::
+	lockall
+	applymovement LOCALID_PLAYER, Ankerbrueck_Labor_Movement_WalkIn
+	waitmovement 0
+	msgbox Ankerbrueck_Labor_Text_Nacht, MSGBOX_DEFAULT
+	closemessage
+	fadeoutbgm 1
+	fadescreen FADE_TO_BLACK
+	setvar VAR_UNUSED_0x404E, 15
+	special HealPlayerParty
+	msgbox Ankerbrueck_Labor_Text_Schlaf, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	fadedefaultbgm
+	fadescreen FADE_FROM_BLACK
+	msgbox Ankerbrueck_Labor_Text_Karte, MSGBOX_DEFAULT
+	closemessage
+	delay 20
+	playse SE_POKENAV_CALL
+	waitse
+	msgbox Ankerbrueck_Labor_Text_FunkAn, MSGBOX_DEFAULT
+	applymovement LOCALID_LABOR_KLIPP, Common_Movement_FaceRight
+	waitmovement 0
+	msgbox Ankerbrueck_Labor_Text_EddaFunk, MSGBOX_DEFAULT
+	playse SE_POKENAV_HANG_UP
+	waitse
+	applymovement LOCALID_LABOR_KLIPP, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox Ankerbrueck_Labor_Text_Auftrag, MSGBOX_DEFAULT
+	giveitem ITEM_SUPER_POTION, 3
+	msgbox Ankerbrueck_Labor_Text_KlippNorden, MSGBOX_DEFAULT
+	releaseall
 	end
 
 Ankerbrueck_Labor_EventScript_Nils::
@@ -106,7 +150,12 @@ Ankerbrueck_Labor_EventScript_Machine::
 	end
 
 Ankerbrueck_Labor_EventScript_Map::
+	goto_if_ge VAR_UNUSED_0x404E, 15, Ankerbrueck_Labor_EventScript_MapFeuer
 	msgbox Ankerbrueck_Labor_Text_Map, MSGBOX_SIGN
+	end
+
+Ankerbrueck_Labor_EventScript_MapFeuer::
+	msgbox Ankerbrueck_Labor_Text_MapFeuer, MSGBOX_SIGN
 	end
 
 Ankerbrueck_Labor_EventScript_Bookshelf::
@@ -283,3 +332,84 @@ Ankerbrueck_Labor_Text_Samples:
 	.string "Reihen kleiner Flaschen mit\n"
 	.string "Meerwasser. Auf vielen steht\l"
 	.string "Vaters Handschrift.$"
+
+Ankerbrueck_Labor_Text_Nacht:
+	.string "KLIPP: {PLAYER}! EDDA hat mich\n"
+	.string "angefunkt. Ich weiß Bescheid.\p"
+	.string "Das Boot ohne Licht. Marin an\n"
+	.string "Deck. Verdammt noch mal.\p"
+	.string "Heute Nacht tun wir nichts\n"
+	.string "mehr. Da hinten steht ein\l"
+	.string "Feldbett. Schlaf.$"
+
+Ankerbrueck_Labor_Text_Schlaf:
+	.string "Du schläfst unruhig.\p"
+	.string "Im Traum zählst du bis\n"
+	.string "dreiundvierzig. Immer wieder.$"
+
+Ankerbrueck_Labor_Text_Karte:
+	.string "KLIPP: Morgen. Kaffee gibt es\n"
+	.string "keinen, aber das hier.\p"
+	.string "Er breitet eine alte Seekarte\n"
+	.string "auf dem Tisch aus.\p"
+	.string "Acht kleine Türme sind darauf\n"
+	.string "gezeichnet. Von Ankerbrück bis\l"
+	.string "hinauf zum Kap.\p"
+	.string "KLIPP: Die acht Leuchtfeuer der\n"
+	.string "Stillen Küste.\p"
+	.string "Früher haben sie die ganze\n"
+	.string "Küste bewacht. Heute brennen\l"
+	.string "nur noch zwei.\p"
+	.string "EDDAs Turm hier. Und ganz im\n"
+	.string "Norden das Nordfeuer am Kap.\p"
+	.string "Die anderen sechs sind aus.\n"
+	.string "Eins nach dem anderen.\p"
+	.string "Seit die Fischer verschwinden.\n"
+	.string "Das ist kein Zufall.$"
+
+Ankerbrueck_Labor_Text_FunkAn:
+	.string "Das Funkgerät auf dem Regal\n"
+	.string "knackt und rauscht.$"
+
+Ankerbrueck_Labor_Text_EddaFunk:
+	.string "EDDA: KLIPP? Hier Leuchtturm.\n"
+	.string "Hörst du mich?\p"
+	.string "Ich habe die ganze Nacht die\n"
+	.string "Küste abgefunkt.\p"
+	.string "FENNHUSEN hat geantwortet.\n"
+	.string "Ihr Moorlicht ist aus.\p"
+	.string "Ausgegangen in der Nacht, als\n"
+	.string "zum ersten Mal das grüne Licht\l"
+	.string "auf dem Meer war.\p"
+	.string "Sag dem Kind, es soll die\n"
+	.string "Augen offen halten. Ende.$"
+
+Ankerbrueck_Labor_Text_Auftrag:
+	.string "KLIPP: Wer die Feuer löscht,\n"
+	.string "will, dass nachts nur noch ein\l"
+	.string "Licht auf dem Meer brennt.\p"
+	.string "Das grüne.\p"
+	.string "Wenn wir die Feuer wieder\n"
+	.string "anzünden, sehen wir, wer da\l"
+	.string "draußen fährt. Und wohin.\p"
+	.string "Nimm die hier mit. Du wirst\n"
+	.string "sie brauchen.$"
+
+Ankerbrueck_Labor_Text_KlippNorden:
+	.string "KLIPP: Das Wasser ist über\n"
+	.string "Nacht zurückgegangen.\p"
+	.string "Die Straße am Nordende der\n"
+	.string "Stadt ist wieder frei.\p"
+	.string "Sie führt über den DEICHWEG\n"
+	.string "nach FENNHUSEN ins Moor.\p"
+	.string "Frag dort nach HANNE. Sie\n"
+	.string "hütet das Licht der Kapelle.$"
+
+Ankerbrueck_Labor_Text_MapFeuer:
+	.string "Die Karte der acht Leuchtfeuer.\n"
+	.string "Sechs Türme sind schwarz\l"
+	.string "durchgestrichen.\p"
+	.string "Neben dem Moor hat KLIPP mit\n"
+	.string "Bleistift geschrieben:\l"
+	.string "“FENNHUSEN: aus seit dem\l"
+	.string "grünen Licht”.$"

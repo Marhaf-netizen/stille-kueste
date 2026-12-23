@@ -7,7 +7,7 @@
 Ankerbrueck_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Ankerbrueck_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, Ankerbrueck_OnResume
-	map_script MAP_SCRIPT_ON_LOAD, Ankerbrueck_OnResume
+	map_script MAP_SCRIPT_ON_LOAD, Ankerbrueck_OnLoad
 	.byte 0
 
 Ankerbrueck_OnTransition:
@@ -20,6 +20,16 @@ Ankerbrueck_EventScript_End:
 
 Ankerbrueck_OnResume:
 	call Grauwasser_EventScript_SetTime
+	end
+
+@ v1.4: Die Strasse nach Norden ist in der Karte offen; bis zum Morgen danach (15)
+@ setzt dieses Skript die Absperrung. So stimmt auch die Ansicht vom Deichweg aus.
+Ankerbrueck_OnLoad:
+	call Grauwasser_EventScript_SetTime
+	goto_if_ge VAR_UNUSED_0x404E, 15, Ankerbrueck_EventScript_End
+	setmetatile 9, 5, 0x149, TRUE
+	setmetatile 10, 5, 0x149, TRUE
+	setmetatile 11, 5, 0x149, TRUE
 	end
 
 @ ---------------------------------------------------------------
@@ -131,7 +141,12 @@ Ankerbrueck_EventScript_LabSign::
 	end
 
 Ankerbrueck_EventScript_NorthSign::
+	goto_if_ge VAR_UNUSED_0x404E, 15, Ankerbrueck_EventScript_NorthSignOffen
 	msgbox Ankerbrueck_Text_NorthSign, MSGBOX_SIGN
+	end
+
+Ankerbrueck_EventScript_NorthSignOffen::
+	msgbox Ankerbrueck_Text_NorthSignOffen, MSGBOX_SIGN
 	end
 
 @ Das Tor ist seit v0.9 ein Warp in die Arena; das Schild liest man von unten
@@ -230,6 +245,11 @@ Ankerbrueck_Text_NorthSign:
 	.string "Norden: MOORLAND\p"
 	.string "GESPERRT! Die Straße steht\n"
 	.string "unter Wasser.$"
+
+Ankerbrueck_Text_NorthSignOffen:
+	.string "Norden: DEICHWEG, FENNHUSEN\p"
+	.string "Jemand hat “GESPERRT” mit\n"
+	.string "Kreide durchgestrichen.$"
 
 Ankerbrueck_Text_LighthouseSign:
 	.string "LEUCHTTURM VON ANKERBRÜCK\n"

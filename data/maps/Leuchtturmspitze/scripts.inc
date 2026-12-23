@@ -265,12 +265,11 @@ Leuchtturmspitze_Text_EddaVersprechen:
 	.string "finden. Und du auch.$"
 
 Leuchtturmspitze_Text_DemoEnde:
-	.string "DIE STILLE KÜSTE\n"
-	.string "Ende der Demo\p"
-	.string "Marins Weg führt hinaus\n"
-	.string "aufs Meer. Deiner auch.\l"
-	.string "Bald.\p"
-	.string "Danke fürs Spielen!$"
+	.string "EDDA: Geh zu KLIPP ins\n"
+	.string "Institut. Er muss wissen, was\l"
+	.string "wir gesehen haben.\p"
+	.string "Und dann schlaf. Morgen wird\n"
+	.string "ein langer Tag.$"
 
 Leuchtturmspitze_Text_Laterne:
 	.string "Die große Laterne. Hinter dem\n"

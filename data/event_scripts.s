@@ -208,6 +208,7 @@ gStdScripts_End::
 	.include "data/maps/GrauwasserStrand/scripts.inc"
 	.include "data/maps/Grauwasser/scripts.inc"
 	.include "data/maps/Klippenpfad/scripts.inc"
+	.include "data/maps/Deichweg/scripts.inc"
 	.include "data/maps/Nebelgrotte/scripts.inc"
 	.include "data/maps/Ankerbrueck/scripts.inc"
 	.include "data/maps/Ankerbrueck_Labor/scripts.inc"

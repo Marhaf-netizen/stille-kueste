@@ -18,6 +18,11 @@
       "map": "MAP_KLIPPENPFAD",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_DEICHWEG",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
