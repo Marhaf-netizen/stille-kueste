@@ -187,6 +187,45 @@ fig('Jan', 'Deichweg', 'Deichweg_Text_JanPost', {0: [
     'JAN: Ich geh doch nicht zur TIEFE. Die nehmen einem die POKéMON weg, sagt meine Mutter.',
 ]}, kampf=True)
 
+# ---------------------------------------------------------------- Fennhusen (v1.5)
+fig('FennFrau', 'Fennhusen', 'Zufall_EventScript_FennFrau', {0: [
+    'Du willst zur Kapelle? Vergiss es. HANNE lässt seit Wochen keinen rein.',
+    'Nachts ruft es draußen im Moor. Dann machen wir die Läden zu und beten, dass es nicht unseren Namen ruft.',
+    'Früher kamen die Leute von weit her, um das Moorlicht zu sehen. Jetzt kommt keiner mehr. Nur du.',
+]})
+fig('FennAlter', 'Fennhusen', 'Zufall_EventScript_FennAlter', {0: [
+    'Irrlichter gab es im Moor schon immer. Aber früher hat die Laterne sie verscheucht.',
+    'Ein Licht vorne, eins hinten und dazwischen der Graben. So ertrinkt man im Moor. Merk dir das.',
+    'Kurz bevor das Licht ausging, sind die Kutten durchs Dorf gezogen. Zufall? Ich bin alt, nicht blöd.',
+]})
+fig('FennMaedchen', 'Fennhusen', 'Zufall_EventScript_FennMaedchen', {0: [
+    'Ich hab ein Irrlicht gesehen! Es war grün! Nein, blau. Oder beides.',
+    'Mama sagt, ich darf nicht bis zum Moor. Da wohnt der Torfmann und holt Kinder.',
+    'HANNE war mal lustig. Sie hat Geistergeschichten erzählt. Jetzt erzählt sie gar nichts mehr.',
+]})
+fig('Hanne', 'Fennhusen', 'Zufall_EventScript_Hanne', {0: [
+    'HANNE: Du bist ja immer noch da. Geh nach Hause, solange du eins hast.',
+    'HANNE: Er ruft nur nachts. Tagsüber ist es still. Das ist fast schlimmer.',
+    'HANNE: FIETE hatte immer Angst vor dem Moor. Schon als Kind.|Warum ruft er ausgerechnet von da draußen?',
+]})
+fig('CenterFennTorf', 'FallarborTown_PokemonCenter_1F', 'Zufall_EventScript_CenterFennTorf', {0: [
+    'Torf stechen ist Knochenarbeit. Aber seit dem Rufen geht keiner mehr raus ins Moor.',
+    'Mein FELINO findet im Moor jeden Weg. Aber nachts will auch FELINO nicht mehr raus.',
+    'Im Moor leben GEIST-POKéMON. NORMAL-Attacken gehen durch die durch wie durch Nebel.',
+]})
+fig('CenterFennFrau', 'FallarborTown_PokemonCenter_1F', 'Zufall_EventScript_CenterFennFrau', {0: [
+    'HANNE kämpft mit GEIST-POKéMON. UNLICHT- und GEIST-Attacken treffen die hart.',
+    'Ich wollte eigentlich nach SALZHÖFT. Aber nicht durchs Moor. Nicht für alles Salz der Welt.',
+]})
+fig('LadenFennMann', 'FallarborTown_Mart', 'Zufall_EventScript_LadenFennMann', {0: [
+    'Fluchtseile gehen gerade gut. Wer ins Moor will, will meistens auch schnell wieder raus.',
+    'Seit die Fischer weg sind, kommt kein Fisch mehr ins Dorf. Wir essen Kartoffeln. Jeden verdammten Tag.',
+]})
+fig('LadenFennFrau', 'FallarborTown_Mart', 'Zufall_EventScript_LadenFennFrau', {0: [
+    'Die Kutten haben hier alle Kerzen gekauft. Und das ganze Lampenöl.|Wozu, wenn sie das Licht ausmachen?',
+    'SCHUTZ hält wilde POKéMON fern. Gegen Irrlichter hilft er dir aber nicht.',
+]})
+
 # ---------------------------------------------------------------- Möbel, Regale, Fernseher (in allen Häusern)
 moebel('Bilderbuecher', 'data/scripts/check_furniture.inc', 'EventScript_PictureBookShelf', [
     'Bilderbücher über POKéMON. Auf einem Buch steht: “Das Meer und seine Kinder”.',

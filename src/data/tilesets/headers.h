@@ -283,6 +283,17 @@ const struct Tileset gTileset_Ankerbrueck =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Fennhusen =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Fennhusen,
+    .palettes = gTilesetPalettes_Fennhusen,
+    .metatiles = gMetatiles_Fennhusen,
+    .metatileAttributes = gMetatileAttributes_Fennhusen,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PokemonSchool =
 {
     .isCompressed = TRUE,

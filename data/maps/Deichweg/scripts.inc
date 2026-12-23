@@ -2,7 +2,7 @@
 @ VAR_UNUSED_0x404E: 15 = Morgen in Ankerbrück (Karte und Funkspruch),
 @                    16 = vom Deich das dunkle Moorlicht gesehen
 @ FLAG_UNUSED_0x034: Supertrank auf der Weide eingesammelt
-@ Bis v1.5 sperrt der Deichwärter den Weg nach Fennhusen (Trigger mit VAR_TEMP_1 = 0).
+@ Oben geht es seit v1.5 nach Fennhusen.
 
 Deichweg_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Deichweg_OnTransition
@@ -56,20 +56,6 @@ Deichweg_EventScript_Schild::
 
 Deichweg_EventScript_Item::
 	finditem ITEM_SUPER_POTION
-	end
-
-@ Bis v1.5: Der Deich vor Fennhusen ist gesperrt
-Deichweg_EventScript_Waerter::
-	msgbox Deichweg_Text_Waerter, MSGBOX_NPC
-	end
-
-Deichweg_EventScript_Gesperrt::
-	lockall
-	msgbox Deichweg_Text_Waerter, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
-	waitmovement 0
-	releaseall
 	end
 
 @ Das erste gelöschte Feuer in der Ferne
@@ -148,12 +134,6 @@ Deichweg_Text_Schild:
 	.string "DEICHWEG\n"
 	.string "Norden: FENNHUSEN\p"
 	.string "Süden: ANKERBRÜCK$"
-
-Deichweg_Text_Waerter:
-	.string "Halt! Die Flut hat den Deich\n"
-	.string "vor FENNHUSEN aufgeweicht.\p"
-	.string "Wir schütten ihn gerade zu.\n"
-	.string "Hier kommt keiner durch.$"
 
 Deichweg_Text_Fernsicht:
 	.string "Von hier oben sieht man weit\n"

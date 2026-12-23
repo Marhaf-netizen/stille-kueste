@@ -30,9 +30,40 @@ def run(g):
     deich(13, 17); g.goto(14, 17); g.shot('weide'); deich(9, 18)
     deich(9, 12); status('nach Frieda'); deich(9, 10); g.step(UP); g.run(30); g.mash(shots=('fernsicht', 5)); status('Fernsicht')
     deich(9, 6); g.step(RIGHT); g.key(A); g.mash(shots=('schild', 4))
-    deich(7, 2); g.step(UP); g.run(20); g.mash(shots=('gesperrt', 4)); status('Sperre im Norden')
     print('Kaempfe auf dem Deichweg', g.battles[-6:])
     g.cmd('F /tmp/deichweg.state')
+    fennhusen(g, cross)
+
+
+def fennhusen(g, cross):                           # v1.5: Dorf, Ankunft, Hanne, Center, Laden, Sperre im Norden
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)}', flush=True)
+    def door(x, y, ziel): g.goto(x, y); cross(UP, ziel); g.run(60)
+    def out(x, y): g.goto(x, y); cross(DOWN, 'Fennhusen'); g.run(60)
+    def talk(x, y, k, name=None, n=6):
+        g.goto(x, y); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    while g.map() != 'Fennhusen':                  # auch ueber Niederlagen (Klaas oben am Deich) hinweg
+        m = g.map()
+        if m == 'Deichweg':
+            if g.goto(8, 0): g.step(UP); g.run(30)
+        elif m == 'Ankerbrueck': g.goto(10, 6); cross(UP, 'Deichweg')
+        else: g.step(DOWN); g.mash()
+    g.run(60); g.shot('fennhusen_eingang'); status('Fennhusen')
+    g.goto(8, 22); g.step(UP); g.run(30); g.mash(shots=('ankunft', 5)); status('Ankunft')
+    g.goto(8, 18); g.shot('fennhusen_dorf')
+    g.goto(12, 5); g.shot('kapelle_turm'); g.goto(17, 10); g.shot('kapelle')
+    talk(17, 9, UP, 'hanne', 10); status('Hanne')
+    talk(17, 9, UP, 'hanne_danach', 3)
+    talk(10, 8, UP, 'kapellenschild', 3); talk(14, 16, UP, 'hannes_tuer', 3); talk(19, 16, UP, 'okkes_tuer', 3)
+    talk(6, 18, DOWN, 'ortsschild', 3)
+    door(3, 8, 'FallarborTown_PokemonCenter_1F'); g.shot('center_fenn'); talk(7, 4, UP, 'schwester_fenn', 4)
+    talk(3, 3, LEFT, 'center_torf', 3); out(7, 8); status('nach Center')
+    door(3, 16, 'FallarborTown_Mart'); g.goto(3, 3); g.cmd(f'k {LEFT} 3'); g.run(20); g.key(A, 3, 90); g.key(A, 3, 60)
+    g.key(A, 3, 90); g.shot('laden_fenn')
+    for _ in range(12): g.key(B, 3, 30)
+    g.mash(btn=B); out(3, 7); status('nach Laden')
+    g.goto(7, 2); g.step(UP); g.run(20); g.mash(shots=('okke', 4)); status('Sperre im Norden')
+    g.cmd('F /tmp/fennhusen.state')
 
 
 if __name__ == '__main__':

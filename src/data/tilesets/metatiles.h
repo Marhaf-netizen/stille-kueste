@@ -70,6 +70,8 @@ const u16 gMetatileAttributes_Nebelgrotte[] = INCBIN_U16("data/tilesets/secondar
 
 const u16 gMetatiles_Ankerbrueck[] = INCBIN_U16("data/tilesets/secondary/ankerbrueck/metatiles.bin");
 const u16 gMetatileAttributes_Ankerbrueck[] = INCBIN_U16("data/tilesets/secondary/ankerbrueck/metatile_attributes.bin");
+const u16 gMetatiles_Fennhusen[] = INCBIN_U16("data/tilesets/secondary/fennhusen/metatiles.bin");
+const u16 gMetatileAttributes_Fennhusen[] = INCBIN_U16("data/tilesets/secondary/fennhusen/metatile_attributes.bin");
 const u16 gMetatiles_Leuchtturm[] = INCBIN_U16("data/tilesets/secondary/leuchtturm/metatiles.bin");
 const u16 gMetatileAttributes_Leuchtturm[] = INCBIN_U16("data/tilesets/secondary/leuchtturm/metatile_attributes.bin");
 

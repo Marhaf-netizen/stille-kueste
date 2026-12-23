@@ -626,6 +626,151 @@ Zufall_EventScript_Jan_ab0_1:
 	release
 	end
 
+Zufall_EventScript_FennFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_FennFrau_ab0
+Zufall_EventScript_FennFrau_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennFrau_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FennFrau_ab0_2
+	msgbox Zufall_Text_FennFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennFrau_ab0_1:
+	msgbox Zufall_Text_FennFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennFrau_ab0_2:
+	msgbox Zufall_Text_FennFrau_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_FennAlter::
+	lock
+	faceplayer
+	goto Zufall_EventScript_FennAlter_ab0
+Zufall_EventScript_FennAlter_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennAlter_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FennAlter_ab0_2
+	msgbox Zufall_Text_FennAlter_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennAlter_ab0_1:
+	msgbox Zufall_Text_FennAlter_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennAlter_ab0_2:
+	msgbox Zufall_Text_FennAlter_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_FennMaedchen::
+	lock
+	faceplayer
+	goto Zufall_EventScript_FennMaedchen_ab0
+Zufall_EventScript_FennMaedchen_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennMaedchen_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FennMaedchen_ab0_2
+	msgbox Zufall_Text_FennMaedchen_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennMaedchen_ab0_1:
+	msgbox Zufall_Text_FennMaedchen_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennMaedchen_ab0_2:
+	msgbox Zufall_Text_FennMaedchen_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Hanne::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Hanne_ab0
+Zufall_EventScript_Hanne_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hanne_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Hanne_ab0_2
+	msgbox Zufall_Text_Hanne_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hanne_ab0_1:
+	msgbox Zufall_Text_Hanne_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hanne_ab0_2:
+	msgbox Zufall_Text_Hanne_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterFennTorf::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterFennTorf_ab0
+Zufall_EventScript_CenterFennTorf_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterFennTorf_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_CenterFennTorf_ab0_2
+	msgbox Zufall_Text_CenterFennTorf_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterFennTorf_ab0_1:
+	msgbox Zufall_Text_CenterFennTorf_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterFennTorf_ab0_2:
+	msgbox Zufall_Text_CenterFennTorf_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterFennFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterFennFrau_ab0
+Zufall_EventScript_CenterFennFrau_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterFennFrau_ab0_1
+	msgbox Zufall_Text_CenterFennFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterFennFrau_ab0_1:
+	msgbox Zufall_Text_CenterFennFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenFennMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenFennMann_ab0
+Zufall_EventScript_LadenFennMann_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenFennMann_ab0_1
+	msgbox Zufall_Text_LadenFennMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenFennMann_ab0_1:
+	msgbox Zufall_Text_LadenFennMann_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenFennFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenFennFrau_ab0
+Zufall_EventScript_LadenFennFrau_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenFennFrau_ab0_1
+	msgbox Zufall_Text_LadenFennFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenFennFrau_ab0_1:
+	msgbox Zufall_Text_LadenFennFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+
 Zufall_EventScript_Bilderbuecher::
 	lockall
 	goto Zufall_EventScript_Bilderbuecher_ab0
@@ -1292,6 +1437,123 @@ Zufall_Text_Jan_0_1:
 	.string "TIEFE. Die nehmen einem die\l"
 	.string "POKéMON weg, sagt meine\l"
 	.string "Mutter.$"
+
+Zufall_Text_FennFrau_0_0:
+	.string "Du willst zur Kapelle? Vergiss\n"
+	.string "es. HANNE lässt seit Wochen\l"
+	.string "keinen rein.$"
+
+Zufall_Text_FennFrau_0_1:
+	.string "Nachts ruft es draußen im\n"
+	.string "Moor. Dann machen wir die\l"
+	.string "Läden zu und beten, dass es\l"
+	.string "nicht unseren Namen ruft.$"
+
+Zufall_Text_FennFrau_0_2:
+	.string "Früher kamen die Leute von\n"
+	.string "weit her, um das Moorlicht zu\l"
+	.string "sehen. Jetzt kommt keiner\l"
+	.string "mehr. Nur du.$"
+
+Zufall_Text_FennAlter_0_0:
+	.string "Irrlichter gab es im Moor\n"
+	.string "schon immer. Aber früher hat\l"
+	.string "die Laterne sie verscheucht.$"
+
+Zufall_Text_FennAlter_0_1:
+	.string "Ein Licht vorne, eins hinten\n"
+	.string "und dazwischen der Graben. So\l"
+	.string "ertrinkt man im Moor. Merk dir\l"
+	.string "das.$"
+
+Zufall_Text_FennAlter_0_2:
+	.string "Kurz bevor das Licht ausging,\n"
+	.string "sind die Kutten durchs Dorf\l"
+	.string "gezogen. Zufall? Ich bin alt,\l"
+	.string "nicht blöd.$"
+
+Zufall_Text_FennMaedchen_0_0:
+	.string "Ich hab ein Irrlicht gesehen!\n"
+	.string "Es war grün! Nein, blau. Oder\l"
+	.string "beides.$"
+
+Zufall_Text_FennMaedchen_0_1:
+	.string "Mama sagt, ich darf nicht bis\n"
+	.string "zum Moor. Da wohnt der\l"
+	.string "Torfmann und holt Kinder.$"
+
+Zufall_Text_FennMaedchen_0_2:
+	.string "HANNE war mal lustig. Sie hat\n"
+	.string "Geistergeschichten erzählt.\l"
+	.string "Jetzt erzählt sie gar nichts\l"
+	.string "mehr.$"
+
+Zufall_Text_Hanne_0_0:
+	.string "HANNE: Du bist ja immer noch\n"
+	.string "da. Geh nach Hause, solange du\l"
+	.string "eins hast.$"
+
+Zufall_Text_Hanne_0_1:
+	.string "HANNE: Er ruft nur nachts.\n"
+	.string "Tagsüber ist es still. Das ist\l"
+	.string "fast schlimmer.$"
+
+Zufall_Text_Hanne_0_2:
+	.string "HANNE: FIETE hatte immer Angst\n"
+	.string "vor dem Moor. Schon als Kind.\p"
+	.string "Warum ruft er ausgerechnet von\n"
+	.string "da draußen?$"
+
+Zufall_Text_CenterFennTorf_0_0:
+	.string "Torf stechen ist\n"
+	.string "Knochenarbeit. Aber seit dem\l"
+	.string "Rufen geht keiner mehr raus\l"
+	.string "ins Moor.$"
+
+Zufall_Text_CenterFennTorf_0_1:
+	.string "Mein FELINO findet im Moor\n"
+	.string "jeden Weg. Aber nachts will\l"
+	.string "auch FELINO nicht mehr raus.$"
+
+Zufall_Text_CenterFennTorf_0_2:
+	.string "Im Moor leben GEIST-POKéMON.\n"
+	.string "NORMAL-Attacken gehen durch\l"
+	.string "die durch wie durch Nebel.$"
+
+Zufall_Text_CenterFennFrau_0_0:
+	.string "HANNE kämpft mit GEIST-\n"
+	.string "POKéMON. UNLICHT- und GEIST-\l"
+	.string "Attacken treffen die hart.$"
+
+Zufall_Text_CenterFennFrau_0_1:
+	.string "Ich wollte eigentlich nach\n"
+	.string "SALZHÖFT. Aber nicht durchs\l"
+	.string "Moor. Nicht für alles Salz der\l"
+	.string "Welt.$"
+
+Zufall_Text_LadenFennMann_0_0:
+	.string "Fluchtseile gehen gerade gut.\n"
+	.string "Wer ins Moor will, will\l"
+	.string "meistens auch schnell wieder\l"
+	.string "raus.$"
+
+Zufall_Text_LadenFennMann_0_1:
+	.string "Seit die Fischer weg sind,\n"
+	.string "kommt kein Fisch mehr ins\l"
+	.string "Dorf. Wir essen Kartoffeln.\l"
+	.string "Jeden verdammten Tag.$"
+
+Zufall_Text_LadenFennFrau_0_0:
+	.string "Die Kutten haben hier alle\n"
+	.string "Kerzen gekauft. Und das ganze\l"
+	.string "Lampenöl.\p"
+	.string "Wozu, wenn sie das Licht\n"
+	.string "ausmachen?$"
+
+Zufall_Text_LadenFennFrau_0_1:
+	.string "SCHUTZ hält wilde POKéMON\n"
+	.string "fern. Gegen Irrlichter hilft\l"
+	.string "er dir aber nicht.$"
 
 Zufall_Text_Bilderbuecher_0_0:
 	.string "Bilderbücher über POKéMON. Auf\n"
