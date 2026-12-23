@@ -82,7 +82,7 @@ Drei Akte, jeder einzeln spielbar und veröffentlicht. Die Demo ist der Prolog.
 
 ### Akt 1: Das Moor (Orden 2–3)
 
-1. **Morgen danach:** In Ankerbrück zeigt Klipp eine alte Karte mit acht Leuchtfeuern. Sechs sind erloschen. Edda funkt: Das Moorlicht in Fennhusen ist in derselben Nacht ausgegangen, als das grüne Licht erschien.
+1. **Morgen danach:** In Ankerbrück zeigt Klipp (der den Pokédex des Vaters am Vortag aktiviert hat) eine alte Karte mit acht Leuchtfeuern. Sechs sind erloschen. Edda funkt: Das Moorlicht in Fennhusen ist in derselben Nacht ausgegangen, als das grüne Licht erschien.
 2. **Deichweg:** Trainer, ein Schäfer, in der Ferne das dunkle Moor.
 3. **Fennhusen:** Das Dorf hat Angst vor den Irrlichtern. Hanne will niemanden in die Kapelle lassen, solange ihr Bruder „im Moor ruft“.
 4. **Irrlichtmoor:** Rätsel mit falschen Lichtern; das echte Licht führt zu einem Versteck der TIEFE (Funkgerät, Seekarte von Rungholt). Marin-Kampf 2: Er trägt jetzt die graue Kutte.
@@ -133,7 +133,7 @@ Wilde Pokémon je Gebiet, Vorschlag:
 ## Technik und Umfang
 
 - **Umfang:** Ein Ort mit Arena hat in der Demo drei bis vier Pakete gebraucht. Akt 1 sind etwa 8 Pakete, Akt 2 etwa 12, Akt 3 etwa 12.
-- **Versionen:** Akt 1 läuft als v1.3 bis v1.9 und wird als v2.0 veröffentlicht; Akt 2 endet mit v3.0, Akt 3 mit v4.0.
+- **Versionen:** Akt 1 läuft als v1.4 bis v2.0 und wird als v2.1 veröffentlicht (v1.3 ist der Umbau des Pokédex in der Demo); Akt 2 endet mit v3.0, Akt 3 mit v4.0.
 - **Ebbe und Flut:** Vorschlag: keine echte Uhrzeit, sondern die Gezeitenuhr in Wattenhaven als Schalter (zwei Kartenvarianten von Rungholt, umgeschaltet per Flag). Das ist sicherer zu testen als die Tageszeit.
 - **Leuchtfeuer:** Ein gemeinsames Skript zeigt nach jedem Orden das entzündete Feuer (kurze Szene wie die Turmspitze). Eine Variable zählt die brennenden Feuer.
 - **Sprites:** Prophet, Grete und die neuen Arenaleiter brauchen Sprites; zunächst vorhandene Smaragd-Sprites umgefärbt, wie bei der TIEFE.
@@ -143,14 +143,14 @@ Wilde Pokémon je Gebiet, Vorschlag:
 
 In die Roadmap von `docs/SPIELBIBEL.md` übernommen (23.12.2026); dort abhaken, nicht hier.
 
-- [ ] v1.3 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
-- [ ] v1.4 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
-- [ ] v1.5 Irrlichtmoor: Karte, Irrlicht-Rätsel, Versteck der TIEFE, Marin-Kampf 2
-- [ ] v1.6 Arena 2: Moorkapelle mit Hanne, Szene „Moorlaterne brennt“, Leuchtfeuer-Skript
-- [ ] v1.7 Salzhöft: Stadt, Salzwerk, Lagerhaus der TIEFE
-- [ ] v1.8 Arena 3: Siedehaus mit Bertold
-- [ ] v1.9 Akt-1-Finale: Überfall aufs Salzwerk, Grete und Marin-Kampf 3, Funkgerät
-- [ ] v2.0 Balancing-Durchlauf Akt 1, Veröffentlichung
+- [ ] v1.4 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
+- [ ] v1.5 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
+- [ ] v1.6 Irrlichtmoor: Karte, Irrlicht-Rätsel, Versteck der TIEFE, Marin-Kampf 2
+- [ ] v1.7 Arena 2: Moorkapelle mit Hanne, Szene „Moorlaterne brennt“, Leuchtfeuer-Skript
+- [ ] v1.8 Salzhöft: Stadt, Salzwerk, Lagerhaus der TIEFE
+- [ ] v1.9 Arena 3: Siedehaus mit Bertold
+- [ ] v2.0 Akt-1-Finale: Überfall aufs Salzwerk, Grete und Marin-Kampf 3, Funkgerät
+- [ ] v2.1 Balancing-Durchlauf Akt 1, Veröffentlichung
 
 ## Offene Entscheidungen
 

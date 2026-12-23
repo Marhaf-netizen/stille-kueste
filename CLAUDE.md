@@ -3,7 +3,7 @@
 Dies ist ein deutscher Pokémon-ROM-Hack auf Basis von pokeemerald-expansion.
 Die inhaltliche Vorgabe steht in `docs/SPIELBIBEL.md`. Sie ist verbindlich:
 Story, Orte, Figuren, Balancing und die Roadmap mit den Aufgabenpaketen.
-Ab Paket v1.3 (Akt 1 des vollen Spiels) stehen Story, Orte, Figuren und
+Ab Paket v1.4 (Akt 1 des vollen Spiels) stehen Story, Orte, Figuren und
 Balancing in `docs/SPIELBIBEL_VOLL.md`; diese Datei vor jedem Paket mitlesen.
 
 ## Arbeitsweise pro Sitzung

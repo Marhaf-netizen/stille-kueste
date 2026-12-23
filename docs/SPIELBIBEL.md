@@ -56,10 +56,10 @@ Die Demo dauert etwa 45 Minuten und endet mit dem ersten Orden und einem Cliffha
 1. **Intro (fertig):** Prof. Klipp erzählt von der Stille im Meer und den verschwundenen Fischern. Name und Geschlecht werden gewählt.
 2. **Zuhause (fertig):** Die Mutter erzählt, dass das Boot seit drei Wochen fehlt. Das Krabby des Vaters wurde angespült und schließt sich dem Spieler an.
 3. **Strand (fertig):** Marin steht am Fundort, spricht über seinen Onkel und die TIEFE und fordert den Spieler heraus. Danach verrät er, dass er abends zur Versammlung geht.
-4. **Grauwasser am Abend (fertig):** Das Dorf ist leer, alle sind an den Klippen. Die Mutter bittet den Spieler, Marin zurückzuholen. Am Steg liegt das leere Boot des Vaters mit einem Hinweis: ein Logbuch mit der letzten Position.
+4. **Grauwasser am Abend (fertig):** Das Dorf ist leer, alle sind an den Klippen. Die Mutter bittet den Spieler, Marin zurückzuholen. Am Steg liegt das leere Boot des Vaters mit einem Hinweis: ein Logbuch mit der letzten Position. Ab v1.3 liegt daneben ein fremdes Gerät (der Pokédex des Vaters). Als der Spieler es aufhebt, piept es, Krabby kommt aus dem Ball, das Gerät leuchtet auf Krabby und speichert es. Danach zeigt es nur noch „NICHT AKTIVIERT“. Der Spieler weiß nicht, was es ist.
 5. **Klippenpfad (fertig):** Drei Trainer, darunter ein Novize der TIEFE. Oben die Versammlung: Der Prophet spricht nur als Stimme aus dem Nebel. Marin legt seinen Lieblingsgegenstand ins Wasser. Der Spieler wird entdeckt und muss gegen zwei Rüpel kämpfen.
 6. **Nebelgrotte (fertig):** Flucht durch die Grotte. Dort liegen hunderte Opfergaben, darunter die Mütze des Vaters. Ein verwildertes Pokémon greift an, erster richtiger Bosskampf.
-7. **Ankerbrück (fertig):** Prof. Klipp misst am Kai das Wasser, erkennt das Krabby und nimmt den Spieler mit ins Institut. Er gibt Pokédex und Laufschuhe, erklärt die Messwerte: Das Meer wird kälter und leiser, als würde etwas Großes darunter atmen.
+7. **Ankerbrück (fertig):** Prof. Klipp misst am Kai das Wasser, erkennt das Krabby und nimmt den Spieler mit ins Institut. Ab v1.3 erkennt er das Gerät des Vaters: einen Pokédex, den er ihm geliehen hatte. Der Vater hat damit neben den Wasserproben die Pokémon auf dem Meer für Klipp registriert; diese Daten liegen im Labor. Klipp aktiviert den Pokédex für den Spieler. Er stellt sich auf seinen neuen Besitzer ein, darum stehen die Einträge des Vaters nicht darin, wohl aber alles, was der Spieler seit dem Fund gesehen und gefangen hat. Dazu gibt es die Laufschuhe. Klipp erklärt die Messwerte: Das Meer wird kälter und leiser, als würde etwas Großes darunter atmen.
 8. **Leuchtturm-Arena (fertig):** Edda ruft von oben, sie rede nur mit dem, der ihr das Licht bringt. Fünf drehbare Spiegel lenken den Strahl einer Lampe um zwei Ölfässer herum in die Linse eines Gitters; der alte Jost gibt Tipps und die TM Felsgrab. Dann Kampf gegen Edda, Leuchtorden und TM Aero-Ass. Nach dem Sieg gesteht sie, dass sie in der Unglücksnacht ein zweites Licht auf dem Meer gesehen hat: grün, 43 Sekunden an, 43 aus.
 9. **Cliffhanger (fertig):** Edda schickt den Spieler die Treppe hinauf. Von der Turmspitze sieht er das Boot der TIEFE ohne Licht auslaufen, mit Marin an Deck; Marin schaut kurz herauf und dreht sich weg. Edda kommt nach: Es ist das Boot, das die Kutten gekauft haben, und es fährt nach Norden. Weit draußen glimmt das grüne Licht auf, Edda zählt bis dreiundvierzig, das Licht erlischt. Sie verspricht, ihr Licht jede Nacht brennen zu lassen. Ende der Demo.
 
@@ -122,7 +122,7 @@ Jede Sitzung baut auf demselben Stand auf: Quellcode im GitHub-Repository, diese
 
 ## Roadmap und Aufgabenpakete
 
-Die Demo ist mit v1.0 spielbar fertig. Seit dem 23.12.2026 geht es mit Akt 1 des vollen Spiels weiter: Inhalt, Orte, Figuren und Balancing der Pakete ab v1.3 stehen in `docs/SPIELBIBEL_VOLL.md` (vor jedem Paket lesen). Der Rest von Aufräumen ist zurückgestellt und steht hinter Akt 1. Jedes Paket ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
+Die Demo ist mit v1.0 spielbar fertig. Seit dem 23.12.2026 geht es mit Akt 1 des vollen Spiels weiter: Vorher kommt noch ein Umbau der Demo (v1.3, Pokédex vom Vater). Inhalt, Orte, Figuren und Balancing der Pakete ab v1.4 stehen in `docs/SPIELBIBEL_VOLL.md` (vor jedem Paket lesen). Der Rest von Aufräumen ist zurückgestellt und steht hinter Akt 1. Jedes Paket ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
 
 - [x] v0.1 Grundbuild mit pokeemerald-expansion
 - [x] v0.2 Deutsches Intro und Startszene zu Hause
@@ -134,23 +134,24 @@ Die Demo ist mit v1.0 spielbar fertig. Seit dem 23.12.2026 geht es mit Akt 1 des
 - [x] v0.8 Ankerbrück mit Labor, Poké-Center und Laden
 - [x] v0.9 Leuchtturm-Arena mit Rätsel und Edda
 - [x] v1.0 Cliffhanger, Balancing-Durchlauf, Demo-Release (Turmspitze mit Boot, Marin, Edda und grünem Licht; Raffel am Strand auf Lv 4; Edda mit Tränken geprüft und unverändert; Kurzbeschreibung in `docs/DEMO.md`)
-- [ ] v1.3 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
-- [ ] v1.4 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
-- [ ] v1.5 Irrlichtmoor: Karte, Irrlicht-Rätsel, Versteck der TIEFE, Marin-Kampf 2
-- [ ] v1.6 Arena 2: Moorkapelle mit Hanne, Szene „Moorlaterne brennt“, gemeinsames Leuchtfeuer-Skript
-- [ ] v1.7 Salzhöft: Stadt, Salzwerk, Lagerhaus der TIEFE
-- [ ] v1.8 Arena 3: Siedehaus mit Bertold
-- [ ] v1.9 Akt-1-Finale: Überfall aufs Salzwerk, Kommandantin Grete und Marin-Kampf 3, Funkgerät
-- [ ] v2.0 Balancing-Durchlauf Akt 1 vom Spielstart bis zum Ende von Akt 1, Veröffentlichung, Kurzbeschreibung in `docs/DEMO.md` ergänzen
+- [ ] v1.3 Pokédex vom Vater (Wunsch des Nutzers, 23.12.2026): Am Boot in Grauwasser liegt neben dem Logbuch der Pokédex des Vaters. Szene beim Aufheben: Gerät piept, Krabby kommt aus dem Ball, ein Lichtstrahl erfasst es, Krabby ist gespeichert, dann „NICHT AKTIVIERT“. Bis zum Labor in Ankerbrück steht POKéDEX schon im Startmenü, öffnet aber nur einen kurzen Text (das Gerät zeigt „NICHT AKTIVIERT“). Gesehene und gefangene Pokémon werden in dieser Zeit trotzdem eingetragen (prüfen, ob die Expansion das ohne FLAG\_SYS\_POKEDEX\_GET tut; sonst selbst setzen). Im Labor gibt Klipp den Pokédex nicht mehr, sondern aktiviert ihn: Er hatte ihn dem Vater geliehen, der damit neben den Wasserproben die Pokémon auf dem Meer registriert hat; die Daten liegen im Labor. Der Pokédex stellt sich auf den neuen Besitzer ein, darum fehlen die Einträge des Vaters, die eigenen seit dem Fund sind lesbar. Laufschuhe gibt es weiter im Labor. Test: vom Spielstart bis nach dem Labor, Zähler GESEHEN/GEFANGEN vor und nach der Aktivierung per Screenshot.
+- [ ] v1.4 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
+- [ ] v1.5 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
+- [ ] v1.6 Irrlichtmoor: Karte, Irrlicht-Rätsel, Versteck der TIEFE, Marin-Kampf 2
+- [ ] v1.7 Arena 2: Moorkapelle mit Hanne, Szene „Moorlaterne brennt“, gemeinsames Leuchtfeuer-Skript
+- [ ] v1.8 Salzhöft: Stadt, Salzwerk, Lagerhaus der TIEFE
+- [ ] v1.9 Arena 3: Siedehaus mit Bertold
+- [ ] v2.0 Akt-1-Finale: Überfall aufs Salzwerk, Kommandantin Grete und Marin-Kampf 3, Funkgerät
+- [ ] v2.1 Balancing-Durchlauf Akt 1 vom Spielstart bis zum Ende von Akt 1, Veröffentlichung, Kurzbeschreibung in `docs/DEMO.md` ergänzen
 - [ ] Aufräumen (teilweise. v1.1: Zufallstexte für Figuren ohne Kampf, besiegte Trainer, Möbel und Fernseher; Pokédex-Kategorien und -Einträge; Menü-, Beutel-, Team-, Bericht-, Trainerpass-, PC- und Optionstexte; Beschreibungen von Attacken, Items und Fähigkeiten, soweit sie ins Feld passen; Wesen; Trainerklassen; „GELD“ im Laden; Pokédex-Menügrafik; Leuchtorden; kein Flackern beim Spielstart. v1.2: Beschriftungen als Grafik im Bericht (PROFIL, FÄHIGKEIT, TRAINER-MEMO, ATTACKEN, …, EP), im Trainerpass (TRAINERPASS, ORDEN), im Pokédex (GESEHEN, GEFANGEN, SUCHE, MENÜ, Knöpfe der Suche) und alle Typ-Symbole; alle restlichen Kampftexte (673) und Systemtexte in `src/strings.c` (268, u. a. Item-Einsatz im Feld, BRIEF, RUHMESHALLE). Offen: rund 100 Attacken-, 90 Item- und 180 Fähigkeitsbeschreibungen ohne passenden deutschen Text in der Quelle (keine davon kommt in der Demo vor); Wettbewerbs-Symbole (COOL, …) und „HOENN“/„NATIONAL“ im Pokédex bleiben, weil sie in der Demo nicht vorkommen bzw. im Deutschen gleich lauten)
-- [ ] v2.1 Akt 2 Anfang: Route nach Norden und Funkhöhe mit Ilka (Arena 4 als eigenes Paket v2.2)
-- [ ] v2.2 Arena 4: Funkstation mit Ilka, Aufnahmen vom singenden Wasser, Lanturn-Hinweis
+- [ ] v2.2 Akt 2 Anfang: Route nach Norden und Funkhöhe mit Ilka (Arena 4 als eigenes Paket v2.3)
+- [ ] v2.3 Arena 4: Funkstation mit Ilka, Aufnahmen vom singenden Wasser, Lanturn-Hinweis
 
 Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Sie steht in `docs/SPIELBIBEL_VOLL.md`; Akt 1 ist zum Bauen freigegeben, die großen Fragen dort (Vater, Prophet, Pokémon im Meer) betreffen erst Akt 2 und 3.
 
 ## Offene Entscheidungen
 
-Neunzehn Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
+Zwanzig Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
 
 | Frage | Vorschlag | Alternativen |
 | --- | --- | --- |
@@ -172,4 +173,5 @@ Neunzehn Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rück
 | Edda allein mit Krabby schaffbar? Ohne Felsgrab verliert Krabby auch auf Lv 16 (alle Attacken gegen Wingull und Pelipper nicht sehr effektiv) | Jost gibt vor dem Kampf die TM Felsgrab (so gebaut). Geprüft in v1.0 mit Felsgrab und 3 Supertränken: Lv 12 gewinnt 6 von 8, Lv 13 8 von 8 (ohne Tränke Lv 13 nur 1 von 8; im Durchlauf von v1.0 verlor der Bot ohne Tränke auch mit Lv 16 noch zweimal). Eddas Team bleibt; ohne Tränke ist der Kampf glückabhängig | Rockruff oder ein Elektro-Pokémon verpflichtend machen; Eddas Team ändern |
 | Wie sieht die Turmspitze aus? | kleine Galerie aus Stein über dem Meer, oben die Laterne; Edda kommt nach und zählt das grüne Licht mit, das Bild färbt sich dabei grün (so gebaut) | Edda bleibt unten; nur Text, keine Färbung |
 | Wer steht im Boot? | nur Marin ist zu sehen, der Text spricht von einem Boot ohne Licht (so gebaut; ein zweiter Kuttenträger passt nicht auf das kleine Boot) | Marin mit zwei Kutten auf einem größeren Schiff |
+| Pokédex vor der Aktivierung | steht im Startmenü, zeigt beim Öffnen nur „NICHT AKTIVIERT“ (v1.3) | erst nach der Aktivierung im Startmenü, vorher nur als Item im Beutel |
 | Was passiert nach dem Ende der Demo? | Text „Ende der Demo“, danach ist der Spieler frei und kann zurück ins Dorf (so gebaut); Edda sagt danach einen eigenen Satz | Abspann; Rückkehr zum Titelbild |
