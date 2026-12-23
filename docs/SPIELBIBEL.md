@@ -122,7 +122,7 @@ Jede Sitzung baut auf demselben Stand auf: Quellcode im GitHub-Repository, diese
 
 ## Roadmap und Aufgabenpakete
 
-Die Demo ist mit v1.0 spielbar fertig; offen ist nur noch das Paket Aufräumen. Jedes Paket ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
+Die Demo ist mit v1.0 spielbar fertig. Seit dem 23.12.2026 geht es mit Akt 1 des vollen Spiels weiter: Inhalt, Orte, Figuren und Balancing der Pakete ab v1.3 stehen in `docs/SPIELBIBEL_VOLL.md` (vor jedem Paket lesen). Der Rest von Aufräumen ist zurückgestellt und steht hinter Akt 1. Jedes Paket ist eine Sitzung oder ein geplanter Lauf und endet mit einer spielbaren Version. Die Reihenfolge folgt der Story, die Übersetzung läuft vorneweg.
 
 - [x] v0.1 Grundbuild mit pokeemerald-expansion
 - [x] v0.2 Deutsches Intro und Startszene zu Hause
@@ -134,9 +134,19 @@ Die Demo ist mit v1.0 spielbar fertig; offen ist nur noch das Paket Aufräumen. 
 - [x] v0.8 Ankerbrück mit Labor, Poké-Center und Laden
 - [x] v0.9 Leuchtturm-Arena mit Rätsel und Edda
 - [x] v1.0 Cliffhanger, Balancing-Durchlauf, Demo-Release (Turmspitze mit Boot, Marin, Edda und grünem Licht; Raffel am Strand auf Lv 4; Edda mit Tränken geprüft und unverändert; Kurzbeschreibung in `docs/DEMO.md`)
+- [ ] v1.3 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
+- [ ] v1.4 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
+- [ ] v1.5 Irrlichtmoor: Karte, Irrlicht-Rätsel, Versteck der TIEFE, Marin-Kampf 2
+- [ ] v1.6 Arena 2: Moorkapelle mit Hanne, Szene „Moorlaterne brennt“, gemeinsames Leuchtfeuer-Skript
+- [ ] v1.7 Salzhöft: Stadt, Salzwerk, Lagerhaus der TIEFE
+- [ ] v1.8 Arena 3: Siedehaus mit Bertold
+- [ ] v1.9 Akt-1-Finale: Überfall aufs Salzwerk, Kommandantin Grete und Marin-Kampf 3, Funkgerät
+- [ ] v2.0 Balancing-Durchlauf Akt 1 vom Spielstart bis zum Ende von Akt 1, Veröffentlichung, Kurzbeschreibung in `docs/DEMO.md` ergänzen
 - [ ] Aufräumen (teilweise. v1.1: Zufallstexte für Figuren ohne Kampf, besiegte Trainer, Möbel und Fernseher; Pokédex-Kategorien und -Einträge; Menü-, Beutel-, Team-, Bericht-, Trainerpass-, PC- und Optionstexte; Beschreibungen von Attacken, Items und Fähigkeiten, soweit sie ins Feld passen; Wesen; Trainerklassen; „GELD“ im Laden; Pokédex-Menügrafik; Leuchtorden; kein Flackern beim Spielstart. v1.2: Beschriftungen als Grafik im Bericht (PROFIL, FÄHIGKEIT, TRAINER-MEMO, ATTACKEN, …, EP), im Trainerpass (TRAINERPASS, ORDEN), im Pokédex (GESEHEN, GEFANGEN, SUCHE, MENÜ, Knöpfe der Suche) und alle Typ-Symbole; alle restlichen Kampftexte (673) und Systemtexte in `src/strings.c` (268, u. a. Item-Einsatz im Feld, BRIEF, RUHMESHALLE). Offen: rund 100 Attacken-, 90 Item- und 180 Fähigkeitsbeschreibungen ohne passenden deutschen Text in der Quelle (keine davon kommt in der Demo vor); Wettbewerbs-Symbole (COOL, …) und „HOENN“/„NATIONAL“ im Pokédex bleiben, weil sie in der Demo nicht vorkommen bzw. im Deutschen gleich lauten)
+- [ ] v2.1 Akt 2 Anfang: Route nach Norden und Funkhöhe mit Ilka (Arena 4 als eigenes Paket v2.2)
+- [ ] v2.2 Arena 4: Funkstation mit Ilka, Aufnahmen vom singenden Wasser, Lanturn-Hinweis
 
-Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Ein erster Entwurf steht in `docs/SPIELBIBEL_VOLL.md` und gilt erst nach Abstimmung.
+Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Sie steht in `docs/SPIELBIBEL_VOLL.md`; Akt 1 ist zum Bauen freigegeben, die großen Fragen dort (Vater, Prophet, Pokémon im Meer) betreffen erst Akt 2 und 3.
 
 ## Offene Entscheidungen
 

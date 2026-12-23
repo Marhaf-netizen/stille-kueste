@@ -1,8 +1,8 @@
 # Die Stille Küste – Spielbibel für das volle Spiel (Entwurf)
 
-Dec 23, 2026 · Entwurf zur Abstimmung, noch nicht verbindlich
+Dec 23, 2026 · Entwurf; Akt 1 ist zum Bauen freigegeben
 
-Dieser Entwurf setzt die Demo (`docs/SPIELBIBEL.md`, v1.0–v1.2) zum vollen Spiel mit acht Orden fort. Er gilt erst als Vorgabe, wenn die Punkte unter „Offene Entscheidungen“ bestätigt oder geändert sind. Bis dahin bleibt die Demo-Bibel die Arbeitsgrundlage der geplanten Läufe.
+Dieser Entwurf setzt die Demo (`docs/SPIELBIBEL.md`, v1.0–v1.2) zum vollen Spiel mit acht Orden fort. Akt 1 wird nach diesem Entwurf gebaut; die Pakete stehen in der Roadmap von `docs/SPIELBIBEL.md`, dort werden sie abgehakt, und dort stehen weiter Technik, Variablen und Flags. Die Punkte unter „Offene Entscheidungen“ gelten als Vorschlag, bis sie bestätigt oder geändert sind; ändert sich hier etwas, gilt die neue Fassung.
 
 ## Überblick
 
@@ -141,7 +141,7 @@ Wilde Pokémon je Gebiet, Vorschlag:
 
 ## Roadmap Akt 1 (Entwurf)
 
-Erst nach Abstimmung der offenen Entscheidungen in die Demo-Bibel übernehmen, damit die geplanten Läufe damit weiterbauen.
+In die Roadmap von `docs/SPIELBIBEL.md` übernommen (23.12.2026); dort abhaken, nicht hier.
 
 - [ ] v1.3 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
 - [ ] v1.4 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
