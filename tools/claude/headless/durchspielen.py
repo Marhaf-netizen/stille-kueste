@@ -5,6 +5,23 @@ from gba import *
 g = Game(*[a for a in sys.argv[1:2] if a.endswith('.gba')])
 STORY = 0x404E
 
+DEX_SEEN, DEX_CAUGHT, DEX_BYTES = 13720, 13849, 129   # offsetof(SaveBlock1, dexSeen/dexCaught)
+def dex():                                     # (gesehen, gefangen) aus dem RAM
+    return tuple(sum(bin(b).count('1') for b in g.mem(g.sb1() + o, DEX_BYTES)) for o in (DEX_SEEN, DEX_CAUGHT))
+def bag_shot(name):                            # Beutel, Tasche BASIS-ITEMS, Gegenstand einsetzen
+    g.cmd(f"w {g.sym['sStartMenuCursorPos']:x} {1 + g.flag(0x861):x}")
+    g.cmd(f"w {g.sym['gBagPosition'] + 5:x} 4")       # Tasche BASIS-ITEMS
+    g.key(START, 4, 30); g.key(A, 4, 120)
+    g.shot(name); g.key(A, 4, 30); g.key(A, 4, 150); g.shot(name + '_einsetzen')
+    for _ in range(5): g.key(B, 4, 90)        # Meldung, Beutel, Startmenue schliessen
+    g.mash(btn=B)
+def dex_shot(name):                            # Pokedex-Zaehler ansehen, auch vor der Aktivierung
+    a = g.sb1() + g.flagoff + 0x861 // 8; alt = g.u(a, 1)
+    g.cmd(f'w {a:x} {alt | 1 << 0x861 % 8:x}'); g.cmd(f"w {g.sym['sStartMenuCursorPos']:x} 0")
+    g.key(START, 4, 30); g.key(A, 4, 150); g.shot(name)
+    for _ in range(4): g.key(B, 4, 90)
+    g.mash(btn=B); a = g.sb1() + g.flagoff + 0x861 // 8   # SaveBlock1 wandert beim Neuladen der Karte
+    g.cmd(f'w {a:x} {g.u(a, 1) & ~(1 << 0x861 % 8) | alt & 1 << 0x861 % 8:x}')
 def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
 def cross(k, ziel):
     for _ in range(8):
@@ -43,7 +60,10 @@ while g.var(STORY) < 1:                        # Strand, Marin
 status('Strand')
 g.goto(19, 10); g.step(RIGHT); g.run(40); g.mash()
 g.goto(7, 10); g.step(UP); g.key(A); g.mash()  # Mutter
-g.goto(12, 9); g.step(UP); g.key(A); g.mash()  # Boot
+print('Pokedex vor dem Fund (gesehen, gefangen)', dex())
+g.goto(12, 9); g.cmd('F /tmp/vor_boot.state'); g.step(UP); g.key(A); g.mash(shots=('geraet', 4))  # Boot, Logbuch und Pokedex des Vaters
+print('Pokedex nach dem Fund', dex(), 'im Startmenue', g.flag(0x861))
+bag_shot('beutel_geraet'); dex_shot('dex_vor_aktivierung')
 status('Abend'); g.goto(8, 0); cross(UP, 'Klippenpfad'); g.shot('klippenpfad')
 train(8); status('Training')
 safe(13, 33); g.step(UP); g.key(A); g.mash(); print('Trank', g.flag(0x24))
@@ -98,8 +118,9 @@ def talk(x, y, k, name=None):
     g.mash()
 g.goto(10, 0); cross(UP, 'Ankerbrueck'); g.shot('ankerbrueck'); status('Ankerbrueck')
 g.goto(11, 25); g.step(UP); g.run(30); g.mash(shots=('kai', 10)); status('Klipp am Kai')
-door(15, 17, 'Ankerbrueck_Labor'); g.mash(shots=('labor', 12)); status('Labor')
-print('Pokedex', g.flag(0x861), 'Laufschuhe', g.flag(0x8C0))
+g.goto(15, 17); g.cmd('F /tmp/vor_labor.state'); door(15, 17, 'Ankerbrueck_Labor'); g.mash(shots=('labor', 12)); status('Labor')
+print('Pokedex', g.flag(0x861), 'Laufschuhe', g.flag(0x8C0), 'Zaehler', dex())
+bag_shot('beutel_nach_labor'); dex_shot('dex_nach_aktivierung')
 out(6, 12); door(14, 10, 'SlateportCity_House'); talk(4, 5, UP); print('Wiebke', g.flag(0x2F)); out(3, 7)
 door(5, 10, 'SlateportCity_PokemonCenter_1F'); talk(7, 4, UP, 'center'); out(7, 8)
 door(5, 17, 'SlateportCity_Mart'); out(3, 7)

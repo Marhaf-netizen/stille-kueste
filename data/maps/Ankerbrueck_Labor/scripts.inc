@@ -38,6 +38,26 @@ Ankerbrueck_Labor_EventScript_Scene::
 	fadedefaultbgm
 	delay 30
 	msgbox Ankerbrueck_Labor_Text_TakeDex, MSGBOX_DEFAULT
+	removeitem ITEM_DEVON_SCOPE
+	msgbox Ankerbrueck_Labor_Text_GiveDevice, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LABOR_KLIPP, Common_Movement_FaceRight
+	waitmovement 0
+	playse SE_PC_LOGIN
+	waitse
+	delay 30
+	playse SE_PIN
+	waitse
+	delay 10
+	playse SE_PIN
+	waitse
+	delay 10
+	playse SE_PIN
+	waitse
+	delay 20
+	applymovement LOCALID_LABOR_KLIPP, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox Ankerbrueck_Labor_Text_Activated, MSGBOX_DEFAULT
 	playfanfare MUS_OBTAIN_ITEM
 	message Ankerbrueck_Labor_Text_GotDex
 	waitmessage
@@ -114,8 +134,9 @@ Ankerbrueck_Labor_Text_Tell:
 	.string "Du erzählst von den Klippen,\n"
 	.string "von der Stimme im Nebel und\l"
 	.string "von der Grotte.\p"
-	.string "Dann legst du das LOGBUCH und\n"
-	.string "die MÜTZE auf den Tisch.$"
+	.string "Dann legst du das LOGBUCH, die\n"
+	.string "MÜTZE und das fremde Gerät\l"
+	.string "auf den Tisch.$"
 
 Ankerbrueck_Labor_Text_Position:
 	.string "KLIPP: “Drei Seemeilen\n"
@@ -150,8 +171,30 @@ Ankerbrueck_Labor_Text_TakeDex:
 	.string "KLIPP: Die Kutten nennen es\n"
 	.string "einen Gott. Ich glaube das\l"
 	.string "nicht. Es gibt eine Erklärung.\p"
-	.string "Aber ich brauche Augen da\n"
-	.string "draußen. Nimm den hier.$"
+	.string "…Moment. Das Gerät da, das\n"
+	.string "aus dem Boot. Zeig mal her.\p"
+	.string "Das ist mein POKéDEX! Ich habe\n"
+	.string "ihn deinem Vater geliehen.\p"
+	.string "Neben den Wasserproben hat er\n"
+	.string "damit für mich die POKéMON\l"
+	.string "auf dem Meer registriert.\p"
+	.string "Seine Daten liegen hier im\n"
+	.string "Labor. Gib ihn mir kurz.$"
+
+Ankerbrueck_Labor_Text_GiveDevice:
+	.string "Du gibst KLIPP das\n"
+	.string "FREMDE GERÄT.$"
+
+Ankerbrueck_Labor_Text_Activated:
+	.string "KLIPP: So. Jetzt ist er\n"
+	.string "aktiviert.\p"
+	.string "Er stellt sich auf seinen neuen\n"
+	.string "Besitzer ein. Die Einträge\l"
+	.string "deines Vaters sind darum weg.\p"
+	.string "Aber alles, was du seit dem\n"
+	.string "Fund gesehen hast, ist drin.\p"
+	.string "Ich brauche Augen da draußen.\n"
+	.string "Er gehört jetzt dir.$"
 
 Ankerbrueck_Labor_Text_GotDex:
 	.string "{PLAYER} erhält den POKéDEX!$"

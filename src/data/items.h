@@ -14188,16 +14188,16 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_DEVON_SCOPE] =
     {
-        .name = ITEM_NAME("Devon-Scope"),
+        .name = ITEM_NAME("Fremdes Gerät"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Ein Gerät der DEVON CORP.,\n"
-            "das unsichtbare POKéMON\n"
-            "entlarvt."),
+            "Ein Gerät aus Vaters Boot.\n"
+            "Es zeigt nur\n"
+            "NICHT AKTIVIERT."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_FremdesGeraet,
         .iconPic = gItemIcon_DevonScope,
         .iconPalette = gItemIconPalette_DevonScope,
     },

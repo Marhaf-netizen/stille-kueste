@@ -14,6 +14,7 @@ Grauwasser_MapScripts::
 
 Grauwasser_OnTransition:
 	call Grauwasser_EventScript_SetTime
+	setflag FLAG_UNUSED_0x033
 	goto_if_ge VAR_UNUSED_0x404E, 1, Grauwasser_EventScript_SetEvening
 	setflag FLAG_UNUSED_0x021
 	clearflag FLAG_UNUSED_0x022
@@ -100,10 +101,69 @@ Grauwasser_EventScript_Boat::
 	message Grauwasser_Text_TookLogbook
 	waitmessage
 	waitfanfare
+	call Grauwasser_EventScript_Geraet
 	msgbox Grauwasser_Text_Boat2, MSGBOX_DEFAULT
 	setvar VAR_UNUSED_0x404E, 4
 	releaseall
 	end
+
+@ v1.3: Der Pokedex des Vaters liegt neben dem Logbuch. Er erfasst Krabby
+@ und zeigt danach nur NICHT AKTIVIERT; bis zum Labor ist er ein Basis-Item.
+@ FLAG_UNUSED_0x033: gesetzt = Krabby (Objekt am Steg) versteckt
+Grauwasser_EventScript_Geraet::
+	msgbox Grauwasser_Text_Geraet1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_PIN
+	waitse
+	delay 20
+	playse SE_PIN
+	waitse
+	delay 20
+	playse SE_BALL_OPEN
+	addobject LOCALID_GRAUWASSER_KRABBY
+	waitse
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	msgbox Grauwasser_Text_Geraet2, MSGBOX_DEFAULT
+	waitmoncry
+	closemessage
+	playse SE_M_CONFUSE_RAY
+	setvar VAR_0x8004, 3
+	special Geraet_Lichtstrahl
+	delay 4
+	setvar VAR_0x8004, 6
+	special Geraet_Lichtstrahl
+	delay 4
+	setvar VAR_0x8004, 9
+	special Geraet_Lichtstrahl
+	delay 4
+	setvar VAR_0x8004, 12
+	special Geraet_Lichtstrahl
+	delay 40
+	setvar VAR_0x8004, 8
+	special Geraet_Lichtstrahl
+	delay 4
+	setvar VAR_0x8004, 4
+	special Geraet_Lichtstrahl
+	delay 4
+	setvar VAR_0x8004, 0
+	special Geraet_Lichtstrahl
+	waitse
+	special Geraet_PokedexNeu
+	playse SE_DEX_PAGE
+	msgbox Grauwasser_Text_Geraet3, MSGBOX_DEFAULT
+	playse SE_PIN
+	msgbox Grauwasser_Text_Geraet4, MSGBOX_DEFAULT
+	closemessage
+	playse SE_BALL
+	removeobject LOCALID_GRAUWASSER_KRABBY
+	waitse
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	giveitem ITEM_DEVON_SCOPE
+	msgbox Grauwasser_Text_Geraet5, MSGBOX_DEFAULT
+	return
 
 Grauwasser_EventScript_BoatTooEarly::
 	msgbox Grauwasser_Text_BoatTooEarly, MSGBOX_DEFAULT
@@ -256,6 +316,31 @@ Grauwasser_Text_Krabby:
 Grauwasser_Text_TookLogbook:
 	.string "{PLAYER} steckt das LOGBUCH\n"
 	.string "des Vaters ein.$"
+
+Grauwasser_Text_Geraet1:
+	.string "Neben dem Heft liegt ein\n"
+	.string "kleines rotes Gerät.\p"
+	.string "Als du es aufhebst, leuchtet\n"
+	.string "es auf…$"
+
+Grauwasser_Text_Geraet2:
+	.string "KRABBY springt von selbst\n"
+	.string "aus seinem Ball!$"
+
+Grauwasser_Text_Geraet3:
+	.string "Ein Lichtstrahl tastet KRABBY\n"
+	.string "ab. Das Gerät piept zufrieden.\p"
+	.string "Auf dem Schirm steht:\n"
+	.string "KRABBY. Gespeichert.$"
+
+Grauwasser_Text_Geraet4:
+	.string "Dann flackert der Schirm.\n"
+	.string "Nur zwei Worte bleiben:\p"
+	.string "NICHT AKTIVIERT.$"
+
+Grauwasser_Text_Geraet5:
+	.string "Was ist das nur? Vater hat nie\n"
+	.string "davon erzählt.$"
 
 Grauwasser_Text_Boat2:
 	.string "Die Klippen. Marin.\n"

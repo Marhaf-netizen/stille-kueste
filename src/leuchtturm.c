@@ -7,6 +7,9 @@
 #include "event_data.h"
 #include "fieldmap.h"
 #include "palette.h"
+#include "pokedex.h"
+#include "pokemon.h"
+#include "constants/species.h"
 #include "constants/rgb.h"
 #include "constants/flags.h"
 #include "constants/vars.h"
@@ -130,18 +133,45 @@ void Leuchtturm_DreheSpiegel(void)
 static EWRAM_DATA u16 sFarbenVorher[PLTT_BUFFER_SIZE] = {0};
 static EWRAM_DATA bool8 sGruenAktiv = FALSE;
 
-void Leuchtturm_GruenesLicht(void)
+static void ToeneBild(u16 farbe)
 {
     if (gSpecialVar_0x8004)
     {
         if (!sGruenAktiv)
             CpuCopy16(gPlttBufferFaded, sFarbenVorher, sizeof(sFarbenVorher));
         sGruenAktiv = TRUE;
-        BlendPalettesFine(GRUEN_PALETTEN, sFarbenVorher, gPlttBufferFaded, gSpecialVar_0x8004, RGB(6, 27, 15));
+        BlendPalettesFine(GRUEN_PALETTEN, sFarbenVorher, gPlttBufferFaded, gSpecialVar_0x8004, farbe);
     }
     else if (sGruenAktiv)
     {
         CpuCopy16(sFarbenVorher, gPlttBufferFaded, sizeof(sFarbenVorher));
         sGruenAktiv = FALSE;
     }
+}
+
+void Leuchtturm_GruenesLicht(void)
+{
+    ToeneBild(RGB(6, 27, 15));
+}
+
+// v1.3: Der Lichtstrahl des fremden Geraets (Pokedex des Vaters) am Boot in Grauwasser.
+// VAR_0x8004 = Staerke 1-16, 0 = zurueck; Textfenster (Paletten 13-15) bleiben unberuehrt.
+void Geraet_Lichtstrahl(void)
+{
+    ToeneBild(RGB(24, 31, 31));
+}
+
+// v1.3: Der Pokedex stellt sich beim Fund auf den neuen Besitzer ein. Alles, was der
+// Spieler vorher gesehen hat, zaehlt nicht; nur das gerade erfasste Krabby wird eingetragen.
+void Geraet_PokedexNeu(void)
+{
+    u32 i;
+    for (i = 0; i < NUM_DEX_FLAG_BYTES; i++)
+    {
+        gSaveBlock1Ptr->dexCaught[i] = 0;
+        gSaveBlock1Ptr->dexSeen[i] = 0;
+    }
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KRABBY), FLAG_SET_SEEN);
+    GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KRABBY), FLAG_SET_CAUGHT);
+    EnableNationalPokedex();
 }

@@ -640,3 +640,5 @@ gSpecials::
 	def_special Leuchtturm_ZeichneStrahl
 	def_special Leuchtturm_DreheSpiegel
 	def_special Leuchtturm_GruenesLicht
+	def_special Geraet_Lichtstrahl
+	def_special Geraet_PokedexNeu

@@ -747,6 +747,18 @@ static void Task_AccessPokemonBoxLink(u8 taskId)
     DestroyTask(taskId);
 }
 
+// v1.3: Der Pokedex des Vaters, solange Klipp ihn nicht aktiviert hat
+static const u8 sText_FremdesGeraet[] = _("Das Gerät piept. Der Schirm\nzeigt: NICHT AKTIVIERT.");
+
+void ItemUseOutOfBattle_FremdesGeraet(u8 taskId)
+{
+    PlaySE(SE_PIN);
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, sText_FremdesGeraet, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, sText_FremdesGeraet, Task_CloseCantUseKeyItemMessage);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);
