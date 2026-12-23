@@ -136,7 +136,7 @@ Die Demo ist mit v1.0 spielbar fertig; offen ist nur noch das Paket Aufräumen. 
 - [x] v1.0 Cliffhanger, Balancing-Durchlauf, Demo-Release (Turmspitze mit Boot, Marin, Edda und grünem Licht; Raffel am Strand auf Lv 4; Edda mit Tränken geprüft und unverändert; Kurzbeschreibung in `docs/DEMO.md`)
 - [ ] Aufräumen (teilweise. v1.1: Zufallstexte für Figuren ohne Kampf, besiegte Trainer, Möbel und Fernseher; Pokédex-Kategorien und -Einträge; Menü-, Beutel-, Team-, Bericht-, Trainerpass-, PC- und Optionstexte; Beschreibungen von Attacken, Items und Fähigkeiten, soweit sie ins Feld passen; Wesen; Trainerklassen; „GELD“ im Laden; Pokédex-Menügrafik; Leuchtorden; kein Flackern beim Spielstart. v1.2: Beschriftungen als Grafik im Bericht (PROFIL, FÄHIGKEIT, TRAINER-MEMO, ATTACKEN, …, EP), im Trainerpass (TRAINERPASS, ORDEN), im Pokédex (GESEHEN, GEFANGEN, SUCHE, MENÜ, Knöpfe der Suche) und alle Typ-Symbole; alle restlichen Kampftexte (673) und Systemtexte in `src/strings.c` (268, u. a. Item-Einsatz im Feld, BRIEF, RUHMESHALLE). Offen: rund 100 Attacken-, 90 Item- und 180 Fähigkeitsbeschreibungen ohne passenden deutschen Text in der Quelle (keine davon kommt in der Demo vor); Wettbewerbs-Symbole (COOL, …) und „HOENN“/„NATIONAL“ im Pokédex bleiben, weil sie in der Demo nicht vorkommen bzw. im Deutschen gleich lauten)
 
-Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden.
+Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Ein erster Entwurf steht in `docs/SPIELBIBEL_VOLL.md` und gilt erst nach Abstimmung.
 
 ## Offene Entscheidungen
 

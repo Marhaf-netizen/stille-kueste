@@ -1,0 +1,170 @@
+# Die Stille Küste – Spielbibel für das volle Spiel (Entwurf)
+
+Dec 23, 2026 · Entwurf zur Abstimmung, noch nicht verbindlich
+
+Dieser Entwurf setzt die Demo (`docs/SPIELBIBEL.md`, v1.0–v1.2) zum vollen Spiel mit acht Orden fort. Er gilt erst als Vorgabe, wenn die Punkte unter „Offene Entscheidungen“ bestätigt oder geändert sind. Bis dahin bleibt die Demo-Bibel die Arbeitsgrundlage der geplanten Läufe.
+
+## Überblick
+
+**Pitch:** Die Stille Küste hat acht Leuchtfeuer. Seit die Fischer verschwinden, löscht DIE TIEFE eines nach dem anderen, bis nachts nur noch ein grünes Licht auf dem Meer brennt. Der Spieler zieht mit dem Krabby seines Vaters nach Norden, entzündet die Feuer wieder und findet heraus, wer die Fischer wirklich geholt hat. Marin geht den umgekehrten Weg, immer tiefer in die Sekte.
+
+**Leitmotiv Leuchtfeuer:** Jede Arena hütet ein Feuer. Ein Orden heißt: Das Feuer brennt wieder, und die Küste ist ein Stück sichtbarer. Die Orden sind damit kein Weg zum Champion, sondern Teil der Suche. Eddas Versprechen am Ende der Demo („Ich lasse mein Licht jede Nacht brennen“) ist der Auftakt.
+
+**Ton:** wie in der Demo: ernst, melancholisch, unheimlich, nicht brutal. Tod und Gewalt nur angedeutet.
+
+**Kernideen (zusätzlich zur Demo):**
+
+- Klipp und der Prophet haben beide ein bisschen recht: Unter dem Meer schläft wirklich etwas Großes, aber es verlangt keine Opfer. Die Opfer sind Menschenwerk.
+- Jeder Arenaleiter ist mit dem Verschwinden verbunden: als Angehöriger, Zeuge, Mitwisser oder Abtrünniger.
+- Marins Weg ist der emotionale Kern. Er kehrt erst um, als er erfährt, wer der Prophet ist.
+- Das Ende ist kein Ligasieg, sondern die Wahrheit über den Vater und eine Entscheidung am Meer.
+
+## Was wirklich geschah (nur für die Autoren)
+
+Diese Hintergrundgeschichte wird nie am Stück erzählt, sondern über das Spiel verteilt aufgedeckt.
+
+1. Vor Jahrhunderten versank die Stadt **Rungholt** vor der Küste. Darunter schläft ein uraltes Pokémon (Vorschlag: **Lugia**). Sein Atem bewegt das Wasser in einem Takt von 43 Sekunden; wenn es unruhig wird, wird das Meer kalt und still.
+2. **Hauke**, Marins Onkel, hat als Fischer die alten Geschichten über Rungholt gesammelt. Er glaubt: Wer das Pokémon weckt, bekommt vom Meer die Ertrunkenen zurück, auch seine eigene Frau.
+3. Hauke gründet DIE TIEFE und nennt sich **der Prophet**. Er inszeniert sein eigenes Verschwinden in der Unglücksnacht und lässt das Boot, auf dem auch der Vater des Spielers war, auf Grund laufen.
+4. Die Fischer sind nicht tot. DIE TIEFE hält sie auf der Tempelinsel **Tiefholm** fest: Sie tauchen in Rungholt nach den Glocken, mit denen das Pokémon geweckt werden soll. Ihre Pokémon lässt die Sekte frei und an den Strand treiben, damit es aussieht, als „gebe das Meer zurück“.
+5. Das **grüne Licht** ist ein Lanturn auf dem Boot des Propheten. Er lässt es im Takt des Atems leuchten, als Antwort an das Meer und als Zeichen für seine Leute. Dafür müssen die Leuchtfeuer aus sein.
+6. Der **Vater** (Vorschlag: **Jannes**) hat sich geweigert zu tauchen und sitzt im Tempel gefangen. Er hat dem Krabby die Mütze abgenommen und es freigelassen, in der Hoffnung, dass es nach Hause findet (der Hinweis aus der Opferkammer bekommt so einen Sinn).
+7. **Zobiris** gehörte einem der Fischer. Seine Namensmarke führt im zweiten Akt zu diesem Fischer.
+
+## Region
+
+Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. Vor der Küste liegt das Watt mit der versunkenen Stadt, dahinter die Tempelinsel. Gewässer werden erst im zweiten Akt befahrbar (Surfer über Klipps Lapras).
+
+| Akt | Ort | Art | Inhalt | Leuchtfeuer |
+| --- | --- | --- | --- | --- |
+| Demo | Grauwasser, Strand, Klippenpfad, Nebelgrotte, Ankerbrück | – | fertig (v1.0) | Leuchtturm Ankerbrück (Edda) |
+| 1 | Deichweg | Route | Deich nach Norden, Schafe, Trainer, erstes gelöschtes Feuer in der Ferne | – |
+| 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher | Moorlaterne im Kapellenturm |
+| 1 | Irrlichtmoor | Route | Nebel, Irrlichter als Rätsel (falsche Lichter führen in die Irre), Marin-Kampf 2 | – |
+| 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE | Siedefeuer auf dem Gradierwerk |
+| 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ | Funkfeuer |
+| 2 | Wattenhaven | Hafen am Watt | Gezeitenuhr, Taucherhaus, Zugang zum Watt | – |
+| 2 | Rungholt | versunkene Stadt | nur bei Ebbe begehbar, Kirchturm (Arena), Glocken | Glockenlicht im Kirchturm |
+| 2 | Kloster Stillwasser | Kloster | Abtrünnige der TIEFE, Arena im Kreuzgang | Klosterlicht |
+| 3 | Krähenkai | Schmugglerhafen | halb in der Hand der Sekte, Arena im Hafenspeicher | Hafenfeuer |
+| 3 | Kap Nordfeuer | Kap mit Turm | letzte Arena, Blick auf Tiefholm | Nordfeuer |
+| 3 | Tiefholm | Tempelinsel | Tempel der TIEFE, gefangene Fischer, Abstieg nach Rungholt | – |
+
+## Figuren
+
+Die Figuren der Demo bleiben. Neu dazu kommen die Arenaleiter 2–8 und einige Nebenfiguren.
+
+| Figur | Rolle | Haltung und Ziel | Pokémon |
+| --- | --- | --- | --- |
+| Marin | Rivale, rutscht in die Sekte | Glaubt an das Versprechen seines Onkels, ohne zu wissen, dass er es ist; kehrt im dritten Akt um | Skwovet → Greedent, dazu Frillish → Jellicent, Mareanie → Toxapex, später Dhelmise |
+| Hauke, der Prophet | Marins Onkel, Anführer der TIEFE | Will das Pokémon wecken, um die Ertrunkenen zurückzubekommen | Lanturn, Dhelmise, Toxapex, Jellicent, Gyarados |
+| Jannes | Vater des Spielers | Gefangen auf Tiefholm, weil er nicht mitmacht | Krabby war seins |
+| Prof. Klipp | Meeresforscher | Zeichnet die Karte der Leuchtfeuer, leiht im zweiten Akt sein Lapras | Lapras |
+| Edda | Leuchtturmwärterin, erster Orden | Hält ihr Licht, funkt dem Spieler Hinweise | wie Demo |
+| Kommandantin Grete | Rechte Hand des Propheten | Kalt, praktisch, glaubt nicht an das Meer, sondern an die Macht der Sekte | Sharpedo, Toxapex, Honchkrow |
+
+### Arenaleiter
+
+| Nr. | Leiter | Ort | Typ | Bezug zum Verschwinden | Pokémon (Ass zuletzt) | Level |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Edda | Ankerbrück | Flug | ließ in der Unglücksnacht ihr Licht brennen | Wingull, Rookidee, Pelipper | 12–14 (fertig) |
+| 2 | Hanne | Fennhusen | Geist | ihr Bruder war auf dem Boot; sie hört ihn nachts im Moor | Greavard, Litwick, Phantump, Houndstone | 18–21 |
+| 3 | Bertold | Salzhöft | Gestein | hat der TIEFE Salz für ihre Rituale verkauft, ohne zu fragen wofür | Nacli, Binacle, Naclstack, Garganacl | 24–27 |
+| 4 | Ilka | Funkhöhe | Elektro | hat das „singende Wasser“ aufgenommen und erkennt im grünen Licht ein Lanturn | Tynamo, Chinchou, Rotom, Lanturn | 30–33 |
+| 5 | Smilla | Rungholt | Wasser | Taucherin, kennt die versunkene Stadt; fand Spuren der gefangenen Taucher | Wugtrio, Clawitzer, Jellicent, Relicanth | 35–38 |
+| 6 | Mutter Agnes | Kloster Stillwasser | Psycho | war die erste Anhängerin des Propheten und hat ihn verlassen | Hatenna, Grumpig, Malamar, Hatterene | 40–43 |
+| 7 | Rabe | Krähenkai | Unlicht | Schmuggler, hat für die Sekte Boote gekauft (auch das aus der Demo) | Murkrow, Mareanie, Bombirdier, Sharpedo | 45–48 |
+| 8 | Gunnar | Kap Nordfeuer | Eis | Eddas Vater, alter Wärter des letzten Feuers, das als einziges nie erlosch | Cloyster, Dewgong, Frosmoth, Cetitan | 50–53 |
+
+## Story
+
+Drei Akte, jeder einzeln spielbar und veröffentlicht. Die Demo ist der Prolog.
+
+### Akt 1: Das Moor (Orden 2–3)
+
+1. **Morgen danach:** In Ankerbrück zeigt Klipp eine alte Karte mit acht Leuchtfeuern. Sechs sind erloschen. Edda funkt: Das Moorlicht in Fennhusen ist in derselben Nacht ausgegangen, als das grüne Licht erschien.
+2. **Deichweg:** Trainer, ein Schäfer, in der Ferne das dunkle Moor.
+3. **Fennhusen:** Das Dorf hat Angst vor den Irrlichtern. Hanne will niemanden in die Kapelle lassen, solange ihr Bruder „im Moor ruft“.
+4. **Irrlichtmoor:** Rätsel mit falschen Lichtern; das echte Licht führt zu einem Versteck der TIEFE (Funkgerät, Seekarte von Rungholt). Marin-Kampf 2: Er trägt jetzt die graue Kutte.
+5. **Arena 2:** Die Stimme im Moor war ein Tonband der Sekte. Hanne kämpft, danach entzündet sie die Moorlaterne. Orden 2.
+6. **Salzhöft:** Das Salzwerk liefert Kisten an „Abnehmer aus dem Norden“. Im Lagerhaus: Taucherhelme und Ketten.
+7. **Arena 3:** Bertold erfährt, wofür sein Salz gebraucht wird, und kämpft aus schlechtem Gewissen. Orden 3.
+8. **Ende von Akt 1:** DIE TIEFE überfällt das Salzwerk, um das Gradierwerk-Feuer zu löschen. Kampf gegen Kommandantin Grete und Marin (Rivalenkampf 3). Grete verliert ein Funkgerät mit einer Stimme darauf, die Marin erkennt, aber nicht zuordnen kann.
+
+### Akt 2: Das Watt (Orden 4–6)
+
+1. **Funkhöhe:** Ilka spielt die Aufnahmen vom singenden Wasser ab und erkennt im Takt ein Lebewesen. Orden 4. Sie entschlüsselt das grüne Licht: ein Lanturn, das jemand im Takt aufleuchten lässt.
+2. **Lapras:** Klipp leiht dem Spieler sein Lapras (Surfer).
+3. **Wattenhaven und Rungholt:** Die Gezeitenuhr legt das Watt trocken. In Rungholt findet der Spieler frische Spuren von Tauchern und Zobiris' früheren Trainer, der fliehen konnte. Er erzählt von der Insel. Orden 5 im Kirchturm bei Smilla.
+4. **Kloster Stillwasser:** Mutter Agnes erzählt, wie die Sekte begann, und nennt den Namen des Propheten nicht, nur: „Er hat seine Frau ans Meer verloren.“ Orden 6.
+5. **Ende von Akt 2:** Rivalenkampf 4 auf dem Deich. Danach spielt der Spieler Marin die Funkaufnahme vor. Marin erkennt seinen Onkel und flieht.
+
+### Akt 3: Die Insel (Orden 7–8, Finale)
+
+1. **Krähenkai:** Rabe verkauft Boote an alle, die zahlen. Ein Boot nach Tiefholm gibt es nur gegen den Orden. Orden 7.
+2. **Kap Nordfeuer:** Gunnar hat sein Feuer nie ausgehen lassen. Er erzählt, wie Edda als Kind das Licht gelernt hat. Orden 8. Alle acht Feuer brennen; zum ersten Mal ist das grüne Licht nachts nicht mehr allein.
+3. **Tiefholm:** Marin steht vor dem Tempel, diesmal auf der Seite des Spielers (Doppelkampf gegen Grete). Im Tempel die gefangenen Fischer, unter ihnen der Vater.
+4. **Rungholt in der Tiefe:** Der Prophet läutet die Glocken. Das Pokémon erwacht. Kampf gegen Hauke, danach gegen das erwachte Pokémon (fangbar oder nicht, offene Entscheidung).
+5. **Ende:** Das Meer atmet wieder ruhig, die Fischer kehren heim. Hauke bleibt in Rungholt zurück. Letzte Szene am Steg in Grauwasser: Das Boot des Vaters fährt wieder aus, Edda lässt das Licht brennen.
+
+## Pokémon und Balancing
+
+Die Level steigen pro Akt in festen Spannen. Grundregeln der Demo bleiben: Jeder Pflichtkampf ist mit überlegtem Team und etwas Training machbar; vor jeder Arena gibt es mindestens ein wildes Pokémon mit Typvorteil.
+
+| Akt | Spanne wild | Arenen | Rivale / Boss |
+| --- | --- | --- | --- |
+| 1 | 12–24 | 18–21, 24–27 | Marin 2 (Lv 17), Marin 3 und Grete (Lv 26–28) |
+| 2 | 24–38 | 30–33, 35–38, 40–43 | Marin 4 (Lv 41) |
+| 3 | 38–50 | 45–48, 50–53 | Grete (Lv 52), Prophet (Lv 55–57), Pokémon im Meer (Lv 60) |
+
+Wilde Pokémon je Gebiet, Vorschlag:
+
+| Gebiet | Pokémon |
+| --- | --- |
+| Deichweg | Wooloo, Mareep, Wingull, Rockruff, Nickit |
+| Irrlichtmoor | Wooper, Stunfisk, Litwick, Phantump, Croagunk, Shuppet |
+| Salzhöft | Nacli, Rolycoly, Roggenrola, Binacle |
+| Funkhöhe | Tynamo, Pachirisu, Rotom (selten), Skarmory |
+| Watt und Rungholt | Wiglett, Clauncher, Shellos, Relicanth (selten), Frillish |
+| Kloster | Natu, Hatenna, Duskull, Inkay |
+| Krähenkai | Murkrow, Grimer, Bombirdier, Carvanha |
+| Kap Nordfeuer | Snom, Spheal, Cetoddle, Snover |
+
+## Technik und Umfang
+
+- **Umfang:** Ein Ort mit Arena hat in der Demo drei bis vier Pakete gebraucht. Akt 1 sind etwa 8 Pakete, Akt 2 etwa 12, Akt 3 etwa 12.
+- **Versionen:** Akt 1 läuft als v1.3 bis v1.9 und wird als v2.0 veröffentlicht; Akt 2 endet mit v3.0, Akt 3 mit v4.0.
+- **Ebbe und Flut:** Vorschlag: keine echte Uhrzeit, sondern die Gezeitenuhr in Wattenhaven als Schalter (zwei Kartenvarianten von Rungholt, umgeschaltet per Flag). Das ist sicherer zu testen als die Tageszeit.
+- **Leuchtfeuer:** Ein gemeinsames Skript zeigt nach jedem Orden das entzündete Feuer (kurze Szene wie die Turmspitze). Eine Variable zählt die brennenden Feuer.
+- **Sprites:** Prophet, Grete und die neuen Arenaleiter brauchen Sprites; zunächst vorhandene Smaragd-Sprites umgefärbt, wie bei der TIEFE.
+- **Karten:** wie in der Demo mit eigenen Generator-Skripten unter `tools/claude/` und Tilesets aus Smaragd.
+
+## Roadmap Akt 1 (Entwurf)
+
+Erst nach Abstimmung der offenen Entscheidungen in die Demo-Bibel übernehmen, damit die geplanten Läufe damit weiterbauen.
+
+- [ ] v1.3 Morgen in Ankerbrück: Leuchtfeuer-Karte bei Klipp, Eddas Funkspruch, Nordausgang von Ankerbrück, Route Deichweg mit Trainern
+- [ ] v1.4 Fennhusen: Dorf, Center, Laden, Kapelle von außen, Hanne
+- [ ] v1.5 Irrlichtmoor: Karte, Irrlicht-Rätsel, Versteck der TIEFE, Marin-Kampf 2
+- [ ] v1.6 Arena 2: Moorkapelle mit Hanne, Szene „Moorlaterne brennt“, Leuchtfeuer-Skript
+- [ ] v1.7 Salzhöft: Stadt, Salzwerk, Lagerhaus der TIEFE
+- [ ] v1.8 Arena 3: Siedehaus mit Bertold
+- [ ] v1.9 Akt-1-Finale: Überfall aufs Salzwerk, Grete und Marin-Kampf 3, Funkgerät
+- [ ] v2.0 Balancing-Durchlauf Akt 1, Veröffentlichung
+
+## Offene Entscheidungen
+
+| Frage | Vorschlag | Alternativen |
+| --- | --- | --- |
+| Leitmotiv | Acht Leuchtfeuer, jeder Orden entzündet eines | klassische Orden ohne eigenes Motiv |
+| Lebt der Vater? | ja, gefangen auf Tiefholm | er ist tot, das Ende ist ein Abschied; offen lassen |
+| Wer ist der Prophet? | Hauke, Marins Onkel | ein Fremder; Mutter Agnes; Prof. Klipp |
+| Welches Pokémon schläft im Meer? | Lugia | Kyogre; Dhelmise als „Herz“ von Rungholt; eigenes Pokémon (viel Aufwand) |
+| Ist das Pokémon am Ende fangbar? | nein, es schläft wieder ein | fangbar nach dem Abspann |
+| Was ist das grüne Licht? | ein Lanturn auf dem Boot des Propheten | übernatürlich und ungeklärt |
+| Name der versunkenen Stadt | Rungholt (Sage von der Nordseeküste) | eigener Name |
+| Arena 8 | Eis (das kalte Meer), Gunnar als Eddas Vater | Drache; Wasser |
+| Gibt es eine Liga? | nein, Finale im Tempel und in Rungholt | Liga als Nachspiel |
+| Ebbe und Flut | Gezeitenuhr als Schalter | echte Uhrzeit |
+| Surfer | über Klipps Lapras im zweiten Akt | VM aus einer Arena |
+| Namen von Orten und Figuren | wie in diesem Entwurf | eigene Vorschläge |
