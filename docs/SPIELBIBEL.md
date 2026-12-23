@@ -45,7 +45,7 @@ Sieben Figuren tragen die Demo. Jede hat eine klare Haltung zum Meer und zur TIE
 | Marin | Bester Freund, Rivale | Sein Onkel war auf demselben Boot; er will glauben, dass die TIEFE ihn zurückbringt | Skwovet, später Wasser- und Geist-Pokémon | Wally |
 | Die Tiefe | Sekte in grauen Kutten | Opfert dem Meer Pokémon und Gegenstände, rekrutiert Verzweifelte | Shellos, Frillish, Mareanie | Team-Aqua-Rüpel in Grau, ohne Logo (fertig), Klasse TIEFE-JÜNGER |
 | Der Prophet | Anführer der TIEFE, taucht in der Demo nur als Stimme auf | Glaubt, ein uraltes Pokémon im Meer verlange Opfer | unbekannt | offen |
-| Edda | Leuchtturmwärterin und erste Arenaleiterin | Hat das Licht in der Unfallnacht brennen lassen und fühlt sich schuldig | Flug: Wingull, Rookidee, Pelipper | Winona |
+| Edda | Leuchtturmwärterin und erste Arenaleiterin | Hat das Licht in der Unfallnacht brennen lassen und fühlt sich schuldig | Flug: Wingull, Pelipper (seit v1.2) | Winona |
 
 Marins Abrutschen ist der emotionale Kern: In jedem Rivalenkampf ist er ein Stück mehr in der TIEFE, sichtbar an Pokémon, Kleidung und Wortwahl.
 
@@ -65,7 +65,7 @@ Die Demo dauert etwa 45 Minuten und endet mit dem ersten Orden und einem Cliffha
 
 ## Pokémon, Trainer und Balancing
 
-Die Demo bleibt zwischen Level 3 und 14; Edda hat als Ass ein Pelipper auf Level 14. Wilde Pokémon passen zum jeweiligen Ort: Küste, Klippen, Höhle.
+Die Demo bleibt zwischen Level 3 und 13; Edda hat als Ass ein Pelipper auf Level 12 (seit v1.2, vorher 14). Wilde Pokémon passen zum jeweiligen Ort: Küste, Klippen, Höhle.
 
 | Ort | Wilde Pokémon | Level |
 | --- | --- | --- |
@@ -80,7 +80,7 @@ Die Demo bleibt zwischen Level 3 und 14; Edda hat als Ass ein Pelipper auf Level
 | Novize der TIEFE | Shellos | 7 |
 | Zwei Rüpel an den Klippen | Mareanie, Nickit | 8–9 |
 | Boss in der Nebelgrotte | verwildertes Sableye (Zobiris) | 11 |
-| Edda | Wingull, Rookidee, Pelipper | 12–14 |
+| Edda | Wingull, Pelipper | 10, 12 |
 
 Regeln fürs Balancing:
 
@@ -170,7 +170,7 @@ Neunzehn Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rück
 | Name des ersten Ordens | Leuchtorden (so gebaut) | Lichtorden, Feuerorden |
 | Das zweite Licht auf dem Meer | grün, ruhig, 43 Sekunden an und 43 aus wie der Takt des Meeres (so gebaut) | ohne Farbe und Takt, nur „ein Licht“ |
 | Eddas Belohnung neben dem Orden | TM Aero-Ass, „trifft auch im Nebel“ (so gebaut) | keine TM; eine Wasser- oder Gestein-TM, die Krabby lernen kann |
-| Edda allein mit Krabby schaffbar? Ohne Felsgrab verliert Krabby auch auf Lv 16 (alle Attacken gegen Wingull und Pelipper nicht sehr effektiv) | Jost gibt vor dem Kampf die TM Felsgrab (so gebaut). Geprüft in v1.0 mit Felsgrab und 3 Supertränken: Lv 12 gewinnt 6 von 8, Lv 13 8 von 8 (ohne Tränke Lv 13 nur 1 von 8; im Durchlauf von v1.0 verlor der Bot ohne Tränke auch mit Lv 16 noch zweimal). Eddas Team bleibt; ohne Tränke ist der Kampf glückabhängig | Rockruff oder ein Elektro-Pokémon verpflichtend machen; Eddas Team ändern |
+| Edda allein mit Krabby schaffbar? Ohne Felsgrab verliert Krabby auch auf Lv 16 (alle Attacken gegen Wingull und Pelipper nicht sehr effektiv) | Jost gibt vor dem Kampf die TM Felsgrab (so gebaut). Geprüft in v1.0 mit Felsgrab und 3 Supertränken: Lv 12 gewinnt 6 von 8, Lv 13 8 von 8 (ohne Tränke Lv 13 nur 1 von 8; im Durchlauf von v1.0 verlor der Bot ohne Tränke auch mit Lv 16 noch zweimal). Seit v1.2 auf Wunsch des Nutzers leichter: nur noch Wingull Lv 10 und Pelipper Lv 12 (Rookidee gestrichen). Geprüft ohne Tränke mit Felsgrab: Krabby Lv 10 gewinnt 6 von 8, Lv 11 8 von 8, Lv 12 7 von 8; ohne Felsgrab Lv 11 0 von 8. Im Durchlauf von v1.2 gewann der Bot im ersten Versuch | Rockruff oder ein Elektro-Pokémon verpflichtend machen; Eddas Team ändern |
 | Wie sieht die Turmspitze aus? | kleine Galerie aus Stein über dem Meer, oben die Laterne; Edda kommt nach und zählt das grüne Licht mit, das Bild färbt sich dabei grün (so gebaut) | Edda bleibt unten; nur Text, keine Färbung |
 | Wer steht im Boot? | nur Marin ist zu sehen, der Text spricht von einem Boot ohne Licht (so gebaut; ein zweiter Kuttenträger passt nicht auf das kleine Boot) | Marin mit zwei Kutten auf einem größeren Schiff |
 | Pokédex vor der Aktivierung | Entschieden (Nutzer, 23.12.2026): bis zum Labor nur als Basis-Item „Fremdes Gerät“ im Beutel, erst nach der Aktivierung im Startmenü | – |

@@ -10,7 +10,7 @@ Dieser Entwurf setzt die Demo (`docs/SPIELBIBEL.md`, v1.0–v1.2) zum vollen Spi
 
 **Leitmotiv Leuchtfeuer:** Jede Arena hütet ein Feuer. Ein Orden heißt: Das Feuer brennt wieder, und die Küste ist ein Stück sichtbarer. Die Orden sind damit kein Weg zum Champion, sondern Teil der Suche. Eddas Versprechen am Ende der Demo („Ich lasse mein Licht jede Nacht brennen“) ist der Auftakt.
 
-**Ton:** wie in der Demo: ernst, melancholisch, unheimlich, nicht brutal. Tod und Gewalt nur angedeutet.
+**Ton (Entscheidung des Nutzers, 23.12.2026):** düster und rau, ein Hack ab 16/18. Tod darf ausdrücklich vorkommen und Folgen haben, nicht nur angedeutet werden. Die Sprache darf derb sein: Kraftausdrücke wie „Arschloch“, „Wichser“ oder „Hurensohn“ sind erlaubt. Sie sollen zu den Figuren passen (Rüpel der TIEFE, Rabe und die Schmuggler, Grete, Marin im Streit) und gezielt fallen, nicht in jedem Satz, damit sie wirken. Die Demo-Texte können später in diesem Ton nachgeschärft werden.
 
 **Kernideen (zusätzlich zur Demo):**
 
@@ -67,7 +67,7 @@ Die Figuren der Demo bleiben. Neu dazu kommen die Arenaleiter 2–8 und einige N
 
 | Nr. | Leiter | Ort | Typ | Bezug zum Verschwinden | Pokémon (Ass zuletzt) | Level |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Edda | Ankerbrück | Flug | ließ in der Unglücksnacht ihr Licht brennen | Wingull, Rookidee, Pelipper | 12–14 (fertig) |
+| 1 | Edda | Ankerbrück | Flug | ließ in der Unglücksnacht ihr Licht brennen | Wingull, Pelipper | 10, 12 (fertig) |
 | 2 | Hanne | Fennhusen | Geist | ihr Bruder war auf dem Boot; sie hört ihn nachts im Moor | Greavard, Litwick, Phantump, Houndstone | 18–21 |
 | 3 | Bertold | Salzhöft | Gestein | hat der TIEFE Salz für ihre Rituale verkauft, ohne zu fragen wofür | Nacli, Binacle, Naclstack, Garganacl | 24–27 |
 | 4 | Ilka | Funkhöhe | Elektro | hat das „singende Wasser“ aufgenommen und erkennt im grünen Licht ein Lanturn | Tynamo, Chinchou, Rotom, Lanturn | 30–33 |
@@ -168,3 +168,8 @@ In die Roadmap von `docs/SPIELBIBEL.md` übernommen (23.12.2026); dort abhaken, 
 | Ebbe und Flut | Gezeitenuhr als Schalter | echte Uhrzeit |
 | Surfer | über Klipps Lapras im zweiten Akt | VM aus einer Arena |
 | Namen von Orten und Figuren | wie in diesem Entwurf | eigene Vorschläge |
+
+## Ideen für später (Wünsche des Nutzers, noch nicht eingeplant)
+
+- **Beitritt zur TIEFE als zweiter Handlungsstrang:** Ab einem festen Punkt kann der Spieler der TIEFE beitreten, statt sie zu bekämpfen, in der Sekte aufsteigen und am Ende ihr Anführer werden. Dann entscheidet er, ob er die TIEFE auflöst oder behält. Bewertung: technisch einfach (Story-Variable, getrennte Skripte), inhaltlich groß, weil jede Szene nach der Weiche eine zweite Fassung braucht. Vorschlag: Weiche spät (Ende Akt 2, nach der Enthüllung des Propheten), Karten und Kämpfe beider Wege gemeinsam nutzen, nur Texte, Figurenstand und Gegner tauschen; auf dem TIEFE-Weg werden die Leuchtfeuer gelöscht statt entzündet.
+- **Finale mit Verbündeten:** Wer nicht beitritt, wählt aus einem Pool von Figuren (z. B. Arenaleiter, Marin, Klipp, Fischer) fünf Verbündete und kämpft im Finale fünf bis sechs Doppelkämpfe, jeweils mit einem davon an der Seite. Bewertung: gut machbar, die Expansion kann Kämpfe mit festem Partner (`src/data/battle_partners.party`, Partner-Doppelkämpfe gegen zwei Trainer). Einschränkung: Im Partnerkampf setzt der Spieler höchstens drei eigene Pokémon ein; eine Auswahl vor jedem Kampf ist möglich (`bringxpicky`). Aufwand vor allem: Partner-Teams, Auswahlszene, Texte je Partner.

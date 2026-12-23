@@ -4799,23 +4799,15 @@ Double Battle: No
 AI: Basic Trainer
 
 Wingull
-Level: 12
+Level: 10
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Growl
 - Water Gun
 - Quick Attack
 - Supersonic
 
-Rookidee
-Level: 13
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Leer
-- Peck
-- Fury Attack
-- Power Trip
-
 Pelipper @ Oran Berry
-Level: 14
+Level: 12
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Water Gun
 - Wing Attack
