@@ -1,7 +1,8 @@
 @ Fennhusen – Moordorf nördlich des Deichwegs (v1.5), Akt 1 Szene 3
 @ VAR_UNUSED_0x404E: 16 = vom Deich das Moorlicht gesehen, 17 = in Fennhusen angekommen,
 @                    18 = mit Hanne vor der Kapelle gesprochen
-@ Bis v1.6 sperrt der Torfstecher Okke oben den Weg ins Irrlichtmoor (Trigger mit VAR_TEMP_1 = 0).
+@ Seit v1.6 ist der Bohlenweg ins Irrlichtmoor offen; bei Stand 17 (Hanne noch nicht gesprochen)
+@ schickt Okke den Spieler erst zu Hanne (Trigger auf 7-9,1).
 @ Die Kapelle ist bis v1.7 nur von außen zu sehen; Hanne steht vor der Tür.
 
 Fennhusen_MapScripts::
@@ -59,13 +60,30 @@ Fennhusen_EventScript_Hanne::
 	end
 
 @ ---------------------------------------------------------------
-@ Bis v1.6: Okke sperrt den Weg ins Moor
+@ Okke am Weg ins Moor: vor Hanne schickt er den Spieler zur Kapelle, danach gibt er den Hinweis
 Fennhusen_EventScript_Okke::
-	msgbox Fennhusen_Text_Okke, MSGBOX_NPC
+	lock
+	faceplayer
+	goto_if_lt VAR_UNUSED_0x404E, 18, Fennhusen_EventScript_OkkeVorHanne
+	goto_if_ge VAR_UNUSED_0x404E, 20, Fennhusen_EventScript_OkkeDanach
+	msgbox Fennhusen_Text_OkkeHinweis, MSGBOX_DEFAULT
+	release
+	end
+
+Fennhusen_EventScript_OkkeVorHanne:
+	msgbox Fennhusen_Text_Okke, MSGBOX_DEFAULT
+	release
+	end
+
+Fennhusen_EventScript_OkkeDanach:
+	msgbox Fennhusen_Text_OkkeDanach, MSGBOX_DEFAULT
+	release
 	end
 
 Fennhusen_EventScript_Gesperrt::
 	lockall
+	applymovement LOCALID_FENN_OKKE, Common_Movement_FaceRight
+	waitmovement 0
 	msgbox Fennhusen_Text_Okke, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
@@ -146,11 +164,31 @@ Fennhusen_Text_Hanne3:
 
 Fennhusen_Text_Okke:
 	.string "OKKE: Halt! Da geht's ins Moor.\p"
-	.string "Der Bohlenweg ist abgesoffen.\n"
-	.string "Ich leg gerade neue Bohlen.\p"
-	.string "Bis dahin kommt da keiner\n"
-	.string "durch. Und wer's versucht,\l"
-	.string "den holen die Irrlichter.$"
+	.string "Die neuen Bohlen liegen. Aber\n"
+	.string "allein lass ich da keinen rein.\p"
+	.string "Sprich erst mit HANNE an der\n"
+	.string "Kapelle. Keiner kennt das\l"
+	.string "Moor so wie sie.$"
+
+Fennhusen_Text_OkkeHinweis:
+	.string "OKKE: Ins Moor willst du?\n"
+	.string "Dann hör gut zu.\p"
+	.string "Der Bohlenweg gabelt sich.\n"
+	.string "Über jedem Zweig hängt ein\l"
+	.string "Licht.\p"
+	.string "Irrlichter tanzen. Immer.\n"
+	.string "Die wollen dich im Graben\l"
+	.string "sehen.\p"
+	.string "Und ein Licht, das stillhält?\n"
+	.string "Das ist kein Irrlicht. Das\l"
+	.string "hat jemand hingestellt.$"
+
+Fennhusen_Text_OkkeDanach:
+	.string "OKKE: Eine Hütte im Moor?\n"
+	.string "Und Kutten?\p"
+	.string "Verdammt. Ich hab da draußen\n"
+	.string "nachts Stimmen gehört und\l"
+	.string "gedacht, das sind die Toten.$"
 
 Fennhusen_Text_Ortsschild:
 	.string "FENNHUSEN\n"

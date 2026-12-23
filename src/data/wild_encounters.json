@@ -36717,6 +36717,75 @@
           }
         },
         {
+          "map": "MAP_IRRLICHTMOOR",
+          "base_label": "gIrrlichtmoor",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 14,
+                "max_level": 15,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 14,
+                "max_level": 15,
+                "species": "SPECIES_CROAGUNK"
+              },
+              {
+                "min_level": 14,
+                "max_level": 16,
+                "species": "SPECIES_LITWICK"
+              },
+              {
+                "min_level": 15,
+                "max_level": 16,
+                "species": "SPECIES_SHUPPET"
+              },
+              {
+                "min_level": 15,
+                "max_level": 16,
+                "species": "SPECIES_WOOPER"
+              },
+              {
+                "min_level": 15,
+                "max_level": 16,
+                "species": "SPECIES_STUNFISK"
+              },
+              {
+                "min_level": 15,
+                "max_level": 16,
+                "species": "SPECIES_CROAGUNK"
+              },
+              {
+                "min_level": 16,
+                "max_level": 17,
+                "species": "SPECIES_LITWICK"
+              },
+              {
+                "min_level": 16,
+                "max_level": 17,
+                "species": "SPECIES_SHUPPET"
+              },
+              {
+                "min_level": 16,
+                "max_level": 17,
+                "species": "SPECIES_STUNFISK"
+              },
+              {
+                "min_level": 16,
+                "max_level": 17,
+                "species": "SPECIES_PHANTUMP"
+              },
+              {
+                "min_level": 17,
+                "max_level": 17,
+                "species": "SPECIES_PHANTUMP"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_DEICHWEG",
           "base_label": "gDeichweg",
           "land_mons": {

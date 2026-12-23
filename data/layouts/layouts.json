@@ -9358,6 +9358,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_IRRLICHTMOOR",
+      "name": "Irrlichtmoor_Layout",
+      "width": 24,
+      "height": 50,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fennhusen",
+      "border_filepath": "data/layouts/Irrlichtmoor/border.bin",
+      "blockdata_filepath": "data/layouts/Irrlichtmoor/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FENNHUSEN",
       "name": "Fennhusen_Layout",
       "width": 24,

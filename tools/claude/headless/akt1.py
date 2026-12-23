@@ -62,10 +62,60 @@ def fennhusen(g, cross):                           # v1.5: Dorf, Ankunft, Hanne,
     g.key(A, 3, 90); g.shot('laden_fenn')
     for _ in range(12): g.key(B, 3, 30)
     g.mash(btn=B); out(3, 7); status('nach Laden')
-    g.goto(7, 2); g.step(UP); g.run(20); g.mash(shots=('okke', 4)); status('Sperre im Norden')
+    talk(7, 2, LEFT, 'okke', 4); status('Okkes Hinweis')
     g.cmd('F /tmp/fennhusen.state')
+    moor(g, cross)
+
+
+FALLEN = {(5, 12), (17, 12), (15, 22), (7, 32)}     # Trigger "Graben" auf den falschen Zweigen
+def moor(g, cross):                                # v1.6: Irrlichtmoor, Rätsel, Marin-Kampf 2, Versteck
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k, name=None, n=6):
+        g.goto(x, y, avoid=FALLEN); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    def ins_moor():                                # von ueberall (auch nach Niederlage im Center) ins Moor
+        for _ in range(20):
+            m = g.map()
+            if m == 'Irrlichtmoor': return
+            if m == 'Fennhusen': g.goto(8, 0); cross(UP, 'Irrlichtmoor')
+            else: g.step(DOWN); g.mash()
+    ins_moor(); g.run(60); status('Irrlichtmoor')
+    if g.var(STORY) == 18:
+        g.goto(8, 46); g.step(UP); g.run(30); g.mash(shots=('moor_ankunft', 4)); status('Ankunft im Moor')
+    g.goto(10, 47); g.cmd(f'k {DOWN} 3'); g.run(20); g.key(A, 3, 60); g.mash(shots=('moor_schild', 4))
+    g.goto(11, 42); g.shot('moor_eingang')
+    talk(7, 34, LEFT, 'irrlicht', 4)               # falsches Licht, dann absichtlich in den Graben
+    g.shot('gabel1'); g.step(UP); g.step(UP); g.run(30); g.mash(shots=('graben', 4)); g.run(60); status('nach dem Graben')
+    assert g.map() == 'Irrlichtmoor' and g.pos() == (11, 40), g.pos()
+    talk(15, 34, RIGHT, 'echtes_licht', 4)
+    talk(7, 24, LEFT, None); g.shot('gabel2')
+    talk(11, 13, RIGHT, None); g.shot('gabel3')
+    for versuch in range(8):                       # Marin vor der Huette, bei Niederlage zurueck aus dem Center
+        ins_moor()
+        if g.var(STORY) >= 20: break
+        g.goto(11, 9, avoid=FALLEN); g.shot('vor_huette')
+        if versuch == 0: g.cmd('F /tmp/vor_marin2.state')     # fuer marin2_test.py
+        g.step(UP); g.run(20)
+        g.mash(shots=('marin2', 8)); status(f'Marin-Kampf 2, Versuch {versuch + 1}')
+    assert g.var(STORY) == 20, g.var(STORY)
+    g.goto(11, 6); g.step(UP); g.run(80); g.mash(shots=('versteck', 4)); status('Versteck')
+    talk(3, 2, UP, 'funkgeraet', 6); talk(1, 3, LEFT, 'kasten', 4); talk(3, 4, DOWN, 'seekarte', 6)
+    talk(7, 3, UP, 'modell', 4); talk(6, 5, UP, 'finsterball', 4); status('Versteck durchsucht')
+    assert g.var(STORY) == 21, g.var(STORY)
+    g.goto(7, 6); cross(DOWN, 'Irrlichtmoor'); g.run(60); status('wieder draussen')
+    g.goto(11, 40, avoid=FALLEN); g.goto(8, 49); cross(DOWN, 'Fennhusen'); g.run(60)
+    talk(7, 2, LEFT, 'okke_danach', 4); status('zurueck in Fennhusen')
+    g.cmd('F /tmp/moor.state')
 
 
 if __name__ == '__main__':
-    g = Game(*[a for a in sys.argv[1:2] if a.endswith('.gba')]); g.run(10)
-    run(g)
+    g = Game(*[a for a in sys.argv[1:] if a.endswith('.gba')]); g.run(10)
+    if '--moor' in sys.argv:                       # ab /tmp/fennhusen.state nur das Moor
+        g.cmd('G /tmp/fennhusen.state'); g.run(10)
+        def cross(k, ziel):
+            for _ in range(8):
+                if g.map() == ziel: break
+                g.step(k)
+            g.run(40); g.mash()
+        moor(g, cross)
+    else: run(g)

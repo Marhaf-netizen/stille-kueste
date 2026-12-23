@@ -140,7 +140,8 @@
     "Nebelgrotte",
     "Ankerbrueck",
     "Deichweg",
-    "Fennhusen"
+    "Fennhusen",
+    "Irrlichtmoor"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -181,7 +182,8 @@
     "FallarborTown_PokemonCenter_1F",
     "FallarborTown_PokemonCenter_2F",
     "FallarborTown_CozmosHouse",
-    "FallarborTown_MoveRelearnersHouse"
+    "FallarborTown_MoveRelearnersHouse",
+    "Irrlichtmoor_Versteck"
   ],
   "gMapGroup_IndoorVerdanturf": [
     "VerdanturfTown_BattleTentLobby",
