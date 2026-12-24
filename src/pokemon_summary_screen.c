@@ -4299,7 +4299,7 @@ static void PrintMoveDetails(enum Move move)
         if (BXPY_ShouldHideEnemyMoves(sMonSummaryScreen->mode))
             PrintTextOnWindow(windowId, COMPOUND_STRING("???"), 6, 1, 0, 0);
         else
-            PrintTextOnWindow(windowId, GetMoveDescription(move), 6, 1, 0, 0);
+            PrintTextOnWindowToFitPx(windowId, GetMoveDescription(move), 6, 1, 0, 0, WindowWidthPx(windowId) - 6); // Stille Küste: schmalere Schrift, wenn der deutsche Text sonst nicht passt
         }
         else
         {
