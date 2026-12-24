@@ -837,6 +837,157 @@ Zufall_EventScript_LadenFennFrau_ab0_1:
 	release
 	end
 
+Zufall_EventScript_Telse::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Telse_ab0
+Zufall_EventScript_Telse_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Telse_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Telse_ab0_2
+	msgbox Zufall_Text_Telse_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Telse_ab0_1:
+	msgbox Zufall_Text_Telse_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Telse_ab0_2:
+	msgbox Zufall_Text_Telse_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SalzSieder::
+	lock
+	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 27, Zufall_EventScript_SalzSieder_ab27
+	goto Zufall_EventScript_SalzSieder_ab0
+Zufall_EventScript_SalzSieder_ab27:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzSieder_ab27_1
+	msgbox Zufall_Text_SalzSieder_27_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzSieder_ab27_1:
+	msgbox Zufall_Text_SalzSieder_27_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzSieder_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzSieder_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_SalzSieder_ab0_2
+	msgbox Zufall_Text_SalzSieder_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzSieder_ab0_1:
+	msgbox Zufall_Text_SalzSieder_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzSieder_ab0_2:
+	msgbox Zufall_Text_SalzSieder_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SalzKind::
+	lock
+	faceplayer
+	goto Zufall_EventScript_SalzKind_ab0
+Zufall_EventScript_SalzKind_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzKind_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_SalzKind_ab0_2
+	msgbox Zufall_Text_SalzKind_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzKind_ab0_1:
+	msgbox Zufall_Text_SalzKind_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzKind_ab0_2:
+	msgbox Zufall_Text_SalzKind_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SalzAlte::
+	lock
+	faceplayer
+	goto Zufall_EventScript_SalzAlte_ab0
+Zufall_EventScript_SalzAlte_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzAlte_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_SalzAlte_ab0_2
+	msgbox Zufall_Text_SalzAlte_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzAlte_ab0_1:
+	msgbox Zufall_Text_SalzAlte_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzAlte_ab0_2:
+	msgbox Zufall_Text_SalzAlte_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterSalzMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterSalzMann_ab0
+Zufall_EventScript_CenterSalzMann_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterSalzMann_ab0_1
+	msgbox Zufall_Text_CenterSalzMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterSalzMann_ab0_1:
+	msgbox Zufall_Text_CenterSalzMann_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterSalzFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterSalzFrau_ab0
+Zufall_EventScript_CenterSalzFrau_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterSalzFrau_ab0_1
+	msgbox Zufall_Text_CenterSalzFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterSalzFrau_ab0_1:
+	msgbox Zufall_Text_CenterSalzFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenSalzMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenSalzMann_ab0
+Zufall_EventScript_LadenSalzMann_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenSalzMann_ab0_1
+	msgbox Zufall_Text_LadenSalzMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenSalzMann_ab0_1:
+	msgbox Zufall_Text_LadenSalzMann_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenSalzFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenSalzFrau_ab0
+Zufall_EventScript_LadenSalzFrau_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenSalzFrau_ab0_1
+	msgbox Zufall_Text_LadenSalzFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenSalzFrau_ab0_1:
+	msgbox Zufall_Text_LadenSalzFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+
 Zufall_EventScript_Bilderbuecher::
 	lockall
 	goto Zufall_EventScript_Bilderbuecher_ab0
@@ -1687,6 +1838,130 @@ Zufall_Text_LadenFennFrau_0_1:
 	.string "SCHUTZ hält wilde POKéMON\n"
 	.string "fern. Gegen Irrlichter hilft\l"
 	.string "er dir aber nicht.$"
+
+Zufall_Text_Telse_0_0:
+	.string "TELSE: Helme? Ketten?\n"
+	.string "Fußschellen?\p"
+	.string "Scheiße. Und wir haben ihnen\n"
+	.string "das Salz auch noch in Kisten\l"
+	.string "gepackt.$"
+
+Zufall_Text_Telse_0_1:
+	.string "TELSE: BERTOLD muss das hören.\n"
+	.string "Aber er macht keinem auf. Mir\l"
+	.string "auch nicht.$"
+
+Zufall_Text_Telse_0_2:
+	.string "TELSE: Neumond ist bald. Dann\n"
+	.string "kommen sie wieder und holen\l"
+	.string "alles ab.$"
+
+Zufall_Text_SalzSieder_0_0:
+	.string "Die Sole kommt aus dem Berg,\n"
+	.string "läuft durch die Dornen, und\l"
+	.string "der Wind macht den Rest.\p"
+	.string "Ohne Wind kein Salz. Und seit\n"
+	.string "Wochen weht kaum was.$"
+
+Zufall_Text_SalzSieder_0_1:
+	.string "Das Siedefeuer oben hat nie\n"
+	.string "gebrannt, um zu heizen. Es war\l"
+	.string "ein Zeichen für die Schiffe.$"
+
+Zufall_Text_SalzSieder_0_2:
+	.string "Früher kamen die Fischer aus\n"
+	.string "GRAUWASSER und haben Salz für\l"
+	.string "den Fang geholt. Jetzt kommt\l"
+	.string "keiner mehr.$"
+
+Zufall_Text_SalzSieder_27_0:
+	.string "Taucherhelme, sagst du? Im\n"
+	.string "Lager? Ich hab nichts gehört.\l"
+	.string "Ich will auch nichts hören.$"
+
+Zufall_Text_SalzSieder_27_1:
+	.string "BERTOLD hat immer gesagt: Salz\n"
+	.string "ist Salz. Wer es kauft, ist\l"
+	.string "egal.\p"
+	.string "Ich glaub, das sagt er jetzt\n"
+	.string "nicht mehr.$"
+
+Zufall_Text_SalzKind_0_0:
+	.string "Wenn man an den Dornen leckt,\n"
+	.string "schmeckt es nach Meer! Mama\l"
+	.string "sagt, das ist eklig.$"
+
+Zufall_Text_SalzKind_0_1:
+	.string "Mein Opa hat ein GEOSALI. Das\n"
+	.string "frisst Salz direkt vom\l"
+	.string "Gradierwerk!$"
+
+Zufall_Text_SalzKind_0_2:
+	.string "Die Kutten haben mir einen\n"
+	.string "Kandis geschenkt. Mama hat ihn\l"
+	.string "weggeworfen und geweint.$"
+
+Zufall_Text_SalzAlte_0_0:
+	.string "Ich habe das Siedefeuer\n"
+	.string "brennen sehen, seit ich ein\l"
+	.string "Mädchen war. Jede Nacht.\p"
+	.string "Jetzt ist es dunkel da oben.\n"
+	.string "Wie ein ausgestochenes Auge.$"
+
+Zufall_Text_SalzAlte_0_1:
+	.string "BERTOLD war ein guter Junge.\n"
+	.string "Er hat nur nie gefragt, wofür.\l"
+	.string "Das ist sein Fehler.$"
+
+Zufall_Text_SalzAlte_0_2:
+	.string "Im hohen Gras sind POKéMON aus\n"
+	.string "Stein und Salz. WASSER-\l"
+	.string "Attacken mögen die gar nicht.$"
+
+Zufall_Text_CenterSalzMann_0_0:
+	.string "Ich bin Bergmann. Wir holen\n"
+	.string "die Sole aus dem Stollen. Seit\l"
+	.string "dem grünen Licht schmeckt sie\l"
+	.string "bitter.$"
+
+Zufall_Text_CenterSalzMann_0_1:
+	.string "BERTOLD kämpft mit GESTEIN-\n"
+	.string "POKéMON. WASSER, PFLANZE,\l"
+	.string "KAMPF, BODEN und STAHL helfen\l"
+	.string "gegen die.$"
+
+Zufall_Text_CenterSalzFrau_0_0:
+	.string "Mein Mann fährt die Salzkisten\n"
+	.string "nachts zum Strand. Er sagt, er\l"
+	.string "sieht nie, wer sie abholt.\p"
+	.string "Er schaut einfach nicht hin.$"
+
+Zufall_Text_CenterSalzFrau_0_1:
+	.string "Du kommst aus FENNHUSEN?\n"
+	.string "Brennt die Moorlaterne\l"
+	.string "wirklich wieder? Dann gibt es\l"
+	.string "ja noch Hoffnung.$"
+
+Zufall_Text_LadenSalzMann_0_0:
+	.string "Hypertränke. Teuer, aber gegen\n"
+	.string "BERTOLDS Steinbrocken brauchst\l"
+	.string "du die.$"
+
+Zufall_Text_LadenSalzMann_0_1:
+	.string "Die Kutten haben letzte Woche\n"
+	.string "alle Seile gekauft. Alle. Was\l"
+	.string "machen die mit so viel Seil?$"
+
+Zufall_Text_LadenSalzFrau_0_0:
+	.string "Salz haben wir genug. Alles\n"
+	.string "andere wird knapp, seit keine\l"
+	.string "Boote mehr kommen.$"
+
+Zufall_Text_LadenSalzFrau_0_1:
+	.string "BELEBER holen ein besiegtes\n"
+	.string "POKéMON zurück. Nimm lieber\l"
+	.string "zwei mit, wenn du zu BERTOLD\l"
+	.string "willst.$"
 
 Zufall_Text_Bilderbuecher_0_0:
 	.string "Bilderbücher über POKéMON. Auf\n"

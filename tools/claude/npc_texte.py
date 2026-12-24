@@ -244,6 +244,47 @@ fig('LadenFennFrau', 'FallarborTown_Mart', 'Zufall_EventScript_LadenFennFrau', {
     'SCHUTZ hält wilde POKéMON fern. Gegen Irrlichter hilft er dir aber nicht.',
 ]})
 
+# ---------------------------------------------------------------- Salzhöft (v1.8)
+fig('Telse', 'Salzhoeft', 'Zufall_EventScript_Telse', {0: [
+    'TELSE: Helme? Ketten? Fußschellen?|Scheiße. Und wir haben ihnen das Salz auch noch in Kisten gepackt.',
+    'TELSE: BERTOLD muss das hören. Aber er macht keinem auf. Mir auch nicht.',
+    'TELSE: Neumond ist bald. Dann kommen sie wieder und holen alles ab.',
+]})
+fig('SalzSieder', 'Salzhoeft', 'Zufall_EventScript_SalzSieder', {0: [
+    'Die Sole kommt aus dem Berg, läuft durch die Dornen, und der Wind macht den Rest.|Ohne Wind kein Salz. Und seit Wochen weht kaum was.',
+    'Das Siedefeuer oben hat nie gebrannt, um zu heizen. Es war ein Zeichen für die Schiffe.',
+    'Früher kamen die Fischer aus GRAUWASSER und haben Salz für den Fang geholt. Jetzt kommt keiner mehr.',
+], 27: [
+    'Taucherhelme, sagst du? Im Lager? Ich hab nichts gehört. Ich will auch nichts hören.',
+    'BERTOLD hat immer gesagt: Salz ist Salz. Wer es kauft, ist egal.|Ich glaub, das sagt er jetzt nicht mehr.',
+]})
+fig('SalzKind', 'Salzhoeft', 'Zufall_EventScript_SalzKind', {0: [
+    'Wenn man an den Dornen leckt, schmeckt es nach Meer! Mama sagt, das ist eklig.',
+    'Mein Opa hat ein GEOSALI. Das frisst Salz direkt vom Gradierwerk!',
+    'Die Kutten haben mir einen Kandis geschenkt. Mama hat ihn weggeworfen und geweint.',
+]})
+fig('SalzAlte', 'Salzhoeft', 'Zufall_EventScript_SalzAlte', {0: [
+    'Ich habe das Siedefeuer brennen sehen, seit ich ein Mädchen war. Jede Nacht.|Jetzt ist es dunkel da oben. Wie ein ausgestochenes Auge.',
+    'BERTOLD war ein guter Junge. Er hat nur nie gefragt, wofür. Das ist sein Fehler.',
+    'Im hohen Gras sind POKéMON aus Stein und Salz. WASSER-Attacken mögen die gar nicht.',
+]})
+fig('CenterSalzMann', 'VerdanturfTown_PokemonCenter_1F', 'Zufall_EventScript_CenterSalzMann', {0: [
+    'Ich bin Bergmann. Wir holen die Sole aus dem Stollen. Seit dem grünen Licht schmeckt sie bitter.',
+    'BERTOLD kämpft mit GESTEIN-POKéMON. WASSER, PFLANZE, KAMPF, BODEN und STAHL helfen gegen die.',
+]})
+fig('CenterSalzFrau', 'VerdanturfTown_PokemonCenter_1F', 'Zufall_EventScript_CenterSalzFrau', {0: [
+    'Mein Mann fährt die Salzkisten nachts zum Strand. Er sagt, er sieht nie, wer sie abholt.|Er schaut einfach nicht hin.',
+    'Du kommst aus FENNHUSEN? Brennt die Moorlaterne wirklich wieder? Dann gibt es ja noch Hoffnung.',
+]})
+fig('LadenSalzMann', 'VerdanturfTown_Mart', 'Zufall_EventScript_LadenSalzMann', {0: [
+    'Hypertränke. Teuer, aber gegen BERTOLDS Steinbrocken brauchst du die.',
+    'Die Kutten haben letzte Woche alle Seile gekauft. Alle. Was machen die mit so viel Seil?',
+]})
+fig('LadenSalzFrau', 'VerdanturfTown_Mart', 'Zufall_EventScript_LadenSalzFrau', {0: [
+    'Salz haben wir genug. Alles andere wird knapp, seit keine Boote mehr kommen.',
+    'BELEBER holen ein besiegtes POKéMON zurück. Nimm lieber zwei mit, wenn du zu BERTOLD willst.',
+]})
+
 # ---------------------------------------------------------------- Möbel, Regale, Fernseher (in allen Häusern)
 moebel('Bilderbuecher', 'data/scripts/check_furniture.inc', 'EventScript_PictureBookShelf', [
     'Bilderbücher über POKéMON. Auf einem Buch steht: “Das Meer und seine Kinder”.',

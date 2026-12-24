@@ -167,6 +167,82 @@ def kapelle(g, cross):                             # v1.7: Tonband, dunkle Kapel
     in_kapelle(); g.shot('kapelle_hell'); talk(5, 25, UP, 'kuester_danach', 4)
     g.goto(5, 26); cross(DOWN, 'Fennhusen'); g.run(60); status('wieder draussen')
     g.cmd('F /tmp/kapelle.state')
+    salzhoeft(g, cross)
+
+
+def salzhoeft(g, cross):                           # v1.8: Moor nach Norden, Salzhöft, TELSE, KNUT, Lagerhaus
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k, name=None, n=6):
+        if g.map() == 'VerdanturfTown_PokemonCenter_1F' and draussen[0]: nach_salzhoeft()   # nach Niederlage im Gras
+        g.goto(x, y, avoid=FALLEN if g.map() == 'Irrlichtmoor' else ()); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    draussen = [True]
+    def door(x, y, ziel): g.goto(x, y); cross(UP, ziel); g.run(60); draussen[0] = False
+    def out(x, y): g.goto(x, y); cross(DOWN, 'Salzhoeft'); g.run(60); draussen[0] = True
+    def nach_salzhoeft():                          # von ueberall (auch aus dem Center) nach Salzhoeft
+        for _ in range(30):
+            m = g.map()
+            if m == 'Salzhoeft': return
+            if m == 'Fennhusen': g.goto(8, 0); cross(UP, 'Irrlichtmoor'); g.run(40)
+            elif m == 'Irrlichtmoor': g.goto(16, 1, avoid=FALLEN); cross(UP, 'Salzhoeft'); g.run(40)
+            elif m == 'Salzhoeft_Lagerhaus': g.goto(15, 2); cross(RIGHT, 'Salzhoeft'); g.run(40)
+            else: g.step(DOWN); g.mash()
+    nach_salzhoeft(); g.run(60); g.shot('salz_eingang'); status('Salzhoeft')
+    g.goto(16, 23); g.step(UP); g.run(30); g.mash(shots=('salz_ankunft', 4)); status('Ankunft')
+    assert g.var(STORY) == 25, g.var(STORY)
+    g.goto(16, 19); g.shot('salz_weg'); g.goto(10, 9); g.shot('salz_mitte'); g.goto(10, 8); g.shot('salz_gradierwerk')
+    talk(13, 22, UP, 'salz_ortsschild', 3); talk(10, 7, UP, 'salz_gradierwerk_text', 4)
+    talk(5, 14, UP, 'salz_tor_zu', 3)
+    talk(16, 8, UP, 'telse', 8); status('TELSE')
+    assert g.var(STORY) == 26, g.var(STORY)
+    g.shot('knut_da')
+    # Wie gegen Hanne: Krabby bekommt im Kampf die Attacken eines Spielers (Lehmschuss, Aquaknarre, Haertner,
+    # Metallklaue) und 2 simulierte Supertraenke je Kampf; der Bot verliert sie sonst beim Lernen neuer Attacken.
+    import edda_hilfe
+    edda_hilfe.EDDA = (422, 747, 827, 592)          # Shellos, Mareanie (KNUT), Nickit, Frillish (SUENJE)
+    alt = g.choose; edda_hilfe.install(g, 0, False, 2); hilfe = g.choose
+    def choose():
+        a = g.sym['gBattleMons']
+        if g.mon(1)[0] in edda_hilfe.EDDA and g.mon(0)[1] != [341, 55, 106, 232]:
+            for i, m in enumerate((341, 55, 106, 232)): edda_hilfe.w16(g, a + 12 + 2 * i, m)
+            for i, pp in enumerate((15, 25, 30, 35)): g.cmd(f'w {a + 37 + i:x} {pp:x}')
+        hilfe()
+    g.choose = choose
+    for versuch in range(15):                      # KNUT, bei Niederlage zurueck aus dem Center
+        nach_salzhoeft(); g.traenke = 2
+        if g.flag(0x3C): break
+        try:
+            g.goto(9, 14); g.run(10); g.goto(8, 14); g.mash(shots=('knut', 8))
+            if g.map() == 'Salzhoeft' and not g.flag(0x3C):
+                talk(6, 14, LEFT, 'knut_ansprechen', 8)
+        except RuntimeError as e: print('  ', e)
+        status(f'KNUT, Versuch {versuch + 1}')
+    assert g.flag(0x3C), 'KNUT nicht besiegt'
+    g.shot('knut_weg')
+    for versuch in range(15):                      # Lagerhaus und SÜNJE
+        nach_salzhoeft(); g.traenke = 2; door(5, 14, 'Salzhoeft_Lagerhaus'); draussen[0] = False; g.shot('lagerhaus')
+        try:
+            if versuch == 0: talk(16, 8, DOWN, 'tauchball', 4)
+            talk(2, 4, DOWN, 'suenje', 8)
+            if g.map() == 'Salzhoeft_Lagerhaus':
+                talk(1, 5, DOWN, 'helme', 8)
+        except RuntimeError as e: print('  ', e)
+        status(f'Lagerhaus, Versuch {versuch + 1}')
+        if g.var(STORY) >= 27: break
+    assert g.var(STORY) == 27, g.var(STORY)
+    g.choose = alt
+    talk(1, 5, DOWN, 'helme_danach', 4); talk(4, 5, DOWN, 'lager_kisten', 3); talk(15, 9, DOWN, 'lager_liste', 3)
+    g.goto(15, 2); cross(RIGHT, 'Salzhoeft'); g.run(60); draussen[0] = True; status('wieder draussen')   # Pfeil-Warp an der Leiter
+    talk(16, 8, UP, 'telse_danach', 4); talk(17, 14, UP, 'siedehaus_tuer', 4); talk(20, 13, UP, 'siedehaus_schild', 4)
+    talk(9, 8, UP, 'salzsieder', 4); talk(17, 17, RIGHT, 'salz_alte', 4)
+    door(4, 19, 'VerdanturfTown_PokemonCenter_1F'); g.shot('center_salz'); talk(7, 4, UP, 'schwester_salz', 4)
+    talk(5, 5, LEFT, 'center_salz_mann', 3); out(7, 8)
+    door(13, 19, 'VerdanturfTown_Mart'); g.goto(3, 3); g.cmd(f'k {LEFT} 3'); g.run(20); g.key(A, 3, 90); g.key(A, 3, 60)
+    g.key(A, 3, 90); g.shot('laden_salz')
+    for _ in range(12): g.key(B, 3, 30)
+    g.mash(btn=B); out(3, 7)
+    talk(3, 20, DOWN, 'hypertrank', 4); status('Salzhoeft fertig')
+    g.cmd('F /tmp/salzhoeft.state')
 
 
 if __name__ == '__main__':
@@ -176,7 +252,9 @@ if __name__ == '__main__':
             if g.map() == ziel: break
             g.step(k)
         g.run(40); g.mash()
-    if '--kapelle' in sys.argv:                    # ab /tmp/moor.state nur die Kapelle
+    if '--salzhoeft' in sys.argv:                  # ab /tmp/kapelle.state nur Salzhoeft
+        g.cmd('G /tmp/kapelle.state'); g.run(10); salzhoeft(g, cross)
+    elif '--kapelle' in sys.argv:                    # ab /tmp/moor.state nur die Kapelle
         g.cmd('G /tmp/moor.state'); g.run(10); kapelle(g, cross)
     elif '--moor' in sys.argv:                       # ab /tmp/fennhusen.state nur das Moor
         g.cmd('G /tmp/fennhusen.state'); g.run(10)

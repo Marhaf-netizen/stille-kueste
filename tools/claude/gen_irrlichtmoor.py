@@ -1,14 +1,15 @@
 # Erzeugt data/layouts/Irrlichtmoor/{map,border}.bin (General + gTileset_Fennhusen, dieselben Metatiles wie Fennhusen).
 # Unten ist die Karte mit Fennhusen verbunden (Weg x 7-9, Versatz 0). Der Bohlenweg (x 11) fuehrt durch drei
 # Gabelungen; in jeder ist nur ein Zweig sicher, auf den anderen liegt ein Trigger "Graben" (in map.json).
-# Oben die Huette der TIEFE (Tuer = Warp in MAP_IRRLICHTMOOR_VERSTECK).
+# Oben die Huette der TIEFE (Tuer = Warp in MAP_IRRLICHTMOOR_VERSTECK); seit v1.8 fuehrt rechts daneben
+# ein Bohlenweg (x 15-17) nach Salzhoeft (Verbindung oben, Versatz 0).
 # usage: gen_irrlichtmoor.py ROOT
 import sys, struct, os
 root = sys.argv[1]
 # ~ Moorwasser  . Moorboden  , hohes Gras  b Bulten  f Kraut  = Bohlenweg  T Wald  S Schild  H Huette
 OBEN = '''
-~~~~~~~~~~~~~~~~~~~~~~~~
-~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~===~~~~~~
+~~~~~~~~~~~~~~~===~~~~~~
 ~~~~~~...bHHHH.b..~~~~~~
 ~~~~~.....HHHH......~~~~
 ~~~~~..,,.HHHH...,,.~~~~

@@ -9369,6 +9369,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_SALZHOEFT",
+      "name": "Salzhoeft_Layout",
+      "width": 24,
+      "height": 32,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Salzhoeft",
+      "border_filepath": "data/layouts/Salzhoeft/border.bin",
+      "blockdata_filepath": "data/layouts/Salzhoeft/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_FENNHUSEN",
       "name": "Fennhusen_Layout",
       "width": 24,

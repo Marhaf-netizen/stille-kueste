@@ -141,7 +141,8 @@
     "Ankerbrueck",
     "Deichweg",
     "Fennhusen",
-    "Irrlichtmoor"
+    "Irrlichtmoor",
+    "Salzhoeft"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",
@@ -184,7 +185,8 @@
     "FallarborTown_CozmosHouse",
     "FallarborTown_MoveRelearnersHouse",
     "Irrlichtmoor_Versteck",
-    "Moorkapelle"
+    "Moorkapelle",
+    "Salzhoeft_Lagerhaus"
   ],
   "gMapGroup_IndoorVerdanturf": [
     "VerdanturfTown_BattleTentLobby",

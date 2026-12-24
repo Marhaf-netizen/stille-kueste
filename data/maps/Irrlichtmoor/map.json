@@ -18,6 +18,11 @@
       "map": "MAP_FENNHUSEN",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_SALZHOEFT",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -221,6 +226,33 @@
       "var": "VAR_UNUSED_0x404E",
       "var_value": "19",
       "script": "Irrlichtmoor_EventScript_Marin"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Irrlichtmoor_EventScript_NachNorden"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Irrlichtmoor_EventScript_NachNorden"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Irrlichtmoor_EventScript_NachNorden"
     }
   ],
   "bg_events": [

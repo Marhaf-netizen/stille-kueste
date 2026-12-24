@@ -11,8 +11,9 @@ class Game:
     monsize = 0x230 // 4                # Groesse von gBattleMons / 4
     def __init__(self, rom=ROOT + '/pokeemerald.gba', exe='/tmp/gba'):
         os.makedirs(SHOTS, exist_ok=True)
-        self.p = subprocess.Popen([exe, rom], stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
-        nm = subprocess.run(['arm-none-eabi-nm', ROOT + '/pokeemerald.elf'], capture_output=True, text=True).stdout
+        sav = [os.environ['SAV']] if os.environ.get('SAV') else []   # Spielstand (Flash), z. B. fuer --spielstand
+        self.p = subprocess.Popen([exe, rom] + sav, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+        nm = subprocess.run(['arm-none-eabi-nm', os.environ.get('ELF', ROOT + '/pokeemerald.elf')], capture_output=True, text=True).stdout
         self.sym = {l.split()[2]: int(l.split()[0], 16) for l in nm.splitlines() if len(l.split()) == 3}
         g = json.load(open(ROOT + '/data/maps/map_groups.json'))
         self.maps = {(i, j): m for i, n in enumerate(g['group_order']) for j, m in enumerate(g[n])}

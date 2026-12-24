@@ -30,20 +30,22 @@
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_BOY_2",
+      "local_id": "LOCALID_SALZ_LADEN_MANN",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
       "x": 5,
       "y": 4,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VerdanturfTown_Mart_EventScript_Boy",
+      "script": "Zufall_EventScript_LadenSalzMann",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_EXPERT_F",
+      "local_id": "LOCALID_SALZ_LADEN_FRAU",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 8,
       "y": 5,
       "elevation": 3,
@@ -52,20 +54,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "VerdanturfTown_Mart_EventScript_ExpertF",
-      "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_LASS",
-      "x": 3,
-      "y": 2,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
-      "movement_range_x": 1,
-      "movement_range_y": 1,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "VerdanturfTown_Mart_EventScript_Lass",
+      "script": "Zufall_EventScript_LadenSalzFrau",
       "flag": "0"
     }
   ],
@@ -74,14 +63,14 @@
       "x": 3,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_VERDANTURF_TOWN",
+      "dest_map": "MAP_SALZHOEFT",
       "dest_warp_id": "1"
     },
     {
       "x": 4,
       "y": 7,
       "elevation": 0,
-      "dest_map": "MAP_VERDANTURF_TOWN",
+      "dest_map": "MAP_SALZHOEFT",
       "dest_warp_id": "1"
     }
   ],

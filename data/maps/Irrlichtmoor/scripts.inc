@@ -19,6 +19,24 @@ Irrlichtmoor_OnResume:
 	call Grauwasser_EventScript_SetTime
 	end
 
+@ v1.8: Bohlenweg nach Salzhöft (oben rechts); vor der Moorlaterne (Stand 24) noch nicht
+Irrlichtmoor_EventScript_NachNorden::
+	goto_if_ge VAR_UNUSED_0x404E, 24, Irrlichtmoor_EventScript_NachNordenFrei
+	lockall
+	msgbox Irrlichtmoor_Text_NachNorden, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+Irrlichtmoor_EventScript_NachNordenFrei:
+	end
+
+Irrlichtmoor_Text_NachNorden:
+	.string "Die Bohlen führen weiter nach\n"
+	.string "Norden, nach SALZHÖFT.\p"
+	.string "Aber erst muss ich zurück nach\n"
+	.string "FENNHUSEN. Zu HANNE.$"
+
 @ ---------------------------------------------------------------
 @ Ankunft am Rand des Moors
 Irrlichtmoor_EventScript_Ankunft::

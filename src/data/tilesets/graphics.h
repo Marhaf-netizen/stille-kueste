@@ -528,6 +528,28 @@ const u16 gTilesetPalettes_Fennhusen[][16] =
     INCGFX_U16("data/tilesets/secondary/fennhusen/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Salzhoeft[] = INCGFX_U32("data/tilesets/secondary/salzhoeft/tiles.png", ".4bpp.fastSmol", "-num_tiles 380 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Salzhoeft[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Leuchtturm[] = INCGFX_U32("data/tilesets/secondary/leuchtturm/tiles.png", ".4bpp.fastSmol", "-num_tiles 105 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Leuchtturm[][16] =
