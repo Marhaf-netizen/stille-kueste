@@ -205,8 +205,9 @@ for my in range(8):
     for mx in range(5):
         ids = kachel(BILD[False], mx, my)
         if not any(ids): continue
-        M[TX + mx, TY + my] = [512 + len(mts), 1, 0]
-        mts.append(GRUND + ids); att.append(0x1000)
+        tuer = (mx, my) == (2, 7)                      # Kapellentuer: seit v1.7 begehbar (MB_NON_ANIMATED_DOOR);
+        M[TX + mx, TY + my] = [512 + len(mts), 0 if tuer else 1, 0]   # verriegelt per setmetatile im Skript
+        mts.append(GRUND + ids); att.append(0x1060 if tuer else 0x1000)
 for my in range(8):
     for mx in range(5):
         a, b = kachel(BILD[False], mx, my), kachel(BILD[True], mx, my)

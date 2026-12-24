@@ -629,7 +629,29 @@ Zufall_EventScript_Jan_ab0_1:
 Zufall_EventScript_FennFrau::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 24, Zufall_EventScript_FennFrau_ab24
+	goto_if_ge VAR_UNUSED_0x404E, 22, Zufall_EventScript_FennFrau_ab22
 	goto Zufall_EventScript_FennFrau_ab0
+Zufall_EventScript_FennFrau_ab24:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennFrau_ab24_1
+	msgbox Zufall_Text_FennFrau_24_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennFrau_ab24_1:
+	msgbox Zufall_Text_FennFrau_24_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennFrau_ab22:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennFrau_ab22_1
+	msgbox Zufall_Text_FennFrau_22_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennFrau_ab22_1:
+	msgbox Zufall_Text_FennFrau_22_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_FennFrau_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennFrau_ab0_1
@@ -649,7 +671,18 @@ Zufall_EventScript_FennFrau_ab0_2:
 Zufall_EventScript_FennAlter::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 24, Zufall_EventScript_FennAlter_ab24
 	goto Zufall_EventScript_FennAlter_ab0
+Zufall_EventScript_FennAlter_ab24:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennAlter_ab24_1
+	msgbox Zufall_Text_FennAlter_24_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennAlter_ab24_1:
+	msgbox Zufall_Text_FennAlter_24_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_FennAlter_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennAlter_ab0_1
@@ -669,7 +702,18 @@ Zufall_EventScript_FennAlter_ab0_2:
 Zufall_EventScript_FennMaedchen::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 24, Zufall_EventScript_FennMaedchen_ab24
 	goto Zufall_EventScript_FennMaedchen_ab0
+Zufall_EventScript_FennMaedchen_ab24:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennMaedchen_ab24_1
+	msgbox Zufall_Text_FennMaedchen_24_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FennMaedchen_ab24_1:
+	msgbox Zufall_Text_FennMaedchen_24_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_FennMaedchen_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FennMaedchen_ab0_1
@@ -689,7 +733,23 @@ Zufall_EventScript_FennMaedchen_ab0_2:
 Zufall_EventScript_Hanne::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 24, Zufall_EventScript_Hanne_ab24
 	goto Zufall_EventScript_Hanne_ab0
+Zufall_EventScript_Hanne_ab24:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hanne_ab24_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Hanne_ab24_2
+	msgbox Zufall_Text_Hanne_24_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hanne_ab24_1:
+	msgbox Zufall_Text_Hanne_24_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hanne_ab24_2:
+	msgbox Zufall_Text_Hanne_24_2, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_Hanne_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hanne_ab0_1
@@ -729,7 +789,13 @@ Zufall_EventScript_CenterFennTorf_ab0_2:
 Zufall_EventScript_CenterFennFrau::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 24, Zufall_EventScript_CenterFennFrau_ab24
 	goto Zufall_EventScript_CenterFennFrau_ab0
+Zufall_EventScript_CenterFennFrau_ab24:
+	random 1
+	msgbox Zufall_Text_CenterFennFrau_24_0, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_CenterFennFrau_ab0:
 	random 2
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterFennFrau_ab0_1
@@ -1455,6 +1521,29 @@ Zufall_Text_FennFrau_0_2:
 	.string "sehen. Jetzt kommt keiner\l"
 	.string "mehr. Nur du.$"
 
+Zufall_Text_FennFrau_22_0:
+	.string "Ein Tonband? Die ganze Zeit\n"
+	.string "war das ein Tonband?\p"
+	.string "Ich hab drei Wochen lang die\n"
+	.string "Läden zugenagelt.$"
+
+Zufall_Text_FennFrau_22_1:
+	.string "HANNE hat die Kapelle\n"
+	.string "aufgemacht. Zum ersten Mal\l"
+	.string "seit Wochen. Drinnen ist es\l"
+	.string "aber stockdunkel.$"
+
+Zufall_Text_FennFrau_24_0:
+	.string "Die Laterne brennt! Heute\n"
+	.string "Nacht mach ich die Läden auf.\l"
+	.string "Alle.$"
+
+Zufall_Text_FennFrau_24_1:
+	.string "Ich hab vorhin aus dem Fenster\n"
+	.string "geschaut, und das Moor war nur\l"
+	.string "noch ein Moor. Kein Rufen. Nur\l"
+	.string "Frösche.$"
+
 Zufall_Text_FennAlter_0_0:
 	.string "Irrlichter gab es im Moor\n"
 	.string "schon immer. Aber früher hat\l"
@@ -1472,6 +1561,18 @@ Zufall_Text_FennAlter_0_2:
 	.string "gezogen. Zufall? Ich bin alt,\l"
 	.string "nicht blöd.$"
 
+Zufall_Text_FennAlter_24_0:
+	.string "Siehst du die Irrlichter? Sie\n"
+	.string "bleiben draußen. Die Laterne\l"
+	.string "hält sie fern, wie früher.$"
+
+Zufall_Text_FennAlter_24_1:
+	.string "Ein Tonband und ein\n"
+	.string "Lautsprecher. So einfach\l"
+	.string "kriegt man ein ganzes Dorf\l"
+	.string "klein.\p"
+	.string "Merk dir das, Kind.$"
+
 Zufall_Text_FennMaedchen_0_0:
 	.string "Ich hab ein Irrlicht gesehen!\n"
 	.string "Es war grün! Nein, blau. Oder\l"
@@ -1488,6 +1589,16 @@ Zufall_Text_FennMaedchen_0_2:
 	.string "Jetzt erzählt sie gar nichts\l"
 	.string "mehr.$"
 
+Zufall_Text_FennMaedchen_24_0:
+	.string "Die Laterne ist an! Mama sagt,\n"
+	.string "jetzt darf ich wieder bis zum\l"
+	.string "Zaun.$"
+
+Zufall_Text_FennMaedchen_24_1:
+	.string "HANNE hat mir zugewinkt.\n"
+	.string "Richtig gewinkt! Mit der\l"
+	.string "ganzen Hand!$"
+
 Zufall_Text_Hanne_0_0:
 	.string "HANNE: Du bist ja immer noch\n"
 	.string "da. Geh nach Hause, solange du\l"
@@ -1503,6 +1614,22 @@ Zufall_Text_Hanne_0_2:
 	.string "vor dem Moor. Schon als Kind.\p"
 	.string "Warum ruft er ausgerechnet von\n"
 	.string "da draußen?$"
+
+Zufall_Text_Hanne_24_0:
+	.string "HANNE: Die Laterne bleibt an.\n"
+	.string "Jede Nacht. Bis FIETE\l"
+	.string "heimkommt. Oder bis ich weiß,\l"
+	.string "wo er ist.$"
+
+Zufall_Text_Hanne_24_1:
+	.string "HANNE: Das Tonband hab ich im\n"
+	.string "Moor versenkt. Mit einem Stein\l"
+	.string "dran. Das hat gutgetan.$"
+
+Zufall_Text_Hanne_24_2:
+	.string "HANNE: SALZHÖFT liegt hinterm\n"
+	.string "Moor. OKKE sagt, die Bohlen\l"
+	.string "brauchen noch ein bisschen.$"
 
 Zufall_Text_CenterFennTorf_0_0:
 	.string "Torf stechen ist\n"
@@ -1530,6 +1657,12 @@ Zufall_Text_CenterFennFrau_0_1:
 	.string "SALZHÖFT. Aber nicht durchs\l"
 	.string "Moor. Nicht für alles Salz der\l"
 	.string "Welt.$"
+
+Zufall_Text_CenterFennFrau_24_0:
+	.string "Die Laterne brennt wieder.\n"
+	.string "Vielleicht wage ich es doch\l"
+	.string "noch nach SALZHÖFT. Sobald\l"
+	.string "OKKE fertig ist.$"
 
 Zufall_Text_LadenFennMann_0_0:
 	.string "Fluchtseile gehen gerade gut.\n"

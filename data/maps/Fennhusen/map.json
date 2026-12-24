@@ -38,7 +38,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Fennhusen_EventScript_Hanne",
-      "flag": "0"
+      "flag": "FLAG_UNUSED_0x03A"
     },
     {
       "local_id": "LOCALID_FENN_OKKE",
@@ -110,6 +110,13 @@
       "y": 15,
       "elevation": 0,
       "dest_map": "MAP_FALLARBOR_TOWN_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 17,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_MOORKAPELLE",
       "dest_warp_id": "0"
     }
   ],

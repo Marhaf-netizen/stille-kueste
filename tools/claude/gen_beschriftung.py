@@ -95,3 +95,27 @@ p = root + '/graphics/trainer_card/badges.png'; im = Image.open(p)
 for y, z in enumerate(ORDEN):
     for x, ch in enumerate(z): im.putpixel((x, y), 0 if ch == '.' else int(ch, 16))
 im.save(p); print('Leuchtorden gezeichnet')
+
+# ---------------------------------------------------------------- Laternenorden (v1.7, statt Knöchelorden)
+LATERNE = [
+    '.......ff.......',
+    '......f44f......',
+    '.......ff.......',
+    '.....ffffff.....',
+    '....f344443f....',
+    '....ffffffff....',
+    '....fc1991cf....',
+    '....fc9559cf....',
+    '....fb9565bf....',
+    '....fb5665bf....',
+    '....fcb66bcf....',
+    '....ffffffff....',
+    '.....f3443f.....',
+    '......ffff......',
+    '................',
+    '................',
+]
+im = Image.open(p)
+for y, z in enumerate(LATERNE):
+    for x, ch in enumerate(z): im.putpixel((16 + x, y), 0 if ch == '.' else int(ch, 16))
+im.save(p); print('Laternenorden gezeichnet')

@@ -15,6 +15,7 @@
 #include "constants/vars.h"
 
 #define VAR_LEUCHTTURM_SPIEGEL  VAR_UNUSED_0x4083
+#define VAR_LEUCHTFEUER_BITS    VAR_UNUSED_0x4091
 #define FLAG_LEUCHTTURM_OFFEN   FLAG_UNUSED_0x030
 
 #define MT_STRAHL       0x240   // + Maske
@@ -174,4 +175,20 @@ void Geraet_PokedexNeu(void)
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KRABBY), FLAG_SET_SEEN);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KRABBY), FLAG_SET_CAUGHT);
     EnableNationalPokedex();
+}
+
+// v1.7: Gemeinsames Leuchtfeuer-Skript. Warmes Aufleuchten, wenn ein Feuer wieder brennt
+// (VAR_0x8004 = Staerke 1-16, 0 = zurueck; Textfenster bleiben unberuehrt).
+void Leuchtfeuer_Licht(void)
+{
+    ToeneBild(RGB(31, 23, 8));
+}
+
+// VAR_0x8005 = Nummer des Feuers (0-15). Ergebnis TRUE, wenn es zum ersten Mal entzuendet wird.
+void Leuchtfeuer_Merken(void)
+{
+    u16 bits = VarGet(VAR_LEUCHTFEUER_BITS);
+    u16 bit = 1 << (gSpecialVar_0x8005 & 15);
+    gSpecialVar_Result = !(bits & bit);
+    VarSet(VAR_LEUCHTFEUER_BITS, bits | bit);
 }

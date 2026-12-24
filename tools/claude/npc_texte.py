@@ -192,21 +192,37 @@ fig('FennFrau', 'Fennhusen', 'Zufall_EventScript_FennFrau', {0: [
     'Du willst zur Kapelle? Vergiss es. HANNE lässt seit Wochen keinen rein.',
     'Nachts ruft es draußen im Moor. Dann machen wir die Läden zu und beten, dass es nicht unseren Namen ruft.',
     'Früher kamen die Leute von weit her, um das Moorlicht zu sehen. Jetzt kommt keiner mehr. Nur du.',
+], 22: [
+    'Ein Tonband? Die ganze Zeit war das ein Tonband?|Ich hab drei Wochen lang die Läden zugenagelt.',
+    'HANNE hat die Kapelle aufgemacht. Zum ersten Mal seit Wochen. Drinnen ist es aber stockdunkel.',
+], 24: [
+    'Die Laterne brennt! Heute Nacht mach ich die Läden auf. Alle.',
+    'Ich hab vorhin aus dem Fenster geschaut, und das Moor war nur noch ein Moor. Kein Rufen. Nur Frösche.',
 ]})
 fig('FennAlter', 'Fennhusen', 'Zufall_EventScript_FennAlter', {0: [
     'Irrlichter gab es im Moor schon immer. Aber früher hat die Laterne sie verscheucht.',
     'Ein Licht vorne, eins hinten und dazwischen der Graben. So ertrinkt man im Moor. Merk dir das.',
     'Kurz bevor das Licht ausging, sind die Kutten durchs Dorf gezogen. Zufall? Ich bin alt, nicht blöd.',
+], 24: [
+    'Siehst du die Irrlichter? Sie bleiben draußen. Die Laterne hält sie fern, wie früher.',
+    'Ein Tonband und ein Lautsprecher. So einfach kriegt man ein ganzes Dorf klein.|Merk dir das, Kind.',
 ]})
 fig('FennMaedchen', 'Fennhusen', 'Zufall_EventScript_FennMaedchen', {0: [
     'Ich hab ein Irrlicht gesehen! Es war grün! Nein, blau. Oder beides.',
     'Mama sagt, ich darf nicht bis zum Moor. Da wohnt der Torfmann und holt Kinder.',
     'HANNE war mal lustig. Sie hat Geistergeschichten erzählt. Jetzt erzählt sie gar nichts mehr.',
+], 24: [
+    'Die Laterne ist an! Mama sagt, jetzt darf ich wieder bis zum Zaun.',
+    'HANNE hat mir zugewinkt. Richtig gewinkt! Mit der ganzen Hand!',
 ]})
 fig('Hanne', 'Fennhusen', 'Zufall_EventScript_Hanne', {0: [
     'HANNE: Du bist ja immer noch da. Geh nach Hause, solange du eins hast.',
     'HANNE: Er ruft nur nachts. Tagsüber ist es still. Das ist fast schlimmer.',
     'HANNE: FIETE hatte immer Angst vor dem Moor. Schon als Kind.|Warum ruft er ausgerechnet von da draußen?',
+], 24: [
+    'HANNE: Die Laterne bleibt an. Jede Nacht. Bis FIETE heimkommt. Oder bis ich weiß, wo er ist.',
+    'HANNE: Das Tonband hab ich im Moor versenkt. Mit einem Stein dran. Das hat gutgetan.',
+    'HANNE: SALZHÖFT liegt hinterm Moor. OKKE sagt, die Bohlen brauchen noch ein bisschen.',
 ]})
 fig('CenterFennTorf', 'FallarborTown_PokemonCenter_1F', 'Zufall_EventScript_CenterFennTorf', {0: [
     'Torf stechen ist Knochenarbeit. Aber seit dem Rufen geht keiner mehr raus ins Moor.',
@@ -216,6 +232,8 @@ fig('CenterFennTorf', 'FallarborTown_PokemonCenter_1F', 'Zufall_EventScript_Cent
 fig('CenterFennFrau', 'FallarborTown_PokemonCenter_1F', 'Zufall_EventScript_CenterFennFrau', {0: [
     'HANNE kämpft mit GEIST-POKéMON. UNLICHT- und GEIST-Attacken treffen die hart.',
     'Ich wollte eigentlich nach SALZHÖFT. Aber nicht durchs Moor. Nicht für alles Salz der Welt.',
+], 24: [
+    'Die Laterne brennt wieder. Vielleicht wage ich es doch noch nach SALZHÖFT. Sobald OKKE fertig ist.',
 ]})
 fig('LadenFennMann', 'FallarborTown_Mart', 'Zufall_EventScript_LadenFennMann', {0: [
     'Fluchtseile gehen gerade gut. Wer ins Moor will, will meistens auch schnell wieder raus.',

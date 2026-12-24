@@ -212,6 +212,8 @@ gStdScripts_End::
 	.include "data/maps/Fennhusen/scripts.inc"
 	.include "data/maps/Irrlichtmoor/scripts.inc"
 	.include "data/maps/Irrlichtmoor_Versteck/scripts.inc"
+	.include "data/maps/Moorkapelle/scripts.inc"
+	.include "data/scripts/leuchtfeuer.inc"
 	.include "data/maps/Nebelgrotte/scripts.inc"
 	.include "data/maps/Ankerbrueck/scripts.inc"
 	.include "data/maps/Ankerbrueck_Labor/scripts.inc"

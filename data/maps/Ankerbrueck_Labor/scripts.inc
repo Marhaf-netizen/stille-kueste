@@ -155,7 +155,14 @@ Ankerbrueck_Labor_EventScript_Map::
 	end
 
 Ankerbrueck_Labor_EventScript_MapFeuer::
+	goto_if_ge VAR_UNUSED_0x404E, 24, Ankerbrueck_Labor_EventScript_MapFeuer2
 	msgbox Ankerbrueck_Labor_Text_MapFeuer, MSGBOX_SIGN
+	end
+
+@ v1.7: Klipp hat die Moorlaterne nachgetragen; VAR_UNUSED_0x408B zählt die brennenden Feuer
+Ankerbrueck_Labor_EventScript_MapFeuer2::
+	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
+	msgbox Ankerbrueck_Labor_Text_MapFeuer2, MSGBOX_SIGN
 	end
 
 Ankerbrueck_Labor_EventScript_Bookshelf::
@@ -404,6 +411,14 @@ Ankerbrueck_Labor_Text_KlippNorden:
 	.string "nach FENNHUSEN ins Moor.\p"
 	.string "Frag dort nach HANNE. Sie\n"
 	.string "hütet das Licht der Kapelle.$"
+
+Ankerbrueck_Labor_Text_MapFeuer2:
+	.string "Die Karte der acht Leuchtfeuer.\p"
+	.string "Neben dem Moor hat KLIPP das\n"
+	.string "schwarze Kreuz wegradiert und\l"
+	.string "eine Flamme gemalt.\p"
+	.string "Darunter: “FENNHUSEN brennt\n"
+	.string "wieder! {STR_VAR_1} von 8.”$"
 
 Ankerbrueck_Labor_Text_MapFeuer:
 	.string "Die Karte der acht Leuchtfeuer.\n"

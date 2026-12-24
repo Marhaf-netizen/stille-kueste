@@ -106,11 +106,65 @@ def moor(g, cross):                                # v1.6: Irrlichtmoor, Rätsel
     g.goto(11, 40, avoid=FALLEN); g.goto(8, 49); cross(DOWN, 'Fennhusen'); g.run(60)
     talk(7, 2, LEFT, 'okke_danach', 4); status('zurueck in Fennhusen')
     g.cmd('F /tmp/moor.state')
+    kapelle(g, cross)
+
+
+TRAUERNDE = [((2, 17), DOWN), ((12, 24), DOWN), ((16, 10), UP), ((15, 4), UP)]   # Wiebke, Gesche, Harke, Tjark
+def kapelle(g, cross):                             # v1.7: Tonband, dunkle Kapelle, Hanne, Moorlaterne
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k, name=None, n=6):
+        g.goto(x, y); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    def in_kapelle():                              # von ueberall (auch aus dem Center) in die Kapelle
+        for _ in range(20):
+            m = g.map()
+            if m == 'Moorkapelle': return
+            if m == 'Fennhusen': g.goto(17, 8); cross(UP, 'Moorkapelle'); g.run(60); g.mash()
+            else: g.step(DOWN); g.mash()
+    status('vor dem Tonband')
+    g.goto(17, 10); g.shot('kapelle_zu')
+    talk(17, 9, UP, 'tonband', 6); status('Tonband')
+    assert g.var(STORY) == 22, g.var(STORY)
+    g.shot('kapelle_offen')
+    in_kapelle(); g.shot('kapelle_dunkel'); status('Kapelle')
+    talk(5, 25, UP, 'kuester', 4)
+    for i, ((x, y), k) in enumerate(TRAUERNDE):
+        for versuch in range(6):
+            in_kapelle(); vorher = len(g.battles)
+            try: talk(x, y, k, f'trauernde{i + 1}', 8)   # Trainer kommen oft selbst entgegen
+            except RuntimeError: pass
+            if len(g.battles) == vorher and g.map() == 'Moorkapelle':
+                g.mash()
+            if g.map() == 'Moorkapelle' and len(g.battles) > vorher and g.battles[-1][0] == 1: break
+            print('  Niederlage in der Kapelle', g.battles[-1:])
+        g.shot(f'kapelle_licht{i + 1}'); status(f'Trauernde {i + 1}')
+    for versuch in range(8):
+        in_kapelle()
+        g.goto(4, 4); g.shot('vor_hanne')
+        if versuch == 0: g.cmd('F /tmp/vor_hanne.state')      # fuer hanne_test.py
+        g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=('hanne_kampf', 8)); status(f'Hanne, Versuch {versuch + 1}')
+        if g.var(STORY) >= 23: break
+    g.run(60); g.mash(shots=('laterne', 3)); status('Moorlaterne')
+    assert g.var(STORY) == 24 and g.flag(0x860 + 0x8), (g.var(STORY), g.flag(0x868))
+    print('Leuchtfeuer', g.var(0x408B), 'Orden 2', g.flag(0x868))
+    g.shot('laterne_brennt')
+    talk(17, 9, UP, 'hanne_nachher', 3); talk(7, 2, LEFT, 'okke_bohlen', 4)
+    in_kapelle(); g.shot('kapelle_hell'); talk(5, 25, UP, 'kuester_danach', 4)
+    g.goto(5, 26); cross(DOWN, 'Fennhusen'); g.run(60); status('wieder draussen')
+    g.cmd('F /tmp/kapelle.state')
 
 
 if __name__ == '__main__':
     g = Game(*[a for a in sys.argv[1:] if a.endswith('.gba')]); g.run(10)
-    if '--moor' in sys.argv:                       # ab /tmp/fennhusen.state nur das Moor
+    def cross(k, ziel):
+        for _ in range(8):
+            if g.map() == ziel: break
+            g.step(k)
+        g.run(40); g.mash()
+    if '--kapelle' in sys.argv:                    # ab /tmp/moor.state nur die Kapelle
+        g.cmd('G /tmp/moor.state'); g.run(10); kapelle(g, cross)
+    elif '--moor' in sys.argv:                       # ab /tmp/fennhusen.state nur das Moor
         g.cmd('G /tmp/fennhusen.state'); g.run(10)
         def cross(k, ziel):
             for _ in range(8):

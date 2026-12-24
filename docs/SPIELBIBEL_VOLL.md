@@ -39,7 +39,7 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | --- | --- | --- | --- | --- |
 | Demo | Grauwasser, Strand, Klippenpfad, Nebelgrotte, Ankerbrück | – | fertig (v1.0) | Leuchtturm Ankerbrück (Edda) |
 | 1 | Deichweg | Route | Deich nach Norden, Schafe, Trainer, erstes gelöschtes Feuer in der Ferne (fertig v1.4; seit v1.5 oben mit Fennhusen verbunden) | – |
-| 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher (fertig v1.5 ohne Arena; seit v1.6 oben mit dem Irrlichtmoor verbunden) | Moorlaterne im Kapellenturm |
+| 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher (fertig v1.5 ohne Arena; seit v1.6 oben mit dem Irrlichtmoor verbunden; Arena und Moorlaterne seit v1.7) | Moorlaterne im Kapellenturm |
 | 1 | Irrlichtmoor | Route | Nebel, Irrlichter als Rätsel (falsche Lichter führen in die Irre), Marin-Kampf 2 (fertig v1.6; Ausgang nach Norden kommt mit v1.8) | – |
 | 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE | Siedefeuer auf dem Gradierwerk |
 | 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ | Funkfeuer |
