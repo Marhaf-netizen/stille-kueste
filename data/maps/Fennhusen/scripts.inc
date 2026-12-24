@@ -5,7 +5,8 @@
 @ schickt Okke den Spieler erst zu Hanne (Trigger auf 7-9,1).
 @ v1.7: 21 = Versteck durchsucht -> Hanne findet das Tonband (22, Kapelle offen, Hanne drinnen),
 @       23 = Hanne besiegt (Orden 2), 24 = Szene "Moorlaterne brennt" gesehen.
-@ FLAG_UNUSED_0x03A = Hanne vor der Kapelle versteckt (22-23). Die Kapellentür (17,7) ist ein
+@ FLAG_UNUSED_0x03A = Hanne vor der Kapelle versteckt (nur Stand 22; der Sieg in der Kapelle löscht es,
+@ in der Laternen-Szene wird sie per hideobjectat/showobjectat versteckt). Die Kapellentür (17,7) ist ein
 @ Warp; bis Stand 22 legt ON_LOAD Kollision darauf. Ab Stand 24 brennt die Laterne (setmetatile).
 
 Fennhusen_MapScripts::
@@ -52,7 +53,13 @@ Fennhusen_OnTransition:
 	setvar VAR_UNUSED_0x404E, 16
 Fennhusen_OnTransition_Ende:
 	call_if_eq VAR_UNUSED_0x404E, 23, Fennhusen_EventScript_Abend
+	call_if_ge VAR_UNUSED_0x404E, 24, Fennhusen_EventScript_HanneDaneben
 	end
+
+@ Ab Stand 24 steht Hanne neben der Kapellentür, damit der Weg hinein frei ist
+Fennhusen_EventScript_HanneDaneben::
+	setobjectxyperm LOCALID_FENN_HANNE, 18, 8
+	return
 
 Fennhusen_OnResume:
 	call Grauwasser_EventScript_SetTime
@@ -213,6 +220,8 @@ Fennhusen_EventScript_Laterne::
 	lockall
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
+	hideobjectat LOCALID_FENN_HANNE, MAP_FENNHUSEN
+	setobjectxy LOCALID_FENN_HANNE, 17, 7
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, Fennhusen_Movement_KameraHoch
 	waitmovement 0
@@ -231,9 +240,7 @@ Fennhusen_EventScript_Laterne::
 	applymovement LOCALID_CAMERA, Fennhusen_Movement_KameraRunter
 	waitmovement 0
 	special RemoveCameraObject
-	clearflag FLAG_UNUSED_0x03A
-	setobjectxy LOCALID_FENN_HANNE, 17, 7
-	addobject LOCALID_FENN_HANNE
+	showobjectat LOCALID_FENN_HANNE, MAP_FENNHUSEN
 	playse SE_EXIT
 	applymovement LOCALID_FENN_HANNE, Fennhusen_Movement_HanneRaus
 	waitmovement 0
@@ -241,6 +248,7 @@ Fennhusen_EventScript_Laterne::
 	closemessage
 	applymovement LOCALID_FENN_HANNE, Fennhusen_Movement_HanneZurueck
 	waitmovement 0
+	setobjectxyperm LOCALID_FENN_HANNE, 18, 8
 	setvar VAR_UNUSED_0x404E, 24
 	releaseall
 	end
@@ -265,6 +273,7 @@ Fennhusen_Movement_HanneRaus:
 	step_end
 
 Fennhusen_Movement_HanneZurueck:
+	walk_right
 	walk_up
 	face_down
 	step_end

@@ -171,6 +171,7 @@ Moorkapelle_EventScript_HanneBesiegt::
 	closemessage
 	setvar VAR_UNUSED_0x404E, 23
 	setflag FLAG_UNUSED_0x03B
+	clearflag FLAG_UNUSED_0x03A
 	warpsilent MAP_FENNHUSEN, 17, 10
 	waitstate
 	release

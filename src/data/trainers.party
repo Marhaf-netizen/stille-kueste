@@ -4823,7 +4823,6 @@ Class: Leader
 Pic: Elite Four Phoebe
 Gender: Female
 Music: Female
-Items: Super Potion
 Double Battle: No
 AI: Basic Trainer
 
@@ -4849,13 +4848,13 @@ IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Branch Poke
 - Tackle
 
-Houndstone @ Oran Berry
-Level: 21
+Houndstone
+Level: 20
 Ability: Sand Rush
-IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Lick
-- Bite
 - Tackle
+- Leer
 
 === TRAINER_WATTSON_1 ===
 Name: WATTSON

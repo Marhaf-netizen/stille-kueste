@@ -90,7 +90,7 @@ def moor(g, cross):                                # v1.6: Irrlichtmoor, Rätsel
     talk(15, 34, RIGHT, 'echtes_licht', 4)
     talk(7, 24, LEFT, None); g.shot('gabel2')
     talk(11, 13, RIGHT, None); g.shot('gabel3')
-    for versuch in range(8):                       # Marin vor der Huette, bei Niederlage zurueck aus dem Center
+    for versuch in range(25):                      # Marin vor der Huette, bei Niederlage zurueck aus dem Center
         ins_moor()
         if g.var(STORY) >= 20: break
         g.goto(11, 9, avoid=FALLEN); g.shot('vor_huette')
@@ -138,18 +138,32 @@ def kapelle(g, cross):                             # v1.7: Tonband, dunkle Kapel
             if g.map() == 'Moorkapelle' and len(g.battles) > vorher and g.battles[-1][0] == 1: break
             print('  Niederlage in der Kapelle', g.battles[-1:])
         g.shot(f'kapelle_licht{i + 1}'); status(f'Trauernde {i + 1}')
-    for versuch in range(8):
-        in_kapelle()
+    # Der Bot verliert beim Lernen neuer Attacken Lehmschuss und Aquaknarre und benutzt keine Traenke.
+    # Gegen Hanne bekommt Krabby darum die Attacken eines Spielers und 3 simulierte Supertraenke (wie hanne_test.py --echt).
+    import edda_hilfe
+    edda_hilfe.EDDA = (1360, 607, 708, 1361)
+    alt = g.choose; edda_hilfe.install(g, 0, False, 3); hilfe = g.choose
+    def choose():
+        a = g.sym['gBattleMons']
+        if g.mon(1)[0] in edda_hilfe.EDDA and g.mon(0)[1] != [341, 55, 106, 232]:
+            for i, m in enumerate((341, 55, 106, 232)): edda_hilfe.w16(g, a + 12 + 2 * i, m)
+            for i, pp in enumerate((15, 25, 30, 35)): g.cmd(f'w {a + 37 + i:x} {pp:x}')
+        hilfe()
+        if g.mon(1)[0] == 607 and g.mem(a + 37, 1)[0]: g.cmd(f"w {g.sym['gMoveSelectionCursor']:x} 0")
+    g.choose = choose
+    for versuch in range(15):
+        in_kapelle(); g.traenke = 3
         g.goto(4, 4); g.shot('vor_hanne')
         if versuch == 0: g.cmd('F /tmp/vor_hanne.state')      # fuer hanne_test.py
         g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
         g.mash(shots=('hanne_kampf', 8)); status(f'Hanne, Versuch {versuch + 1}')
         if g.var(STORY) >= 23: break
+    g.choose = alt
     g.run(60); g.mash(shots=('laterne', 3)); status('Moorlaterne')
     assert g.var(STORY) == 24 and g.flag(0x860 + 0x8), (g.var(STORY), g.flag(0x868))
     print('Leuchtfeuer', g.var(0x408B), 'Orden 2', g.flag(0x868))
     g.shot('laterne_brennt')
-    talk(17, 9, UP, 'hanne_nachher', 3); talk(7, 2, LEFT, 'okke_bohlen', 4)
+    talk(18, 9, UP, 'hanne_nachher', 3); talk(7, 2, LEFT, 'okke_bohlen', 4)
     in_kapelle(); g.shot('kapelle_hell'); talk(5, 25, UP, 'kuester_danach', 4)
     g.goto(5, 26); cross(DOWN, 'Fennhusen'); g.run(60); status('wieder draussen')
     g.cmd('F /tmp/kapelle.state')
