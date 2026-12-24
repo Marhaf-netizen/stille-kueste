@@ -1,0 +1,161 @@
+# Fähigkeiten: KONSTANTE | deutscher Text (1 Zeile)
+OBLIVIOUS | Gegen Anziehung und Verhöhner.
+LIGHTNING_ROD | Zieht ELEKTRO an, SP.-ANGR. +.
+TANGLED_FEET | Verwirrt steigt der Fluchtwert.
+MOTOR_DRIVE | ELEKTRO-Treffer erhöht INIT.
+SNOW_CLOAK | Fluchtwert steigt bei Schnee.
+DOWNLOAD | Angriff passt sich Gegner an.
+IRON_FIST | Stärkt Schlag-Attacken.
+SOLAR_POWER | Sonne stärkt, kostet aber KP.
+NORMALIZE | Attacken werden zu NORMAL.
+NO_GUARD | Alle Attacken treffen sicher.
+TECHNICIAN | Stärkt schwache Attacken.
+MOLD_BREAKER | Ignoriert Fähigkeiten.
+SUPER_LUCK | Erhöht Volltreffer-Chance.
+AFTERMATH | K.O. schadet dem Angreifer.
+ANTICIPATION | Spürt gefährliche Attacken.
+FOREWARN | Erkennt eine Gegner-Attacke.
+SCRAPPY | NORMAL und KAMPF treffen GEIST.
+STORM_DRAIN | Zieht WASSER an, SP.-ANGR. +.
+ICE_BODY | Heilt KP bei Hagel oder Schnee.
+RECKLESS | Stärkt Attacken mit Rückstoß.
+MULTITYPE | Typ folgt Tafel oder Z-Kristall.
+FLOWER_GIFT | Sonne: ANGR. und SP.-VERT. +.
+CONTRARY | Kehrt Wertänderungen um.
+DEFEATIST | Halbe KP: Angriff halbiert.
+FRIEND_GUARD | Mindert Schaden am Partner.
+MULTISCALE | Weniger Schaden bei vollen KP.
+TOXIC_BOOST | Vergiftet steigt der ANGR.
+HARVEST | Erzeugt evtl. neue Beeren.
+TELEPATHY | Weicht Partner-Attacken aus.
+MOODY | Werte ändern sich jede Runde.
+OVERCOAT | Schützt vor Wetter und Pulver.
+POISON_TOUCH | Kontakt kann vergiften.
+WONDER_SKIN | Weicht evtl. Status-Attacken aus.
+ANALYTIC | Stärker, wenn zuletzt dran.
+ILLUSION | Tarnt sich als Team-Mitglied.
+MOXIE | Nach einem K.O. steigt ANGR.
+JUSTIFIED | UNLICHT-Treffer erhöht ANGR.
+MAGIC_BOUNCE | Wirft Status-Attacken zurück.
+SAP_SIPPER | PFLANZEN-Treffer erhöht ANGR.
+SAND_FORCE | Stärker im Sandsturm.
+IRON_BARBS | Kontakt schadet dem Gegner.
+ZEN_MODE | Halbe KP: wechselt die Form.
+TURBOBLAZE | Ignoriert Fähigkeiten.
+TERAVOLT | Ignoriert Fähigkeiten.
+AROMA_VEIL | Schützt Team vor Attackensperren.
+FLOWER_VEIL | Schützt PFLANZEN-Partner.
+PROTEAN | Typ wird zur genutzten Attacke.
+FUR_COAT | Halbiert physischen Schaden.
+MAGICIAN | Stiehlt das Item des Gegners.
+BULLETPROOF | Blockt Ball- und Bomben-Attacken.
+COMPETITIVE | Wertverlust erhöht SP.-ANGR.
+STRONG_JAW | Stärkt Biss-Attacken.
+REFRIGERATE | NORMAL-Attacken werden EIS.
+SWEET_VEIL | Schützt Team vor Schlaf.
+STANCE_CHANGE | Wechselt im Kampf die Form.
+GALE_WINGS | FLUG-Attacken kommen zuerst.
+MEGA_LAUNCHER | Stärkt Puls-Attacken.
+GRASS_PELT | Grasfeld erhöht VERT.
+SYMBIOSIS | Gibt dem Partner sein Item.
+PIXILATE | NORMAL-Attacken werden FEE.
+AERILATE | NORMAL-Attacken werden FLUG.
+PARENTAL_BOND | Eltern und Kind greifen an.
+DARK_AURA | Stärkt alle UNLICHT-Attacken.
+FAIRY_AURA | Stärkt alle FEE-Attacken.
+STAMINA | Treffer erhöhen die VERT.
+WIMP_OUT | Halbe KP: wechselt aus.
+EMERGENCY_EXIT | Halbe KP: wechselt aus.
+WATER_COMPACTION | WASSER-Treffer erhöht VERT.
+SHIELDS_DOWN | Halbe KP: Panzer bricht.
+WATER_BUBBLE | Schutz vor FEUER und Brand.
+BERSERK | Halbe KP: SP.-ANGR. steigt.
+SLUSH_RUSH | INIT. steigt bei Schnee.
+LONG_REACH | Attacken ohne Kontakt.
+LIQUID_VOICE | Laut-Attacken werden WASSER.
+TRIAGE | Heil-Attacken kommen zuerst.
+GALVANIZE | NORMAL-Attacken werden ELEKTRO.
+SURGE_SURFER | Elektrofeld erhöht INIT.
+SCHOOLING | Bildet bei vielen KP einen Schwarm.
+BATTLE_BOND | Wechselt nach K.O. die Form.
+POWER_CONSTRUCT | Halbe KP: wechselt die Form.
+CORROSION | Vergiftet auch GIFT und STAHL.
+QUEENLY_MAJESTY | Blockt Erstschlag-Attacken.
+INNARDS_OUT | K.O. schadet dem Gegner.
+DANCER | Tanzt die Tänze anderer mit.
+BATTERY | Stärkt SP.-ANGR. des Partners.
+DAZZLING | Blockt Erstschlag-Attacken.
+SOUL_HEART | Jedes K.O. erhöht SP.-ANGR.
+TANGLING_HAIR | Kontakt senkt INIT. des Gegners.
+BEAST_BOOST | K.O. erhöht den besten Wert.
+RKS_SYSTEM | Typ folgt der Disc.
+ELECTRIC_SURGE | Erzeugt ein Elektrofeld.
+PSYCHIC_SURGE | Erzeugt ein Psychofeld.
+FULL_METAL_BODY | Werte können nicht sinken.
+SHADOW_SHIELD | Weniger Schaden bei vollen KP.
+NEUROFORCE | Stärkt sehr effektive Treffer.
+INTREPID_SWORD | Einmal ANGR. + beim Einwechseln.
+DAUNTLESS_SHIELD | Einmal VERT. + beim Einwechseln.
+LIBERO | Typ wird zur genutzten Attacke.
+BALL_FETCH | Holt den ersten Fehlwurf-BALL.
+COTTON_DOWN | Treffer senkt INIT. der anderen.
+PROPELLER_TAIL | Ignoriert Umlenken von Attacken.
+MIRROR_ARMOR | Wirft Wertsenkungen zurück.
+GULP_MISSILE | Spuckt nach Surfer oder Taucher.
+STALWART | Ignoriert Umlenken von Attacken.
+STEAM_ENGINE | FEUER/WASSER erhöht INIT.
+PUNK_ROCK | Stärkt Laut-Attacken, hält sie aus.
+SAND_SPIT | Treffer ruft einen Sandsturm.
+ICE_SCALES | Halbiert Spezial-Schaden.
+ICE_FACE | Eisgesicht hält einen Treffer.
+POWER_SPOT | Stärkt Attacken des Partners.
+STEELY_SPIRIT | Stärkt STAHL-Attacken des Teams.
+PERISH_BODY | Kontakt: K.O. in 3 Runden.
+GORILLA_TACTICS | ANGR. +, aber nur eine Attacke.
+PASTEL_VEIL | Team kann nicht vergiftet werden.
+HUNGER_SWITCH | Wechselt jede Runde die Form.
+CURIOUS_MEDICINE | Hebt Wertänderungen im Team auf.
+TRANSISTOR | Stärkt ELEKTRO-Attacken.
+DRAGONS_MAW | Stärkt DRACHEN-Attacken.
+CHILLING_NEIGH | Nach einem K.O. steigt ANGR.
+GRIM_NEIGH | Nach einem K.O. steigt SP.-ANGR.
+AS_ONE_ICE_RIDER | Anspannung und Eiseswiehern.
+AS_ONE_SHADOW_RIDER | Anspannung und Schattenwiehern.
+SEED_SOWER | Treffer erzeugt ein Grasfeld.
+THERMAL_EXCHANGE | FEUER-Treffer erhöht ANGR.
+ANGER_SHELL | Halbe KP: Werte ändern sich.
+PURIFYING_SALT | Schutz vor Status und GEIST.
+WELL_BAKED_BODY | FEUER-Treffer erhöht VERT.
+WIND_RIDER | Wind-Attacken erhöhen ANGR.
+GUARD_DOG | Einschüchterung erhöht ANGR.
+ROCKY_PAYLOAD | Stärkt GESTEIN-Attacken.
+WIND_POWER | Wind lädt es elektrisch auf.
+COMMANDER | Befiehlt aus Heerashai heraus.
+ELECTROMORPHOSIS | Treffer laden es auf.
+PROTOSYNTHESIS | Sonne stärkt den besten Wert.
+QUARK_DRIVE | Elektrofeld stärkt besten Wert.
+GOOD_AS_GOLD | Immun gegen Status-Attacken.
+TABLETS_OF_RUIN | Senkt den ANGR. der anderen.
+HADRON_ENGINE | Elektrofeld und SP.-ANGR. +.
+OPPORTUNIST | Kopiert Werterhöhungen.
+CUD_CHEW | Isst die Beere später erneut.
+SHARPNESS | Stärkt Schneide-Attacken.
+COSTAR | Kopiert Werte des Partners.
+TOXIC_DEBRIS | Treffer streut Giftspitzen.
+ARMOR_TAIL | Blockt Erstschlag-Attacken.
+EARTH_EATER | BODEN-Treffer heilt KP.
+MYCELIUM_MIGHT | Status-Attacken wirken sicher.
+HOSPITALITY | Heilt den Partner beim Eintritt.
+EMBODY_ASPECT_TEAL_MASK | Terakristall erhöht INIT.
+EMBODY_ASPECT_HEARTHFLAME_MASK | Terakristall erhöht ANGR.
+EMBODY_ASPECT_WELLSPRING_MASK | Terakristall erhöht SP.-VERT.
+EMBODY_ASPECT_CORNERSTONE_MASK | Terakristall erhöht VERT.
+TOXIC_CHAIN | Attacken können schwer vergiften.
+SUPERSWEET_SYRUP | Senkt einmal den Fluchtwert.
+TERA_SHELL | Volle KP: alles nicht sehr eff.
+TERAFORM_ZERO | Löscht Wetter und Felder.
+DRAGONIZE | NORMAL-Attacken werden DRACHE.
+EELEVATE | Schwebe und Bestien-Boost.
+FIRE_MANE | Stärkt FEUER-Attacken.
+SPICY_SPRAY | Treffer verbrennt den Gegner.
+AURA_GUARD | Halbiert Schaden durch Kontakt.

@@ -1523,200 +1523,194 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         VIVILLON_MISC_INFO(IcySnow, BODY_COLOR_WHITE, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from frigid lands.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus eisigen Ländern.\n"
+            "Im Kampf streut es giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_POLAR] =
     {
         VIVILLON_MISC_INFO(Polar, BODY_COLOR_BLUE, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from snowy lands.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus verschneiten\n"
+            "Ländern. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_TUNDRA] =
     {
         VIVILLON_MISC_INFO(Tundra, BODY_COLOR_BLUE, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from lands of severe cold.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus bitterkalten\n"
+            "Ländern. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_CONTINENTAL] =
     {
         VIVILLON_MISC_INFO(Continental, BODY_COLOR_YELLOW, 2),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from lands of vast space.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus weiten Ländern.\n"
+            "Im Kampf streut es giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_GARDEN] =
     {
         VIVILLON_MISC_INFO(Garden, BODY_COLOR_GREEN, 1),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from verdant lands.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus grünen Ländern.\n"
+            "Im Kampf streut es giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_ELEGANT] =
     {
         VIVILLON_MISC_INFO(Elegant, BODY_COLOR_PURPLE, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands with distinct seasons.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "klaren Jahreszeiten. Es streut giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_MEADOW] =
     {
         VIVILLON_MISC_INFO(Meadow, BODY_COLOR_PINK, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands where flowers bloom.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus blühenden\n"
+            "Ländern. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_MODERN] =
     {
         VIVILLON_MISC_INFO(Modern, BODY_COLOR_RED, 2),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from sun-drenched lands.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus sonnigen\n"
+            "Ländern. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_MARINE] =
     {
         VIVILLON_MISC_INFO(Marine, BODY_COLOR_BLUE, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands with ocean breezes.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "Meeresbrise. Es streut giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_ARCHIPELAGO] =
     {
         VIVILLON_MISC_INFO(Archipelago, BODY_COLOR_BROWN, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from places with many islands.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "vielen Inseln. Es streut giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_HIGH_PLAINS] =
     {
         VIVILLON_MISC_INFO(HighPlains, BODY_COLOR_BROWN, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from lands with little rain.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus regenarmen\n"
+            "Ländern. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_SANDSTORM] =
     {
         VIVILLON_MISC_INFO(Sandstorm, BODY_COLOR_BROWN, 1),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from parched lands.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus dürren Ländern.\n"
+            "Im Kampf streut es giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_RIVER] =
     {
         VIVILLON_MISC_INFO(River, BODY_COLOR_BROWN, 2),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands where large rivers flow.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "großen Flüssen. Es streut giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_MONSOON] =
     {
         VIVILLON_MISC_INFO(Monsoon, BODY_COLOR_GRAY, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands with intense rainfall.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "starkem Regen. Es streut giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_SAVANNA] =
     {
         VIVILLON_MISC_INFO(Savanna, BODY_COLOR_GREEN, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands with a tropical climate.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus tropischen\n"
+            "Ländern. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_SUN] =
     {
         VIVILLON_MISC_INFO(Sun, BODY_COLOR_RED, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from lands bathed in light.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus\n"
+            "lichtdurchfluteten Ländern. Es streut\n"
+            "giftige Schuppen."),
     },
 
     [SPECIES_VIVILLON_OCEAN] =
     {
         VIVILLON_MISC_INFO(Ocean, BODY_COLOR_RED, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands of perpetual summer.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "ewigem Sommer. Es streut giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_JUNGLE] =
     {
         VIVILLON_MISC_INFO(Jungle, BODY_COLOR_GREEN, 0),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in. This\n"
-            "form is from lands of tropical rainforests.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus Ländern mit\n"
+            "Regenwald. Im Kampf streut es giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_FANCY] =
     {
         VIVILLON_MISC_INFO(Fancy, BODY_COLOR_PINK, 1),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from a mysterious land.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus einem\n"
+            "geheimnisvollen Land. Es streut giftige\n"
+            "Schuppen."),
     },
 
     [SPECIES_VIVILLON_POKEBALL] =
     {
         VIVILLON_MISC_INFO(PokeBall, BODY_COLOR_RED, 2),
         .description = COMPOUND_STRING(
-            "Its pattern depends on the climate and\n"
-            "topography of the land it was born in.\n"
-            "This form is from a special land.\n"
-            "It scatters toxic color scales in battle."),
+            "Sein Muster hängt vom Klima seiner Heimat\n"
+            "ab. Diese Form stammt aus einem\n"
+            "besonderen Land. Es streut giftige\n"
+            "Schuppen."),
     },
 #endif //P_FAMILY_SCATTERBUG
 
@@ -2003,40 +1997,36 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         FLABEBE_MISC_INFO(Yellow, YELLOW, 1),
         .description = COMPOUND_STRING(
-            "It unleashes a variety of moves by\n"
-            "drawing forth the power hidden\n"
-            "within flowers. This Pokémon is\n"
-            "particularly fond of yellow flowers."),
+            "Es holt die verborgene Kraft der Blumen\n"
+            "hervor und nutzt sie für seine Attacken.\n"
+            "Gelbe Blumen mag es ganz besonders."),
     },
 
     [SPECIES_FLABEBE_ORANGE] =
     {
         FLABEBE_MISC_INFO(Orange, ORANGE, 0),
         .description = COMPOUND_STRING(
-            "It receives strength from flowers\n"
-            "and gives them some of its energy in\n"
-            "return. This Pokémon likes orange\n"
-            "flowers best of all."),
+            "Es erhält Kraft von den Blumen und gibt\n"
+            "ihnen dafür etwas Energie zurück. Orange\n"
+            "Blumen mag es am liebsten."),
     },
 
     [SPECIES_FLABEBE_BLUE]   =
     {
         FLABEBE_MISC_INFO(Blue, BLUE, 0),
         .description = COMPOUND_STRING(
-            "This Pokémon likes blue flowers\n"
-            "best of all. It floats upward using the\n"
-            "power emanating from its flower\n"
-            "and bobs along lightly through the air."),
+            "Blaue Blumen mag es am liebsten. Mit der\n"
+            "Kraft seiner Blüte schwebt es hoch und\n"
+            "gleitet leicht durch die Luft."),
     },
 
     [SPECIES_FLABEBE_WHITE]  =
     {
         FLABEBE_MISC_INFO(White, WHITE, 1),
         .description = COMPOUND_STRING(
-            "When evening falls, it searches out\n"
-            "a place blooming with flowers of\n"
-            "the same white color as itself, and\n"
-            "then it goes to sleep."),
+            "Am Abend sucht es einen Ort mit weißen\n"
+            "Blumen in seiner eigenen Farbe und schläft\n"
+            "dort ein."),
     },
 
 #define FLOETTE_MISC_INFO(form, FORM, iconPal)                                  \
@@ -2105,50 +2095,44 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         FLOETTE_NORMAL_INFO(Red, RED, 1),
         .description = COMPOUND_STRING(
-            "This Pokémon uses red wavelengths\n"
-            "of light to pour its own energy\n"
-            "into flowers and draw forth their\n"
-            "latent potential."),
+            "Mit roten Lichtwellen gibt es seine\n"
+            "Energie an Blumen weiter und weckt deren\n"
+            "verborgene Kraft."),
     },
 
     [SPECIES_FLOETTE_YELLOW] =
     {
         FLOETTE_NORMAL_INFO(Yellow, YELLOW, 1),
         .description = COMPOUND_STRING(
-            "This Pokémon can draw forth the\n"
-            "power hidden within yellow flowers.\n"
-            "This power then becomes the moves\n"
-            "Floette uses to protect itself."),
+            "Es holt die verborgene Kraft gelber Blumen\n"
+            "hervor. Daraus werden die Attacken, mit\n"
+            "denen es sich schützt."),
     },
 
     [SPECIES_FLOETTE_ORANGE] =
     {
         FLOETTE_NORMAL_INFO(Orange, ORANGE, 0),
         .description = COMPOUND_STRING(
-            "This Pokémon can draw forth the\n"
-            "most power when in sync with orange\n"
-            "flowers, compared to flowers of other\n"
-            "colors."),
+            "Im Einklang mit orangen Blumen holt es\n"
+            "mehr Kraft hervor als mit Blumen anderer\n"
+            "Farben."),
     },
 
     [SPECIES_FLOETTE_BLUE] =
     {
         FLOETTE_NORMAL_INFO(Blue, BLUE, 0),
         .description = COMPOUND_STRING(
-            "Whenever this Pokémon finds\n"
-            "flowering plants that are withering, it\n"
-            "will bring them back to its territory\n"
-            "and care for them."),
+            "Findet es welkende Blumen, bringt es sie in\n"
+            "sein Revier und pflegt sie dort."),
     },
 
     [SPECIES_FLOETTE_WHITE] =
     {
         FLOETTE_NORMAL_INFO(White, WHITE, 1),
         .description = COMPOUND_STRING(
-            "If it finds someone messing up a\n"
-            "flower bed, it will attack them\n"
-            "without mercy. This Floette takes\n"
-            "particularly good care of white flowers."),
+            "Wer ein Blumenbeet zerstört, wird\n"
+            "gnadenlos angegriffen. Weiße Blumen\n"
+            "pflegt es besonders gut."),
     },
 
     [SPECIES_FLOETTE_ETERNAL] =
@@ -2241,10 +2225,9 @@ const struct SpeciesInfo gSpeciesInfoGen6[] =
     {
         FLORGES_MISC_INFO(Red, 0),
         .description = COMPOUND_STRING(
-            "This Pokémon creates an impressive\n"
-            "flower garden in its territory. It\n"
-            "draws forth the power of the red\n"
-            "flowers around its neck."),
+            "Es legt in seinem Revier prächtige\n"
+            "Blumengärten an. Es nutzt die Kraft der\n"
+            "roten Blumen um seinen Hals."),
     },
 
     [SPECIES_FLORGES_YELLOW] =

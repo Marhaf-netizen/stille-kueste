@@ -1,0 +1,212 @@
+# Attacken: KONSTANTE | deutscher Text (2 Zeilen, wird automatisch umbrochen)
+ICE_PUNCH | Eisiger Hieb. Kann das Ziel einfrieren.
+RAZOR_WIND | Wirbelt Wind auf und trifft in der 2. Runde.
+BIND | Umwickelt das Ziel und drückt es 4-5 Runden lang.
+WRAP | Umschlingt das Ziel 4-5 Runden lang mit Ranken o. Ä.
+ACID | Ätzende Säure. Senkt evtl. SP.-VERT. des Ziels.
+SURF | Eine Riesenwelle, die alle anderen trifft.
+ICE_BEAM | Eisiger Strahl. Kann das Ziel einfrieren.
+BLIZZARD | Eissturm gegen die Gegner. Kann einfrieren.
+HYPER_BEAM | Sehr stark, aber der Nutzer muss danach aussetzen.
+LOW_KICK | Tritt, der schweren Zielen mehr schadet.
+GROWTH | Lässt den Körper wachsen. Erhöht ANGR. und SP.-ANGR.
+STRING_SHOT | Fesselt das Ziel mit Fäden und senkt INIT. stark.
+FIRE_SPIN | Hält das Ziel 4-5 Runden in einem Feuerring fest.
+TELEPORT | Der Nutzer tauscht den Platz mit einem Team-Mitglied.
+MINIMIZE | Der Nutzer schrumpft. Erhöht den Fluchtwert stark.
+CLAMP | Klemmt das Ziel 4-5 Runden lang ein.
+POISON_GAS | Hüllt die Gegner in Giftgas. Kann vergiften.
+CONVERSION | Wandelt den Typ in den der ersten Attacke um.
+COTTON_SPORE | Sporen haften an den Gegnern und senken INIT. stark.
+SPITE | Senkt die AP der letzten Attacke des Ziels um 4.
+POWDER_SNOW | Eisiger Windstoß gegen die Gegner. Kann einfrieren.
+ENCORE | Das Ziel muss 3 Runden lang seine letzte Attacke wiederholen.
+SWEET_SCENT | Süßer Duft. Senkt den Fluchtwert der Gegner stark.
+CRUNCH | Biss mit scharfen Zähnen. Senkt evtl. VERT.
+BEAT_UP | Alle POKéMON im Team greifen mit an.
+UPROAR | Macht 3 Runden lang Lärm. Niemand kann schlafen.
+STOCKPILE | Lädt bis zu 3-mal Kraft auf. Erhöht VERT. und SP.-VERT.
+HAIL | Ruft 5 Runden lang Schnee. Erhöht VERT. von EIS-POKéMON.
+TAUNT | Das Ziel kann 3 Runden lang nur angreifen.
+KNOCK_OFF | Schlägt dem Ziel das Item weg. Mit Item stärker.
+TAIL_GLOW | Ein Lichtblitz erhöht SP.-ANGR. drastisch.
+MUD_SPORT | Schlamm schwächt 5 Runden lang ELEKTRO-Attacken.
+BLAST_BURN | Sehr stark, aber der Nutzer muss danach aussetzen.
+HYDRO_CANNON | Sehr stark, aber der Nutzer muss danach aussetzen.
+SAND_TOMB | Hält das Ziel 4-5 Runden im Treibsand fest.
+SHEER_COLD | K.O. durch Eiseskälte. Trifft schlecht ohne Typ EIS.
+HOWL | Heult und erhöht den ANGR. der eigenen Seite.
+FRENZY_PLANT | Sehr stark, aber der Nutzer muss danach aussetzen.
+WATER_SPORT | Wasser schwächt 5 Runden lang FEUER-Attacken.
+BRINE | Doppelt stark, wenn das Ziel höchstens halbe KP hat.
+TAILWIND | Rückenwind erhöht 4 Runden lang die INIT. des Teams.
+METAL_BURST | Zahlt dem letzten Angreifer den Schaden stärker heim.
+PSYCHO_SHIFT | Überträgt eigene Statusprobleme auf das Ziel.
+POWER_TRICK | Tauscht den eigenen ANGR. mit der VERT.
+POWER_SWAP | Tauscht Änderungen an ANGR. und SP.-ANGR. mit dem Ziel.
+LAST_RESORT | Geht erst, wenn alle anderen Attacken benutzt wurden.
+AQUA_TAIL | Schlägt mit dem Schweif zu wie eine Welle.
+GIGA_IMPACT | Sehr stark, aber der Nutzer muss danach aussetzen.
+AVALANCHE | Stärker, wenn der Nutzer vorher getroffen wurde.
+ICE_FANG | Eisiger Biss. Kann einfrieren oder zurückschrecken.
+TRICK_ROOM | 5 Runden lang sind langsame POKéMON zuerst dran.
+ROCK_WRECKER | Sehr stark, aber der Nutzer muss danach aussetzen.
+ROAR_OF_TIME | Sehr stark, aber der Nutzer muss danach aussetzen.
+MAGMA_STORM | Hält das Ziel 4-5 Runden in einem Feuerwirbel fest.
+POWER_SPLIT | Teilt ANGR. und SP.-ANGR. mit dem Ziel gerecht auf.
+WONDER_ROOM | 5 Runden lang sind VERT. und SP.-VERT. vertauscht.
+PSYSHOCK | Seltsame Psychowelle, die physisch schadet.
+RAGE_POWDER | Streut Pulver, damit die Gegner nur den Nutzer angreifen.
+MAGIC_ROOM | 5 Runden lang wirken getragene Items nicht.
+ELECTRO_BALL | Elektrokugel. Stärker gegen langsamere Ziele.
+AFTER_YOU | Hilft dem Ziel, sodass es als Nächstes dran ist.
+HEAL_PULSE | Heilt das Ziel um bis zu die Hälfte seiner KP.
+SHIFT_GEAR | Dreht die Zahnräder. Erhöht ANGR. und INIT.
+QUASH | Unterdrückt das Ziel. Es ist als Letztes dran.
+TAIL_SLAP | Schlägt 2- bis 5-mal mit dem Schweif zu.
+RELIC_SONG | Ein uraltes Lied. Kann einschläfern.
+BOLT_STRIKE | Gewaltiger Blitzschlag. Kann paralysieren.
+BLUE_FLARE | Blaue Flammen hüllen das Ziel ein. Kann verbrennen.
+FELL_STINGER | Besiegt sie das Ziel, steigt der ANGR. drastisch.
+NOBLE_ROAR | Brüllt das Ziel an. Senkt ANGR. und SP.-ANGR.
+FORESTS_CURSE | Verflucht das Ziel und gibt ihm den Typ PFLANZE.
+PETAL_BLIZZARD | Ein heftiger Blütensturm trifft alle anderen.
+FREEZE_DRY | Sehr effektiv gegen WASSER. Kann einfrieren.
+DISARMING_VOICE | Ein bezaubernder Ruf, der nie verfehlt.
+FLOWER_SHIELD | Erhöht die VERT. aller PFLANZEN-POKéMON.
+GRASSY_TERRAIN | 5 Runden Grasfeld. Heilt jede Runde ein wenig KP.
+ELECTRIFY | Die nächste Attacke des Ziels wird zum Typ ELEKTRO.
+KINGS_SHIELD | Schützt vor Angriffen. Kontakt senkt den ANGR.
+CONFIDE | Verrät dem Ziel ein Geheimnis. Senkt SP.-ANGR.
+HYPERSPACE_HOLE | Greift durch ein Loch im Raum an. Ignoriert Schutz.
+POWDER | Schadet dem Ziel, wenn es FEUER-Attacken nutzt.
+MAGNETIC_FLUX | Erhöht die Abwehr von POKéMON mit Plus oder Minus.
+HAPPY_HOUR | Verdoppelt das Preisgeld nach dem Kampf.
+HOLD_HANDS | Nutzer und Partner halten Händchen. Sie freuen sich.
+HOLD_BACK | Ein Angriff, der dem Ziel mindestens 1 KP lässt.
+INFESTATION | Befällt das Ziel und schadet ihm 4-5 Runden lang.
+THOUSAND_WAVES | Wer von der Welle getroffen wird, kann nicht fliehen.
+LANDS_WRATH | Sammelt die Kraft der Erde und trifft alle Gegner.
+HYPERSPACE_FURY | Ignoriert Schutz, senkt aber die eigene VERT.
+FIRST_IMPRESSION | Trifft hart und zuerst, aber nur in der 1. Runde.
+SPIRIT_SHACKLE | Nach dem Treffer kann das Ziel nicht mehr fliehen.
+GEAR_UP | Erhöht den Angriff von POKéMON mit Plus oder Minus.
+THROAT_CHOP | Schlag an die Kehle. 2 Runden keine Laut-Attacken.
+PSYCHIC_TERRAIN | 5 Runden Psychofeld. Blockt Erstschlag-Attacken.
+FIRE_LASH | Peitscht das Ziel mit Feuer. Senkt dessen VERT.
+INSTRUCT | Das Ziel setzt seine letzte Attacke noch einmal ein.
+CLANGING_SCALES | Lauter Schuppenlärm. Senkt danach die eigene VERT.
+DRAGON_HAMMER | Schlägt mit dem ganzen Körper zu wie ein Hammer.
+AURORA_VEIL | Schwächt alle Angriffe. Geht nur bei Hagel oder Schnee.
+SPECTRAL_THIEF | Stiehlt die Statuswert-Erhöhungen des Ziels.
+TEARFUL_LOOK | Schaut mit Tränen. Senkt ANGR. und SP.-ANGR. des Ziels.
+NATURES_MADNESS | Halbiert die KP des Ziels mit der Kraft der Natur.
+ZIPPY_ZAP | Blitzschneller Stoß. Kommt zuerst, erhöht Fluchtwert.
+BOUNCY_BUBBLE | Blasen, die den Schaden als KP aufsaugen.
+DOUBLE_IRON_BASH | Dreht sich und trifft zweimal. Kann zurückschrecken.
+SNIPE_SHOT | Ignoriert Effekte, die Attacken umlenken.
+JAW_LOCK | Beißt zu. Nutzer und Ziel können nicht mehr fliehen.
+TEATIME | Alle POKéMON halten Teestunde und essen ihre Beeren.
+COURT_CHANGE | Tauscht die Effekte auf beiden Seiten des Feldes.
+DRUM_BEATING | Greift mit Trommeln an. Senkt die INIT. des Ziels.
+SNAP_TRAP | Fängt das Ziel 4-5 Runden lang in einer Falle.
+PYRO_BALL | Schießt einen Feuerball. Kann verbrennen.
+OVERDRIVE | Schlägt die Gitarre und erzeugt starke Schwingungen.
+APPLE_ACID | Saure Apfelsäure. Senkt SP.-VERT. des Ziels.
+LIFE_DEW | Versprüht Wasser und heilt KP des eigenen Teams.
+STEEL_BEAM | Feuert einen Stahlstrahl. Schadet auch dem Nutzer.
+SHELL_SIDE_ARM | Wählt den stärkeren Schaden. Kann vergiften.
+BURNING_JEALOUSY | Verbrennt Gegner, deren Werte in der Runde stiegen.
+COACHING | Trainiert das Team. Erhöht ANGR. und VERT.
+DUAL_WINGBEAT | Schlägt zweimal mit den Flügeln zu.
+JUNGLE_HEALING | Heilt KP und Status des eigenen Teams.
+WICKED_BLOW | Meister des Unlichts. Trifft immer voll.
+SURGING_STRIKES | Meister des Wassers. Trifft 3-mal immer voll.
+THUNDER_CAGE | Sperrt das Ziel 4-5 Runden in einen Blitzkäfig.
+FREEZING_GLARE | Psychokraft aus den Augen. Kann einfrieren.
+FIERY_WRATH | Angriff aus purem Zorn. Kann zurückschrecken.
+THUNDEROUS_KICK | Tritt wie ein Blitz. Senkt die VERT. des Ziels.
+WAVE_CRASH | Rammt in Wasser gehüllt. Schadet auch dem Nutzer.
+CHLOROBLAST | Gesammeltes Chlorophyll. Schadet auch dem Nutzer.
+SANDSEAR_STORM | Glühend heißer Sand. Kann verbrennen.
+TAKE_HEART | Heilt Statusprobleme, erhöht SP.-ANGR. und SP.-VERT.
+TERA_BLAST | Nach Terakristallisierung vom Tera-Typ.
+LUMINA_CRASH | Ein seltsames Licht senkt SP.-VERT. stark.
+JET_PUNCH | Ein blitzschneller Schlag, der zuerst trifft.
+SPICY_EXTRACT | Erhöht ANGR. des Ziels stark, senkt VERT. stark.
+SPIN_OUT | Drehen mit aller Kraft. Senkt die eigene INIT. stark.
+POPULATION_BOMB | Die Freunde des Nutzers treffen 1- bis 10-mal.
+REVIVAL_BLESSING | Belebt ein Team-Mitglied mit halben KP wieder.
+TRIPLE_DIVE | Trifft das Ziel 3-mal mit Wasserspritzern.
+FILLET_AWAY | Opfert KP. Erhöht ANGR., SP.-ANGR. und INIT. stark.
+KOWTOW_CLEAVE | Verbeugt sich und schlägt dann zu. Trifft immer.
+RAGING_BULL | Durchbricht Schutzwände. Typ hängt von der Form ab.
+COLLISION_COURSE | Uralte Wucht. Stärker, wenn sehr effektiv.
+ELECTRO_DRIFT | Futuristischer Strom. Stärker, wenn sehr effektiv.
+SHED_TAIL | Erzeugt einen Delegator und wechselt dann aus.
+CHILLY_RECEPTION | Ein schlechter Witz ruft Schnee. Danach Wechsel.
+TIDY_UP | Räumt Fallen weg. Erhöht ANGR. und INIT.
+SNOWSCAPE | Ruft 5 Runden lang Schnee herbei.
+HYPER_DRILL | Ein spitzer, drehender Bohrer durchbricht Schutz.
+TWIN_BEAM | Mystische Augenstrahlen treffen zweimal.
+COMEUPPANCE | Zahlt dem letzten Angreifer den Schaden stärker heim.
+SYRUP_BOMB | Klebriger Sirup senkt 3 Runden lang die INIT.
+ELECTRO_SHOT | Sammelt Strom und feuert dann einen Hochspannungsstoß.
+THUNDERCLAP | Trifft zuerst, wenn das Ziel angreifen will.
+DRAGON_CHEER | Erhöht die Volltreffer-Chance des Partners.
+PSYCHIC_NOISE | Schallwellen. Das Ziel kann 2 Runden nicht heilen.
+UPPER_HAND | Ziel schreckt zurück, wenn es eine Erstschlag-Attacke plant.
+MALIGNANT_CHAIN | Ätzende Kette. Kann schwer vergiften.
+BREAKNECK_BLITZ | Rast mit vollem Schwung ins Ziel. Stärke variiert.
+ALL_OUT_PUMMELING | Rammt eine Energiekugel ins Ziel. Stärke variiert.
+SUPERSONIC_SKYSTRIKE | Steigt auf und stürzt aufs Ziel. Stärke variiert.
+ACID_DOWNPOUR | Versenkt das Ziel in einem Giftsumpf. Stärke variiert.
+TECTONIC_RAGE | Gräbt sich ein und rammt das Ziel. Stärke variiert.
+CONTINENTAL_CRUSH | Lässt einen Felsberg fallen. Stärke variiert.
+SAVAGE_SPIN_OUT | Fesselt das Ziel mit Seidenfäden. Stärke variiert.
+NEVER_ENDING_NIGHTMARE | Tiefer Groll hält das Ziel fest. Stärke variiert.
+CORKSCREW_CRASH | Rammt das Ziel mit schneller Drehung. Stärke variiert.
+INFERNO_OVERDRIVE | Speit glühendes Feuer aufs Ziel. Stärke variiert.
+HYDRO_VORTEX | Ein Riesenstrudel verschluckt das Ziel. Stärke variiert.
+BLOOM_DOOM | Greift mit der Kraft der Pflanzen an. Stärke variiert.
+GIGAVOLT_HAVOC | Trifft das Ziel mit starkem Strom. Stärke variiert.
+SHATTERED_PSYCHE | Steuert das Ziel und verletzt es. Stärke variiert.
+SUBZERO_SLAMMER | Senkt die Temperatur mit Z-Kraft. Stärke variiert.
+DEVASTATING_DRAKE | Eine Aura greift das Ziel an. Stärke variiert.
+BLACK_HOLE_ECLIPSE | Saugt das Ziel in dunkle Energie. Stärke variiert.
+TWINKLE_TACKLE | Spielt mit dem Ziel in einem Zauberraum. Stärke variiert.
+10000000_VOLT_THUNDERBOLT | Pikachu mit Mütze entlädt Strom. Hohe Volltrefferquote.
+MAX_HAILSTORM | Dynamax-Attacke vom Typ EIS. Ruft Schnee herbei.
+G_MAX_VINE_LASH | G-Max-Attacke von Bisaflor. Schadet 4 Runden lang.
+G_MAX_WILDFIRE | G-Max-Attacke von Glurak. Schadet 4 Runden lang.
+G_MAX_CANNONADE | G-Max-Attacke von Turtok. Schadet 4 Runden lang.
+G_MAX_BEFUDDLE | G-Max-Attacke von Smettbo. Vergiftet, lähmt, schläfert ein.
+G_MAX_VOLT_CRASH | G-Max-Attacke von Pikachu. Paralysiert die Gegner.
+G_MAX_GOLD_RUSH | G-Max-Attacke von Mauzi. Verwirrt die Gegner.
+G_MAX_CHI_STRIKE | G-Max-Attacke von Machomei. Erhöht Volltreffer-Chance.
+G_MAX_TERROR | G-Max-Attacke von Gengar. Verhindert Flucht.
+G_MAX_FOAM_BURST | G-Max-Attacke von Kingler. Senkt INIT. stark.
+G_MAX_RESONANCE | G-Max-Attacke von Lapras. Mindert 5 Runden Schaden.
+G_MAX_CUDDLE | G-Max-Attacke von Evoli. Betört die Gegner.
+G_MAX_REPLENISH | G-Max-Attacke von Relaxo. Bringt evtl. Beeren zurück.
+G_MAX_MALODOR | G-Max-Attacke von Deponitox. Vergiftet die Gegner.
+G_MAX_MELTDOWN | G-Max-Attacke von Melmetal. Quält die Gegner.
+G_MAX_DRUM_SOLO | G-Max-Attacke von Gortrom. Ignoriert Fähigkeiten.
+G_MAX_FIREBALL | G-Max-Attacke von Liberlo. Ignoriert Fähigkeiten.
+G_MAX_HYDROSNIPE | G-Max-Attacke von Intelleon. Ignoriert Fähigkeiten.
+G_MAX_WIND_RAGE | G-Max-Attacke von Krarmor. Bläst Schutzwände weg.
+G_MAX_GRAVITAS | G-Max-Attacke von Maritellit. 5 Runden Erdanziehung.
+G_MAX_STONESURGE | G-Max-Attacke von Kamalm. Verstreut spitze Steine.
+G_MAX_VOLCALITH | G-Max-Attacke von Montecarbo. Schadet 4 Runden lang.
+G_MAX_TARTNESS | G-Max-Attacke von Drapfel. Senkt den Fluchtwert.
+G_MAX_SWEETNESS | G-Max-Attacke von Schlapfel. Heilt Statusprobleme.
+G_MAX_SANDBLAST | G-Max-Attacke von Sanaconda. Fängt im Sandsturm.
+G_MAX_STUN_SHOCK | G-Max-Attacke von Riffex. Vergiftet oder lähmt.
+G_MAX_CENTIFERNO | G-Max-Attacke von Infernopod. Fängt in Flammen.
+G_MAX_SMITE | G-Max-Attacke von Silembrim. Verwirrt die Gegner.
+G_MAX_SNOOZE | G-Max-Attacke von Olangaar. Macht schläfrig.
+G_MAX_FINALE | G-Max-Attacke von Pokusan. Heilt das eigene Team.
+G_MAX_STEELSURGE | G-Max-Attacke von Pachyndra. Verstreut Stahlspitzen.
+G_MAX_DEPLETION | G-Max-Attacke von Duraludon. Senkt AP des Ziels.
+G_MAX_ONE_BLOW | G-Max-Attacke von Wulaosu. Umgeht Dyna-Wall.
+G_MAX_RAPID_FLOW | G-Max-Attacke von Wulaosu. Umgeht Dyna-Wall.

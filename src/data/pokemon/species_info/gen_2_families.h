@@ -5855,10 +5855,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 13,
         .weight = 430,
         .description = COMPOUND_STRING(
-            "Because of its wicked poison and daunting\n"
-            "physical prowess, no other species could\n"
-            "hope to best it on frozen highlands. It\n"
-            "prefers solitude and doesn't form packs."),
+            "Mit seinem tückischen Gift und seiner\n"
+            "Kraft ist es im eisigen Hochland\n"
+            "unbesiegbar. Es lebt lieber allein und\n"
+            "bildet keine Rudel."),
         .pokemonScale = 272,
         .pokemonOffset = 3,
         .trainerScale = 256,
@@ -7808,10 +7808,10 @@ const struct SpeciesInfo gSpeciesInfoGen2[] =
         .height = 18,
         .weight = 951,
         .description = COMPOUND_STRING(
-            "The black orbs shine with an uncanny light\n"
-            "when it is erecting invisible barriers.\n"
-            "The fur shed from its beard retains heat\n"
-            "and is useful for winter clothing."),
+            "Die schwarzen Kugeln leuchten unheimlich,\n"
+            "wenn es unsichtbare Schilde errichtet.\n"
+            "Sein Barthaar hält warm und wird zu\n"
+            "Winterkleidung."),
         .pokemonScale = 267,
         .pokemonOffset = 2,
         .trainerScale = 286,

@@ -1,0 +1,33 @@
+# Pokédex-Einträge: KONSTANTE | Text (4 Zeilen, normale Schrift, 222 Pixel)
+SNEASLER | Mit seinem tückischen Gift und seiner Kraft ist es im eisigen Hochland unbesiegbar. Es lebt lieber allein und bildet keine Rudel.
+WYRDEER | Die schwarzen Kugeln leuchten unheimlich, wenn es unsichtbare Schilde errichtet. Sein Barthaar hält warm und wird zu Winterkleidung.
+VIVILLON_ICY_SNOW | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus eisigen Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_POLAR | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus verschneiten Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_TUNDRA | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus bitterkalten Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_CONTINENTAL | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus weiten Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_GARDEN | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus grünen Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_ELEGANT | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit klaren Jahreszeiten. Es streut giftige Schuppen.
+VIVILLON_MEADOW | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus blühenden Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_MODERN | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus sonnigen Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_MARINE | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit Meeresbrise. Es streut giftige Schuppen.
+VIVILLON_ARCHIPELAGO | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit vielen Inseln. Es streut giftige Schuppen.
+VIVILLON_HIGH_PLAINS | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus regenarmen Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_SANDSTORM | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus dürren Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_RIVER | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit großen Flüssen. Es streut giftige Schuppen.
+VIVILLON_MONSOON | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit starkem Regen. Es streut giftige Schuppen.
+VIVILLON_SAVANNA | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus tropischen Ländern. Im Kampf streut es giftige Schuppen.
+VIVILLON_SUN | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus lichtdurchfluteten Ländern. Es streut giftige Schuppen.
+VIVILLON_OCEAN | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit ewigem Sommer. Es streut giftige Schuppen.
+VIVILLON_JUNGLE | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus Ländern mit Regenwald. Im Kampf streut es giftige Schuppen.
+VIVILLON_FANCY | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus einem geheimnisvollen Land. Es streut giftige Schuppen.
+VIVILLON_POKEBALL | Sein Muster hängt vom Klima seiner Heimat ab. Diese Form stammt aus einem besonderen Land. Es streut giftige Schuppen.
+FLABEBE_YELLOW | Es holt die verborgene Kraft der Blumen hervor und nutzt sie für seine Attacken. Gelbe Blumen mag es ganz besonders.
+FLABEBE_ORANGE | Es erhält Kraft von den Blumen und gibt ihnen dafür etwas Energie zurück. Orange Blumen mag es am liebsten.
+FLABEBE_BLUE | Blaue Blumen mag es am liebsten. Mit der Kraft seiner Blüte schwebt es hoch und gleitet leicht durch die Luft.
+FLABEBE_WHITE | Am Abend sucht es einen Ort mit weißen Blumen in seiner eigenen Farbe und schläft dort ein.
+FLOETTE_RED | Mit roten Lichtwellen gibt es seine Energie an Blumen weiter und weckt deren verborgene Kraft.
+FLOETTE_YELLOW | Es holt die verborgene Kraft gelber Blumen hervor. Daraus werden die Attacken, mit denen es sich schützt.
+FLOETTE_ORANGE | Im Einklang mit orangen Blumen holt es mehr Kraft hervor als mit Blumen anderer Farben.
+FLOETTE_BLUE | Findet es welkende Blumen, bringt es sie in sein Revier und pflegt sie dort.
+FLOETTE_WHITE | Wer ein Blumenbeet zerstört, wird gnadenlos angegriffen. Weiße Blumen pflegt es besonders gut.
+FLORGES_RED | Es legt in seinem Revier prächtige Blumengärten an. Es nutzt die Kraft der roten Blumen um seinen Hals.

@@ -1,0 +1,247 @@
+# Items: KONSTANTE | deutscher Text (3 Zeilen, wird automatisch umbrochen)
+STRANGE_BALL | Ein BALL, der durch Raum und Zeit gereist ist.
+PREMIER_BALL | Ein seltener BALL, zur Erinnerung an ein Ereignis gemacht.
+CHERISH_BALL | Ein seltener BALL, zur Erinnerung an ein Ereignis gemacht.
+HEAL_BALL | Ein wohltuender BALL, der das POKéMON heilt.
+DIVE_BALL | Ein BALL, der bei POKéMON im Wasser besser wirkt.
+LEVEL_BALL | Ein BALL, der bei POKéMON mit niedrigem Level besser wirkt.
+MOON_BALL | Ein BALL, der bei POKéMON, die sich mit Mondstein entwickeln, besser wirkt.
+LOVE_BALL | Ein BALL, der beim anderen Geschlecht besser wirkt.
+DREAM_BALL | Ein BALL, der bei schlafenden POKéMON besser wirkt.
+HYPER_POTION | Füllt die KP eines POKéMON um 120 Punkte auf.
+SODA_POP | Sprudel, der die KP um 50 Punkte auffüllt.
+LEMONADE | Sehr süße Limonade. Füllt die KP um 70 Punkte auf.
+ENERGY_POWDER | Bitteres Pulver. Füllt die KP um 60 Punkte auf.
+ENERGY_ROOT | Bittere Wurzel. Füllt die KP um 120 Punkte auf.
+ICE_HEAL | Taut ein gefrorenes POKéMON auf.
+MAX_HONEY | Belebt ein besiegtes POKéMON mit allen KP wieder.
+HEALTH_FEATHER | Erhöht den Grundwert der KP eines POKéMON.
+MUSCLE_FEATHER | Erhöht den Grundwert des ANGR. eines POKéMON.
+RESIST_FEATHER | Erhöht den Grundwert der VERT. eines POKéMON.
+GENIUS_FEATHER | Erhöht den Grundwert des SP.-ANGR. eines POKéMON.
+CLEVER_FEATHER | Erhöht den Grundwert der SP.-VERT. eines POKéMON.
+SWIFT_FEATHER | Erhöht den Grundwert der INIT. eines POKéMON.
+ABILITY_CAPSULE | Eine Kapsel, mit der ein POKéMON die Fähigkeit wechselt.
+ABILITY_PATCH | Macht aus der normalen Fähigkeit eine seltene.
+LONELY_MINT | Ihr Duft erhöht den ANGR. und senkt die VERT.
+ADAMANT_MINT | Ihr Duft erhöht den ANGR. und senkt den SP.-ANGR.
+NAUGHTY_MINT | Ihr Duft erhöht den ANGR. und senkt die SP.-VERT.
+BRAVE_MINT | Ihr Duft erhöht den ANGR. und senkt die INIT.
+BOLD_MINT | Ihr Duft erhöht die VERT. und senkt den ANGR.
+IMPISH_MINT | Ihr Duft erhöht die VERT. und senkt den SP.-ANGR.
+LAX_MINT | Ihr Duft erhöht die VERT. und senkt die SP.-VERT.
+RELAXED_MINT | Ihr Duft erhöht die VERT. und senkt die INIT.
+MODEST_MINT | Ihr Duft erhöht den SP.-ANGR. und senkt den ANGR.
+MILD_MINT | Ihr Duft erhöht den SP.-ANGR. und senkt die VERT.
+RASH_MINT | Ihr Duft erhöht den SP.-ANGR. und senkt die SP.-VERT.
+QUIET_MINT | Ihr Duft erhöht den SP.-ANGR. und senkt die INIT.
+CALM_MINT | Ihr Duft erhöht die SP.-VERT. und senkt den ANGR.
+GENTLE_MINT | Ihr Duft erhöht die SP.-VERT. und senkt die VERT.
+CAREFUL_MINT | Ihr Duft erhöht die SP.-VERT. und senkt den SP.-ANGR.
+SASSY_MINT | Ihr Duft erhöht die SP.-VERT. und senkt die INIT.
+TIMID_MINT | Ihr Duft erhöht die INIT. und senkt den ANGR.
+HASTY_MINT | Ihr Duft erhöht die INIT. und senkt die VERT.
+JOLLY_MINT | Ihr Duft erhöht die INIT. und senkt den SP.-ANGR.
+NAIVE_MINT | Ihr Duft erhöht die INIT. und senkt die SP.-VERT.
+SERIOUS_MINT | Ihr Duft lässt alle Werte gleichmäßig wachsen.
+X_ATTACK | Erhöht den ANGR. für einen Kampf stark.
+X_DEFENSE | Erhöht die VERT. für einen Kampf stark.
+X_SP_ATK | Erhöht den SP.-ANGR. für einen Kampf stark.
+X_SP_DEF | Erhöht die SP.-VERT. für einen Kampf stark.
+X_SPEED | Erhöht die INIT. für einen Kampf stark.
+X_ACCURACY | Erhöht die Genauigkeit für einen Kampf stark.
+MAX_MUSHROOMS | Pilze, die für einen Kampf alle Werte erhöhen.
+PRETTY_FEATHER | Eine einfache Feder ohne Wirkung auf POKéMON.
+STRANGE_SOUVENIR | Ein Schmuckstück mit einem POKéMON aus Alola.
+FOSSILIZED_BIRD | Fossil eines uralten POKéMON, das am Himmel flog.
+FOSSILIZED_DRAKE | Fossil eines uralten POKéMON, das über das Land zog.
+UPGRADE | Eine seltsame Box der Silph Co.
+NORMALIUM_Z | Macht NORMAL-Attacken zu Z-Attacken.
+FIRIUM_Z | Macht FEUER-Attacken zu Z-Attacken.
+WATERIUM_Z | Macht WASSER-Attacken zu Z-Attacken.
+ELECTRIUM_Z | Macht ELEKTRO-Attacken zu Z-Attacken.
+GRASSIUM_Z | Macht PFLANZEN-Attacken zu Z-Attacken.
+ICIUM_Z | Macht EIS-Attacken zu Z-Attacken.
+FIGHTINIUM_Z | Macht KAMPF-Attacken zu Z-Attacken.
+POISONIUM_Z | Macht GIFT-Attacken zu Z-Attacken.
+GROUNDIUM_Z | Macht BODEN-Attacken zu Z-Attacken.
+FLYINIUM_Z | Macht FLUG-Attacken zu Z-Attacken.
+PSYCHIUM_Z | Macht PSYCHO-Attacken zu Z-Attacken.
+BUGINIUM_Z | Macht KÄFER-Attacken zu Z-Attacken.
+ROCKIUM_Z | Macht GESTEIN-Attacken zu Z-Attacken.
+GHOSTIUM_Z | Macht GEIST-Attacken zu Z-Attacken.
+DRAGONIUM_Z | Macht DRACHEN-Attacken zu Z-Attacken.
+DARKINIUM_Z | Macht UNLICHT-Attacken zu Z-Attacken.
+STEELIUM_Z | Macht STAHL-Attacken zu Z-Attacken.
+FAIRIUM_Z | Macht FEE-Attacken zu Z-Attacken.
+PIKANIUM_Z | Macht Volttackle von Pikachu zur Z-Attacke.
+EEVIUM_Z | Macht Zuflucht von Evoli zur Z-Attacke.
+SNORLIUM_Z | Macht Giga-Stoß von Relaxo zur Z-Attacke.
+MEWNIUM_Z | Macht Psychokinese von Mew zur Z-Attacke.
+DECIDIUM_Z | Macht Schattenfessel von Silvarro zur Z-Attacke.
+INCINIUM_Z | Macht Dark Lariat von Fuegro zur Z-Attacke.
+PRIMARIUM_Z | Macht Schaumserenade von Primarene zur Z-Attacke.
+LYCANIUM_Z | Macht Steinkante von Wolwerock zur Z-Attacke.
+MIMIKIUM_Z | Macht Knuddler von Mimigma zur Z-Attacke.
+KOMMONIUM_Z | Macht Schuppenrasseln von Grandiras zur Z-Attacke.
+TAPUNIUM_Z | Macht Naturzorn der Kapu zur Z-Attacke.
+SOLGANIUM_Z | Macht Stahlgestirn von Solgaleo zur Z-Attacke.
+LUNALIUM_Z | Macht Schattenstrahl von Lunala zur Z-Attacke.
+MARSHADIUM_Z | Macht Diebesschatten von Marshadow zur Z-Attacke.
+ALORAICHIUM_Z | Macht Donnerblitz von Alola-Raichu zur Z-Attacke.
+PIKASHUNIUM_Z | Macht Donnerblitz von Pikachu mit Mütze zur Z-Attacke.
+ULTRANECROZIUM_Z | Macht Photonen-Geysir von Necrozma zur Z-Attacke.
+LIGHT_BALL | Zum Tragen. Erhöht ANGR. und SP.-ANGR. von Pikachu.
+LEEK | Erhöht die Volltreffer-Chance von Porenta und Lauchzelot.
+SOUL_DEW | Stärkt PSYCHO- und DRACHEN-Attacken von Latios und Latias.
+ELECTRIC_SEED | Erhöht einmal die VERT. auf dem Elektrofeld.
+PSYCHIC_SEED | Erhöht einmal die SP.-VERT. auf dem Psychofeld.
+MISTY_SEED | Erhöht einmal die SP.-VERT. auf dem Nebelfeld.
+GRASSY_SEED | Erhöht einmal die VERT. auf dem Grasfeld.
+LUMINOUS_MOSS | Erhöht die SP.-VERT., wenn der Träger von WASSER getroffen wird.
+SNOWBALL | Erhöht den ANGR., wenn der Träger von EIS getroffen wird.
+MENTAL_HERB | Befreit einmal von Effekten, die Attacken sperren.
+RING_TARGET | Attacken ohne Wirkung wegen des Typs treffen den Träger.
+EJECT_BUTTON | Wird der Träger getroffen, wechselt er aus.
+WEAKNESS_POLICY | Sehr effektiver Treffer erhöht ANGR. und SP.-ANGR. stark.
+ASSAULT_VEST | Erhöht die SP.-VERT., aber keine Status-Attacken.
+SAFETY_GOGGLES | Schützt vor Wetterschaden, Pulver und Sporen.
+PROTECTIVE_PADS | Schützt vor Effekten durch Kontakt.
+EJECT_PACK | Sinken die Werte des Trägers, wechselt er aus.
+HEAVY_DUTY_BOOTS | Schützt vor Fallen auf dem Kampffeld.
+BLUNDER_POLICY | Verfehlt eine Attacke, steigt die INIT. stark.
+ASPEAR_BERRY | Zum Tragen. Taut ein gefrorenes POKéMON auf.
+ROSELI_BERRY | Schwächt einen sehr effektiven FEE-Angriff.
+KEE_BERRY | Erhöht die VERT. nach einem physischen Treffer.
+MARANGA_BERRY | Erhöht die SP.-VERT. nach einem Spezial-Treffer.
+ENIGMA_BERRY_E_READER | Zutat für POKéRIEGEL. In Lehmerde pflanzen.
+TM_FOCUS_PUNCH | Sehr stark, scheitert aber, wenn der Nutzer getroffen wird.
+TM_DRAGON_CLAW | Schlitzt das Ziel mit langen, scharfen Klauen auf.
+TM_WATER_PULSE | Eine Ultraschallwelle, die verwirren kann.
+TM_CALM_MIND | Sammelt den Geist. Erhöht SP.-ANGR. und SP.-VERT.
+TM_ROAR | Ein Brüllen, das den Gegner vertreibt.
+TM_TOXIC | Ein Gift, das immer schlimmer wird.
+TM_HAIL | Ruft 5 Runden lang Schnee. Stärkt EIS-POKéMON.
+TM_BULK_UP | Spannt die Muskeln an. Erhöht ANGR. und VERT.
+TM_BULLET_SEED | Schießt 2- bis 5-mal Samen auf das Ziel.
+TM_HIDDEN_POWER | Typ und Stärke hängen vom POKéMON ab.
+TM_SUNNY_DAY | Stärkt 5 Runden lang FEUER-Attacken.
+TM_TAUNT | Das Ziel kann 3 Runden lang nur angreifen.
+TM_ICE_BEAM | Ein eisiger Strahl, der einfrieren kann.
+TM_BLIZZARD | Ein Schneesturm, der einfrieren kann.
+TM_HYPER_BEAM | Sehr stark, aber danach muss der Nutzer aussetzen.
+TM_LIGHT_SCREEN | Eine Lichtwand, die Spezial-Schaden mindert.
+TM_PROTECT | Wehrt alle Angriffe ab. Scheitert evtl. bei Wiederholung.
+TM_RAIN_DANCE | Stärkt 5 Runden lang WASSER-Attacken.
+TM_GIGA_DRAIN | Saugt die Hälfte des Schadens als KP auf.
+TM_SAFEGUARD | Schützt das Team 5 Runden vor Statusproblemen.
+TM_FRUSTRATION | Je weniger es dich mag, desto stärker.
+TM_SOLAR_BEAM | Sammelt in der 1. Runde Licht und greift dann an.
+TM_IRON_TAIL | Harter Schweifhieb. Senkt evtl. die VERT.
+TM_THUNDERBOLT | Starker Elektro-Angriff. Kann paralysieren.
+TM_THUNDER | Ein Blitz trifft das Ziel. Kann paralysieren.
+TM_EARTHQUAKE | Ein Beben, das alle anderen POKéMON trifft.
+TM_RETURN | Je mehr es dich mag, desto stärker.
+TM_DIG | Gräbt sich in der 1. Runde ein und greift dann an.
+TM_PSYCHIC | Starker Psycho-Angriff. Senkt evtl. die SP.-VERT.
+TM_SHADOW_BALL | Wirft einen dunklen Klumpen. Senkt evtl. die SP.-VERT.
+TM_BRICK_BREAK | Durchbricht Schutzwände wie Lichtschild.
+TM_DOUBLE_TEAM | Trugbilder erhöhen den Fluchtwert.
+TM_REFLECT | Eine Lichtwand, die physischen Schaden mindert.
+TM_SHOCK_WAVE | Ein Stromstoß, der nie verfehlt.
+TM_FLAMETHROWER | Ein Feuerstrahl, der verbrennen kann.
+TM_SLUDGE_BOMB | Wirft Schlamm auf das Ziel. Kann vergiften.
+TM_SANDSTORM | Ein Sandsturm, der 5 Runden lang schadet.
+TM_FIRE_BLAST | Starker Feuer-Angriff, der verbrennen kann.
+TM_ROCK_TOMB | Hält das Ziel mit Steinen auf. Senkt die INIT.
+TM_AERIAL_ACE | Ein blitzschneller Angriff, der nie verfehlt.
+TM_TORMENT | Das Ziel kann keine Attacke zweimal hintereinander nutzen.
+TM_FACADE | Stärker bei Gift, Verbrennung oder Paralyse.
+TM_SECRET_POWER | Der Zusatzeffekt hängt vom Ort ab.
+TM_REST | Schläft 2 Runden und heilt KP und Status.
+TM_ATTRACT | Das andere Geschlecht greift kaum noch an.
+TM_THIEF | Stiehlt beim Angriff das Item des Ziels.
+TM_STEEL_WING | Rammt das Ziel. Erhöht evtl. die VERT.
+TM_SKILL_SWAP | Tauscht die Fähigkeit mit dem Ziel.
+TM_SNATCH | Stiehlt die nächste Heil- oder Werte-Attacke.
+TM_OVERHEAT | Volle Kraft, senkt danach den SP.-ANGR. stark.
+TM56 | Nicht belegt.
+TM64 | Nicht belegt.
+TM66 | Nicht belegt.
+TM68 | Nicht belegt.
+TM72 | Nicht belegt.
+TM74 | Nicht belegt.
+TM75 | Nicht belegt.
+TM77 | Nicht belegt.
+TM78 | Nicht belegt.
+TM83 | Nicht belegt.
+TM84 | Nicht belegt.
+TM86 | Nicht belegt.
+TM89 | Nicht belegt.
+TM91 | Nicht belegt.
+TM93 | Nicht belegt.
+TM97 | Nicht belegt.
+HM_CUT | Greift mit scharfen Klingen oder Klauen an.
+HM_FLY | Fliegt in der 1. Runde hoch und greift dann an.
+HM_SURF | Eine Riesenwelle, die alle anderen trifft.
+HM_STRENGTH | Sammelt große Kraft und schlägt dann zu.
+HM_FLASH | Ein greller Lichtblitz senkt die Genauigkeit.
+HM_ROCK_SMASH | Zertrümmert Felsen. Senkt evtl. die VERT.
+HM_WATERFALL | Erklimmt Wasserfälle. Kann zurückschrecken.
+HM_DIVE | Taucht in der 1. Runde ab und greift dann an.
+OVAL_CHARM | Man findet leichter POKéMON-EIER.
+SHINY_CHARM | Man trifft leichter schillernde POKéMON.
+CATCHING_CHARM | Mehr Chancen auf einen kritischen Fang.
+GRACIDEA | Eine Blume, die man zum Dank verschenkt.
+REVEAL_GLASS | Bringt ein POKéMON in seine Urform zurück.
+DNA_SPLICERS | Verbindet Kyurem mit einem bestimmten POKéMON.
+PRISON_BOTTLE | Eine Flasche, in die einst ein POKéMON gesperrt wurde.
+N_SOLARIZER | Verbindet oder trennt Necrozma und Solgaleo.
+N_LUNARIZER | Verbindet oder trennt Necrozma und Lunala.
+Z_POWER_RING | Ein Ring, mit dem POKéMON Z-Kraft nutzen.
+DYNAMAX_BAND | Ermöglicht Dynamax an Kraftpunkten.
+POKEMON_BOX_LINK | Öffnet das POKéMON-Lagerungssystem.
+MYSTIC_TICKET | Ein Ticket für das Schiff zum Nabelfelsen.
+AURORA_TICKET | Ein Ticket für das Schiff zur Geburtsinsel.
+DEVON_PARTS | Ein Paket mit Maschinenteilen von DEVON.
+CONTEST_PASS | Ausweis zur Teilnahme an POKéMON-WETTBEWERBEN.
+CLEAR_AMULET | Schützt den Träger davor, dass seine Werte sinken.
+BIG_BAMBOO_SHOOT | Ein großer Bambusspross. Bei Feinschmeckern beliebt.
+TINY_BAMBOO_SHOOT | Ein kleiner Bambusspross. Bei Feinschmeckern beliebt.
+BUG_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+DARK_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+DRAGON_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+ELECTRIC_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+FAIRY_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+FIGHTING_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+FIRE_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+FLYING_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+GHOST_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+GRASS_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+GROUND_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+ICE_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+NORMAL_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+POISON_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+PSYCHIC_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+ROCK_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+STEEL_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+WATER_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+STELLAR_TERA_SHARD | Splitter, die entstehen, wenn ein Tera-POKéMON fällt.
+LINKING_CORD | Eine Schnur voller Energie, die manche POKéMON mögen.
+PEAT_BLOCK | Ein Block Torf, den ein bestimmtes POKéMON mag.
+BERSERK_GENE | Erhöht den ANGR. stark, verwirrt aber dauerhaft.
+MUSCLE_MOCHI | Erhöht den Grundwert des ANGR. eines POKéMON.
+RESIST_MOCHI | Erhöht den Grundwert der VERT. eines POKéMON.
+GENIUS_MOCHI | Erhöht den Grundwert des SP.-ANGR. eines POKéMON.
+CLEVER_MOCHI | Erhöht den Grundwert der SP.-VERT. eines POKéMON.
+SWIFT_MOCHI | Erhöht den Grundwert der INIT. eines POKéMON.
+GLIMMERING_CHARM | Mehr Tera-Splitter aus Raids.
+JUBILIFE_MUFFIN | Eine Spezialität, die alle Statusprobleme heilt.
+REMEDY | Bitteres Pulver. Füllt die KP um 20 Punkte auf.
+FINE_REMEDY | Bitteres Pulver. Füllt die KP um 60 Punkte auf.
+SUPERB_REMEDY | Bitteres Pulver. Füllt die KP um 120 Punkte auf.
+AUX_EVASION | Erhöht den Fluchtwert für einen Kampf stark.
+AUX_GUARD | Erhöht VERT. und SP.-VERT. für einen Kampf stark.
+AUX_POWER | Erhöht ANGR. und SP.-ANGR. für einen Kampf stark.
+AUX_POWERGUARD | Erhöht Angriff und Abwehr für einen Kampf stark.
+POKESHI_DOLL | Holzfigur in Form eines POKéMON. Lässt sich verkaufen.
