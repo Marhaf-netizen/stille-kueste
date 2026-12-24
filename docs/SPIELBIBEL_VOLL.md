@@ -49,6 +49,7 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | 3 | Krähenkai | Schmugglerhafen | halb in der Hand der Sekte, Arena im Hafenspeicher | Hafenfeuer |
 | 3 | Kap Nordfeuer | Kap mit Turm | letzte Arena, Blick auf Tiefholm | Nordfeuer |
 | 3 | Tiefholm | Tempelinsel | Tempel der TIEFE, gefangene Fischer, Abstieg nach Rungholt | – |
+| Nachspiel | offen | – | nach dem Abspann; u. a. das schwarze Lugia fangen | – |
 
 ## Figuren
 
@@ -104,8 +105,9 @@ Drei Akte, jeder einzeln spielbar und veröffentlicht. Die Demo ist der Prolog.
 1. **Krähenkai:** Rabe verkauft Boote an alle, die zahlen. Ein Boot nach Tiefholm gibt es nur gegen den Orden. Orden 7.
 2. **Kap Nordfeuer:** Gunnar hat sein Feuer nie ausgehen lassen. Er erzählt, wie Edda als Kind das Licht gelernt hat. Orden 8. Alle acht Feuer brennen; zum ersten Mal ist das grüne Licht nachts nicht mehr allein.
 3. **Tiefholm:** Marin steht vor dem Tempel, diesmal auf der Seite des Spielers (Doppelkampf gegen Grete). Im Tempel die gefangenen Fischer, unter ihnen der Vater.
-4. **Rungholt in der Tiefe:** Der Prophet läutet die Glocken. Das Pokémon erwacht. Kampf gegen Hauke, danach gegen das erwachte Pokémon (fangbar oder nicht, offene Entscheidung).
+4. **Rungholt in der Tiefe:** Der Prophet läutet die Glocken. Das schwarze Lugia erwacht. Kampf gegen Hauke (mit seinem schillernden Lanturn), danach gegen das erwachte Lugia; es lässt sich in der Story nicht fangen und schläft wieder ein.
 5. **Ende:** Das Meer atmet wieder ruhig, die Fischer kehren heim. Hauke bleibt in Rungholt zurück. Letzte Szene am Steg in Grauwasser: Das Boot des Vaters fährt wieder aus, Edda lässt das Licht brennen.
+6. **Nachspiel:** Nach dem Abspann geht es weiter (Inhalt offen). Dort lässt sich das schwarze Lugia fangen.
 
 ## Pokémon und Balancing
 
@@ -133,10 +135,12 @@ Wilde Pokémon je Gebiet, Vorschlag:
 ## Technik und Umfang
 
 - **Umfang:** Ein Ort mit Arena hat in der Demo drei bis vier Pakete gebraucht. Akt 1 sind etwa 8 Pakete, Akt 2 etwa 12, Akt 3 etwa 12.
-- **Versionen:** Akt 1 läuft als v1.4 bis v2.0 und wird als v2.1 veröffentlicht (v1.3 ist der Umbau des Pokédex in der Demo); Akt 2 endet mit v3.0, Akt 3 mit v4.0.
+- **Versionen:** Akt 1 läuft als v1.4 bis v2.0 und wird als v2.1 veröffentlicht (v1.3 ist der Umbau des Pokédex in der Demo); Akt 2 endet mit v3.0, Akt 3 mit v4.0; das Nachspiel folgt ab v4.1.
 - **Ebbe und Flut:** Vorschlag: keine echte Uhrzeit, sondern die Gezeitenuhr in Wattenhaven als Schalter (zwei Kartenvarianten von Rungholt, umgeschaltet per Flag). Das ist sicherer zu testen als die Tageszeit.
 - **Leuchtfeuer:** Ein gemeinsames Skript zeigt nach jedem Orden das entzündete Feuer (kurze Szene wie die Turmspitze). Eine Variable zählt die brennenden Feuer.
 - **Sprites:** Prophet, Grete und die neuen Arenaleiter brauchen Sprites; zunächst vorhandene Smaragd-Sprites umgefärbt, wie bei der TIEFE.
+- **Schwarzes Lugia und schillerndes Lanturn:** Das Lugia im Meer bekommt eigene, dunkel umgefärbte Paletten (Sprite und Kampfbild, normal und schillernd), z. B. als eigene Form oder über eine eigene Palette nur für den Story-Kampf. Haukes Lanturn ist im Trainerteam als schillernd gesetzt (`Shiny: Yes` in `trainers.party`). Beides wird mit Akt 3 gebaut.
+- **Nachspiel (Aftergame):** Nach dem Abspann geht das Spiel weiter. Pflicht: das schwarze Lugia lässt sich fangen. Weitere Inhalte werden nach Akt 3 geplant.
 - **Karten:** wie in der Demo mit eigenen Generator-Skripten unter `tools/claude/` und Tilesets aus Smaragd.
 
 ## Roadmap Akt 1 (Entwurf)
@@ -154,20 +158,22 @@ In die Roadmap von `docs/SPIELBIBEL.md` übernommen (23.12.2026); dort abhaken, 
 
 ## Offene Entscheidungen
 
-| Frage | Vorschlag | Alternativen |
+Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt; die Ergänzungen dazu stehen in der Spalte „Entscheidung“.
+
+| Frage | Entscheidung | Alternativen |
 | --- | --- | --- |
-| Leitmotiv | Acht Leuchtfeuer, jeder Orden entzündet eines | klassische Orden ohne eigenes Motiv |
-| Lebt der Vater? | ja, gefangen auf Tiefholm | er ist tot, das Ende ist ein Abschied; offen lassen |
-| Wer ist der Prophet? | Hauke, Marins Onkel | ein Fremder; Mutter Agnes; Prof. Klipp |
-| Welches Pokémon schläft im Meer? | Lugia | Kyogre; Dhelmise als „Herz“ von Rungholt; eigenes Pokémon (viel Aufwand) |
-| Ist das Pokémon am Ende fangbar? | nein, es schläft wieder ein | fangbar nach dem Abspann |
-| Was ist das grüne Licht? | ein Lanturn auf dem Boot des Propheten | übernatürlich und ungeklärt |
-| Name der versunkenen Stadt | Rungholt (Sage von der Nordseeküste) | eigener Name |
-| Arena 8 | Eis (das kalte Meer), Gunnar als Eddas Vater | Drache; Wasser |
-| Gibt es eine Liga? | nein, Finale im Tempel und in Rungholt | Liga als Nachspiel |
-| Ebbe und Flut | Gezeitenuhr als Schalter | echte Uhrzeit |
-| Surfer | über Klipps Lapras im zweiten Akt | VM aus einer Arena |
-| Namen von Orten und Figuren | wie in diesem Entwurf | eigene Vorschläge |
+| Leitmotiv | Entschieden: acht Leuchtfeuer, jeder Orden entzündet eines | – |
+| Lebt der Vater? | Entschieden: ja, gefangen auf Tiefholm | – |
+| Wer ist der Prophet? | Entschieden: Hauke, Marins Onkel | – |
+| Welches Pokémon schläft im Meer? | Entschieden: Lugia, aber als **schwarzes Lugia**: Sprite und Kampfbild dunkel umgefärbt (schwarz-violetter Körper, helle Bauchplatten, rote Augen), passend zum kalten, stillen Meer. Nur dieses eine Lugia sieht so aus | – |
+| Ist das Pokémon am Ende fangbar? | Entschieden: in der Story nicht, es schläft wieder ein; **im Nachspiel lässt es sich fangen** (Weg dorthin offen, Vorschlag: es erwacht nach dem Abspann ein zweites Mal in Rungholt) | – |
+| Was ist das grüne Licht? | Entschieden: ein Lanturn auf dem Boot des Propheten, und zwar ein **schillerndes (Shiny) Lanturn**: Darum leuchtet es anders als jedes Licht an der Küste. Im Kampf gegen Hauke ist sein Lanturn schillernd | – |
+| Name der versunkenen Stadt | Entschieden: Rungholt | – |
+| Arena 8 | Entschieden: Eis, Gunnar als Eddas Vater | – |
+| Gibt es eine Liga? | Entschieden: keine Liga, Finale im Tempel und in Rungholt; **danach ein Nachspiel (Aftergame) ist Pflicht** (Inhalt offen, gehört in Akt 4 / v4.x; dort auch das Fangen des schwarzen Lugia) | – |
+| Ebbe und Flut | Entschieden: Gezeitenuhr als Schalter | – |
+| Surfer | Entschieden: über Klipps Lapras im zweiten Akt | – |
+| Namen von Orten und Figuren | vorerst wie in diesem Entwurf (Nutzer: „passt erstmal“) | eigene Vorschläge |
 
 ## Ideen für später (Wünsche des Nutzers, noch nicht in der Roadmap)
 

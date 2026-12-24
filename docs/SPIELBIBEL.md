@@ -154,7 +154,7 @@ Die Demo ist mit v1.0 spielbar fertig. Seit dem 23.12.2026 geht es mit Akt 1 des
 - [ ] v2.2 Akt 2 Anfang: Route nach Norden und Funkhöhe mit Ilka (Arena 4 als eigenes Paket v2.3)
 - [ ] v2.3 Arena 4: Funkstation mit Ilka, Aufnahmen vom singenden Wasser, Lanturn-Hinweis
 
-Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Sie steht in `docs/SPIELBIBEL_VOLL.md`; Akt 1 ist zum Bauen freigegeben, die großen Fragen dort (Vater, Prophet, Pokémon im Meer) betreffen erst Akt 2 und 3.
+Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Sie steht in `docs/SPIELBIBEL_VOLL.md`; Akt 1 ist zum Bauen freigegeben, die großen Fragen dort (Vater, Prophet, Pokémon im Meer) sind seit dem 24.12.2026 entschieden (schwarzes Lugia, schillerndes Lanturn, Nachspiel mit Fang des Lugia) und betreffen erst Akt 2 und 3.
 
 ## Offene Entscheidungen
 
