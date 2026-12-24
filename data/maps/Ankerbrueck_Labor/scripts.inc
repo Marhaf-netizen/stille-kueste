@@ -161,8 +161,15 @@ Ankerbrueck_Labor_EventScript_MapFeuer::
 
 @ v1.7: Klipp hat die Moorlaterne nachgetragen; VAR_UNUSED_0x408B zählt die brennenden Feuer
 Ankerbrueck_Labor_EventScript_MapFeuer2::
+	goto_if_ge VAR_UNUSED_0x404E, 30, Ankerbrueck_Labor_EventScript_MapFeuer3
 	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
 	msgbox Ankerbrueck_Labor_Text_MapFeuer2, MSGBOX_SIGN
+	end
+
+@ v1.9: auch das Siedefeuer in Salzhöft ist eingetragen
+Ankerbrueck_Labor_EventScript_MapFeuer3::
+	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
+	msgbox Ankerbrueck_Labor_Text_MapFeuer3, MSGBOX_SIGN
 	end
 
 Ankerbrueck_Labor_EventScript_Bookshelf::
@@ -419,6 +426,13 @@ Ankerbrueck_Labor_Text_MapFeuer2:
 	.string "eine Flamme gemalt.\p"
 	.string "Darunter: “FENNHUSEN brennt\n"
 	.string "wieder! {STR_VAR_1} von 8.”$"
+
+Ankerbrueck_Labor_Text_MapFeuer3:
+	.string "Die Karte der acht Leuchtfeuer.\p"
+	.string "Neben FENNHUSEN und SALZHÖFT\n"
+	.string "hat KLIPP Flammen gemalt.\p"
+	.string "Darunter: “Das Siedefeuer\n"
+	.string "brennt! {STR_VAR_1} von 8.”$"
 
 Ankerbrueck_Labor_Text_MapFeuer:
 	.string "Die Karte der acht Leuchtfeuer.\n"

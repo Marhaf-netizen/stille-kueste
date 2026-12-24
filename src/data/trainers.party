@@ -3574,7 +3574,7 @@ Level: 34
 IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 === TRAINER_COLE ===
-Name: COLE
+Name: EIKE
 Class: Kindler
 Pic: Kindler
 Gender: Male
@@ -3582,9 +3582,11 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Numel
-Level: 23
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Nacli
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- Rock Throw
 
 === TRAINER_JEFF ===
 Name: JEFF
@@ -3604,7 +3606,7 @@ Level: 22
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_AXLE ===
-Name: AXLE
+Name: BRODER
 Class: Kindler
 Pic: Kindler
 Gender: Male
@@ -3612,12 +3614,14 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Numel
+Binacle
 Level: 23
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Scratch
+- Rock Throw
 
 === TRAINER_JACE ===
-Name: JACE
+Name: MOMME
 Class: Kindler
 Pic: Kindler
 Gender: Male
@@ -3625,12 +3629,22 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Slugma
+Roggenrola
+Level: 22
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- Rock Throw
+- Headbutt
+
+Rolycoly
 Level: 23
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- Rapid Spin
+- Rock Throw
 
 === TRAINER_KEEGAN ===
-Name: KEEGAN
+Name: TAMME
 Class: Kindler
 Pic: Kindler
 Gender: Male
@@ -3638,9 +3652,18 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Slugma
+Glimmet
 Level: 23
-IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Rock Throw
+- Smack Down
+
+Nacli
+Level: 24
+IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
+- Tackle
+- Rock Throw
+- Headbutt
 
 === TRAINER_BERNIE_1 ===
 Name: BERNIE
@@ -4925,46 +4948,39 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Howl
 
 === TRAINER_FLANNERY_1 ===
-Name: FLANNERY
+Name: BERTOLD
 Class: Leader
-Pic: Leader Flannery
-Gender: Female
-Music: Female
-Items: Hyper Potion / Hyper Potion
+Pic: Leader Wattson
+Gender: Male
+Music: Male
 Double Battle: No
 AI: Basic Trainer
 
-Numel
+Nacli
 Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Take Down
-- Magnitude
-- Sunny Day
-
-Slugma
-Level: 24
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Overheat
-- Smog
-- Light Screen
-- Sunny Day
-
-Camerupt
-Level: 26
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Tackle
-- Sunny Day
-- Attract
+- Rock Throw
 
-Torkoal @ White Herb
-Level: 29
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Overheat
-- Sunny Day
-- Body Slam
-- Attract
+Binacle
+Level: 25
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Scratch
+- Rock Throw
+
+Naclstack
+Level: 26
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+- Rock Throw
+- Headbutt
+- Smack Down
+
+Garganacl
+Level: 27
+Ability: Purifying Salt
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Rock Throw
+- Headbutt
 
 === TRAINER_NORMAN_1 ===
 Name: NORMAN

@@ -3,18 +3,29 @@
 @                    Norden“, KNUT steht am Lagerhaus), 27 = im Lagerhaus Taucherhelme und Ketten gesehen.
 @ FLAG_UNUSED_0x03C = KNUT versteckt (vor Stand 26 und nach seiner Niederlage). Das Lagertor (5,13) ist ein
 @ Warp; bis Stand 26 legt ON_LOAD Kollision darauf. Die Siedehaustür (17,13) bleibt bis v1.9 zu.
-@ Siedefeuer brennt (für v1.9, aus gen_salzhoeft.py): setmetatile 11, 2, 0x3B5 und 12, 2, 0x3B6.
+@ v1.9: Bei Stand 27 klopft der Spieler am Siedehaus, BERTOLD macht auf (28, Tür (17,13) = Warp 3
+@ ins Siedehaus; bis Stand 28 legt ON_LOAD Kollision darauf). 29 = BERTOLD besiegt (Orden 3), danach
+@ ON_FRAME: Szene „Siedefeuer brennt“ am Abend (30). Siedefeuer (aus gen_salzhoeft.py):
+@ setmetatile 11, 2, 0x3B5 und 12, 2, 0x3B6. FLAG_UNUSED_0x040 = BERTOLD draußen versteckt (bis 29).
 
 Salzhoeft_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Salzhoeft_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, Salzhoeft_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, Salzhoeft_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Salzhoeft_OnFrame
 	.byte 0
+
+Salzhoeft_OnFrame:
+	map_script_2 VAR_UNUSED_0x404E, 29, Salzhoeft_EventScript_Siedefeuer
+	.2byte 0
 
 Salzhoeft_OnTransition:
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_VISITED_VERDANTURF_TOWN
 	setflag FLAG_UNUSED_0x03C
+	setflag FLAG_UNUSED_0x040
+	call_if_ge VAR_UNUSED_0x404E, 30, Salzhoeft_EventScript_BertoldDraussen
+	call_if_eq VAR_UNUSED_0x404E, 29, Salzhoeft_EventScript_Abend
 	goto_if_lt VAR_UNUSED_0x404E, 26, Salzhoeft_OnTransition_Ende
 	goto_if_defeated TRAINER_GRUNT_AQUA_HIDEOUT_3, Salzhoeft_OnTransition_Ende
 	clearflag FLAG_UNUSED_0x03C
@@ -23,11 +34,33 @@ Salzhoeft_OnTransition_Ende:
 
 Salzhoeft_OnResume:
 	call Grauwasser_EventScript_SetTime
+	call_if_eq VAR_UNUSED_0x404E, 29, Salzhoeft_EventScript_Abend
 	end
 
 Salzhoeft_OnLoad:
 	call_if_lt VAR_UNUSED_0x404E, 26, Salzhoeft_EventScript_TorZu
+	call_if_lt VAR_UNUSED_0x404E, 28, Salzhoeft_EventScript_SiedehausZu
+	call_if_ge VAR_UNUSED_0x404E, 30, Salzhoeft_EventScript_FeuerAn
 	end
+
+Salzhoeft_EventScript_SiedehausZu::
+	setmetatile 17, 13, 0x3DF, TRUE
+	return
+
+Salzhoeft_EventScript_FeuerAn::
+	setmetatile 11, 2, 0x3B5, TRUE
+	setmetatile 12, 2, 0x3B6, TRUE
+	return
+
+Salzhoeft_EventScript_BertoldDraussen::
+	clearflag FLAG_UNUSED_0x040
+	return
+
+@ Das Siedefeuer wird am Abend angezündet
+Salzhoeft_EventScript_Abend::
+	setvar VAR_0x8004, 20
+	special SetStoryHoursOverride
+	return
 
 Salzhoeft_EventScript_TorZu::
 	setmetatile 5, 13, 0x3C6, TRUE
@@ -125,13 +158,125 @@ Salzhoeft_EventScript_SiedehausSchild::
 	end
 
 Salzhoeft_EventScript_SiedehausTuer::
-	goto_if_ge VAR_UNUSED_0x404E, 27, Salzhoeft_EventScript_SiedehausTuer2
+	goto_if_ge VAR_UNUSED_0x404E, 28, Salzhoeft_EventScript_SiedehausOffen
+	goto_if_eq VAR_UNUSED_0x404E, 27, Salzhoeft_EventScript_Klopfen
 	msgbox Salzhoeft_Text_SiedehausTuer, MSGBOX_SIGN
 	end
 
-Salzhoeft_EventScript_SiedehausTuer2::
-	msgbox Salzhoeft_Text_SiedehausTuer2, MSGBOX_SIGN
+Salzhoeft_EventScript_SiedehausOffen::
 	end
+
+@ v1.9: Der Spieler klopft und erzählt BERTOLD durch die Tür vom Lagerhaus
+Salzhoeft_EventScript_Klopfen::
+	lockall
+	msgbox Salzhoeft_Text_Klopfen1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_DOOR
+	waitse
+	delay 20
+	msgbox Salzhoeft_Text_Klopfen2, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	msgbox Salzhoeft_Text_Klopfen3, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playse SE_UNLOCK
+	waitse
+	setmetatile 17, 13, 0x3DF, FALSE
+	special DrawWholeMapView
+	msgbox Salzhoeft_Text_Klopfen4, MSGBOX_DEFAULT
+	setvar VAR_UNUSED_0x404E, 28
+	releaseall
+	end
+
+@ ---------------------------------------------------------------
+@ v1.9: Szene „Siedefeuer brennt“ (Stand 29, abends, nach dem Sieg im Siedehaus)
+Salzhoeft_EventScript_Siedefeuer::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	clearflag FLAG_UNUSED_0x040
+	addobject LOCALID_SALZ_BERTOLD
+	setobjectxy LOCALID_SALZ_BERTOLD, 17, 13
+	playse SE_EXIT
+	applymovement LOCALID_SALZ_BERTOLD, Salzhoeft_Movement_BertoldRaus
+	waitmovement 0
+	msgbox Salzhoeft_Text_Feuer1, MSGBOX_DEFAULT
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, Salzhoeft_Movement_KameraHin
+	waitmovement 0
+	delay 30
+	msgbox Salzhoeft_Text_Feuer2, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	playse SE_M_EMBER
+	waitse
+	call Salzhoeft_EventScript_FeuerAn
+	special DrawWholeMapView
+	setvar VAR_0x8005, 2
+	call Leuchtfeuer_EventScript_Entzuendet
+	msgbox Salzhoeft_Text_Feuer3, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_CAMERA, Salzhoeft_Movement_KameraZurueck
+	waitmovement 0
+	special RemoveCameraObject
+	applymovement LOCALID_SALZ_BERTOLD, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox Salzhoeft_Text_Feuer4, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_SALZ_BERTOLD, Common_Movement_FaceDown
+	waitmovement 0
+	setobjectxyperm LOCALID_SALZ_BERTOLD, 18, 14
+	setvar VAR_UNUSED_0x404E, 30
+	releaseall
+	end
+
+Salzhoeft_Movement_BertoldRaus:
+	walk_down
+	walk_right
+	walk_down
+	face_left
+	step_end
+
+Salzhoeft_Movement_KameraHin:
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_left
+	walk_slow_left
+	walk_slow_left
+	walk_slow_left
+	walk_slow_left
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	walk_slow_up
+	step_end
+
+Salzhoeft_Movement_KameraZurueck:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
 
 Salzhoeft_EventScript_Lagertor::
 	goto_if_ge VAR_UNUSED_0x404E, 26, Salzhoeft_EventScript_LagertorOffen
@@ -228,11 +373,60 @@ Salzhoeft_Text_SiedehausTuer:
 	.string "Die Tür ist innen verriegelt.\n"
 	.string "Drinnen zischt und brodelt es.$"
 
-Salzhoeft_Text_SiedehausTuer2:
-	.string "Die Tür ist noch verriegelt.\p"
-	.string "BERTOLD sitzt da drin.\n"
-	.string "Er muss wissen, wofür sein Salz\l"
-	.string "gebraucht wird.$"
+Salzhoeft_Text_Klopfen1:
+	.string "Die Tür ist innen verriegelt.\n"
+	.string "Du klopfst.$"
+
+Salzhoeft_Text_Klopfen2:
+	.string "Eine raue Stimme von drinnen:\p"
+	.string "“Hau ab. Ich verkauf nichts\n"
+	.string "mehr. An keinen.”\p"
+	.string "Du erzählst ihm durch die Tür\n"
+	.string "vom Lagerhaus.\p"
+	.string "Von den Taucherhelmen. Von den\n"
+	.string "Ketten mit Fußschellen.\p"
+	.string "Und vom Zettel: “30 Sack Salz.\n"
+	.string "Abholung bei Neumond. - G.”$"
+
+Salzhoeft_Text_Klopfen3:
+	.string "Drinnen ist es lange still.\p"
+	.string "“…Fußschellen.\n"
+	.string "Und mein Salz dabei.”$"
+
+Salzhoeft_Text_Klopfen4:
+	.string "Der Riegel ist offen.\p"
+	.string "“Komm rein. Wenn du dich traust.\n"
+	.string "Unten ist es heiß.”$"
+
+Salzhoeft_Text_Feuer1:
+	.string "BERTOLD: Hilf mir mit der\n"
+	.string "Leiter. Ich bin keine zwanzig\l"
+	.string "mehr.$"
+
+Salzhoeft_Text_Feuer2:
+	.string "BERTOLD klettert das Gerüst\n"
+	.string "hinauf, Kohle im Eimer, Fackel\l"
+	.string "in der Faust.\p"
+	.string "Oben hängt der eiserne Korb.\n"
+	.string "Schwarz und kalt. Noch.$"
+
+Salzhoeft_Text_Feuer3:
+	.string "Über dem Gradierwerk lodert\n"
+	.string "das Siedefeuer.\p"
+	.string "Die weiße Salzkruste glüht\n"
+	.string "rot im Widerschein.\p"
+	.string "Weit im Süden blinkt die\n"
+	.string "Moorlaterne. Dann Ankerbrück.\l"
+	.string "Als würden sie antworten.$"
+
+Salzhoeft_Text_Feuer4:
+	.string "BERTOLD: Abholung bei Neumond.\n"
+	.string "Und G., wer immer das ist.\p"
+	.string "Neumond ist bald. Die kommen\n"
+	.string "wieder, und diesmal brennt hier\l"
+	.string "Licht.\p"
+	.string "Das wird denen nicht gefallen.\n"
+	.string "Bleib in der Nähe, ja?$"
 
 Salzhoeft_Text_Lagertor:
 	.string "Das Tor ist mit einer Kette\n"

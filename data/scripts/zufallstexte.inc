@@ -840,7 +840,34 @@ Zufall_EventScript_LadenFennFrau_ab0_1:
 Zufall_EventScript_Telse::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 30, Zufall_EventScript_Telse_ab30
+	goto_if_ge VAR_UNUSED_0x404E, 28, Zufall_EventScript_Telse_ab28
 	goto Zufall_EventScript_Telse_ab0
+Zufall_EventScript_Telse_ab30:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Telse_ab30_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Telse_ab30_2
+	msgbox Zufall_Text_Telse_30_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Telse_ab30_1:
+	msgbox Zufall_Text_Telse_30_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Telse_ab30_2:
+	msgbox Zufall_Text_Telse_30_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Telse_ab28:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Telse_ab28_1
+	msgbox Zufall_Text_Telse_28_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Telse_ab28_1:
+	msgbox Zufall_Text_Telse_28_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_Telse_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Telse_ab0_1
@@ -860,8 +887,19 @@ Zufall_EventScript_Telse_ab0_2:
 Zufall_EventScript_SalzSieder::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 30, Zufall_EventScript_SalzSieder_ab30
 	goto_if_ge VAR_UNUSED_0x404E, 27, Zufall_EventScript_SalzSieder_ab27
 	goto Zufall_EventScript_SalzSieder_ab0
+Zufall_EventScript_SalzSieder_ab30:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzSieder_ab30_1
+	msgbox Zufall_Text_SalzSieder_30_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzSieder_ab30_1:
+	msgbox Zufall_Text_SalzSieder_30_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_SalzSieder_ab27:
 	random 2
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzSieder_ab27_1
@@ -911,7 +949,18 @@ Zufall_EventScript_SalzKind_ab0_2:
 Zufall_EventScript_SalzAlte::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 30, Zufall_EventScript_SalzAlte_ab30
 	goto Zufall_EventScript_SalzAlte_ab0
+Zufall_EventScript_SalzAlte_ab30:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzAlte_ab30_1
+	msgbox Zufall_Text_SalzAlte_30_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SalzAlte_ab30_1:
+	msgbox Zufall_Text_SalzAlte_30_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_SalzAlte_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SalzAlte_ab0_1
@@ -925,6 +974,86 @@ Zufall_EventScript_SalzAlte_ab0_1:
 	end
 Zufall_EventScript_SalzAlte_ab0_2:
 	msgbox Zufall_Text_SalzAlte_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Bertold::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Bertold_ab0
+Zufall_EventScript_Bertold_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Bertold_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Bertold_ab0_2
+	msgbox Zufall_Text_Bertold_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Bertold_ab0_1:
+	msgbox Zufall_Text_Bertold_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Bertold_ab0_2:
+	msgbox Zufall_Text_Bertold_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SiedeEike::
+	lock
+	faceplayer
+	goto Zufall_EventScript_SiedeEike_ab0
+Zufall_EventScript_SiedeEike_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SiedeEike_ab0_1
+	msgbox Zufall_Text_SiedeEike_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SiedeEike_ab0_1:
+	msgbox Zufall_Text_SiedeEike_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SiedeBroder::
+	lock
+	faceplayer
+	goto Zufall_EventScript_SiedeBroder_ab0
+Zufall_EventScript_SiedeBroder_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SiedeBroder_ab0_1
+	msgbox Zufall_Text_SiedeBroder_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SiedeBroder_ab0_1:
+	msgbox Zufall_Text_SiedeBroder_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SiedeMomme::
+	lock
+	faceplayer
+	goto Zufall_EventScript_SiedeMomme_ab0
+Zufall_EventScript_SiedeMomme_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SiedeMomme_ab0_1
+	msgbox Zufall_Text_SiedeMomme_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SiedeMomme_ab0_1:
+	msgbox Zufall_Text_SiedeMomme_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_SiedeTamme::
+	lock
+	faceplayer
+	goto Zufall_EventScript_SiedeTamme_ab0
+Zufall_EventScript_SiedeTamme_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_SiedeTamme_ab0_1
+	msgbox Zufall_Text_SiedeTamme_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_SiedeTamme_ab0_1:
+	msgbox Zufall_Text_SiedeTamme_0_1, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1856,6 +1985,37 @@ Zufall_Text_Telse_0_2:
 	.string "kommen sie wieder und holen\l"
 	.string "alles ab.$"
 
+Zufall_Text_Telse_28_0:
+	.string "TELSE: Er hat dir aufgemacht?\n"
+	.string "Dir? Mir macht er seit drei\l"
+	.string "Wochen nicht auf.$"
+
+Zufall_Text_Telse_28_1:
+	.string "TELSE: Im Siedehaus ist es\n"
+	.string "heiß wie in einem Ofen. Und\l"
+	.string "die Schächte sind offen. Pass\l"
+	.string "auf, wo du hintrittst.$"
+
+Zufall_Text_Telse_30_0:
+	.string "TELSE: Das Siedefeuer brennt!\n"
+	.string "Ich hab es dreißig Jahre jede\l"
+	.string "Nacht gesehen.\p"
+	.string "Erst jetzt merke ich, wie sehr\n"
+	.string "es mir gefehlt hat.$"
+
+Zufall_Text_Telse_30_1:
+	.string "TELSE: Neumond ist bald. Die\n"
+	.string "Leute schärfen schon die\l"
+	.string "Mistgabeln.\p"
+	.string "Mit Kutten, die bar zahlen,\n"
+	.string "ist es vorbei.$"
+
+Zufall_Text_Telse_30_2:
+	.string "TELSE: BERTOLD hat das Geld\n"
+	.string "von den Kutten in den Brunnen\l"
+	.string "geschmissen. Alles.\p"
+	.string "Ein Idiot. Aber ein ehrlicher.$"
+
 Zufall_Text_SalzSieder_0_0:
 	.string "Die Sole kommt aus dem Berg,\n"
 	.string "läuft durch die Dornen, und\l"
@@ -1885,6 +2045,17 @@ Zufall_Text_SalzSieder_27_1:
 	.string "egal.\p"
 	.string "Ich glaub, das sagt er jetzt\n"
 	.string "nicht mehr.$"
+
+Zufall_Text_SalzSieder_30_0:
+	.string "Siehst du das Feuer? Jetzt\n"
+	.string "finden die Schiffe wieder her.\l"
+	.string "Wenn noch welche fahren.$"
+
+Zufall_Text_SalzSieder_30_1:
+	.string "Die Kisten für die Kutten\n"
+	.string "bleiben im Lager. Wir laden\l"
+	.string "nichts mehr. Sollen sie doch\l"
+	.string "kommen.$"
 
 Zufall_Text_SalzKind_0_0:
 	.string "Wenn man an den Dornen leckt,\n"
@@ -1917,6 +2088,77 @@ Zufall_Text_SalzAlte_0_2:
 	.string "Im hohen Gras sind POKéMON aus\n"
 	.string "Stein und Salz. WASSER-\l"
 	.string "Attacken mögen die gar nicht.$"
+
+Zufall_Text_SalzAlte_30_0:
+	.string "Das Auge ist wieder offen.\n"
+	.string "Jetzt kann ich ruhig schlafen.\p"
+	.string "Oder auch nicht. Bei Neumond\n"
+	.string "schlafe ich nie.$"
+
+Zufall_Text_SalzAlte_30_1:
+	.string "BERTOLD hat geweint, als das\n"
+	.string "Feuer brannte. Ich hab es\l"
+	.string "gesehen. Sag es ihm nicht.$"
+
+Zufall_Text_Bertold_0_0:
+	.string "BERTOLD: Abholung bei Neumond.\n"
+	.string "Wenn die kommen, steh ich mit\l"
+	.string "der Schaufel am Tor.$"
+
+Zufall_Text_Bertold_0_1:
+	.string "BERTOLD: Vierzig Jahre Salz.\n"
+	.string "Und erst jetzt frage ich,\l"
+	.string "wofür. Merk dir das, ja? Frag\l"
+	.string "früher.$"
+
+Zufall_Text_Bertold_0_2:
+	.string "BERTOLD: Die Kisten gehen\n"
+	.string "nirgendwohin. Und das Feuer\l"
+	.string "geht nicht mehr aus. Nicht,\l"
+	.string "solange ich lebe.$"
+
+Zufall_Text_SiedeEike_0_0:
+	.string "EIKE: BERTOLD redet seit Tagen\n"
+	.string "nicht. Er sitzt nur und starrt\l"
+	.string "auf die Lieferscheine.$"
+
+Zufall_Text_SiedeEike_0_1:
+	.string "EIKE: Warmes Salz ist gut für\n"
+	.string "den Rücken. Probier es mal\l"
+	.string "aus.$"
+
+Zufall_Text_SiedeBroder_0_0:
+	.string "BRODER: Die Kutten haben bar\n"
+	.string "bezahlt. Mehr als je einer.\p"
+	.string "Ich hab davon ein neues Dach\n"
+	.string "gekauft. Scheiße, oder?$"
+
+Zufall_Text_SiedeBroder_0_1:
+	.string "BRODER: Fällst du in einen\n"
+	.string "Schacht, ist das keine\l"
+	.string "Schande. Ich falle jeden Tag\l"
+	.string "rein.$"
+
+Zufall_Text_SiedeMomme_0_0:
+	.string "MOMME: Stell dich aufs Ventil.\n"
+	.string "Der Dampf schießt dich hoch,\l"
+	.string "genau an dieselbe Stelle oben.$"
+
+Zufall_Text_SiedeMomme_0_1:
+	.string "MOMME: Hier unten kocht die\n"
+	.string "Sole in den Pfannen. Wasser\l"
+	.string "trinken nicht vergessen!$"
+
+Zufall_Text_SiedeTamme_0_0:
+	.string "TAMME: Das letzte Ventil da\n"
+	.string "hinten oben bläst direkt in\l"
+	.string "die Kammer vom Meister.$"
+
+Zufall_Text_SiedeTamme_0_1:
+	.string "TAMME: Der Meister hat immer\n"
+	.string "gesagt, wir fragen nicht.\l"
+	.string "Jetzt fragt er selber.\l"
+	.string "Komisch.$"
 
 Zufall_Text_CenterSalzMann_0_0:
 	.string "Ich bin Bergmann. Wir holen\n"

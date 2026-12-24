@@ -249,6 +249,13 @@ fig('Telse', 'Salzhoeft', 'Zufall_EventScript_Telse', {0: [
     'TELSE: Helme? Ketten? Fußschellen?|Scheiße. Und wir haben ihnen das Salz auch noch in Kisten gepackt.',
     'TELSE: BERTOLD muss das hören. Aber er macht keinem auf. Mir auch nicht.',
     'TELSE: Neumond ist bald. Dann kommen sie wieder und holen alles ab.',
+], 28: [
+    'TELSE: Er hat dir aufgemacht? Dir? Mir macht er seit drei Wochen nicht auf.',
+    'TELSE: Im Siedehaus ist es heiß wie in einem Ofen. Und die Schächte sind offen. Pass auf, wo du hintrittst.',
+], 30: [
+    'TELSE: Das Siedefeuer brennt! Ich hab es dreißig Jahre jede Nacht gesehen.|Erst jetzt merke ich, wie sehr es mir gefehlt hat.',
+    'TELSE: Neumond ist bald. Die Leute schärfen schon die Mistgabeln.|Mit Kutten, die bar zahlen, ist es vorbei.',
+    'TELSE: BERTOLD hat das Geld von den Kutten in den Brunnen geschmissen. Alles.|Ein Idiot. Aber ein ehrlicher.',
 ]})
 fig('SalzSieder', 'Salzhoeft', 'Zufall_EventScript_SalzSieder', {0: [
     'Die Sole kommt aus dem Berg, läuft durch die Dornen, und der Wind macht den Rest.|Ohne Wind kein Salz. Und seit Wochen weht kaum was.',
@@ -257,6 +264,9 @@ fig('SalzSieder', 'Salzhoeft', 'Zufall_EventScript_SalzSieder', {0: [
 ], 27: [
     'Taucherhelme, sagst du? Im Lager? Ich hab nichts gehört. Ich will auch nichts hören.',
     'BERTOLD hat immer gesagt: Salz ist Salz. Wer es kauft, ist egal.|Ich glaub, das sagt er jetzt nicht mehr.',
+], 30: [
+    'Siehst du das Feuer? Jetzt finden die Schiffe wieder her. Wenn noch welche fahren.',
+    'Die Kisten für die Kutten bleiben im Lager. Wir laden nichts mehr. Sollen sie doch kommen.',
 ]})
 fig('SalzKind', 'Salzhoeft', 'Zufall_EventScript_SalzKind', {0: [
     'Wenn man an den Dornen leckt, schmeckt es nach Meer! Mama sagt, das ist eklig.',
@@ -267,7 +277,31 @@ fig('SalzAlte', 'Salzhoeft', 'Zufall_EventScript_SalzAlte', {0: [
     'Ich habe das Siedefeuer brennen sehen, seit ich ein Mädchen war. Jede Nacht.|Jetzt ist es dunkel da oben. Wie ein ausgestochenes Auge.',
     'BERTOLD war ein guter Junge. Er hat nur nie gefragt, wofür. Das ist sein Fehler.',
     'Im hohen Gras sind POKéMON aus Stein und Salz. WASSER-Attacken mögen die gar nicht.',
+], 30: [
+    'Das Auge ist wieder offen. Jetzt kann ich ruhig schlafen.|Oder auch nicht. Bei Neumond schlafe ich nie.',
+    'BERTOLD hat geweint, als das Feuer brannte. Ich hab es gesehen. Sag es ihm nicht.',
 ]})
+fig('Bertold', 'Salzhoeft', 'Salzhoeft_EventScript_Bertold', {0: [
+    'BERTOLD: Abholung bei Neumond. Wenn die kommen, steh ich mit der Schaufel am Tor.',
+    'BERTOLD: Vierzig Jahre Salz. Und erst jetzt frage ich, wofür. Merk dir das, ja? Frag früher.',
+    'BERTOLD: Die Kisten gehen nirgendwohin. Und das Feuer geht nicht mehr aus. Nicht, solange ich lebe.',
+]})
+fig('SiedeEike', 'LavaridgeTown_Gym_1F', 'Siedehaus_Text_EikeDanach', {0: [
+    'EIKE: BERTOLD redet seit Tagen nicht. Er sitzt nur und starrt auf die Lieferscheine.',
+    'EIKE: Warmes Salz ist gut für den Rücken. Probier es mal aus.',
+]}, kampf=True)
+fig('SiedeBroder', 'LavaridgeTown_Gym_1F', 'Siedehaus_Text_BroderDanach', {0: [
+    'BRODER: Die Kutten haben bar bezahlt. Mehr als je einer.|Ich hab davon ein neues Dach gekauft. Scheiße, oder?',
+    'BRODER: Fällst du in einen Schacht, ist das keine Schande. Ich falle jeden Tag rein.',
+]}, kampf=True)
+fig('SiedeMomme', 'LavaridgeTown_Gym_B1F', 'Pfannenkeller_Text_MommeDanach', {0: [
+    'MOMME: Stell dich aufs Ventil. Der Dampf schießt dich hoch, genau an dieselbe Stelle oben.',
+    'MOMME: Hier unten kocht die Sole in den Pfannen. Wasser trinken nicht vergessen!',
+]}, kampf=True)
+fig('SiedeTamme', 'LavaridgeTown_Gym_B1F', 'Pfannenkeller_Text_TammeDanach', {0: [
+    'TAMME: Das letzte Ventil da hinten oben bläst direkt in die Kammer vom Meister.',
+    'TAMME: Der Meister hat immer gesagt, wir fragen nicht. Jetzt fragt er selber. Komisch.',
+]}, kampf=True)
 fig('CenterSalzMann', 'VerdanturfTown_PokemonCenter_1F', 'Zufall_EventScript_CenterSalzMann', {0: [
     'Ich bin Bergmann. Wir holen die Sole aus dem Stollen. Seit dem grünen Licht schmeckt sie bitter.',
     'BERTOLD kämpft mit GESTEIN-POKéMON. WASSER, PFLANZE, KAMPF, BODEN und STAHL helfen gegen die.',

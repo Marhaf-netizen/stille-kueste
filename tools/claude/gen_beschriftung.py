@@ -119,3 +119,28 @@ im = Image.open(p)
 for y, z in enumerate(LATERNE):
     for x, ch in enumerate(z): im.putpixel((16 + x, y), 0 if ch == '.' else int(ch, 16))
 im.save(p); print('Laternenorden gezeichnet')
+
+# ---------------------------------------------------------------- Salzorden (v1.9, statt Dynamo-Orden): Salzkristall
+SALZ = [
+    '................',
+    '.......ff.......',
+    '.....ff11ff.....',
+    '...ff111111ff...',
+    '..f1111111111f..',
+    '..f2211111133f..',
+    '..f22221133e3f..',
+    '..f2222f33333f..',
+    '..f2e22f33333f..',
+    '..f2222f333e3f..',
+    '..f2222f33333f..',
+    '..f22e2f33333f..',
+    '...ff22f333ff...',
+    '.....ff3ff......',
+    '.......f........',
+    '................',
+]
+assert all(len(z) == 16 for z in SALZ)
+im = Image.open(p)
+for y, z in enumerate(SALZ):
+    for x, ch in enumerate(z): im.putpixel((32 + x, y), 0 if ch == '.' else int(ch, 16))
+im.save(p); print('Salzorden gezeichnet')

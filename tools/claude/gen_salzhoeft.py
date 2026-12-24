@@ -233,6 +233,7 @@ for mx in range(18):
 lx, ly = bau(lagerhaus(), *LAGERHAUS, tuer=(2, 3))
 sx, sy = bau(siedehaus(), *SIEDEHAUS, tuer=(2, 4))
 M[lx, ly][1] = 0                                       # Lagertor begehbar (bis Stand 26 per setmetatile gesperrt)
+M[sx, sy][1] = 0                                       # Siedehaustür begehbar (v1.9, bis Stand 28 per setmetatile gesperrt)
 KISTE, SACK = metatile(kiste(), 0, 0), metatile(salzsack(), 0, 0)
 for y in range(H):
     for x in range(W):

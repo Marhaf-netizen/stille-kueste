@@ -233,7 +233,7 @@ def salzhoeft(g, cross):                           # v1.8: Moor nach Norden, Sal
     g.choose = alt
     talk(1, 5, DOWN, 'helme_danach', 4); talk(4, 5, DOWN, 'lager_kisten', 3); talk(15, 9, DOWN, 'lager_liste', 3)
     g.goto(15, 2); cross(RIGHT, 'Salzhoeft'); g.run(60); draussen[0] = True; status('wieder draussen')   # Pfeil-Warp an der Leiter
-    talk(16, 8, UP, 'telse_danach', 4); talk(17, 14, UP, 'siedehaus_tuer', 4); talk(20, 13, UP, 'siedehaus_schild', 4)
+    talk(16, 8, UP, 'telse_danach', 4); talk(17, 14, UP, 'klopfen', 6); talk(20, 13, UP, 'siedehaus_schild', 4)
     talk(9, 8, UP, 'salzsieder', 4); talk(17, 17, RIGHT, 'salz_alte', 4)
     door(4, 19, 'VerdanturfTown_PokemonCenter_1F'); g.shot('center_salz'); talk(7, 4, UP, 'schwester_salz', 4)
     talk(5, 5, LEFT, 'center_salz_mann', 3); out(7, 8)
@@ -243,6 +243,121 @@ def salzhoeft(g, cross):                           # v1.8: Moor nach Norden, Sal
     g.mash(btn=B); out(3, 7)
     talk(3, 20, DOWN, 'hypertrank', 4); status('Salzhoeft fertig')
     g.cmd('F /tmp/salzhoeft.state')
+    siedehaus(g, cross)
+
+
+# ---------------------------------------------------------------- v1.9: Siedehaus (Arena 3)
+GYM = {'1': 'LavaridgeTown_Gym_1F', 'B': 'LavaridgeTown_Gym_B1F'}
+def gym_plan():
+    """Graph beider Stockwerke: Schächte (1F) und Ventile (B1F) wechseln das Stockwerk."""
+    import json, struct
+    lay = {l.get('id'): l for l in json.load(open(ROOT + '/data/layouts/layouts.json'))['layouts']}
+    def attrs(p): b = open(ROOT + '/' + p, 'rb').read(); return struct.unpack(f'<{len(b) // 2}H', b)
+    prim = attrs('data/tilesets/primary/building/metatile_attributes.bin')
+    sec = attrs('data/tilesets/secondary/lavaridge_gym/metatile_attributes.bin')
+    F = {}
+    for f, m in GYM.items():
+        d = json.load(open(f'{ROOT}/data/maps/{m}/map.json')); l = lay[d['layout']]; w, h = l['width'], l['height']
+        v = struct.unpack(f'<{w * h}H', open(ROOT + '/' + l['blockdata_filepath'], 'rb').read())
+        aktiv = {}
+        for i, a in enumerate(d['warp_events']):
+            mt = v[a['y'] * w + a['x']] & 0x3FF
+            if (prim[mt] if mt < 512 else sec[mt - 512]) & 0xFF in (41, 104) and a['dest_map'].startswith('MAP_LAVARIDGE'):
+                aktiv[a['x'], a['y']] = int(a['dest_warp_id'])
+        F[f] = (w, h, v, d['warp_events'], aktiv)
+    return F
+def gym_weg(F, start, ziel):
+    """Kuerzester Weg; gibt die Liste der Stockwerkwechsel (Stockwerk, Schacht/Ventil) bis zum Ziel."""
+    prev = {start: None}; q = deque([start])
+    while q:
+        c = q.popleft()
+        if c == ziel: break
+        f, x, y = c; w, h, v, W, aktiv = F[f]
+        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
+            nx, ny = x + dx, y + dy
+            if not (0 <= nx < w and 0 <= ny < h) or v[ny * w + nx] >> 10 & 3: continue
+            n = (f, nx, ny)
+            if (nx, ny) in aktiv:
+                o = 'B' if f == '1' else '1'; d = F[o][3][aktiv[nx, ny]]; n = (o, d['x'], d['y'])
+            if n not in prev: prev[n] = (c, (f, nx, ny)); q.append(n)
+    assert ziel in prev, 'kein Weg im Siedehaus'
+    wechsel = []; c = ziel
+    while prev[c]:
+        c0, t = prev[c]
+        if c0[0] != c[0]: wechsel.append(t)
+        c = c0
+    return wechsel[::-1]
+
+def siedehaus(g, cross):                           # v1.9: Klopfen, Siedehaus mit Schaechten, BERTOLD, Siedefeuer
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k, name=None, n=6):
+        g.goto(x, y); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    def nach_salzhoeft():
+        for _ in range(30):
+            m = g.map()
+            if m == 'Salzhoeft': return
+            if m in GYM.values(): return
+            g.step(DOWN); g.mash()
+    F = gym_plan()
+    def floor(): return next((f for f, m in GYM.items() if m == g.map()), None)
+    def zu_bertold(shots=False):                   # durch Schaechte und Dampf bis vor BERTOLD (13,10)
+        n = 0
+        for _ in range(40):
+            f = floor()
+            if f is None: return False
+            if f == '1' and g.pos() == (13, 10): return True
+            w = gym_weg(F, (f, *g.pos()), ('1', 13, 10))
+            if not w: g.goto(13, 10, avoid=set(F['1'][4])); continue
+            wf, wx, wy = w[0]
+            vorher = g.map()
+            try: g.goto(wx, wy, avoid=set(F[wf][4]) - {(wx, wy)})
+            except RuntimeError as e: print('  ', e); g.mash(); continue
+            for _ in range(30):
+                g.run(10)
+                if g.free(): break
+            g.mash()
+            if shots and g.map() != vorher: g.shot(f'siede_wechsel{n:02d}'); n += 1
+        return False
+    status('vor dem Siedehaus')
+    if g.var(STORY) == 27: talk(17, 14, UP, 'klopfen', 6); status('Klopfen')   # sonst schon am Ende von salzhoeft()
+    assert g.var(STORY) == 28, g.var(STORY)
+    g.shot('siedehaus_offen')
+    g.goto(17, 14); cross(UP, GYM['1']); g.run(30); g.mash(shots=('siede_betreten', 6)); g.shot('siede_innen'); status('Siedehaus')
+    talk(14, 16, RIGHT, 'siede_alter', 6)
+    import edda_hilfe
+    edda_hilfe.EDDA = (1320, 1321, 1322, 688, 524, 837, 1358)
+    alt = g.choose; edda_hilfe.install(g, 0, False, 2); hilfe = g.choose
+    ECHT = (341, 61, 106, 232)                     # Lehmschuss, Blubbstrahl, Haertner, Metallklaue
+    def choose():
+        a = g.sym['gBattleMons']
+        if g.mon(1)[0] in edda_hilfe.EDDA and g.mon(0)[1] != list(ECHT):
+            for i, m in enumerate(ECHT): edda_hilfe.w16(g, a + 12 + 2 * i, m)
+            for i, pp in enumerate((15, 20, 30, 35)): g.cmd(f'w {a + 37 + i:x} {pp:x}')
+        hilfe()
+    g.choose = choose
+    for versuch in range(15):
+        nach_salzhoeft(); g.traenke = 2
+        if g.map() == 'Salzhoeft': g.goto(17, 14); cross(UP, GYM['1']); g.run(30); g.mash()
+        try: ok = zu_bertold(shots=versuch == 0)
+        except RuntimeError as e: print('  ', e); ok = False
+        status(f'zu BERTOLD, Versuch {versuch + 1}')
+        if not ok: continue
+        if versuch == 0 or not __import__('os').path.exists('/tmp/vor_bertold.state'): g.cmd('F /tmp/vor_bertold.state')
+        g.shot('vor_bertold'); g.traenke = 3
+        g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=('bertold_kampf', 10)); status(f'BERTOLD, Versuch {versuch + 1}')
+        if g.var(STORY) >= 29: break
+    g.choose = alt
+    g.run(60); g.mash(shots=('siedefeuer', 3)); status('Siedefeuer')
+    assert g.var(STORY) == 30 and g.flag(0x869), (g.var(STORY), g.flag(0x869))
+    print('Leuchtfeuer', g.var(0x408B), 'Orden 3', g.flag(0x869), 'TM Durchbruch', g.flag(0xA8))
+    g.shot('siedefeuer_brennt')
+    talk(17, 15, RIGHT, 'bertold_draussen', 4); talk(16, 8, UP, 'telse_feuer', 4); talk(17, 14, UP, 'siedetuer_offen', 2)
+    g.goto(17, 14); cross(UP, GYM['1']); g.run(30); g.mash(); g.shot('siede_leer')
+    talk(14, 16, RIGHT, 'siede_alter_danach', 4)
+    g.goto(13, 17); cross(DOWN, 'Salzhoeft'); g.run(60); g.mash(); status('wieder draussen')
+    g.cmd('F /tmp/siedehaus.state')
 
 
 if __name__ == '__main__':
@@ -252,7 +367,9 @@ if __name__ == '__main__':
             if g.map() == ziel: break
             g.step(k)
         g.run(40); g.mash()
-    if '--salzhoeft' in sys.argv:                  # ab /tmp/kapelle.state nur Salzhoeft
+    if '--siedehaus' in sys.argv:                  # ab /tmp/salzhoeft.state nur das Siedehaus
+        g.cmd('G /tmp/salzhoeft.state'); g.run(10); siedehaus(g, cross)
+    elif '--salzhoeft' in sys.argv:                  # ab /tmp/kapelle.state nur Salzhoeft
         g.cmd('G /tmp/kapelle.state'); g.run(10); salzhoeft(g, cross)
     elif '--kapelle' in sys.argv:                    # ab /tmp/moor.state nur die Kapelle
         g.cmd('G /tmp/moor.state'); g.run(10); kapelle(g, cross)
