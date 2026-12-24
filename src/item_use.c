@@ -759,6 +759,18 @@ void ItemUseOutOfBattle_FremdesGeraet(u8 taskId)
         DisplayItemMessageOnField(taskId, sText_FremdesGeraet, Task_CloseCantUseKeyItemMessage);
 }
 
+// v2.0: Gretes Funkgeraet spielt die letzte Nachricht ab
+static const u8 sText_Funkgeraet[] = _("Rauschen. Eine Männerstimme:\n“…Wind kommt, Wind geht.”");
+
+void ItemUseOutOfBattle_Funkgeraet(u8 taskId)
+{
+    PlaySE(SE_PIN);
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, sText_Funkgeraet, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, sText_Funkgeraet, Task_CloseCantUseKeyItemMessage);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);

@@ -36,6 +36,10 @@ Grauwasser_EventScript_SetTime::
 	setvar VAR_0x8004, 20
 	goto_if_lt VAR_UNUSED_0x404E, 15, Grauwasser_EventScript_SetTimeApply
 	setvar VAR_0x8004, 9
+	goto_if_lt VAR_UNUSED_0x404E, 31, Grauwasser_EventScript_SetTimeApply
+	setvar VAR_0x8004, 23
+	goto_if_lt VAR_UNUSED_0x404E, 33, Grauwasser_EventScript_SetTimeApply
+	setvar VAR_0x8004, 9
 Grauwasser_EventScript_SetTimeApply:
 	special SetStoryHoursOverride
 	return

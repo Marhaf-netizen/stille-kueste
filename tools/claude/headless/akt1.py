@@ -358,6 +358,61 @@ def siedehaus(g, cross):                           # v1.9: Klopfen, Siedehaus mi
     talk(14, 16, RIGHT, 'siede_alter_danach', 4)
     g.goto(13, 17); cross(DOWN, 'Salzhoeft'); g.run(60); g.mash(); status('wieder draussen')
     g.cmd('F /tmp/siedehaus.state')
+    finale(g, cross)
+
+
+# ---------------------------------------------------------------- v2.0: Akt-1-Finale
+def finale(g, cross):                              # Neumondnacht, Marin-Kampf 3, GRETE, Funkgeraet, Ende von Akt 1
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k, name=None, n=6):
+        g.goto(x, y); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    def nach_draussen():
+        for _ in range(30):
+            if g.map() == 'Salzhoeft': return
+            g.step(DOWN); g.mash()
+    nach_draussen(); status('vor der Nacht')
+    assert g.var(STORY) == 30, g.var(STORY)
+    talk(18, 15, UP, 'bertold_nacht', 6); g.run(120); g.mash(); status('Nacht')
+    assert g.var(STORY) == 31, g.var(STORY)
+    g.shot('nacht_center'); g.goto(10, 12); g.shot('nacht_kutten')
+    import edda_hilfe
+    edda_hilfe.EDDA = (820, 747, 592, 198, 318)   # Marin: Greedent, Mareanie, Frillish; GRETE: Murkrow, Mareanie, Carvanha
+    BESTE = {820: 280, 747: 232, 592: 232, 198: 280, 318: 280}
+    ECHT = (341, 106, 280, 232)                    # Lehmschuss, Haertner, Durchbruch (TM von BERTOLD), Metallklaue
+    alt = g.choose; edda_hilfe.install(g, 0, False, 3); hilfe = g.choose
+    def choose():
+        a = g.sym['gBattleMons']
+        if g.mon(1)[0] in edda_hilfe.EDDA and g.mon(0)[1] != list(ECHT):
+            for i, m in enumerate(ECHT): edda_hilfe.w16(g, a + 12 + 2 * i, m)
+            for i, pp in enumerate((15, 30, 15, 35)): g.cmd(f'w {a + 37 + i:x} {pp:x}')
+        mv = g.mon(0)[1]; hp, mx = g.mon(0)[2], g.mon(0)[4]
+        if g.traenke and 0 < hp * 3 < mx: hilfe(); return   # Trank wie gegen BERTOLD: 60 KP, Zug mit Haertner
+        b = BESTE.get(g.mon(1)[0])
+        if b in mv: g.cmd(f"w {g.sym['gMoveSelectionCursor']:x} {mv.index(b):x}")
+        else: hilfe()
+    g.choose = choose
+    for versuch in range(15):
+        nach_draussen(); g.traenke = 3
+        if g.var(STORY) >= 33: break
+        try:
+            g.goto(10, 9)
+            if versuch == 0: g.cmd('F /tmp/vor_finale.state')
+            import glob, os                        # Bilder nur vom letzten Versuch behalten
+            for f in glob.glob(SHOTS + '/finale_*'): os.remove(f)
+            g.step(UP); g.run(30)
+            g.mash(limit=6000, shots=('finale', 4))
+        except RuntimeError as e: print('  ', e)
+        status(f'Finale, Versuch {versuch + 1}')
+        if g.var(STORY) >= 33: break
+    g.choose = alt
+    g.run(120); g.mash(); status('Morgen nach dem Finale')
+    assert g.var(STORY) == 33, g.var(STORY)
+    print('Leuchtfeuer', g.var(0x408B), 'Kaempfe', g.battles[-4:])
+    g.shot('morgen_salzhoeft')
+    talk(18, 15, UP, 'bertold_morgen', 4); talk(16, 8, UP, 'telse_morgen', 4); talk(17, 17, RIGHT, 'alte_morgen', 4)
+    status('Akt 1 fertig')
+    g.cmd('F /tmp/finale.state')
 
 
 if __name__ == '__main__':
@@ -367,7 +422,9 @@ if __name__ == '__main__':
             if g.map() == ziel: break
             g.step(k)
         g.run(40); g.mash()
-    if '--siedehaus' in sys.argv:                  # ab /tmp/salzhoeft.state nur das Siedehaus
+    if '--finale' in sys.argv:                     # ab /tmp/siedehaus.state nur das Finale
+        g.cmd('G /tmp/siedehaus.state'); g.run(10); finale(g, cross)
+    elif '--siedehaus' in sys.argv:                  # ab /tmp/salzhoeft.state nur das Siedehaus
         g.cmd('G /tmp/salzhoeft.state'); g.run(10); siedehaus(g, cross)
     elif '--salzhoeft' in sys.argv:                  # ab /tmp/kapelle.state nur Salzhoeft
         g.cmd('G /tmp/kapelle.state'); g.run(10); salzhoeft(g, cross)

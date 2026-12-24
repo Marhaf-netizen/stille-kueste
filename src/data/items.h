@@ -14219,16 +14219,16 @@ const struct ItemInfo gItemsInfo[] =
 
     [ITEM_SCANNER] =
     {
-        .name = ITEM_NAME("Scanner"),
+        .name = ITEM_NAME("Funkgerät"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Ein Gerät, das im\n"
-            "SCHIFFSWRACK gefunden\n"
-            "wurde."),
+            "GRETES Funkgerät. Darauf\n"
+            "eine Männerstimme, die\n"
+            "MARIN kennt."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
-        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .fieldUseFunc = ItemUseOutOfBattle_Funkgeraet,
         .iconPic = gItemIcon_Scanner,
         .iconPalette = gItemIconPalette_Scanner,
     },

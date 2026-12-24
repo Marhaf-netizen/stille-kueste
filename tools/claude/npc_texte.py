@@ -256,6 +256,10 @@ fig('Telse', 'Salzhoeft', 'Zufall_EventScript_Telse', {0: [
     'TELSE: Das Siedefeuer brennt! Ich hab es dreißig Jahre jede Nacht gesehen.|Erst jetzt merke ich, wie sehr es mir gefehlt hat.',
     'TELSE: Neumond ist bald. Die Leute schärfen schon die Mistgabeln.|Mit Kutten, die bar zahlen, ist es vorbei.',
     'TELSE: BERTOLD hat das Geld von den Kutten in den Brunnen geschmissen. Alles.|Ein Idiot. Aber ein ehrlicher.',
+], 33: [
+    'TELSE: Die Sole-Bonbons? Reiner Aberglaube. Hat aber geholfen, oder?',
+    'TELSE: Die Hälfte vom Dorf stand mit Mistgabeln im Nachthemd da. Ich hab noch nie so gelacht. Und so gezittert.',
+    'TELSE: Diese GRETE. Die hat nicht mal geblinzelt. So kalt ist nicht mal das Meer.',
 ]})
 fig('SalzSieder', 'Salzhoeft', 'Zufall_EventScript_SalzSieder', {0: [
     'Die Sole kommt aus dem Berg, läuft durch die Dornen, und der Wind macht den Rest.|Ohne Wind kein Salz. Und seit Wochen weht kaum was.',
@@ -267,11 +271,17 @@ fig('SalzSieder', 'Salzhoeft', 'Zufall_EventScript_SalzSieder', {0: [
 ], 30: [
     'Siehst du das Feuer? Jetzt finden die Schiffe wieder her. Wenn noch welche fahren.',
     'Die Kisten für die Kutten bleiben im Lager. Wir laden nichts mehr. Sollen sie doch kommen.',
+], 33: [
+    'Ich hab sie gesehen, letzte Nacht. Vom Fenster aus. Ich hab mich nicht rausgetraut.|Du schon. Respekt.',
+    'Die haben Sole ins Feuer gekippt. Sole! Ins Siedefeuer! Das ist, wie wenn man einem Fisch Wasser bringt.',
 ]})
 fig('SalzKind', 'Salzhoeft', 'Zufall_EventScript_SalzKind', {0: [
     'Wenn man an den Dornen leckt, schmeckt es nach Meer! Mama sagt, das ist eklig.',
     'Mein Opa hat ein GEOSALI. Das frisst Salz direkt vom Gradierwerk!',
     'Die Kutten haben mir einen Kandis geschenkt. Mama hat ihn weggeworfen und geweint.',
+], 33: [
+    'Mama hat mich heute Nacht unters Bett gesteckt. Da war es staubig. Aber sicher.',
+    'Bist du der, der die Kutten verhauen hat? Wenn ich groß bin, mach ich das auch!',
 ]})
 fig('SalzAlte', 'Salzhoeft', 'Zufall_EventScript_SalzAlte', {0: [
     'Ich habe das Siedefeuer brennen sehen, seit ich ein Mädchen war. Jede Nacht.|Jetzt ist es dunkel da oben. Wie ein ausgestochenes Auge.',
@@ -280,11 +290,20 @@ fig('SalzAlte', 'Salzhoeft', 'Zufall_EventScript_SalzAlte', {0: [
 ], 30: [
     'Das Auge ist wieder offen. Jetzt kann ich ruhig schlafen.|Oder auch nicht. Bei Neumond schlafe ich nie.',
     'BERTOLD hat geweint, als das Feuer brannte. Ich hab es gesehen. Sag es ihm nicht.',
+], 33: [
+    'Neumond. Ich hab es dir gesagt. Bei Neumond schlafe ich nie.|Und diesmal hatte ich recht.',
+    'Die Frau in der dunklen Kutte kenne ich nicht. Aber ich kenne den Blick. So schauen Leute, die nichts mehr verlieren können.',
 ]})
-fig('Bertold', 'Salzhoeft', 'Salzhoeft_EventScript_Bertold', {0: [
+# v2.0: BERTOLDs Objekt ruft Salzhoeft_EventScript_Bertold (Frage nach der Neumondnacht bei Stand 30),
+# das bei jedem anderen Stand hierher springt; darum kein Umhängen in map.json (alt = '-').
+fig('Bertold', 'Salzhoeft', '-', {0: [
     'BERTOLD: Abholung bei Neumond. Wenn die kommen, steh ich mit der Schaufel am Tor.',
     'BERTOLD: Vierzig Jahre Salz. Und erst jetzt frage ich, wofür. Merk dir das, ja? Frag früher.',
     'BERTOLD: Die Kisten gehen nirgendwohin. Und das Feuer geht nicht mehr aus. Nicht, solange ich lebe.',
+], 33: [
+    'BERTOLD: Sole in meinen Feuerkorb. Die haben keine Ahnung von Salz.',
+    'BERTOLD: Dein Freund, der MARIN. Der hat ausgesehen, als hätte er ein Gespenst gehört.',
+    'BERTOLD: Die laufen nach Norden. Ich weiß nicht, was da oben ist. Aber ich weiß, dass es nicht gut ist.',
 ]})
 fig('SiedeEike', 'LavaridgeTown_Gym_1F', 'Siedehaus_Text_EikeDanach', {0: [
     'EIKE: BERTOLD redet seit Tagen nicht. Er sitzt nur und starrt auf die Lieferscheine.',

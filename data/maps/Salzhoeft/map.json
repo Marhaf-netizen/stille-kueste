@@ -33,7 +33,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Salzhoeft_EventScript_Telse",
-      "flag": "0"
+      "flag": "FLAG_UNUSED_0x041"
     },
     {
       "local_id": "LOCALID_SALZ_KNUT",
@@ -61,7 +61,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Zufall_EventScript_SalzSieder",
-      "flag": "0"
+      "flag": "FLAG_UNUSED_0x041"
     },
     {
       "local_id": "LOCALID_SALZ_KIND",
@@ -75,7 +75,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Zufall_EventScript_SalzKind",
-      "flag": "0"
+      "flag": "FLAG_UNUSED_0x041"
     },
     {
       "local_id": "LOCALID_SALZ_ALTE",
@@ -89,7 +89,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Zufall_EventScript_SalzAlte",
-      "flag": "0"
+      "flag": "FLAG_UNUSED_0x041"
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
@@ -115,8 +115,64 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "Zufall_EventScript_Bertold",
+      "script": "Salzhoeft_EventScript_Bertold",
       "flag": "FLAG_UNUSED_0x040"
+    },
+    {
+      "local_id": "LOCALID_SALZ_GRETE",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 11,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Salzhoeft_EventScript_KuttenAnsprechen",
+      "flag": "FLAG_UNUSED_0x042"
+    },
+    {
+      "local_id": "LOCALID_SALZ_MARIN",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 10,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Salzhoeft_EventScript_KuttenAnsprechen",
+      "flag": "FLAG_UNUSED_0x042"
+    },
+    {
+      "local_id": "LOCALID_SALZ_KUTTE1",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 7,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Salzhoeft_EventScript_KuttenAnsprechen",
+      "flag": "FLAG_UNUSED_0x042"
+    },
+    {
+      "local_id": "LOCALID_SALZ_KUTTE2",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 15,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Salzhoeft_EventScript_KuttenAnsprechen",
+      "flag": "FLAG_UNUSED_0x042"
     }
   ],
   "warp_events": [
@@ -176,6 +232,366 @@
       "var": "VAR_UNUSED_0x404E",
       "var_value": "24",
       "script": "Salzhoeft_EventScript_Ankunft"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 2,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 4,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 16,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 17,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
     }
   ],
   "bg_events": [
