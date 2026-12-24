@@ -57,9 +57,10 @@ class Game:
         m = self.mem(a + i * n, 48); u = lambda o: m[o] | m[o + 1] << 8
         return u(0), [u(12 + 2 * k) for k in range(4)], u(42), m[44], u(46)
     def choose(self):
-        """Attackenwahl: Metallklaue (232), sonst Aquaknarre (Platz 1)"""
+        """Attackenwahl: Metallklaue (232), gegen Voltilamm Lehmschuss (341), sonst Aquaknarre (Platz 1)"""
         mv = self.mon(0)[1]; pp = self.mem(self.sym['gBattleMons'] + 37, 4)
-        good = [i for i in (mv.index(232) if 232 in mv else 0, 0, 1, 2, 3) if pp[i]]
+        best = 341 if self.mon(1)[0] == 179 and 341 in mv else 232   # Lehmschuss gegen Voltilamm (v2.1)
+        good = [i for i in (mv.index(best) if best in mv else 0, 0, 1, 2, 3) if pp[i]]
         self.cmd(f"w {self.sym['gMoveSelectionCursor']:x} {(good or [0])[0]:x}")
     def mash(self, limit=3000, shots=None, btn=A):
         """A druecken, bis der Spieler wieder frei ist. Gibt True bei Erfolg."""
