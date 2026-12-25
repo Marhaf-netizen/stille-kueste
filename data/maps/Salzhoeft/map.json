@@ -18,6 +18,11 @@
       "map": "MAP_IRRLICHTMOOR",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_WINDHEIDE",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [
@@ -587,6 +592,42 @@
     {
       "type": "trigger",
       "x": 21,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "32",
+      "script": "Salzhoeft_EventScript_GreteNochmal"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Salzhoeft_EventScript_NachNorden"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 1,
+      "elevation": 3,
+      "var": "VAR_TEMP_1",
+      "var_value": "0",
+      "script": "Salzhoeft_EventScript_NachNorden"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
+      "y": 8,
+      "elevation": 3,
+      "var": "VAR_UNUSED_0x404E",
+      "var_value": "31",
+      "script": "Salzhoeft_EventScript_Ueberfall"
+    },
+    {
+      "type": "trigger",
+      "x": 22,
       "y": 8,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",

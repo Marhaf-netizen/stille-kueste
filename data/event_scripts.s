@@ -215,6 +215,8 @@ gStdScripts_End::
 	.include "data/maps/Moorkapelle/scripts.inc"
 	.include "data/maps/Salzhoeft/scripts.inc"
 	.include "data/maps/Salzhoeft_Lagerhaus/scripts.inc"
+	.include "data/maps/Windheide/scripts.inc"
+	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/scripts/leuchtfeuer.inc"
 	.include "data/maps/Nebelgrotte/scripts.inc"
 	.include "data/maps/Ankerbrueck/scripts.inc"

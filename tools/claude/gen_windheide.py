@@ -1,0 +1,106 @@
+# Erzeugt data/layouts/Windheide/{map,border}.bin (v2.2): Route von Salzhoeft nach Norden zur Funkhoehe.
+# Tilesets General + gTileset_Salzhoeft: Die untersten Zeilen (ab UNTEN) nehmen Wald, Boden und Bohlenweg von
+# Salzhoeft, damit der Kartenuebergang dort stimmt (der verbundene Teil von Salzhoeft wird mit dem Tileset dieser
+# Karte gezeichnet und umgekehrt). Alles darueber besteht nur aus General-Metatiles, damit der Uebergang oben zur
+# Funkhoehe (General + Fortree) passt. Land liegt eine Stufe ueber dem Meer; die Kante setzt das Skript wie am Deichweg.
+# Unten muendet der Weg bei x 21-22 in Salzhoeft, oben bei x 10-12 in die Funkhoehe (beide Versatz 0).
+# usage: gen_windheide.py ROOT
+import sys, struct, os
+root = sys.argv[1]
+# ~ Meer  . Heide  , hohes Gras  = Weg  T Baum  S Schild
+KARTE = '''
+~~~~~~TTTT===TTTTTTTTTTT
+~~~~~~TTTT===TTTTTTTTTTT
+~~~~~~.TT.===..,,,,TTTTT
+~~~~~~....===..,,,,,TTTT
+~~~~~~,,..===...,,,,TTTT
+~~~~~~,,,.===......TTTTT
+~~~~~~,,,.===S.....TTTTT
+~~~~~~....======...TTTTT
+~~~~~~.......===...TTTTT
+~~~~~~~......===....TTTT
+~~~~~~~..,,,,===....TTTT
+~~~~~~~..,,,,===,,,,,TTT
+~~~~~~~..,,,,===,,,,,TTT
+~~~~~~~......===,,,,,TTT
+~~~~~~~TT....===.....TTT
+~~~~~~TTTT...===....TTTT
+~~~~~~TTTT=======...TTTT
+~~~~~~TTTT===TTTTT..TTTT
+~~~~~~~...===TTTTT..TTTT
+~~~~~~~...===TTTT,,,TTTT
+~~~~~~~,,,===TTTT,,,,TTT
+~~~~~~~,,,===.....,,,TTT
+~~~~~~~,,,===.........TT
+~~~~~~~...==========..TT
+~~~~~~~~..........===.TT
+~~~~~~~~...,,,,...===.TT
+~~~~~~~~...,,,,...===.TT
+~~~~~~~~...,,,,...===.TT
+~~~~~~~~..........===.TT
+~~~~~~~~TTTT......===.TT
+~~~~~~~TTTTTT.....===.TT
+~~~~~~~TT,,,,.....===.TT
+~~~~~~~TT,,,,,....===.TT
+~~~~~~~TT,,,,,....===.TT
+~~~~~~~TT.........===.TT
+~~~~~~~TTTT.......===.TT
+~~~~~~TTTTTT.......====T
+~~~~~~TTTTTTTT.....TT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+'''.strip('\n').split('\n')
+H, W = len(KARTE), len(KARTE[0])
+assert all(len(r) == W for r in KARTE), [(i, len(r)) for i, r in enumerate(KARTE) if len(r) != W]
+UNTEN = 38                                            # ab hier Metatiles aus Salzhoeft
+
+def at(x, y):
+    if x < 0: return '~' if y < UNTEN else 'T'
+    if x >= W: return 'T'
+    if y >= H: return '=' if x in (21, 22) else 'T'
+    if y < 0: return '=' if 10 <= x <= 12 else 'T'
+    return KARTE[y][x]
+wasser = lambda x, y: at(x, y) == '~'
+M = {}
+EW = (0x17A, 0x17C, 0x182, 0x079, 0x184, 0x172, 0x173, 0x174)   # Kante zum Wasser: L R UL U UR OL O OR
+for y in range(H):
+    for x in range(W):
+        k = KARTE[y][x]
+        if y >= UNTEN:                                # Salzhoeft-Stil (Wald, Bohlen-/Sandweg wie dort)
+            if k == 'T':
+                o, u = at(x, y - 1) == 'T', at(x, y + 1) == 'T'
+                l = (x % 2 == 0)
+                m = (0x26B if l else 0x26C) if o and u else (0x206 if l else 0x207) if u else (0x273 if l else 0x274)
+                M[x, y] = [m, 1, 3]
+            else:
+                L, R = at(x - 1, y) != '=', at(x + 1, y) != '='
+                M[x, y] = [0x2F0 if L else 0x2F2 if R else 0x2F1, 0, 3]
+            continue
+        if k == '~': M[x, y] = [0x170, 0, 1]; continue
+        n, s, w, e = wasser(x, y - 1), wasser(x, y + 1), wasser(x - 1, y), wasser(x + 1, y)
+        if n or s or w or e:
+            m = (EW[2] if w else EW[4] if e else EW[3]) if s else (EW[5] if w else EW[7] if e else EW[6]) if n else (EW[0] if w else EW[1])
+            M[x, y] = [m, 1, 3]; continue
+        if wasser(x - 1, y + 1): M[x, y] = [0x089, 1, 3]; continue
+        if wasser(x + 1, y + 1): M[x, y] = [0x074, 1, 3]; continue
+        if k == 'T': M[x, y] = [0x0C6 if at(x, y + 1) == 'T' else 0x016, 1, 3]
+        elif k == ',': M[x, y] = [0x00D, 0, 3]
+        elif k == 'S': M[x, y] = [0x003, 1, 3]
+        elif k == '=':
+            p = lambda c: c == '='
+            N, S, L, R = not p(at(x, y - 1)), not p(at(x, y + 1)), not p(at(x - 1, y)), not p(at(x + 1, y))
+            m = 0x118 if N and L else 0x11A if N and R else 0x119 if N else 0x128 if S and L else 0x12A if S and R else 0x129 if S \
+                else 0x120 if L else 0x122 if R else 0x121
+            M[x, y] = [m, 0, 3]
+        else: M[x, y] = [0x001, 0, 3]
+assert all(M[x, y][0] < 0x200 for y in range(8) for x in range(W))
+assert all(M[x, y][0] < 0x200 or y >= UNTEN for y in range(H) for x in range(W))
+
+d = root + '/data/layouts/Windheide'; os.makedirs(d, exist_ok=True)
+open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', M[x, y][0] | M[x, y][1] << 10 | M[x, y][2] << 12) for y in range(H) for x in range(W)))
+open(d + '/border.bin', 'wb').write(struct.pack('<4H', *[0x0C6 | 0x400 | 0x3000] * 4))
+print('Windheide', W, 'x', H)

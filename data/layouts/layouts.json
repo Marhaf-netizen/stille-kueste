@@ -9444,6 +9444,28 @@
       "border_filepath": "data/layouts/Leuchtturmspitze/border.bin",
       "blockdata_filepath": "data/layouts/Leuchtturmspitze/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WINDHEIDE",
+      "name": "Windheide_Layout",
+      "width": 24,
+      "height": 44,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Salzhoeft",
+      "border_filepath": "data/layouts/Windheide/border.bin",
+      "blockdata_filepath": "data/layouts/Windheide/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FUNKHOEHE",
+      "name": "Funkhoehe_Layout",
+      "width": 24,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Funkhoehe/border.bin",
+      "blockdata_filepath": "data/layouts/Funkhoehe/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

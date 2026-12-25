@@ -12,6 +12,7 @@
 @ Marin-Kampf 3 (-> 32), sofort danach GRETE (-> 33: Funkgerät, Feuer wieder an, Ende von Akt 1).
 @ FLAG_UNUSED_0x041 = TELSE, Sieder, Kind und Alte versteckt (nachts, 31-32),
 @ FLAG_UNUSED_0x042 = GRETE, MARIN und zwei Kutten versteckt (außer 31-32).
+@ v2.2: oben (x 21-22) mit der Windheide verbunden, vor Stand 33 gesperrt.
 
 Salzhoeft_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Salzhoeft_OnTransition
@@ -881,3 +882,21 @@ Salzhoeft_Text_Kutten:
 	.string "zu. Sie schüttet Sole in den\l"
 	.string "Feuerkorb.$"
 
+@ v2.2: Oben führt der Weg (x 21-22) in die Windheide; vor dem Ende von Akt 1 (Stand 33) schicken die
+@ Trigger auf (21-22,1) den Spieler zurück.
+Salzhoeft_EventScript_NachNorden::
+	goto_if_ge VAR_UNUSED_0x404E, 33, Salzhoeft_EventScript_NachNordenFrei
+	lockall
+	msgbox Salzhoeft_Text_NachNorden, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Common_Movement_WalkDown
+	waitmovement 0
+	releaseall
+Salzhoeft_EventScript_NachNordenFrei:
+	end
+
+Salzhoeft_Text_NachNorden:
+	.string "Der Weg führt hinauf in die\n"
+	.string "Heide, nach Norden.\p"
+	.string "Aber erst will ich wissen, was\n"
+	.string "hier in SALZHÖFT los ist.$"

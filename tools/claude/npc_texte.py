@@ -304,6 +304,7 @@ fig('Bertold', 'Salzhoeft', '-', {0: [
     'BERTOLD: Sole in meinen Feuerkorb. Die haben keine Ahnung von Salz.',
     'BERTOLD: Dein Freund, der MARIN. Der hat ausgesehen, als hätte er ein Gespenst gehört.',
     'BERTOLD: Die laufen nach Norden. Ich weiß nicht, was da oben ist. Aber ich weiß, dass es nicht gut ist.',
+    'BERTOLD: Oben auf der Klippe ist die FUNKHÖHE. Die ILKA hört alles, was übers Wasser kommt. Bring ihr das Funkgerät.',
 ]})
 fig('SiedeEike', 'LavaridgeTown_Gym_1F', 'Siedehaus_Text_EikeDanach', {0: [
     'EIKE: BERTOLD redet seit Tagen nicht. Er sitzt nur und starrt auf die Lieferscheine.',
@@ -336,6 +337,47 @@ fig('LadenSalzMann', 'VerdanturfTown_Mart', 'Zufall_EventScript_LadenSalzMann', 
 fig('LadenSalzFrau', 'VerdanturfTown_Mart', 'Zufall_EventScript_LadenSalzFrau', {0: [
     'Salz haben wir genug. Alles andere wird knapp, seit keine Boote mehr kommen.',
     'BELEBER holen ein besiegtes POKéMON zurück. Nimm lieber zwei mit, wenn du zu BERTOLD willst.',
+]})
+
+# ---------------------------------------------------------------- Windheide und Funkhöhe (v2.2)
+fig('Piet', 'Windheide', 'Windheide_Text_PietPost', {0: [
+    'PIET: Ich wandere jeden Tag zur Klippe und zurück. Seit dem grünen Licht schlafe ich schlecht.',
+    'PIET: Oben bei der Station brummen die Drähte. Früher hat das Funkfeuer nachts geblinkt.',
+    'PIET: PAMPULI frisst hier oben alles. Sogar meine Schnürsenkel.',
+]}, kampf=True)
+fig('Malte', 'Windheide', 'Windheide_Text_MaltePost', {0: [
+    'MALTE: Ich zähle Vögel. Letztes Jahr dreihundert am Tag. Heute vier.',
+    'MALTE: Ein PANZAERON hält jeden Sturm aus. Aber aufs Meer fliegt es nicht.',
+]}, kampf=True)
+fig('Sven', 'Windheide', 'Windheide_Text_SvenPost', {0: [
+    'SVEN: Die ILKA da oben sagt, das Meer singt nachts. Ich hab versucht, es nachzuspielen.|Klingt scheiße.',
+    'SVEN: Mein PACHIRISU mag keinen Regen. Hier oben regnet es immer.',
+]}, kampf=True)
+fig('FunkHinrich', 'Funkhoehe', '-', {0: [
+    'HINRICH: Ich mach hier oben das Wetter. Also, ich messe es. Machen tut es keiner.',
+    'HINRICH: Der Mast fürs Funkfeuer steht wie immer. Strom ist auch da. Und trotzdem bleibt er dunkel.',
+    'HINRICH: ILKA redet seit Wochen nur mit ihren Bändern. Sei nicht beleidigt, wenn sie dich anschnauzt.',
+], 36: [
+    'HINRICH: ILKA hat sich eingeschlossen. Das macht sie nur, wenn sie was gefunden hat.',
+    'HINRICH: Eine Stimme auf ihrer Frequenz? Dann ist das kein Zufall. Auf die hört sonst keiner.',
+    'HINRICH: Wenn ILKA so weit ist, will sie kämpfen. ELEKTRO-POKéMON. BODEN-POKéMON helfen dagegen.',
+]})
+fig('FunkGesa', 'Funkhoehe', '-', {0: [
+    'GESA: Von hier oben hab ich früher die Boote gezählt. Jetzt zähle ich die Tage.',
+    'GESA: Nachts, wenn der Wind still ist, hört man das Wasser unten summen. Wie ein Lied ohne Worte.',
+    'GESA: Im Norden kommt das Watt. Bei Ebbe läuft man bis zur alten Kirche. Sagen die Alten.',
+]})
+fig('CenterFunkMann', 'FortreeCity_PokemonCenter_1F', '-', {0: [
+    'Ich war Funker auf einem Fischkutter. Jetzt sitze ich hier und höre nichts mehr.',
+    'Gegen ELEKTRO-POKéMON helfen BODEN-POKéMON. In der WINDHEIDE laufen PAMPULI herum.',
+]})
+fig('CenterFunkFrau', 'FortreeCity_PokemonCenter_1F', '-', {0: [
+    'Mein Mann fährt nicht mehr raus. Er sitzt nur am Radio und wartet auf eine Stimme, die nicht kommt.',
+    'Die Leute aus dem Norden erzählen, im Watt läuten nachts Glocken. Unsinn, oder?',
+]})
+fig('LadenFunkMann', 'FortreeCity_Mart', '-', {0: [
+    'Hier oben kauft man Para-Heiler kistenweise. Die Elektro-Viecher kitzeln ganz schön.',
+    'Hyperbälle gibt es hier auch. Für die PANZAERON am Weg brauchst du die.',
 ]})
 
 # ---------------------------------------------------------------- Möbel, Regale, Fernseher (in allen Häusern)

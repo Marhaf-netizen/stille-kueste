@@ -1032,9 +1032,10 @@ Zufall_EventScript_Bertold::
 	goto_if_ge VAR_UNUSED_0x404E, 33, Zufall_EventScript_Bertold_ab33
 	goto Zufall_EventScript_Bertold_ab0
 Zufall_EventScript_Bertold_ab33:
-	random 3
+	random 4
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Bertold_ab33_1
 	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Bertold_ab33_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Bertold_ab33_3
 	msgbox Zufall_Text_Bertold_33_0, MSGBOX_DEFAULT
 	release
 	end
@@ -1044,6 +1045,10 @@ Zufall_EventScript_Bertold_ab33_1:
 	end
 Zufall_EventScript_Bertold_ab33_2:
 	msgbox Zufall_Text_Bertold_33_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Bertold_ab33_3:
+	msgbox Zufall_Text_Bertold_33_3, MSGBOX_DEFAULT
 	release
 	end
 Zufall_EventScript_Bertold_ab0:
@@ -1179,6 +1184,157 @@ Zufall_EventScript_LadenSalzFrau_ab0:
 	end
 Zufall_EventScript_LadenSalzFrau_ab0_1:
 	msgbox Zufall_Text_LadenSalzFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Piet::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Piet_ab0
+Zufall_EventScript_Piet_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Piet_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Piet_ab0_2
+	msgbox Zufall_Text_Piet_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Piet_ab0_1:
+	msgbox Zufall_Text_Piet_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Piet_ab0_2:
+	msgbox Zufall_Text_Piet_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Malte::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Malte_ab0
+Zufall_EventScript_Malte_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Malte_ab0_1
+	msgbox Zufall_Text_Malte_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Malte_ab0_1:
+	msgbox Zufall_Text_Malte_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Sven::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Sven_ab0
+Zufall_EventScript_Sven_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Sven_ab0_1
+	msgbox Zufall_Text_Sven_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Sven_ab0_1:
+	msgbox Zufall_Text_Sven_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_FunkHinrich::
+	lock
+	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 36, Zufall_EventScript_FunkHinrich_ab36
+	goto Zufall_EventScript_FunkHinrich_ab0
+Zufall_EventScript_FunkHinrich_ab36:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkHinrich_ab36_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FunkHinrich_ab36_2
+	msgbox Zufall_Text_FunkHinrich_36_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab36_1:
+	msgbox Zufall_Text_FunkHinrich_36_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab36_2:
+	msgbox Zufall_Text_FunkHinrich_36_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkHinrich_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FunkHinrich_ab0_2
+	msgbox Zufall_Text_FunkHinrich_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab0_1:
+	msgbox Zufall_Text_FunkHinrich_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab0_2:
+	msgbox Zufall_Text_FunkHinrich_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_FunkGesa::
+	lock
+	faceplayer
+	goto Zufall_EventScript_FunkGesa_ab0
+Zufall_EventScript_FunkGesa_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkGesa_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FunkGesa_ab0_2
+	msgbox Zufall_Text_FunkGesa_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkGesa_ab0_1:
+	msgbox Zufall_Text_FunkGesa_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkGesa_ab0_2:
+	msgbox Zufall_Text_FunkGesa_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterFunkMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterFunkMann_ab0
+Zufall_EventScript_CenterFunkMann_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterFunkMann_ab0_1
+	msgbox Zufall_Text_CenterFunkMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterFunkMann_ab0_1:
+	msgbox Zufall_Text_CenterFunkMann_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_CenterFunkFrau::
+	lock
+	faceplayer
+	goto Zufall_EventScript_CenterFunkFrau_ab0
+Zufall_EventScript_CenterFunkFrau_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_CenterFunkFrau_ab0_1
+	msgbox Zufall_Text_CenterFunkFrau_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_CenterFunkFrau_ab0_1:
+	msgbox Zufall_Text_CenterFunkFrau_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LadenFunkMann::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LadenFunkMann_ab0
+Zufall_EventScript_LadenFunkMann_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LadenFunkMann_ab0_1
+	msgbox Zufall_Text_LadenFunkMann_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LadenFunkMann_ab0_1:
+	msgbox Zufall_Text_LadenFunkMann_0_1, MSGBOX_DEFAULT
 	release
 	end
 
@@ -2249,6 +2405,13 @@ Zufall_Text_Bertold_33_2:
 	.string "oben ist. Aber ich weiß, dass\l"
 	.string "es nicht gut ist.$"
 
+Zufall_Text_Bertold_33_3:
+	.string "BERTOLD: Oben auf der Klippe\n"
+	.string "ist die FUNKHÖHE. Die ILKA\l"
+	.string "hört alles, was übers Wasser\l"
+	.string "kommt. Bring ihr das\l"
+	.string "Funkgerät.$"
+
 Zufall_Text_SiedeEike_0_0:
 	.string "EIKE: BERTOLD redet seit Tagen\n"
 	.string "nicht. Er sitzt nur und starrt\l"
@@ -2336,6 +2499,128 @@ Zufall_Text_LadenSalzFrau_0_1:
 	.string "POKéMON zurück. Nimm lieber\l"
 	.string "zwei mit, wenn du zu BERTOLD\l"
 	.string "willst.$"
+
+Zufall_Text_Piet_0_0:
+	.string "PIET: Ich wandere jeden Tag\n"
+	.string "zur Klippe und zurück. Seit\l"
+	.string "dem grünen Licht schlafe ich\l"
+	.string "schlecht.$"
+
+Zufall_Text_Piet_0_1:
+	.string "PIET: Oben bei der Station\n"
+	.string "brummen die Drähte. Früher hat\l"
+	.string "das Funkfeuer nachts geblinkt.$"
+
+Zufall_Text_Piet_0_2:
+	.string "PIET: PAMPULI frisst hier oben\n"
+	.string "alles. Sogar meine\l"
+	.string "Schnürsenkel.$"
+
+Zufall_Text_Malte_0_0:
+	.string "MALTE: Ich zähle Vögel.\n"
+	.string "Letztes Jahr dreihundert am\l"
+	.string "Tag. Heute vier.$"
+
+Zufall_Text_Malte_0_1:
+	.string "MALTE: Ein PANZAERON hält\n"
+	.string "jeden Sturm aus. Aber aufs\l"
+	.string "Meer fliegt es nicht.$"
+
+Zufall_Text_Sven_0_0:
+	.string "SVEN: Die ILKA da oben sagt,\n"
+	.string "das Meer singt nachts. Ich hab\l"
+	.string "versucht, es nachzuspielen.\p"
+	.string "Klingt scheiße.$"
+
+Zufall_Text_Sven_0_1:
+	.string "SVEN: Mein PACHIRISU mag\n"
+	.string "keinen Regen. Hier oben regnet\l"
+	.string "es immer.$"
+
+Zufall_Text_FunkHinrich_0_0:
+	.string "HINRICH: Ich mach hier oben\n"
+	.string "das Wetter. Also, ich messe\l"
+	.string "es. Machen tut es keiner.$"
+
+Zufall_Text_FunkHinrich_0_1:
+	.string "HINRICH: Der Mast fürs\n"
+	.string "Funkfeuer steht wie immer.\l"
+	.string "Strom ist auch da. Und\l"
+	.string "trotzdem bleibt er dunkel.$"
+
+Zufall_Text_FunkHinrich_0_2:
+	.string "HINRICH: ILKA redet seit\n"
+	.string "Wochen nur mit ihren Bändern.\l"
+	.string "Sei nicht beleidigt, wenn sie\l"
+	.string "dich anschnauzt.$"
+
+Zufall_Text_FunkHinrich_36_0:
+	.string "HINRICH: ILKA hat sich\n"
+	.string "eingeschlossen. Das macht sie\l"
+	.string "nur, wenn sie was gefunden\l"
+	.string "hat.$"
+
+Zufall_Text_FunkHinrich_36_1:
+	.string "HINRICH: Eine Stimme auf ihrer\n"
+	.string "Frequenz? Dann ist das kein\l"
+	.string "Zufall. Auf die hört sonst\l"
+	.string "keiner.$"
+
+Zufall_Text_FunkHinrich_36_2:
+	.string "HINRICH: Wenn ILKA so weit\n"
+	.string "ist, will sie kämpfen.\l"
+	.string "ELEKTRO-POKéMON. BODEN-POKéMON\l"
+	.string "helfen dagegen.$"
+
+Zufall_Text_FunkGesa_0_0:
+	.string "GESA: Von hier oben hab ich\n"
+	.string "früher die Boote gezählt.\l"
+	.string "Jetzt zähle ich die Tage.$"
+
+Zufall_Text_FunkGesa_0_1:
+	.string "GESA: Nachts, wenn der Wind\n"
+	.string "still ist, hört man das Wasser\l"
+	.string "unten summen. Wie ein Lied\l"
+	.string "ohne Worte.$"
+
+Zufall_Text_FunkGesa_0_2:
+	.string "GESA: Im Norden kommt das\n"
+	.string "Watt. Bei Ebbe läuft man bis\l"
+	.string "zur alten Kirche. Sagen die\l"
+	.string "Alten.$"
+
+Zufall_Text_CenterFunkMann_0_0:
+	.string "Ich war Funker auf einem\n"
+	.string "Fischkutter. Jetzt sitze ich\l"
+	.string "hier und höre nichts mehr.$"
+
+Zufall_Text_CenterFunkMann_0_1:
+	.string "Gegen ELEKTRO-POKéMON helfen\n"
+	.string "BODEN-POKéMON. In der\l"
+	.string "WINDHEIDE laufen PAMPULI\l"
+	.string "herum.$"
+
+Zufall_Text_CenterFunkFrau_0_0:
+	.string "Mein Mann fährt nicht mehr\n"
+	.string "raus. Er sitzt nur am Radio\l"
+	.string "und wartet auf eine Stimme,\l"
+	.string "die nicht kommt.$"
+
+Zufall_Text_CenterFunkFrau_0_1:
+	.string "Die Leute aus dem Norden\n"
+	.string "erzählen, im Watt läuten\l"
+	.string "nachts Glocken. Unsinn, oder?$"
+
+Zufall_Text_LadenFunkMann_0_0:
+	.string "Hier oben kauft man Para-\n"
+	.string "Heiler kistenweise. Die\l"
+	.string "Elektro-Viecher kitzeln ganz\l"
+	.string "schön.$"
+
+Zufall_Text_LadenFunkMann_0_1:
+	.string "Hyperbälle gibt es hier auch.\n"
+	.string "Für die PANZAERON am Weg\l"
+	.string "brauchst du die.$"
 
 Zufall_Text_Bilderbuecher_0_0:
 	.string "Bilderbücher über POKéMON. Auf\n"

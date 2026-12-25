@@ -36786,6 +36786,144 @@
           }
         },
         {
+          "map": "MAP_WINDHEIDE",
+          "base_label": "gWindheide",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 24,
+                "max_level": 25,
+                "species": "SPECIES_MUDBRAY"
+              },
+              {
+                "min_level": 24,
+                "max_level": 25,
+                "species": "SPECIES_PACHIRISU"
+              },
+              {
+                "min_level": 25,
+                "max_level": 26,
+                "species": "SPECIES_FLAAFFY"
+              },
+              {
+                "min_level": 25,
+                "max_level": 26,
+                "species": "SPECIES_MUDBRAY"
+              },
+              {
+                "min_level": 25,
+                "max_level": 26,
+                "species": "SPECIES_PACHIRISU"
+              },
+              {
+                "min_level": 25,
+                "max_level": 26,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_FLAAFFY"
+              },
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_MUDBRAY"
+              },
+              {
+                "min_level": 25,
+                "max_level": 25,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 26,
+                "max_level": 26,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 27,
+                "max_level": 27,
+                "species": "SPECIES_PELIPPER"
+              },
+              {
+                "min_level": 25,
+                "max_level": 25,
+                "species": "SPECIES_TYNAMO"
+              }
+            ]
+          }
+        },
+        {
+          "map": "MAP_FUNKHOEHE",
+          "base_label": "gFunkhoehe",
+          "land_mons": {
+            "encounter_rate": 20,
+            "mons": [
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_TYNAMO"
+              },
+              {
+                "min_level": 26,
+                "max_level": 27,
+                "species": "SPECIES_PACHIRISU"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_TYNAMO"
+              },
+              {
+                "min_level": 27,
+                "max_level": 28,
+                "species": "SPECIES_PACHIRISU"
+              },
+              {
+                "min_level": 26,
+                "max_level": 26,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 27,
+                "max_level": 27,
+                "species": "SPECIES_FLAAFFY"
+              },
+              {
+                "min_level": 27,
+                "max_level": 27,
+                "species": "SPECIES_MUDBRAY"
+              },
+              {
+                "min_level": 27,
+                "max_level": 27,
+                "species": "SPECIES_SKARMORY"
+              },
+              {
+                "min_level": 28,
+                "max_level": 28,
+                "species": "SPECIES_TYNAMO"
+              },
+              {
+                "min_level": 28,
+                "max_level": 28,
+                "species": "SPECIES_PACHIRISU"
+              },
+              {
+                "min_level": 27,
+                "max_level": 27,
+                "species": "SPECIES_ROTOM"
+              },
+              {
+                "min_level": 28,
+                "max_level": 28,
+                "species": "SPECIES_ROTOM"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_IRRLICHTMOOR",
           "base_label": "gIrrlichtmoor",
           "land_mons": {

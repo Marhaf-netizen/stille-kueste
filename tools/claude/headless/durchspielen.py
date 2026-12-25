@@ -173,3 +173,6 @@ g.goto(6, 18) and g.goto(8, 45); cross(DOWN, 'Grauwasser'); g.goto(7, 10); g.ste
 
 # --- Akt 1 (ab v1.4): eigenes Skript, startet vom Zustand auf der Turmspitze ---
 import akt1; akt1.run(g)
+
+# --- Akt 2 (ab v2.2): Windheide und Funkhoehe ---
+import akt2; akt2.run(g)

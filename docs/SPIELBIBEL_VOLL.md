@@ -41,8 +41,9 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | 1 | Deichweg | Route | Deich nach Norden, Schafe, Trainer, erstes gelöschtes Feuer in der Ferne (fertig v1.4; seit v1.5 oben mit Fennhusen verbunden) | – |
 | 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher (fertig v1.5 ohne Arena; seit v1.6 oben mit dem Irrlichtmoor verbunden; Arena und Moorlaterne seit v1.7) | Moorlaterne im Kapellenturm |
 | 1 | Irrlichtmoor | Route | Nebel, Irrlichter als Rätsel (falsche Lichter führen in die Irre), Marin-Kampf 2 (fertig v1.6; seit v1.8 oben mit Salzhöft verbunden) | – |
-| 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE (fertig v1.8 ohne Arena: eigene Karte mit Gradierwerk, Siedehaus und Lagerhaus, Center, Laden, TELSE, Lagerhaus mit Taucherhelmen und Ketten; Siedehaus bis v1.9 verschlossen; Arena mit BERTOLD, SALZORDEN und Siedefeuer seit v1.9; Akt-1-Finale mit Überfall in der Neumondnacht, GRETE, Marin-Kampf 3 und Funkgerät seit v2.0; oben weiter zu, der Weg nach Norden kommt mit Akt 2) | Siedefeuer auf dem Gradierwerk |
-| 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ | Funkfeuer |
+| 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE (fertig v1.8 ohne Arena: eigene Karte mit Gradierwerk, Siedehaus und Lagerhaus, Center, Laden, TELSE, Lagerhaus mit Taucherhelmen und Ketten; Siedehaus bis v1.9 verschlossen; Arena mit BERTOLD, SALZORDEN und Siedefeuer seit v1.9; Akt-1-Finale mit Überfall in der Neumondnacht, GRETE, Marin-Kampf 3 und Funkgerät seit v2.0; seit v2.2 oben mit der Windheide verbunden) | Siedefeuer auf dem Gradierwerk |
+| 2 | Windheide | Route | Heide über der Steilküste von Salzhöft hinauf zur Funkhöhe, drei Trainer, Titel „AKT 2“ (fertig v2.2) | – |
+| 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ (fertig v2.2 ohne Arena: Center, Laden, ILKA vor der Station, die die Stimme vom Funkgerät kopiert und sich einschließt; Arena in v2.3) | Funkfeuer |
 | 2 | Wattenhaven | Hafen am Watt | Gezeitenuhr, Taucherhaus, Zugang zum Watt | – |
 | 2 | Rungholt | versunkene Stadt | nur bei Ebbe begehbar, Kirchturm (Arena), Glocken | Glockenlicht im Kirchturm |
 | 2 | Kloster Stillwasser | Kloster | Abtrünnige der TIEFE, Arena im Kreuzgang | Klosterlicht |
@@ -126,6 +127,7 @@ Wilde Pokémon je Gebiet, Vorschlag:
 | Deichweg | Wooloo, Mareep, Wingull, Rockruff, Nickit |
 | Irrlichtmoor | Wooper, Stunfisk, Litwick, Phantump, Croagunk, Shuppet |
 | Salzhöft | Nacli, Rolycoly, Roggenrola, Binacle |
+| Windheide (v2.2) | Mudbray, Pachirisu, Flaaffy, Pelipper, Skarmory, Tynamo |
 | Funkhöhe | Tynamo, Pachirisu, Rotom (selten), Skarmory |
 | Watt und Rungholt | Wiglett, Clauncher, Shellos, Relicanth (selten), Frillish |
 | Kloster | Natu, Hatenna, Duskull, Inkay |

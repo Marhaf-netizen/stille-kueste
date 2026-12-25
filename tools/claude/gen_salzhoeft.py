@@ -1,4 +1,4 @@
-# Erzeugt Tileset "salzhoeft" und data/layouts/Salzhoeft/{map,border}.bin (v1.8).
+# Erzeugt Tileset "salzhoeft" und data/layouts/Salzhoeft/{map,border}.bin (v1.8; seit v2.2 oben Weg x 21-22 zur Windheide).
 # Das Tileset ist eine Kopie von gTileset_Fennhusen (gleiche Kacheln und Metatile-Nummern, darum passt der
 # Kartenuebergang zum Irrlichtmoor ohne General-Beschraenkung), Palette 12 ersetzt (die Moorkapelle kommt hier
 # nicht vor). Angehaengt: selbst gezeichnetes Gradierwerk mit Siedefeuer (aus und brennend), Siedehaus,
@@ -12,15 +12,15 @@ OUT = root + '/data/tilesets/secondary/salzhoeft'
 
 # T Wald  . Boden  , hohes Gras  = Weg  ~ Moorwasser  K Kiste  s Salzsack  S Schild  (Gebaeude werden aufgestempelt)
 KARTE = '''
-TTTTTTTTTTTTTTTTTTTTTTTT
-TTTTTTTTTTTTTTTTTTTTTTTT
-TT....................TT
-TT....................TT
-TT....................TT
-TT....................TT
-TT....................TT
-TT.KsK...........sKs..TT
-TT====================TT
+TTTTTTTTTTTTTTTTTTTTT==T
+TTTTTTTTTTTTTTTTTTTTT==T
+TT...................==T
+TT...................==T
+TT...................==T
+TT...................==T
+TT...................==T
+TT.KsK...........sKs.==T
+TT=====================T
 TT.......==...........TT
 TT.......==...........TT
 TT.......==...........TT
