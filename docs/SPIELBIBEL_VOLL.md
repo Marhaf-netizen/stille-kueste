@@ -81,6 +81,12 @@ Entschieden (Nutzer, 25.12.2026): Die dunkle Form hat etwa 40 Basispunkte mehr a
 
 **Wie wurde Lugia dunkel? Entschieden (Nutzer, 25.12.2026), beide Vorschläge kombiniert:** Seit Jahren hält DIE TIEFE in Rungholt Rituale ab: Sie versenkt Opfergaben, Salz aus Salzhöft und die Dinge der Ertrunkenen und schlägt die Glocken an. Die Energie für diese Rituale kauft sie heimlich bei HINNERK, der sie den Pokémon in seinem Keller entzieht; er war also nicht nur Trittbrettfahrer, sondern auch Lieferant der Sekte. Durch die Rituale sickern Haukes Trauer und Hass hinunter zum schlafenden Lugia und färben es dunkel; darum wird das Meer kalt und still. Darum kann ausgerechnet HINNERKs Maschine die Aura wieder abziehen. In Fennhusen (v2.3.8) weiß das noch niemand, LORENZEN hält HINNERK für einen Einzeltäter; die Verbindung kommt später heraus (entschieden: Funksprüche im abgehörten Funkgerät der Basis deuten in Akt 2 auf einen „Lieferanten aus dem Moor“ hin, LORENZEN bestätigt es in Akt 3).
 
+### Die Jagd auf die Legendären (Wunsch des Nutzers, 25.12.2026)
+
+Roter Faden für Akt 2 und 3: HINNERK hat die Grundlage der Technik geschaffen, mit der man Pokémon Energie entzieht, auch legendären. DIE TIEFE sammelt darum legendäre Pokémon ein, um mit dieser Technik das dunkle Lugia unter Kontrolle zu bringen. Die Regis sind der erste Strang: Der Spieler öffnet ihre Pforten, weil nur er die Schrift der Alten lesen kann, und die Sekte raubt sie jedes Mal. Weitere Legendäre können später als Nebenquests dazukommen, jeweils mit eigenem Ort und Bezug zur Küste.
+
+Vorschlag zur Schärfung: Die Jagd ist GRETEs Plan, nicht Haukes. Hauke will Lugia wecken, damit das Meer die Ertrunkenen zurückgibt; Grete glaubt nicht an das Meer, sondern an Macht, und will Lugia beherrschen. Daraus entsteht ein Riss in der Sekte, den der Spieler (und auf dem TIEFE-Weg nach der Weiche) ausnutzen kann. Vorschlag für weitere Legendäre, sparsam (höchstens zwei oder drei, damit jedes etwas Besonderes bleibt): SUICUNE, das Wasser reinigt, als Gegenstück zur dunklen Aura; ARKTOS in der Schneeheide; MANAPHY als Ei aus Rungholt. Noch nicht in der Roadmap.
+
 ### Arenaleiter
 
 | Nr. | Leiter | Ort | Typ | Bezug zum Verschwinden | Pokémon (Ass zuletzt) | Level |
@@ -121,6 +127,8 @@ Drei Akte, jeder einzeln spielbar und veröffentlicht. Die Demo ist der Prolog.
 
 1. **Krähenkai:** Rabe verkauft Boote an alle, die zahlen. Ein Boot nach Tiefholm gibt es nur gegen den Orden. Orden 7.
 2. **Kap Nordfeuer:** Gunnar hat sein Feuer nie ausgehen lassen. Kurz bevor der Spieler ankommt, greift die TIEFE das Kap an und löscht das Nordfeuer zum ersten Mal (der Zähler fällt von 8 auf 7). Gunnar erzählt, wie Edda als Kind das Licht gelernt hat. Orden 8, danach entzünden Gunnar und der Spieler das Nordfeuer neu. Alle acht Feuer brennen; zum ersten Mal ist das grüne Licht nachts nicht mehr allein. Nach dem achten Orden baut ILKA den KAMPFSIMULATOR in die Basis des Spielers ein (siehe v2.3.9 in `SPIELBIBEL.md`).
+2a. **Schneeheide und REGICE (Wunsch des Nutzers, 25.12.2026):** Rund um Kap Nordfeuer eine große verschneite Heide (die Aschekacheln von Route 113 weiß und eisblau umgefärbt, Schneefall als Wetter) mit Eishöhle (Eiskacheln aus der Arena von Xeneroville und der Seeschauminsel) und einem Rutschrätsel auf Eis; die Inselhöhle aus Smaragd als Kammer von REGICE. Wilde EIS-Pokémon Lv 44–48 (Vorschlag: Sniebel, Shnebedeck, Petznief, Gelatini, dazu die Arten vom Kap). Wie bei den anderen Pforten raubt DIE TIEFE REGICE nach dem Öffnen.
+   **Regigigas:** Im Tempel auf Tiefholm wollen GRETE und ihre Leute mit den drei geraubten Regis REGIGIGAS wecken; mit HINNERKs Entzugstechnik soll seine Kraft die dunkle Macht des Lugia bändigen. Das schlägt fehl: Regigigas lässt sich nicht kontrollieren, zerstört einen Teil des Tempels und verschwindet in der Tiefe. Im Nachspiel kehren die Regis in ihre Kammern zurück und lassen sich fangen; REGIGIGAS wartet in einer versiegelten Kammer (Vorschlag: Krypta unter der Kirche von Rungholt, Karte der Versiegelten Kammer aus Smaragd), wenn der Spieler alle drei Regis hat.
 3. **Tiefholm:** Marin steht vor dem Tempel, diesmal auf der Seite des Spielers (Doppelkampf gegen Grete). Im Tempel die gefangenen Fischer, unter ihnen der Vater.
 4. **Rungholt in der Tiefe:** Der Prophet läutet die Glocken. Das schwarze Lugia erwacht. Kampf gegen Hauke (mit seinem schillernden Lanturn), danach gegen das erwachte Lugia; es lässt sich in der Story nicht fangen und schläft wieder ein.
    **Kyogre (Wunsch des Nutzers, 25.12.2026):** Gegen das erwachte, dunkle Lugia hätte der Spieler allein keine Chance. Vorher muss er darum ein zweites legendäres Pokémon des Meeres wecken, KYOGRE, das ihm hilft. Im Finale stellt sich Kyogre dem Lugia, kämpft (als Szene) und verliert, Lugia ist danach geschwächt, und erst dann kämpft der Spieler gegen Lugia. Entschieden (Nutzer, 25.12.2026): Kyogre schläft in einer Meereshöhle unter dem Kap Nordfeuer; geweckt wird es, wenn alle acht Leuchtfeuer brennen und GUNNAR das Nordfeuer neu entzündet, dazu braucht der Spieler die BLAUKUGEL (bei Gunnar oder Edda verwahrt, Erbstück der Wärterfamilie). Kyogre ist in der Story nicht fangbar und zieht sich nach seiner Niederlage erschöpft ins Meer zurück; im Nachspiel lässt es sich fangen. Im Kampf startet Lugia mit der Hälfte seiner KP.
@@ -150,6 +158,9 @@ Wilde Pokémon je Gebiet, Vorschlag:
 | Kloster | Natu, Hatenna, Duskull, Inkay |
 | Krähenkai | Murkrow, Grimer, Bombirdier, Carvanha |
 | Kap Nordfeuer | Snom, Spheal, Cetoddle, Snover |
+| Wanderdünen | Sandshrew, Trapinch, Hippopotas, Silicobra |
+| Glutmoor | Slugma, Torkoal, Salandit, Litwick |
+| Schneeheide | Snorunt, Snover, Cubchoo, Vanillite |
 
 ## Technik und Umfang
 

@@ -192,10 +192,14 @@ Rest von Akt 2 (vom Nutzer am 25.12.2026 freigegeben). Ab v2.4 bringt jedes Pake
   - **Test:** Basis mit allen Geräten, zwei Pokémon in die Brutsäulen (zu sehen, Erfahrung nach Schritten, Ei bei passender Ei-Gruppe, Kosten beim Abholen), Funkgerät und Wand auf mehreren Story-Ständen, BENNOs Auftrag vom Zettel bis zum Einbau, ein Wesen umformen (Geld wird abgezogen), Screenshots.
 - [ ] v2.4 Lapras und Seeweg: Klipp meldet sich nach dem Funkfeuer über ILKAs Funk, kommt zur Funkhöhe und leiht dem Spieler sein Lapras mit Surfer. Neue Wasserroute an der Steilküste hinab nach Wattenhaven, mit Schwimmern und wilden Wasser-Pokémon (Lv 28–32).
 - [ ] v2.5 Wattenhaven: Hafen am Watt mit Center, Laden, Taucherhaus und Gezeitenuhr; erster Auftritt von SMILLA. Die Gezeitenuhr legt das Watt trocken (Flag schaltet zwischen den Karten bei Flut und Ebbe um).
+- [ ] v2.5.1 Wanderdünen und SCHRIFTLESER (Wunsch des Nutzers, 25.12.2026): Neue Route WANDERDÜNEN bei Wattenhaven wie auf Sylt: Dünen aus den Sandkacheln von Route 111, Sandsturm als Wetter, wilde BODEN-Pokémon Lv 32–36 (Vorschlag: Sandan, Knacklion, Hippopotas, Sankabuh). Halb im Sand eine alte Ruine (Karte der Wüstenruine aus Smaragd) mit Tafeln in der SCHRIFT DER ALTEN (die Punktschrift aus Smaragd). Klipp gibt dem Spieler vorher (per Funk oder in Wattenhaven) den SCHRIFTLESER, ein Zusatzgerät für den Pokédex (Basis-Item): Ohne ihn zeigt eine Tafel nur die Punkte, mit ihm erst die Punkte und dann die deutsche Übersetzung. Die Texte erzählen, dass vor Rungholt drei Wächter die ersten Feuer der Küste hüteten, damit der Herr der Tiefe (KYOGRE) und der Atem unter dem Meer schlafen, und dass ein Riese die Wächter erschuf (REGIGIGAS). Ruine nur bis zur Pforte; die Pforte bleibt bis v2.5.2 zu.
+- [ ] v2.5.2 Pforte von REGIROCK: Rätsel in der Wüstenruine, machbar, aber zum Nachdenken (Hinweise nur auf den Tafeln, z. B. eine Reihenfolge von Schritten, Kraftakt oder Zertrümmerer an der richtigen Stelle, ein bestimmtes Pokémon an erster Stelle im Team). Ist die Pforte offen und REGIROCK erwacht, schlägt DIE TIEFE zu: Kutten, die dem Spieler gefolgt sind (sie brauchen ihn, weil nur er die Schrift lesen kann), Kampf, danach schleppen sie REGIROCK mit HINNERKs Entzugstechnik fort. Regirock ist dann nicht fangbar (erst im Nachspiel). Test: Rätsel von Hand und per Testskript, Kampf, Szene, Screenshots.
 - [ ] v2.6 Rungholt: die versunkene Stadt, nur bei Ebbe begehbar; frische Spuren von Tauchern, Ketten. Der frühere Trainer von Zobiris (Namensmarke aus der Demo) erzählt von seiner Flucht und von der Insel Tiefholm. Kirchturm bis v2.7 verschlossen.
 - [ ] v2.7 Arena 5: Kirchturm in Rungholt mit SMILLA (Wasser, Lv 35–38), Rätsel mit Ebbe und Flut; danach das Glockenlicht, „6 von 8“; Klipps Karte zählt mit.
 - [ ] v2.8 Kloster Stillwasser: Dazu die Abtrünnige, die den FÄHIGKEITSWANDLER in die Basis einbaut (siehe v2.3.9). Route dorthin, Kloster mit Abtrünnigen der TIEFE; MUTTER AGNES erzählt, wie die Sekte begann, und nennt den Propheten nicht beim Namen („Er hat seine Frau ans Meer verloren.“). Kreuzgang bis v2.9 verschlossen.
 - [ ] v2.9 Arena 6: Kreuzgang mit MUTTER AGNES (Psycho, Lv 40–43); danach das Klosterlicht, „7 von 8“.
+- [ ] v2.9.1 Glutmoor: Neuer Weg aus dem tiefen Irrlichtmoor (ab Akt 2 erreichbar, z. B. über Surfer auf einem Moorsee) in das GLUTMOOR: ein alter Moorbrand, der seit Jahren unter der Erde glimmt, Rauch, rot glimmender Torf (Lava-Kacheln von Schlotberg/Feurigem Pfad, als Torfglut umgefärbt), alte Rennöfen, in denen früher RASENEISENERZ aus dem Moor geschmolzen wurde. Wilde FEUER-Pokémon Lv 38–42 (Vorschlag: Schneckmag, Qurtel, Molunk, Lichtel). Tafeln in der Schrift der Alten: In dieser Glut wurde der Wächter aus Eisen geschmiedet.
+- [ ] v2.9.2 Pforte von REGISTEEL: Rätsel im Antiken Grab aus Smaragd, als Kammer unter einem alten Rennofen; anspruchsvoller als in den Dünen. Danach wie in v2.5.2: DIE TIEFE raubt REGISTEEL, Kampf; ein Funkspruch im abgehörten Funkgerät der Basis spricht vom „Lieferanten aus dem Moor“ (siehe Herkunft der Aura in `SPIELBIBEL_VOLL.md`).
 - [ ] v3.0 Akt-2-Finale: Marin-Kampf 4 auf dem Deich (Lv 41); danach spielt der Spieler Marin die Funkaufnahme vor, Marin erkennt seinen Onkel Hauke und flieht; „ENDE VON AKT 2“. Die Weiche zum Beitritt zur TIEFE kommt NICHT hier, sondern als erstes Paket von Akt 3.
 - [ ] v3.1 Balancing-Durchlauf Akt 2 vom Spielstart bis „ENDE VON AKT 2“, Veröffentlichung, `docs/DEMO.md` ergänzen.
 
@@ -203,7 +207,7 @@ Nach v1.0 folgt eine eigene Bibel für das volle Spiel mit 8 Orden. Sie steht in
 
 ## Offene Entscheidungen
 
-Achtzig Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
+Zweiundachtzig Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückmeldung wird mit dem Vorschlag weitergebaut.
 
 | Frage | Vorschlag | Alternativen |
 | --- | --- | --- |
@@ -288,3 +292,5 @@ Achtzig Punkte sind vorläufig gesetzt und können geändert werden. Ohne Rückm
 | Wer baut den Fähigkeitswandler ein, und was kostet er? | eine Abtrünnige der TIEFE im Kloster Stillwasser (v2.8); 10.000 P, versteckte Fähigkeit 30.000 P | andere Figur; anderer Preis |
 | Wann kommt der Kampfsimulator? | nach dem achten Orden, ILKA baut ihn aus Teilen der Funkstation | erst im Nachspiel |
 | Gibt es zusätzlich eine normale Pension in einem Ort? | Entschieden (Nutzer, 25.12.2026): nein, die Brutsäulen in der Basis ersetzen die Pension | – |
+| Wildpokémon in Dünen und Glutmoor | Dünen: Sandan, Knacklion, Hippopotas, Sankabuh (Lv 32–36); Glutmoor: Schneckmag, Qurtel, Molunk, Lichtel (Lv 38–42) | andere Arten derselben Typen |
+| Wer gibt den Schriftleser? | Prof. Klipp, als Zusatzgerät zum Pokédex, kurz vor den Wanderdünen | ILKA (Technik), Fund in der Ruine |
