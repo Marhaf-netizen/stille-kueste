@@ -75,7 +75,9 @@ Der Detektiv aus der Nebenquest in Fennhusen (v2.3.8) deckt Krabbys Tat und vers
 
 ### HINNERKs Maschine und das schwarze Lugia (Wunsch des Nutzers, 25.12.2026)
 
-HINNERK hat an einer Maschine geforscht, die Pokémon Energie entzieht. Sie steht kaputt in der Basis des Spielers (v2.3.8/v2.3.9). Später schlägt sie den Bogen zum schwarzen Lugia: Es ist mit dunkler Aura überladen, und mit der Maschine lässt sich die überschüssige Energie abziehen, bis es sich wieder normalisiert. Darum ist die Quest in Fennhusen Pflicht. Offen (Vorschläge): Wann? Im Nachspiel nach dem Fang des schwarzen Lugia, die Maschine wird vorher von BENNO und ILKA repariert. Bleibt die Wahl? Vorschlag: Ja, der Spieler entscheidet, ob er die Aura abzieht (Lugia wird hell, normale Farben) oder es schwarz lässt; das Abziehen ist eine eigene Form oder ein Palettenwechsel, siehe „Schwarzes Lugia“ unter Technik.
+HINNERK hat an einer Maschine geforscht, die Pokémon Energie entzieht. Sie steht kaputt in der Basis des Spielers (v2.3.8/v2.3.9). Entschieden (Nutzer, 25.12.2026): Sie wird im Nachspiel gebraucht, nicht in der Hauptgeschichte. Bei der zweiten Begegnung mit dem schwarzen Lugia lässt es sich fangen; danach bringt der Spieler den Ball zur Maschine und entscheidet selbst: Er erlöst das Lugia von seinem Leid (die dunkle Aura wird abgezogen, es wird ein normales Lugia) oder behält es in der dunklen Form, die STÄRKER ist als ein normales Lugia. Die Wahl hängt nicht mit der Weiche zur TIEFE zusammen, passt aber zum gleichen Thema (Macht behalten oder loslassen).
+
+Offen (Vorschläge): Die Maschine wird vor dem Nachspiel von BENNO und ILKA repariert. Die dunkle Form ist eine eigene Form von Lugia mit eigenen Werten (Vorschlag: Basiswerte etwa 40 Punkte über dem normalen Lugia, vor allem Angriff und Spezial-Angriff; Typ Psycho/Unlicht statt Psycho/Flug) und den dunklen Paletten aus „Schwarzes Lugia“ unter Technik; die Wahl ist endgültig.
 
 ### Arenaleiter
 
