@@ -85,7 +85,7 @@ Entschieden (Nutzer, 25.12.2026): Die dunkle Form hat etwa 40 Basispunkte mehr a
 
 Roter Faden für Akt 2 und 3: HINNERK hat die Grundlage der Technik geschaffen, mit der man Pokémon Energie entzieht, auch legendären. DIE TIEFE sammelt darum legendäre Pokémon ein, um mit dieser Technik das dunkle Lugia unter Kontrolle zu bringen. Die Regis sind der erste Strang: Der Spieler öffnet ihre Pforten, weil nur er die Schrift der Alten lesen kann, und die Sekte raubt sie jedes Mal. Weitere Legendäre können später als Nebenquests dazukommen, jeweils mit eigenem Ort und Bezug zur Küste.
 
-Entschieden (Nutzer, 25.12.2026): Die Jagd ist GRETEs Plan, nicht Haukes. Hauke will Lugia wecken, damit das Meer die Ertrunkenen zurückgibt; Grete glaubt nicht an das Meer, sondern an Macht, und will Lugia beherrschen. Daraus entsteht ein Riss in der Sekte, den der Spieler (und auf dem TIEFE-Weg nach der Weiche) ausnutzen kann. Weitere Legendäre, sparsam (höchstens drei, damit jedes etwas Besonderes bleibt), entschieden: SUICUNE, das Wasser reinigt, als Gegenstück zur dunklen Aura, und ARKTOS in der Schneeheide; ein drittes ist offen (kein Manaphy; Vorschläge siehe „Offene Entscheidungen“). Dazu im Nachspiel weitere Nebenquests mit Legendären (Inhalt später). Noch nicht in der Roadmap.
+Entschieden (Nutzer, 25.12.2026): Die Jagd ist GRETEs Plan, nicht Haukes. Hauke will Lugia wecken, damit das Meer die Ertrunkenen zurückgibt; Grete glaubt nicht an das Meer, sondern an Macht, und will Lugia beherrschen. Daraus entsteht ein Riss in der Sekte, den der Spieler (und auf dem TIEFE-Weg nach der Weiche) ausnutzen kann. Weitere Legendäre, sparsam (höchstens drei, damit jedes etwas Besonderes bleibt), entschieden: SUICUNE, das Wasser reinigt, als Gegenstück zur dunklen Aura, und ARKTOS in der Schneeheide; als drittes ZEKROM (Nutzer, 25.12.2026): ein schwarzer Drache, der in Gewitternächten über der Funkhöhe und dem Watt gesehen wird und den Funk stört; passt zu ILKA, zum Elektro-Thema und als zweites schwarzes Wesen neben dem dunklen Lugia. Ort und Quest werden später festgelegt (Vorschlag: Sturmnacht auf der Klippe der Funkhöhe in Akt 3 oder im Nachspiel). Dazu im Nachspiel weitere Nebenquests mit Legendären (Inhalt später). Noch nicht in der Roadmap.
 
 ### Arenaleiter
 
@@ -207,7 +207,7 @@ Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt, drei weitere am
 | Feuerzähler am Kap Nordfeuer | Entschieden (Nutzer, 25.12.2026): Das Nordfeuer brennt bis kurz vor Gunnars Arena, dann greift die TIEFE es an und löscht es; nach Orden 8 wird es neu entzündet, erst dann „8 von 8“ | – |
 | Texte im neuen Ton | Entschieden (Nutzer, 25.12.2026): eigenes Paket v2.3.2 vor v2.4, das die vorhandenen Texte nachschärft | – |
 | Namen von Orten und Figuren | vorerst wie in diesem Entwurf (Nutzer: „passt erstmal“, bleibt bewusst offen, 25.12.2026) | eigene Vorschläge |
-| Drittes zusätzliches Legendäres (kein Manaphy) | Vorschlag: ZAPDOS über der Funkhöhe, das bei Gewitter den Funk stört (passt zu ILKA und dem Elektro-Thema) | HEATRAN im Glutmoor; LATIAS/LATIOS über dem Watt; HO-OH als Gegenstück zum Lugia |
+| Drittes zusätzliches Legendäres (kein Manaphy) | Entschieden (Nutzer, 25.12.2026): ZEKROM, Gewitter über Funkhöhe und Watt | – |
 
 ## Ideen für später (Wünsche des Nutzers, noch nicht in der Roadmap)
 
