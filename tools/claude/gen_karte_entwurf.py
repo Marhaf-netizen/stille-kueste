@@ -33,6 +33,7 @@ orte = [
     ('KLOSTER STILLWASSER', (820, 400), 'Kloster', False, 'Akt 2', 'Klosterlicht (AGNES)', 'Arena 6'),
     ('KRÄHENKAI', (400, 140), 'Schmugglerhafen', False, 'Akt 3', 'Hafenfeuer', 'Arena 7'),
     ('KAP NORDFEUER', (620, 60), 'Kap mit Turm', False, 'Akt 3', 'Nordfeuer (GUNNAR)', 'Arena 8'),
+    ('LINDENHAG', (860, 900), 'Baumdorf', False, 'frei', None, 'Waldvolk, Prüfung'),
     ('TIEFHOLM', (120, 120), 'Tempelinsel', False, 'Akt 3', None, 'Tempel der TIEFE'),
 ]
 # Routen: Name, Punkte, gebaut?, Wasser?
@@ -46,8 +47,9 @@ routen = [
     ('Weg zum Kloster', [(580, 335), (700, 360), (805, 395)], False, False),
     ('Weg nach Norden', [(560, 310), (480, 220), (410, 150)], False, False),
     ('Kapweg', [(415, 130), (520, 90), (610, 65)], False, False),
+    ('Abzweigung (Uhlenwald)', [(510, 900), (640, 930), (845, 905)], False, False),
     ('Überfahrt', [(390, 140), (260, 120), (135, 120)], False, True),
-    ('Rundweg übers Meer (Idee, mit VM Surfer)', [(150, 440), (170, 640), (230, 850), (250, 1050), (270, 1230), (400, 1290)], False, True),
+    ('Rundweg übers Meer (mit VM Surfer, v3.0.1)', [(150, 440), (170, 640), (230, 850), (250, 1050), (270, 1230), (400, 1290)], False, True),
 ]
 # Gebiete ohne eigenen Ort (Fläche): Name, Mitte, Radius, gebaut?, Farbe
 gebiete = [
@@ -56,6 +58,7 @@ gebiete = [
     ('', (650, 700), 70, True, (120, 128, 90)),
     ('WANDERDÜNEN', (330, 220), 45, False, (222, 200, 140)),
     ('GLUTMOOR', (780, 690), 55, False, (150, 80, 60)),
+    ('UHLENWALD', (740, 960), 60, False, (80, 120, 70)),
     ('SCHNEEHEIDE', (760, 90), 70, False, (226, 234, 240)),
 ]
 
@@ -117,14 +120,14 @@ for name, (x, y), art, gebaut, akt, feuer, notiz in orte:
     tx = x + 36 if x < 700 else x - 20
     anc = 'lm' if x < 700 else 'rm'
     if name == 'TIEFHOLM': tx, anc = x, 'mm'; y += 50
-    if name in ('RUNGHOLT', 'KLOSTER STILLWASSER'): tx, anc = x, 'mm'; y += 32
+    if name in ('RUNGHOLT', 'KLOSTER STILLWASSER', 'LINDENHAG'): tx, anc = x, 'mm'; y += 32
     d.text((tx, y - 9), name, font=ORT, fill=TEXT if gebaut else PLAN, anchor=anc)
     d.text((tx, y + 10), f'{art} · {akt}' + (f' · {notiz}' if notiz else ''), font=MINI, fill=TEXT if gebaut else PLAN, anchor=anc)
 
 # Titel und Legende
 d.rectangle((600, 1150, 985, 1385), fill=(232, 224, 196), outline=(60, 50, 40), width=2)
 d.text((792, 1172), 'DIE STILLE KÜSTE', font=font('DejaVuSerif-Bold.ttf', 26), fill=TEXT, anchor='mm')
-d.text((792, 1200), 'Kartenentwurf 2 · 10 Orte, 8 Arenen', font=KLEIN, fill=PLAN, anchor='mm')
+d.text((792, 1200), 'Kartenentwurf 3 · 11 Orte, 8 Arenen', font=KLEIN, fill=PLAN, anchor='mm')
 ly = 1228
 d.rectangle((618, ly - 9, 636, ly + 9), fill=(200, 60, 50), outline=(40, 20, 10), width=2); d.text((648, ly), 'Ort, gebaut', font=KLEIN, fill=TEXT, anchor='lm')
 d.rectangle((800, ly - 8, 816, ly + 8), fill=(190, 170, 150), outline=PLAN, width=2); d.text((826, ly), 'Ort, geplant', font=KLEIN, fill=TEXT, anchor='lm')
@@ -135,7 +138,7 @@ ly += 30
 flamme(627, ly + 2); d.text((648, ly), 'Leuchtfeuer brennt', font=KLEIN, fill=TEXT, anchor='lm')
 flamme(809, ly + 2, False); d.text((826, ly), 'noch aus', font=KLEIN, fill=TEXT, anchor='lm')
 ly += 32
-for z in ('Ohne Arena: Grauwasser, Wattenhaven.', 'Lapras bringt dich übers Wasser, VM Surfer kommt später.',
+for z in ('Ohne Arena: Grauwasser, Wattenhaven, Lindenhag.', 'Lapras bringt dich übers Wasser, VM Surfer kommt später.',
           'Lage der geplanten Orte ist ein Vorschlag.'):
     d.text((618, ly), z, font=MINI, fill=PLAN, anchor='lm'); ly += 17
 # Nordpfeil
