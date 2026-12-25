@@ -430,7 +430,7 @@ static void CreatePressStartBanner(s16 x, s16 y)
     }
 }
 
-static void CreateCopyrightBanner(s16 x, s16 y)
+static void UNUSED CreateCopyrightBanner(s16 x, s16 y)
 {
     u8 i;
     u8 spriteId;
@@ -756,7 +756,8 @@ static void Task_TitleScreenPhase2(u8 taskId)
                                     | DISPCNT_BG2_ON
                                     | DISPCNT_OBJ_ON);
         CreatePressStartBanner(START_BANNER_X, 108);
-        CreateCopyrightBanner(START_BANNER_X, 148);
+        // Stille Küste: keine Zeile „© 2005 GAME FREAK inc.“ auf dem Titel
+        // CreateCopyrightBanner(START_BANNER_X, 148);
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
         gTasks[taskId].tBg1Y = 0;
