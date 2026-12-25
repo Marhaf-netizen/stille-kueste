@@ -12,6 +12,7 @@ N = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 10
 L = int(sys.argv[sys.argv.index('--level') + 1]) if '--level' in sys.argv else 0
 T = int(sys.argv[sys.argv.index('--traenke') + 1]) if '--traenke' in sys.argv else 0
 edda_hilfe.EDDA = (602, 170, 479, 171)              # Zapplardin, Lampi, Rotom, Lanturn
+edda_hilfe.BASE = (55, 130, 115, 75, 50, 50)      # Kingler: Krabby entwickelt sich mit Lv 28
 edda_hilfe.install(g, L, False, T)
 basis = g.choose
 def choose():
