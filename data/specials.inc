@@ -644,3 +644,5 @@ gSpecials::
 	def_special Geraet_PokedexNeu
 	def_special Leuchtfeuer_Licht
 	def_special Leuchtfeuer_Merken
+	def_special Funkraum_Ort
+	def_special Funkraum_Kartenname

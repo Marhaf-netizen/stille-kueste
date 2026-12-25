@@ -1355,6 +1355,11 @@ static const struct SpriteFrameImage sPicTable_ApricornTree[] = {
     overworld_frame(gObjectEventPic_ApricornTree, 2, 2, 0),
 };
 
+// Stille Kueste (v2.3.5): auch ohne FRLG, Holzschild als VERMISSTENBRETT im Funkraum
+static const struct SpriteFrameImage sPicTable_WoodenSign[] = {
+    overworld_frame(gObjectEventPic_WoodenSign, 2, 2, 0),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1973,9 +1978,6 @@ static const struct SpriteFrameImage sPicTable_Sign[] = {
     overworld_frame(gObjectEventPic_Sign, 2, 2, 0),
 };
 
-static const struct SpriteFrameImage sPicTable_WoodenSign[] = {
-    overworld_frame(gObjectEventPic_WoodenSign, 2, 2, 0),
-};
 
 static const struct SpriteFrameImage sPicTable_Clipboard[] = {
     overworld_frame(gObjectEventPic_Clipboard, 2, 2, 0),

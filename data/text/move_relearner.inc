@@ -36,19 +36,19 @@ MoveRelearner_Text_CantTeachMoveToPkmn:
 	.string "I can teach that Pokémon.$"
 
 MoveRelearner_Text_LevelUpMoveLWR::
-	.string "level up move$"
+	.string "Attacke$"
 
 MoveRelearner_Text_EggMoveLWR::
-	.string "egg move$"
+	.string "Ei-Attacke$"
 
 MoveRelearner_Text_TMMoveLWR::
-	.string "TM move$"
+	.string "TM-Attacke$"
 
 MoveRelearner_Text_TutorMoveLWR::
-	.string "tutor move$"
+	.string "Lehrer-Attacke$"
 
 MoveRelearner_Text_MoveLWR::
-	.string "move$"
+	.string "Attacke$"
 
 MoveRelearner_Text_WhichXmoveShouldTeach:
 	.string "Which {STR_VAR_3} should I teach?$"

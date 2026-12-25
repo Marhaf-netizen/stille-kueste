@@ -218,6 +218,8 @@ gStdScripts_End::
 	.include "data/maps/Windheide/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/scripts/leuchtfeuer.inc"
+	.include "data/scripts/funkraum.inc"
+	.include "data/maps/Funkraum/scripts.inc"
 	.include "data/maps/Nebelgrotte/scripts.inc"
 	.include "data/maps/Ankerbrueck/scripts.inc"
 	.include "data/maps/Ankerbrueck_Labor/scripts.inc"
