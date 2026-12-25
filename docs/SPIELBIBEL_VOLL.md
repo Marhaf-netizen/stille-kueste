@@ -73,6 +73,10 @@ Das Krabby des Vaters hat eine eigene Reise: Es sieht, was an der Küste passier
 
 Der Detektiv aus der Nebenquest in Fennhusen (v2.3.8) deckt Krabbys Tat und verschwindet danach. Er kommt in Akt 3 wieder und gehört zum Pool der Verbündeten für das Finale (siehe „Finale mit Verbündeten“ unter „Ideen für später“). Vorschlag: Er hat die TIEFE seitdem auf eigene Faust verfolgt und taucht in Krähenkai auf; seine Mitschuld am „Unfall“ verbindet ihn mit dem Spieler.
 
+### HINNERKs Maschine und das schwarze Lugia (Wunsch des Nutzers, 25.12.2026)
+
+HINNERK hat an einer Maschine geforscht, die Pokémon Energie entzieht. Sie steht kaputt in der Basis des Spielers (v2.3.8/v2.3.9). Später schlägt sie den Bogen zum schwarzen Lugia: Es ist mit dunkler Aura überladen, und mit der Maschine lässt sich die überschüssige Energie abziehen, bis es sich wieder normalisiert. Darum ist die Quest in Fennhusen Pflicht. Offen (Vorschläge): Wann? Im Nachspiel nach dem Fang des schwarzen Lugia, die Maschine wird vorher von BENNO und ILKA repariert. Bleibt die Wahl? Vorschlag: Ja, der Spieler entscheidet, ob er die Aura abzieht (Lugia wird hell, normale Farben) oder es schwarz lässt; das Abziehen ist eine eigene Form oder ein Palettenwechsel, siehe „Schwarzes Lugia“ unter Technik.
+
 ### Arenaleiter
 
 | Nr. | Leiter | Ort | Typ | Bezug zum Verschwinden | Pokémon (Ass zuletzt) | Level |
