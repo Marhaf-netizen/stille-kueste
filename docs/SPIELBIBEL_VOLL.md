@@ -65,6 +65,10 @@ Die Figuren der Demo bleiben. Neu dazu kommen die Arenaleiter 2–8 und einige N
 | Edda | Leuchtturmwärterin, erster Orden | Hält ihr Licht, funkt dem Spieler Hinweise | wie Demo |
 | Kommandantin Grete | Rechte Hand des Propheten | Kalt, praktisch, glaubt nicht an das Meer, sondern an die Macht der Sekte | Sharpedo, Toxapex, Honchkrow |
 
+### Krabbys Weg (Wunsch des Nutzers, 25.12.2026)
+
+Das Krabby des Vaters hat eine eigene Reise: Es sieht, was an der Küste passiert, und radikalisiert sich dabei immer mehr. Erster Schritt ist die Nebenquest „Der Trittbrettfahrer“ in Fennhusen (v2.3.8): Nach dem Kampf befreit es sich selbst aus seinem Ball und tötet den Täter, der den gefangenen Pokémon die Energie entziehen will. Der Spieler deckt die Tat als Unfall. Weitere Schritte sind offen (Vorschlag: Krabby reagiert in späteren Szenen auf die TIEFE, etwa beim Anblick der Ketten oder in Rungholt; das Wiedersehen mit dem Vater auf Tiefholm zeigt, ob er sein Pokémon noch wiedererkennt; die Weiche zum Beitritt zur TIEFE in Akt 3 kann darauf eingehen).
+
 ### Arenaleiter
 
 | Nr. | Leiter | Ort | Typ | Bezug zum Verschwinden | Pokémon (Ass zuletzt) | Level |
