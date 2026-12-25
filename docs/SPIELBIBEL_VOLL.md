@@ -76,7 +76,7 @@ Die Figuren der Demo bleiben. Neu dazu kommen die Arenaleiter 2–8 und einige N
 | 5 | Smilla | Rungholt | Wasser | Taucherin, kennt die versunkene Stadt; fand Spuren der gefangenen Taucher | Wugtrio, Clawitzer, Jellicent, Relicanth | 35–38 |
 | 6 | Mutter Agnes | Kloster Stillwasser | Psycho | war die erste Anhängerin des Propheten und hat ihn verlassen | Hatenna, Grumpig, Malamar, Hatterene | 40–43 |
 | 7 | Rabe | Krähenkai | Unlicht | Schmuggler, hat für die Sekte Boote gekauft (auch das aus der Demo) | Murkrow, Mareanie, Bombirdier, Sharpedo | 45–48 |
-| 8 | Gunnar | Kap Nordfeuer | Eis | Eddas Vater, alter Wärter des letzten Feuers, das als einziges nie erlosch | Cloyster, Dewgong, Frosmoth, Cetitan | 50–53 |
+| 8 | Gunnar | Kap Nordfeuer | Eis | Eddas Vater, alter Wärter des letzten Feuers, das als einziges nie erlosch, bis die TIEFE es kurz vor seiner Arena angreift | Cloyster, Dewgong, Frosmoth, Cetitan | 50–53 |
 
 ## Story
 
@@ -104,7 +104,7 @@ Drei Akte, jeder einzeln spielbar und veröffentlicht. Die Demo ist der Prolog.
 ### Akt 3: Die Insel (Orden 7–8, Finale)
 
 1. **Krähenkai:** Rabe verkauft Boote an alle, die zahlen. Ein Boot nach Tiefholm gibt es nur gegen den Orden. Orden 7.
-2. **Kap Nordfeuer:** Gunnar hat sein Feuer nie ausgehen lassen. Er erzählt, wie Edda als Kind das Licht gelernt hat. Orden 8. Alle acht Feuer brennen; zum ersten Mal ist das grüne Licht nachts nicht mehr allein.
+2. **Kap Nordfeuer:** Gunnar hat sein Feuer nie ausgehen lassen. Kurz bevor der Spieler ankommt, greift die TIEFE das Kap an und löscht das Nordfeuer zum ersten Mal (der Zähler fällt von 8 auf 7). Gunnar erzählt, wie Edda als Kind das Licht gelernt hat. Orden 8, danach entzünden Gunnar und der Spieler das Nordfeuer neu. Alle acht Feuer brennen; zum ersten Mal ist das grüne Licht nachts nicht mehr allein.
 3. **Tiefholm:** Marin steht vor dem Tempel, diesmal auf der Seite des Spielers (Doppelkampf gegen Grete). Im Tempel die gefangenen Fischer, unter ihnen der Vater.
 4. **Rungholt in der Tiefe:** Der Prophet läutet die Glocken. Das schwarze Lugia erwacht. Kampf gegen Hauke (mit seinem schillernden Lanturn), danach gegen das erwachte Lugia; es lässt sich in der Story nicht fangen und schläft wieder ein.
 5. **Ende:** Das Meer atmet wieder ruhig, die Fischer kehren heim. Hauke bleibt in Rungholt zurück. Letzte Szene am Steg in Grauwasser: Das Boot des Vaters fährt wieder aus, Edda lässt das Licht brennen.
@@ -137,7 +137,7 @@ Wilde Pokémon je Gebiet, Vorschlag:
 ## Technik und Umfang
 
 - **Umfang:** Ein Ort mit Arena hat in der Demo drei bis vier Pakete gebraucht. Akt 1 sind etwa 8 Pakete, Akt 2 etwa 12, Akt 3 etwa 12.
-- **Versionen:** Akt 1 läuft als v1.4 bis v2.0 und wird als v2.1 veröffentlicht (v1.3 ist der Umbau des Pokédex in der Demo); Akt 2 endet mit v3.0, Akt 3 mit v4.0; das Nachspiel folgt ab v4.1.
+- **Versionen:** Akt 1 läuft als v1.4 bis v2.0 und wird als v2.1 veröffentlicht (v1.3 ist der Umbau des Pokédex in der Demo); Akt 2 läuft bis v3.0 (Finale) und wird als v3.1 veröffentlicht, Akt 3 endet mit v4.0; das Nachspiel folgt ab v4.1.
 - **Ebbe und Flut:** Vorschlag: keine echte Uhrzeit, sondern die Gezeitenuhr in Wattenhaven als Schalter (zwei Kartenvarianten von Rungholt, umgeschaltet per Flag). Das ist sicherer zu testen als die Tageszeit.
 - **Leuchtfeuer:** Ein gemeinsames Skript zeigt nach jedem Orden das entzündete Feuer (kurze Szene wie die Turmspitze). Eine Variable zählt die brennenden Feuer.
 - **Sprites:** Prophet, Grete und die neuen Arenaleiter brauchen Sprites; zunächst vorhandene Smaragd-Sprites umgefärbt, wie bei der TIEFE.
@@ -160,7 +160,7 @@ In die Roadmap von `docs/SPIELBIBEL.md` übernommen (23.12.2026); dort abhaken, 
 
 ## Offene Entscheidungen
 
-Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt; die Ergänzungen dazu stehen in der Spalte „Entscheidung“.
+Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt, drei weitere am 25.12.2026; die Ergänzungen dazu stehen in der Spalte „Entscheidung“.
 
 | Frage | Entscheidung | Alternativen |
 | --- | --- | --- |
@@ -175,9 +175,12 @@ Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt; die Ergänzunge
 | Gibt es eine Liga? | Entschieden: keine Liga, Finale im Tempel und in Rungholt; **danach ein Nachspiel (Aftergame) ist Pflicht** (Inhalt offen, gehört in Akt 4 / v4.x; dort auch das Fangen des schwarzen Lugia) | – |
 | Ebbe und Flut | Entschieden: Gezeitenuhr als Schalter | – |
 | Surfer | Entschieden: über Klipps Lapras im zweiten Akt | – |
+| Wann kommt die Weiche zum Beitritt zur TIEFE? | Entschieden (Nutzer, 25.12.2026): als erstes Paket von Akt 3, direkt nach Marins Flucht; das Akt-2-Finale v3.0 bleibt ohne Weiche | – |
+| Feuerzähler am Kap Nordfeuer | Entschieden (Nutzer, 25.12.2026): Das Nordfeuer brennt bis kurz vor Gunnars Arena, dann greift die TIEFE es an und löscht es; nach Orden 8 wird es neu entzündet, erst dann „8 von 8“ | – |
+| Texte im neuen Ton | Entschieden (Nutzer, 25.12.2026): eigenes Paket v2.3.1 vor v2.4, das die vorhandenen Texte nachschärft | – |
 | Namen von Orten und Figuren | vorerst wie in diesem Entwurf (Nutzer: „passt erstmal“) | eigene Vorschläge |
 
 ## Ideen für später (Wünsche des Nutzers, noch nicht in der Roadmap)
 
-- **Beitritt zur TIEFE als zweiter Handlungsstrang:** Ab einem festen Punkt kann der Spieler der TIEFE beitreten, statt sie zu bekämpfen, in der Sekte aufsteigen und am Ende ihr Anführer werden. Dann entscheidet er, ob er die TIEFE auflöst oder behält. Bewertung: technisch einfach (Story-Variable, getrennte Skripte), inhaltlich groß, weil jede Szene nach der Weiche eine zweite Fassung braucht. Entschieden (Nutzer, 23.12.2026): Weiche spät (Ende Akt 2, nach der Enthüllung des Propheten), Karten und Kämpfe beider Wege gemeinsam nutzen, nur Texte, Figurenstand und Gegner tauschen; auf dem TIEFE-Weg werden die Leuchtfeuer gelöscht statt entzündet.
+- **Beitritt zur TIEFE als zweiter Handlungsstrang:** Ab einem festen Punkt kann der Spieler der TIEFE beitreten, statt sie zu bekämpfen, in der Sekte aufsteigen und am Ende ihr Anführer werden. Dann entscheidet er, ob er die TIEFE auflöst oder behält. Bewertung: technisch einfach (Story-Variable, getrennte Skripte), inhaltlich groß, weil jede Szene nach der Weiche eine zweite Fassung braucht. Entschieden (Nutzer, 23.12.2026): Weiche spät (nach der Enthüllung des Propheten am Ende von Akt 2; laut Nutzer am 25.12.2026 als erstes Paket von Akt 3 gebaut, nicht schon im Akt-2-Finale), Karten und Kämpfe beider Wege gemeinsam nutzen, nur Texte, Figurenstand und Gegner tauschen; auf dem TIEFE-Weg werden die Leuchtfeuer gelöscht statt entzündet.
 - **Finale mit Verbündeten (gewünscht, Umsetzung in Akt 3 für den Weg ohne Beitritt; Pool noch offen):** Wer nicht beitritt, wählt aus einem Pool von Figuren (z. B. Arenaleiter, Marin, Klipp, Fischer) fünf Verbündete und kämpft im Finale fünf bis sechs Doppelkämpfe, jeweils mit einem davon an der Seite. Bewertung: gut machbar, die Expansion kann Kämpfe mit festem Partner (`src/data/battle_partners.party`, Partner-Doppelkämpfe gegen zwei Trainer). Einschränkung: Im Partnerkampf setzt der Spieler höchstens drei eigene Pokémon ein; eine Auswahl vor jedem Kampf ist möglich (`bringxpicky`). Aufwand vor allem: Partner-Teams, Auswahlszene, Texte je Partner.
