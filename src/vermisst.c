@@ -30,6 +30,7 @@ extern const u8 Trittbrett_Text_CodeZettel[];
 extern const u8 Funkraum_Text_FennJelle[];
 extern const u8 Funkraum_Text_FennFlocke[];
 extern const u8 Funkraum_Text_FennBruno[];
+extern const u8 Funkraum_Text_FunkBenno[];
 void Trittbrett_Figuren(void);
 
 const u8 *Vermisst_ZettelText(u32 itemId)
@@ -46,6 +47,7 @@ const u8 *Vermisst_ZettelText(u32 itemId)
     case ITEM_ZETTEL_JELLE:  return Funkraum_Text_FennJelle;
     case ITEM_ZETTEL_FLOCKE: return Funkraum_Text_FennFlocke;
     case ITEM_ZETTEL_BRUNO:  return Funkraum_Text_FennBruno;
+    case ITEM_ZETTEL_BENNO:  return Funkraum_Text_FunkBenno;
     }
     return NULL;
 }
@@ -76,6 +78,12 @@ void Vermisst_Figuren(void)
     Zeige(FLAG_VERMISST_JORK_LAGER, VarGet(VAR_AUFTRAG_JORK) < 2);
     Zeige(FLAG_VERMISST_JORK_HEIM, VarGet(VAR_AUFTRAG_JORK) >= 2 && !nacht);
     Trittbrett_Figuren();                             // v2.3.8: Fennhusen und HINNERKs Keller
+    // v2.3.9: BENNO versteckt sich in der Windheide (ab Akt 2), danach zu Hause in der Funkhoehe;
+    // in der Basis steht er nur, bis der WESENSUMFORMER eingebaut ist.
+    Zeige(FLAG_VERMISST_BENNO, story >= 33 && VarGet(VAR_AUFTRAG_BENNO) < 2);
+    Zeige(FLAG_VERMISST_BENNO_HEIM, VarGet(VAR_AUFTRAG_BENNO) == 2
+                                    || (VarGet(VAR_AUFTRAG_BENNO) >= 3 && FlagGet(FLAG_BASIS_UMFORMER)));
+    Zeige(FLAG_BASIS_BENNO, VarGet(VAR_AUFTRAG_BENNO) >= 3 && !FlagGet(FLAG_BASIS_UMFORMER));
 }
 
 // VAR_RESULT: TRUE, wenn im Team oder in einer Box noch Platz ist.

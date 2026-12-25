@@ -132,6 +132,23 @@ Vermisst_EventScript_WiebkeGenommen:
 	setvar VAR_AUFTRAG_WIEBKE, 1
 	return
 
+Vermisst_EventScript_BrettBenno::
+	setvar VAR_0x8004, ITEM_ZETTEL_BENNO
+	goto_if_ge VAR_AUFTRAG_BENNO, 3, Vermisst_EventScript_BrettBennoFertig
+	goto_if_ge VAR_AUFTRAG_BENNO, 1, Vermisst_EventScript_Leer
+	msgbox Funkraum_Text_FunkBenno, MSGBOX_DEFAULT
+	call Vermisst_EventScript_Abnehmen
+	call_if_eq VAR_RESULT, TRUE, Vermisst_EventScript_BennoGenommen
+	return
+
+Vermisst_EventScript_BennoGenommen:
+	setvar VAR_AUFTRAG_BENNO, 1
+	return
+
+Vermisst_EventScript_BrettBennoFertig:
+	msgbox Vermisst_Text_StempelBenno, MSGBOX_DEFAULT
+	return
+
 @ ---------------------------------------------------------------- POKéMON einsammeln
 
 @ Nimmt einen leeren Ball aus dem Beutel (POKéBALL, sonst SUPERBALL, sonst HYPERBALL).
@@ -978,3 +995,116 @@ Vermisst_Text_JorkHeim:
 Vermisst_Text_JorkHeimDanach:
 	.string "Ich zähl jetzt wieder Salz.\n"
 	.string "Nur noch Salz.$"
+
+@ ---------------------------------------------------------------- BENNO (Funkhöhe, v2.3.9)
+@ BENNO versteckt sich in der WINDHEIDE am Kliff vor der TIEFE (lebend gefunden). Mit dem Zettel geht er
+@ heim in die FUNKHÖHE. Dort ist der Lohn ein Gefallen: Er baut den WESENSUMFORMER in die Basis ein
+@ (VAR_AUFTRAG_BENNO = 3, er steht dann in der Basis, bis er fertig ist, FLAG_BASIS_UMFORMER).
+
+Vermisst_EventScript_Benno::
+	lock
+	checkitem ITEM_ZETTEL_BENNO
+	goto_if_eq VAR_RESULT, FALSE, Vermisst_EventScript_BennoFremd
+	faceplayer
+	msgbox Vermisst_Text_BennoErkannt, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VERMISST_BENNO
+	setflag FLAG_VERMISST_BENNO
+	setvar VAR_AUFTRAG_BENNO, 2
+	fadescreen FADE_FROM_BLACK
+	msgbox Vermisst_Text_BennoWeg, MSGBOX_DEFAULT
+	release
+	end
+
+Vermisst_EventScript_BennoFremd:
+	msgbox Vermisst_Text_BennoFremd, MSGBOX_DEFAULT
+	release
+	end
+
+Vermisst_EventScript_BennoHeim::
+	lock
+	faceplayer
+	goto_if_ge VAR_AUFTRAG_BENNO, 3, Vermisst_EventScript_BennoHeimDanach
+	msgbox Vermisst_Text_BennoLohn, MSGBOX_DEFAULT
+	removeitem ITEM_ZETTEL_BENNO
+	setvar VAR_AUFTRAG_BENNO, 3
+	setflag FLAG_VERMISST_BENNO_HEIM
+	msgbox Vermisst_Text_BennoLos, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_VERMISST_BENNO_HEIM
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
+Vermisst_EventScript_BennoHeimDanach:
+	msgbox Vermisst_Text_BennoDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Vermisst_Text_StempelBenno:
+	.string "VERMISST: BENNO, Elektriker.\p"
+	.string "Quer darüber ein Stempel in\n"
+	.string "roter Farbe: GEFUNDEN.$"
+
+Vermisst_Text_BennoFremd:
+	.string "Ein Mann mit Helm kauert im\n"
+	.string "Heidekraut am Kliff.\p"
+	.string "Hau ab. Ich hab nichts\n"
+	.string "gesehen. Gar nichts.$"
+
+Vermisst_Text_BennoErkannt:
+	.string "Ein Mann mit Helm, dreckig und\n"
+	.string "abgemagert. Das Gesicht vom\l"
+	.string "Zettel. BENNO, der Elektriker.\p"
+	.string "Du zeigst ihm den Zettel.\p"
+	.string "Die Station sucht mich?\n"
+	.string "Nicht die… anderen?\p"
+	.string "Ich hab gesehen, wie die\n"
+	.string "Kutten die Leitung kappen.\l"
+	.string "Nachts, mit Zangen.\p"
+	.string "Die haben mich gesehen. Seitdem\n"
+	.string "lieg ich hier im Kraut und\l"
+	.string "fress Beeren.\p"
+	.string "Wenn du hier bist, sind die\n"
+	.string "weg. Gut. Ich geh heim.\p"
+	.string "Komm in der FUNKHÖHE vorbei.\n"
+	.string "Ich schulde dir was.$"
+
+Vermisst_Text_BennoWeg:
+	.string "BENNO ist fort. Im Heidekraut\n"
+	.string "liegen nur Beerenreste.$"
+
+Vermisst_Text_BennoLohn:
+	.string "BENNO: Da ist ja mein Retter.\p"
+	.string "Ich war nicht immer Elektriker\n"
+	.string "für die Funkstation.\p"
+	.string "Früher hab ich in einem Labor\n"
+	.string "gearbeitet. Wir haben Geräte\l"
+	.string "gebaut, die das Wesen von\l"
+	.string "POKéMON umformen.\p"
+	.string "Hast du einen Ort mit Strom?\n"
+	.string "Einen, wo keiner fragt?\p"
+	.string "Du erzählst ihm vom Keller\n"
+	.string "unter der APOTHEKE in\l"
+	.string "FENNHUSEN.\p"
+	.string "BENNO: Unter HINNERKs Laden?\n"
+	.string "Wo der Apotheker verunglückt\l"
+	.string "ist?\p"
+	.string "…Frag ich nicht. Will ich\n"
+	.string "gar nicht wissen.$"
+
+Vermisst_Text_BennoLos:
+	.string "BENNO: Ich bau dir was ein.\n"
+	.string "Einen WESENSUMFORMER.\p"
+	.string "Ich fahr gleich los. Wenn du\n"
+	.string "in deinen Keller kommst, bin\l"
+	.string "ich schon dran.$"
+
+Vermisst_Text_BennoDanach:
+	.string "BENNO: Der WESENSUMFORMER\n"
+	.string "läuft? Gut.\p"
+	.string "Und die Leitung über die\n"
+	.string "Heide flick ich nur noch\l"
+	.string "bei Tag.$"

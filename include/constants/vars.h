@@ -402,5 +402,6 @@
 #define VAR_AUFTRAG_JELLE   VAR_UNUSED_0x40DC   // JELLE (Kind), Fennhusen, Mutter ANTJE
 #define VAR_AUFTRAG_FLOCKE  VAR_UNUSED_0x40E5   // EVOLI FLOCKE von SOENKE, Fennhusen
 #define VAR_AUFTRAG_BRUNO   VAR_UNUSED_0x40F7   // FUKANO BRUNO von OKKE, Fennhusen
+#define VAR_AUFTRAG_BENNO   VAR_UNUSED_0x40F8   // BENNO, Funkhoehe (Windheide); 3 = Lohn: baut den WESENSUMFORMER ein
 
 #endif // GUARD_CONSTANTS_VARS_H

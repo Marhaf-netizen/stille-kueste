@@ -10,6 +10,7 @@ Windheide_MapScripts::
 
 Windheide_OnTransition:
 	call Grauwasser_EventScript_SetTime
+	special Vermisst_Figuren   @ v2.3.9: BENNO am Kliff
 	end
 
 @ ---------------------------------------------------------------

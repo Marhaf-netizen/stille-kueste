@@ -205,7 +205,7 @@ Funkraum_EventScript_SalzHelme:
 Funkraum_EventScript_BrettFunk:
 	msgbox Funkraum_Text_Brett, MSGBOX_DEFAULT
 	call Vermisst_EventScript_BrettWiebke
-	msgbox Funkraum_Text_FunkBenno, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettBenno   @ v2.3.9
 	releaseall
 	end
 
@@ -464,7 +464,7 @@ Funkraum_Text_FunkWiebke::
 	.string "zugehört. Viel zu lange.”\p"
 	.string "Finderlohn: 10.000 P.$"
 
-Funkraum_Text_FunkBenno:
+Funkraum_Text_FunkBenno::
 	.string "VERMISST: BENNO\n"
 	.string "Elektriker, FUNKHÖHE.\p"
 	.string "Wollte die Leitung über die\n"
@@ -472,7 +472,9 @@ Funkraum_Text_FunkBenno:
 	.string "zurück.\p"
 	.string "Es sucht: die Funkstation.\p"
 	.string "“Wer ihn findet: Ohne BENNO\n"
-	.string "fällt uns bald der Strom aus.”$"
+	.string "fällt uns bald der Strom aus.”\p"
+	.string "Belohnung: ein Gefallen.\n"
+	.string "Er schuldet ihn dir.$"
 
 @ ---------------------------------------------------------------- PFLEGESTATION (v2.3.6)
 @ TOMKE an der rechten Theke pflegt angespülte POKéMON. Für 10.000 P gibt sie ein zufälliges

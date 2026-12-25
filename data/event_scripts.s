@@ -222,6 +222,7 @@ gStdScripts_End::
 	.include "data/scripts/vermisst.inc"
 	.include "data/maps/Funkraum/scripts.inc"
 	.include "data/scripts/trittbrett.inc"
+	.include "data/scripts/basis.inc"
 	.include "data/maps/Fennhusen_Apotheke/scripts.inc"
 	.include "data/maps/Fennhusen_Keller/scripts.inc"
 	.include "data/maps/Nebelgrotte/scripts.inc"

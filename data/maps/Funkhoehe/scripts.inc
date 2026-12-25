@@ -21,6 +21,7 @@ Funkhoehe_OnFrame:
 
 Funkhoehe_OnTransition:
 	call Grauwasser_EventScript_SetTime
+	special Vermisst_Figuren   @ v2.3.9: BENNO zu Hause
 	setflag FLAG_VISITED_FORTREE_CITY
 	clearflag FLAG_UNUSED_0x043
 	call_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_IlkaDrinnen

@@ -3,23 +3,33 @@
 @ Betreten die Szene: HINNERK, Kampf, KRABBY tötet ihn, LORENZEN kommt, deckt es als Unfall.
 @ Ab 4 ist der Keller die BASIS: PC (0,5), Heilstation (9-10,6), HINNERKs Maschine (12-13,9),
 @ Käfige leer und offen, Gitter zum Nebenraum offen. Der Spieler steht nach der Ankunft auf (9,2).
+@ v2.3.9: rechts der Laborsaal mit Brutsäulen und Geräten (data/scripts/basis.inc).
 
 Fennhusen_Keller_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Fennhusen_Keller_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, Fennhusen_Keller_OnLoad
+	map_script MAP_SCRIPT_ON_RESUME, Fennhusen_Keller_OnResume
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Fennhusen_Keller_OnFrame
 	.byte 0
 
 Fennhusen_Keller_OnTransition:
 	special Vermisst_Figuren
+	call Basis_EventScript_Laden
+	end
+
+Fennhusen_Keller_OnResume:
+	special Basis_Saeulen   @ v2.3.9: setzt nur Grafik und Flags der Säulen, VAR_RESULT bleibt
 	end
 
 Fennhusen_Keller_OnLoad:
 	call_if_ge VAR_TRITTBRETT, 4, Fennhusen_Keller_EventScript_Offen
+	call Basis_EventScript_Kacheln
 	end
 
 Fennhusen_Keller_OnFrame:
 	map_script_2 VAR_TRITTBRETT, 3, Fennhusen_Keller_EventScript_Szene
+	map_script_2 VAR_TEMP_1, 1, Basis_EventScript_Hammern
+	map_script_2 VAR_TEMP_2, 1, Basis_EventScript_EiMeldung
 	.2byte 0
 
 Fennhusen_Keller_EventScript_Offen::
@@ -392,7 +402,9 @@ Fennhusen_Keller_Text_Basis:
 	.string "HINNERK ist weg. Als wäre er\n"
 	.string "nie hier gewesen.\p"
 	.string "Du merkst, dass sich der Raum\n"
-	.string "gut als Versteck eignen würde.$"
+	.string "gut als Versteck eignen würde.\p"
+	.string "Hinter den Käfigen liegt noch\n"
+	.string "ein Saal voller Geräte.$"
 
 Fennhusen_Keller_Text_Evoli:
 	.string "Ein EVOLI. Ein Kabel ist an\n"
@@ -423,9 +435,15 @@ Fennhusen_Keller_Text_Maschine:
 	.string "führen zu den Käfigen.$"
 
 Fennhusen_Keller_Text_MaschineDanach:
-	.string "HINNERKs Maschine. Sie brummt\n"
-	.string "leise. Irgendwas darin ist\l"
-	.string "kaputt.$"
+	.string "HINNERKs Maschine. Kalt und\n"
+	.string "dunkel. Irgendwas darin ist\l"
+	.string "kaputt.\p"
+	.string "An den Klemmen hängen noch\n"
+	.string "Fellbüschel. Und etwas\l"
+	.string "Dunkles, Eingetrocknetes.\p"
+	.string "Einen Moment glaubst du, die\n"
+	.string "Anzeige zuckt. Als würde sie\l"
+	.string "dich ansehen.$"
 
 Fennhusen_Keller_Text_HeilstationVorher:
 	.string "Ein Gerät mit Schläuchen und\n"

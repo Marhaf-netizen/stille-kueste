@@ -9470,10 +9470,10 @@
     {
       "id": "LAYOUT_HINNERK_KELLER",
       "name": "HinnerkKeller_Layout",
-      "width": 21,
+      "width": 41,
       "height": 15,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Facility",
+      "secondary_tileset": "gTileset_Basis",
       "border_filepath": "data/layouts/HinnerkKeller/border.bin",
       "blockdata_filepath": "data/layouts/HinnerkKeller/map.bin",
       "layout_version": "emerald"

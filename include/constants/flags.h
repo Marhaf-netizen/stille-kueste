@@ -2473,4 +2473,12 @@
 #define FLAG_TRITT_KAEFIGE        FLAG_UNUSED_0x26E   // EVOLI und FUKANO in den Kaefigen
 #define FLAG_TRITT_JELLE_KELLER   FLAG_UNUSED_0x26F   // JELLE hinter dem Gitter
 
+// v2.3.9: Basis ausbauen (Brutsaeulen, Wesensumformer, Auftrag BENNO)
+#define FLAG_BASIS_UMFORMER       FLAG_UNUSED_0x270   // WESENSUMFORMER von BENNO eingebaut
+#define FLAG_BASIS_SAEULE1        FLAG_UNUSED_0x271   // gesetzt = linke Brutsaeule leer (Figur versteckt)
+#define FLAG_BASIS_SAEULE2        FLAG_UNUSED_0x272   // gesetzt = rechte Brutsaeule leer (Figur versteckt)
+#define FLAG_VERMISST_BENNO       FLAG_UNUSED_0x273   // BENNO versteckt sich in der Windheide
+#define FLAG_VERMISST_BENNO_HEIM  FLAG_UNUSED_0x274   // BENNO in der Funkhoehe
+#define FLAG_BASIS_BENNO          FLAG_UNUSED_0x275   // BENNO in der Basis (nur beim Einbau)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

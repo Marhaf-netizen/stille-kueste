@@ -654,3 +654,8 @@ gSpecials::
 	def_special Trittbrett_HatKrabby
 	def_special Trittbrett_RotEin
 	def_special Trittbrett_RotAus
+	def_special Basis_Saeulen
+	def_special Basis_IstEi
+	def_special Basis_Analyse
+	def_special Basis_WesenPruefen
+	def_special Basis_WesenSetzen

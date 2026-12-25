@@ -7194,6 +7194,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LavaCookieAndLetter,
     },
 
+    [ITEM_ZETTEL_BENNO] =
+    {
+        .name = ITEM_NAME("Zettel: BENNO"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: BENNO, Elektriker.\n"
+            "Belohnung: ein Gefallen.\n"
+            "Funkstation FUNKHÖHE"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

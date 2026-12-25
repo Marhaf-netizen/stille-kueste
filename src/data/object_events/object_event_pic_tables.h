@@ -1374,6 +1374,10 @@ static const struct SpriteFrameImage sPicTable_OldManLyingDown[] = {
 };
 
 
+static const struct SpriteFrameImage sPicTable_WorkerM[] = {
+    overworld_ascending_frames(gObjectEventPic_WorkerM, 2, 4),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1546,10 +1550,6 @@ static const struct SpriteFrameImage sPicTable_Woman2Frlg[] = {
 
 static const struct SpriteFrameImage sPicTable_OldMan1[] = {
     overworld_ascending_frames(gObjectEventPic_OldMan1, 2, 4),
-};
-
-static const struct SpriteFrameImage sPicTable_WorkerM[] = {
-    overworld_ascending_frames(gObjectEventPic_WorkerM, 2, 4),
 };
 
 static const struct SpriteFrameImage sPicTable_WorkerF[] = {

@@ -3650,7 +3650,7 @@ static void BufferNatureString(void)
     if (BXPY_ShouldHideEnemyNature(sMonSummaryScreen->mode))
         DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, COMPOUND_STRING("???"));
     else
-        DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, gNaturesInfo[sumStruct->summary.nature].name);
+        DynamicPlaceholderTextUtil_SetPlaceholderPtr(2, gNaturesInfo[sumStruct->summary.mintNature].name); // v2.3.9: umgeformtes Wesen anzeigen
 
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(5, gText_EmptyString5);
 }
