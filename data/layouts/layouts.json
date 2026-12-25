@@ -9477,6 +9477,28 @@
       "border_filepath": "data/layouts/HinnerkKeller/border.bin",
       "blockdata_filepath": "data/layouts/HinnerkKeller/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GRAUWASSER_ELTERNHAUS",
+      "name": "GrauwasserElternhaus_Layout",
+      "width": 10,
+      "height": 9,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_GenericBuilding",
+      "border_filepath": "data/layouts/GrauwasserElternhaus/border.bin",
+      "blockdata_filepath": "data/layouts/GrauwasserElternhaus/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_GRAUWASSER_ZIMMER",
+      "name": "GrauwasserZimmer_Layout",
+      "width": 9,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_BrendansMaysHouse",
+      "border_filepath": "data/layouts/GrauwasserZimmer/border.bin",
+      "blockdata_filepath": "data/layouts/GrauwasserZimmer/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

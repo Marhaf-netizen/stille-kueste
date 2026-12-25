@@ -205,6 +205,7 @@ gStdScripts_End::
 	.include "data/maps/DewfordTown_Gym/scripts.inc"
 	.include "data/maps/DewfordTown_Hall/scripts.inc"
 	.include "data/maps/DewfordTown_House2/scripts.inc"
+	.include "data/maps/Grauwasser_Zimmer/scripts.inc"
 	.include "data/maps/GrauwasserStrand/scripts.inc"
 	.include "data/maps/Grauwasser/scripts.inc"
 	.include "data/maps/Klippenpfad/scripts.inc"
@@ -1432,7 +1433,7 @@ gText_PokemonTrainerSchoolEmail::
 	.string "… … … … … …$"
 
 gText_PlayerHouseBootPC::
-	.string "{PLAYER} booted up the PC.$"
+	.string "{PLAYER} schaltet den PC ein.$"
 
 gText_PokeblockLinkCanceled::
 	.string "The link was canceled.$"
