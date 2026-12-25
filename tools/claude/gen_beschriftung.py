@@ -144,3 +144,30 @@ im = Image.open(p)
 for y, z in enumerate(SALZ):
     for x, ch in enumerate(z): im.putpixel((32 + x, y), 0 if ch == '.' else int(ch, 16))
 im.save(p); print('Salzorden gezeichnet')
+
+# ---------------------------------------------------------------- Funkorden (v2.3, statt Hitzeorden): Blitz im Ring
+FUNK = [[0] * 16 for _ in range(16)]
+for y in range(16):
+    for x in range(16):
+        d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+        if 5.2 <= d < 6.4: FUNK[y][x] = 7 if x + y < 15 else 8
+        elif 4.4 <= d < 5.2 or 6.4 <= d < 7.4: FUNK[y][x] = 15
+BLITZ = [                                              # Blitz in der Mitte (9 hell, a dunkel)
+    '.........ff.....',
+    '........f9f.....',
+    '.......f9af.....',
+    '......f9af......',
+    '.....f9999f.....',
+    '.....ffa9af.....',
+    '.......f9f......',
+    '......f9f.......',
+    '......faf.......',
+    '......ff........',
+]
+for y, z in enumerate(BLITZ):
+    for x, ch in enumerate(z):
+        if ch != '.': FUNK[y + 3][x] = int(ch, 16)
+im = Image.open(p)
+for y in range(16):
+    for x in range(16): im.putpixel((48 + x, y), FUNK[y][x])
+im.save(p); print('Funkorden gezeichnet')

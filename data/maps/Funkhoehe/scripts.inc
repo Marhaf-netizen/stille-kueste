@@ -4,28 +4,50 @@
 @ FLAG_UNUSED_0x043 = ILKA vor der Station versteckt (ab Stand 36; ON_TRANSITION).
 @ Die Stationstür (11,7) ist die Tür des Wetterinstituts (Metatile 0x2CA, aus gen_funkhoehe.py); bis v2.3
 @ legt ON_LOAD Kollision darauf, das bg-Event dort sagt, dass ILKA drinnen ihre Bänder hört.
-@ Für v2.3: Warp auf (11,7) eintragen und die Kollision in ON_LOAD erst ab dem neuen Stand weglassen.
+@ v2.3: Die Tür (11,7) ist Warp 2 in die Funkstation (MAP_MAUVILLE_CITY_GYM); Kollision nur vor Stand 36.
+@ 38 = ILKA in der Station besiegt (Orden 4); dann 20 Uhr und ON_FRAME: Szene „Funkfeuer brennt“ mit
+@ dem grünen Licht und dem LANTURN-Hinweis (39). ILKA steht ab 39 draußen auf (13,9).
 
 Funkhoehe_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Funkhoehe_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, Funkhoehe_OnResume
 	map_script MAP_SCRIPT_ON_LOAD, Funkhoehe_OnLoad
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Funkhoehe_OnFrame
 	.byte 0
+
+Funkhoehe_OnFrame:
+	map_script_2 VAR_UNUSED_0x404E, 38, Funkhoehe_EventScript_Funkfeuer
+	.2byte 0
 
 Funkhoehe_OnTransition:
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_VISITED_FORTREE_CITY
 	clearflag FLAG_UNUSED_0x043
 	call_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_IlkaDrinnen
+	call_if_eq VAR_UNUSED_0x404E, 38, Funkhoehe_EventScript_Abend
+	goto_if_lt VAR_UNUSED_0x404E, 39, Funkhoehe_OnTransition_Ende
+	clearflag FLAG_UNUSED_0x043
+	setobjectxyperm LOCALID_FUNK_ILKA, 13, 9
+Funkhoehe_OnTransition_Ende:
 	end
 
 Funkhoehe_OnResume:
 	call Grauwasser_EventScript_SetTime
+	call_if_eq VAR_UNUSED_0x404E, 38, Funkhoehe_EventScript_Abend
 	end
 
 Funkhoehe_OnLoad:
-	setmetatile 11, 7, 0x2CA, TRUE
+	call_if_lt VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_TuerZu
 	end
+
+Funkhoehe_EventScript_TuerZu::
+	setmetatile 11, 7, 0x2CA, TRUE
+	return
+
+Funkhoehe_EventScript_Abend::
+	setvar VAR_0x8004, 20
+	special SetStoryHoursOverride
+	return
 
 Funkhoehe_EventScript_IlkaDrinnen::
 	setflag FLAG_UNUSED_0x043
@@ -48,6 +70,7 @@ Funkhoehe_EventScript_Ankunft::
 Funkhoehe_EventScript_Ilka::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 39, Funkhoehe_EventScript_IlkaZuletzt
 	goto_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_IlkaDanach
 	msgbox Funkhoehe_Text_Ilka1, MSGBOX_DEFAULT
 	closemessage
@@ -83,6 +106,92 @@ Funkhoehe_EventScript_IlkaDanach::
 	release
 	end
 
+Funkhoehe_EventScript_IlkaZuletzt::
+	msgbox Funkhoehe_Text_IlkaZuletzt, MSGBOX_DEFAULT
+	release
+	end
+
+@ ---------------------------------------------------------------
+@ v2.3: Abend nach dem vierten Orden. Das Funkfeuer brennt, draußen leuchtet das grüne Licht.
+Funkhoehe_EventScript_Funkfeuer::
+	lockall
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	delay 20
+	clearflag FLAG_UNUSED_0x043
+	addobject LOCALID_FUNK_ILKA
+	setobjectxy LOCALID_FUNK_ILKA, 11, 7
+	playse SE_EXIT
+	applymovement LOCALID_FUNK_ILKA, Funkhoehe_Movement_IlkaRaus
+	waitmovement 0
+	msgbox Funkhoehe_Text_Feuer1, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FUNK_ILKA, Common_Movement_FaceUp
+	waitmovement 0
+	delay 20
+	playse SE_PC_ON
+	delay 30
+	playse SE_M_THUNDERBOLT2
+	waitse
+	setvar VAR_0x8005, 3
+	call Leuchtfeuer_EventScript_Entzuendet
+	msgbox Funkhoehe_Text_Feuer2, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FUNK_ILKA, Common_Movement_FaceLeft
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox Funkhoehe_Text_Feuer3, MSGBOX_DEFAULT
+	closemessage
+	delay 30
+	call Funkhoehe_EventScript_LichtAn
+	msgbox Funkhoehe_Text_Gruen, MSGBOX_DEFAULT
+	closemessage
+	delay 40
+	call Funkhoehe_EventScript_LichtAus
+	delay 30
+	applymovement LOCALID_FUNK_ILKA, Common_Movement_FaceDown
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	msgbox Funkhoehe_Text_Lanturn, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FUNK_ILKA, Funkhoehe_Movement_IlkaZurSeite
+	waitmovement 0
+	setobjectxyperm LOCALID_FUNK_ILKA, 13, 9
+	setvar VAR_UNUSED_0x404E, 39
+	releaseall
+	end
+
+Funkhoehe_EventScript_LichtAn:
+	setvar VAR_0x8004, 1
+Funkhoehe_EventScript_LichtAnSchleife:
+	special Leuchtturm_GruenesLicht
+	delay 3
+	addvar VAR_0x8004, 1
+	goto_if_le VAR_0x8004, 7, Funkhoehe_EventScript_LichtAnSchleife
+	return
+
+Funkhoehe_EventScript_LichtAus:
+	setvar VAR_0x8004, 7
+Funkhoehe_EventScript_LichtAusSchleife:
+	special Leuchtturm_GruenesLicht
+	delay 4
+	subvar VAR_0x8004, 1
+	goto_if_ne VAR_0x8004, 0, Funkhoehe_EventScript_LichtAusSchleife
+	special Leuchtturm_GruenesLicht
+	return
+
+Funkhoehe_Movement_IlkaRaus:
+	walk_down
+	face_down
+	step_end
+
+Funkhoehe_Movement_IlkaZurSeite:
+	walk_down
+	walk_right
+	walk_right
+	face_down
+	step_end
+
 @ ---------------------------------------------------------------
 @ Schilder und Tür
 Funkhoehe_EventScript_StationSchild::
@@ -94,11 +203,9 @@ Funkhoehe_EventScript_Ortsschild::
 	end
 
 Funkhoehe_EventScript_Tuer::
-	goto_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_TuerIlka
+	goto_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_TuerOffen
 	msgbox Funkhoehe_Text_TuerZu, MSGBOX_SIGN
-	end
-Funkhoehe_EventScript_TuerIlka:
-	msgbox Funkhoehe_Text_TuerIlka, MSGBOX_SIGN
+Funkhoehe_EventScript_TuerOffen:
 	end
 
 @ ---------------------------------------------------------------
@@ -156,8 +263,69 @@ Funkhoehe_Text_Ilka4:
 
 Funkhoehe_Text_IlkaWeg:
 	.string "Hinter der Tür rattern\n"
-	.string "Tonbänder. Dann ILKAS Stimme:\p"
-	.string "“Noch nicht! Ich bin am Hören!”$"
+	.string "Tonbänder. Dann klickt es.\p"
+	.string "ILKA hat den Riegel offen\n"
+	.string "gelassen.$"
+
+Funkhoehe_Text_IlkaZuletzt:
+	.string "ILKA: Ich hab KLIPP angefunkt.\n"
+	.string "Und EDDA. Die wissen jetzt, was\l"
+	.string "das grüne Licht ist.\p"
+	.string "Ich bleib am Empfänger. Wenn\n"
+	.string "das LANTURN wieder leuchtet,\l"
+	.string "peile ich es an.\p"
+	.string "Und du? Du musst aufs Wasser.\n"
+	.string "Zu Fuß kommst du da nicht hin.$"
+
+Funkhoehe_Text_Feuer1:
+	.string "ILKA: Der Mast hängt wieder\n"
+	.string "dran. Neue Kabel, neue Röhre.\p"
+	.string "Jetzt kommt der schönste Teil.\n"
+	.string "Pass auf.$"
+
+Funkhoehe_Text_Feuer2:
+	.string "Oben auf dem Mast blinkt das\n"
+	.string "Funkfeuer. Rot und ruhig, wie\l"
+	.string "früher.\p"
+	.string "ILKA: Na also. Jeder Kutter auf\n"
+	.string "See sieht das jetzt wieder.$"
+
+Funkhoehe_Text_Feuer3:
+	.string "ILKA: Und jetzt schau aufs\n"
+	.string "Meer. Gleich ist es so weit.\p"
+	.string "Ich hab es jede Nacht\n"
+	.string "beobachtet. Immer zur selben\l"
+	.string "Zeit.$"
+
+Funkhoehe_Text_Gruen:
+	.string "Weit draußen glimmt ein grünes\n"
+	.string "Licht auf.\p"
+	.string "ILKA zählt leise mit.\n"
+	.string "…Einundvierzig. Zweiundvierzig.\l"
+	.string "Dreiundvierzig.$"
+
+Funkhoehe_Text_Lanturn:
+	.string "ILKA: Das ist kein Feuer. Keine\n"
+	.string "Laterne. Kein Schiffslicht.\p"
+	.string "Das ist ein LANTURN.\p"
+	.string "Ich hab selbst eins. Ich kenne\n"
+	.string "dieses Licht. Es flackert ganz\l"
+	.string "leicht, wenn es atmet.\p"
+	.string "Nur: Ein LANTURN leuchtet gelb.\n"
+	.string "Dieses leuchtet grün. So eins\l"
+	.string "hab ich noch nie gesehen.\p"
+	.string "Und es leuchtet im Takt vom\n"
+	.string "Meer. Dreiundvierzig an,\l"
+	.string "dreiundvierzig aus.\p"
+	.string "Das macht kein LANTURN von\n"
+	.string "allein. Jemand steht daneben,\l"
+	.string "auf einem Boot, und lässt es\l"
+	.string "leuchten.\p"
+	.string "Jemand antwortet dem Meer.\n"
+	.string "Und dafür mussten unsere Feuer\l"
+	.string "aus sein.\p"
+	.string "Ich funke KLIPP an. Und EDDA.\n"
+	.string "Die müssen das wissen.$"
 
 Funkhoehe_Text_StationSchild:
 	.string "FUNKSTATION FUNKHÖHE\n"
@@ -173,8 +341,3 @@ Funkhoehe_Text_Ortsschild:
 Funkhoehe_Text_TuerZu:
 	.string "Die Tür ist verriegelt.$"
 
-Funkhoehe_Text_TuerIlka:
-	.string "Die Tür ist verriegelt.\p"
-	.string "Hinter der Tür rattern\n"
-	.string "Tonbänder. Dann ILKAS Stimme:\p"
-	.string "“Noch nicht! Ich bin am Hören!”$"

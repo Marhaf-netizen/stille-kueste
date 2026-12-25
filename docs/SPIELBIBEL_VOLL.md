@@ -43,7 +43,7 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | 1 | Irrlichtmoor | Route | Nebel, Irrlichter als Rätsel (falsche Lichter führen in die Irre), Marin-Kampf 2 (fertig v1.6; seit v1.8 oben mit Salzhöft verbunden) | – |
 | 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE (fertig v1.8 ohne Arena: eigene Karte mit Gradierwerk, Siedehaus und Lagerhaus, Center, Laden, TELSE, Lagerhaus mit Taucherhelmen und Ketten; Siedehaus bis v1.9 verschlossen; Arena mit BERTOLD, SALZORDEN und Siedefeuer seit v1.9; Akt-1-Finale mit Überfall in der Neumondnacht, GRETE, Marin-Kampf 3 und Funkgerät seit v2.0; seit v2.2 oben mit der Windheide verbunden) | Siedefeuer auf dem Gradierwerk |
 | 2 | Windheide | Route | Heide über der Steilküste von Salzhöft hinauf zur Funkhöhe, drei Trainer, Titel „AKT 2“ (fertig v2.2) | – |
-| 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ (fertig v2.2 ohne Arena: Center, Laden, ILKA vor der Station, die die Stimme vom Funkgerät kopiert und sich einschließt; Arena in v2.3) | Funkfeuer |
+| 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ (fertig v2.2 ohne Arena: Center, Laden, ILKA vor der Station, die die Stimme vom Funkgerät kopiert und sich einschließt; Arena mit ILKA, FUNKORDEN, Funkfeuer und LANTURN-Hinweis seit v2.3) | Funkfeuer |
 | 2 | Wattenhaven | Hafen am Watt | Gezeitenuhr, Taucherhaus, Zugang zum Watt | – |
 | 2 | Rungholt | versunkene Stadt | nur bei Ebbe begehbar, Kirchturm (Arena), Glocken | Glockenlicht im Kirchturm |
 | 2 | Kloster Stillwasser | Kloster | Abtrünnige der TIEFE, Arena im Kreuzgang | Klosterlicht |
@@ -72,7 +72,7 @@ Die Figuren der Demo bleiben. Neu dazu kommen die Arenaleiter 2–8 und einige N
 | 1 | Edda | Ankerbrück | Flug | ließ in der Unglücksnacht ihr Licht brennen | Wingull, Pelipper | 10, 12 (fertig) |
 | 2 | Hanne | Fennhusen | Geist | ihr Bruder war auf dem Boot; sie hört ihn nachts im Moor | Greavard, Litwick, Phantump, Houndstone | 18–21 |
 | 3 | Bertold | Salzhöft | Gestein | hat der TIEFE Salz für ihre Rituale verkauft, ohne zu fragen wofür | Nacli, Binacle, Naclstack, Garganacl | 24–27 |
-| 4 | Ilka | Funkhöhe | Elektro | hat das „singende Wasser“ aufgenommen und erkennt im grünen Licht ein Lanturn | Tynamo, Chinchou, Rotom, Lanturn | 30–33 |
+| 4 | Ilka | Funkhöhe | Elektro | hat das „singende Wasser“ aufgenommen und erkennt im grünen Licht ein Lanturn | Tynamo, Chinchou, Rotom, Lanturn | 30–33 (fertig v2.3) |
 | 5 | Smilla | Rungholt | Wasser | Taucherin, kennt die versunkene Stadt; fand Spuren der gefangenen Taucher | Wugtrio, Clawitzer, Jellicent, Relicanth | 35–38 |
 | 6 | Mutter Agnes | Kloster Stillwasser | Psycho | war die erste Anhängerin des Propheten und hat ihn verlassen | Hatenna, Grumpig, Malamar, Hatterene | 40–43 |
 | 7 | Rabe | Krähenkai | Unlicht | Schmuggler, hat für die Sekte Boote gekauft (auch das aus der Demo) | Murkrow, Mareanie, Bombirdier, Sharpedo | 45–48 |

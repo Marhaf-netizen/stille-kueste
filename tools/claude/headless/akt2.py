@@ -1,6 +1,8 @@
 # Akt 2 ohne Fenster (ab v2.2): vom Morgen nach dem Akt-1-Finale (/tmp/finale.state aus akt1.py)
 # ueber die Windheide zur Funkhoehe: Titel „AKT 2“, drei Trainer, Ankunft, ILKA, Center, Laden.
+# v2.3: danach die Funkstation (Arena 4): Aufnahmen, Schalter-Raetsel, fuenf Trainer, ILKA, Funkfeuer.
 # usage: akt2.py [ROM]            (startet ab /tmp/finale.state)
+#        akt2.py --station [ROM]  (startet ab /tmp/funkhoehe.state, nur die Funkstation)
 #        akt2.py --sperre [ROM]   (prueft ab /tmp/salzhoeft.state die Sperre oben in Salzhoeft vor Stand 33)
 import sys
 from gba import *
@@ -15,22 +17,28 @@ def cross(g, k, ziel):
 
 
 ECHT = (341, 106, 280, 232)                        # Lehmschuss, Haertner, Durchbruch (TM von BERTOLD), Metallklaue
-BESTE = {602: 232, 417: 341, 180: 341, 479: 341,   # ELEKTRO: Lehmschuss (Zapplardin schwebt: Metallklaue)
+BESTE = {602: 232, 417: 341, 180: 341, 479: 232,   # ELEKTRO: Lehmschuss (Zapplardin und Rotom schweben: Metallklaue)
          525: 280, 524: 280, 227: 280, 749: 280,   # Brockoloss, Lithomith, Panzaeron, Pampuli: Durchbruch
-         279: 232}                                 # Pelipper: Metallklaue
+         279: 232,                                 # Pelipper: Metallklaue
+         81: 341, 100: 341, 522: 341, 309: 341,    # Funkstation (v2.3): Magnetilo, Voltobal, Elezeba, Frizelbliz
+         595: 341, 737: 341}                       # Wattzapf, Akkup
+ILKA = (602, 170, 479, 171)                        # Zapplardin, Lampi, Rotom, Lanturn
+ECHT_ILKA = (61, 106, 280, 232)                    # gegen ILKA Blubbstrahl statt Lehmschuss (Rotom schwebt und ist GEIST)
+BESTE_ILKA = {602: 280, 170: 280, 479: 61, 171: 280}
 def spieler_attacken(g, traenke=2):
     """Wie in den Boss-Tests: Krabby mit den Attacken eines Spielers und T Supertraenken je Kampf (60 KP, kostet den Zug)."""
     import edda_hilfe
     a = g.sym['gBattleMons']
     edda_hilfe.EDDA = tuple(range(1, 1400)); edda_hilfe.install(g, 0, False, traenke); hilfe = g.choose
     def choose():
-        if g.mon(0)[1] != list(ECHT):
-            for i, m in enumerate(ECHT): edda_hilfe.w16(g, a + 12 + 2 * i, m)
+        soll = ECHT_ILKA if g.mon(1)[0] in ILKA else ECHT
+        if g.mon(0)[1] != list(soll):
+            for i, m in enumerate(soll): edda_hilfe.w16(g, a + 12 + 2 * i, m)
             for i, pp in enumerate((15, 30, 15, 35)): g.cmd(f'w {a + 37 + i:x} {pp:x}')
             g.traenke = traenke
         mv = g.mon(0)[1]; hp, mx = g.mon(0)[2], g.mon(0)[4]
         if g.traenke and 0 < hp * 3 < mx: hilfe(); return
-        b = BESTE.get(g.mon(1)[0], 232)
+        b = (BESTE_ILKA if soll == ECHT_ILKA else BESTE).get(g.mon(1)[0], 232)
         g.cmd(f"w {g.sym['gMoveSelectionCursor']:x} {mv.index(b):x}")
     g.choose = choose
 
@@ -79,7 +87,7 @@ def run(g):
     g.goto(11, 11); g.shot('station')
     talk(11, 9, UP, 'ilka', 6); status('ILKA')
     assert g.var(STORY) == 36, g.var(STORY)
-    g.shot('nach_ilka'); talk(11, 8, UP, 'tuer', 3)
+    g.shot('nach_ilka')                            # Tuer ist seit v2.3 offen (Warp in die Station)
     talk(14, 9, UP, 'stationsschild', 3); talk(14, 16, UP, 'ortsschild_funk', 3)
     talk(5, 7, LEFT, 'hinrich', 3); talk(6, 15, LEFT, 'gesa', 3)
     door(4, 14, 'FortreeCity_PokemonCenter_1F'); g.shot('center_funk'); talk(7, 4, UP, 'schwester_funk', 4)
@@ -90,6 +98,73 @@ def run(g):
     g.mash(btn=B); out(3, 7); status('nach Laden')
     g.cmd('F /tmp/funkhoehe.state')
     status('v2.2 fertig')
+    station(g)
+
+
+SCHALTER = [(0, 15), (4, 12), (3, 9), (8, 9)]       # Bodenschalter der Funkstation (Layout Malvenfroh)
+def laufzeit_grid(g):
+    """Wie g.grid, aber mit den Kollisionen aus dem RAM (Sperren per setmetatile)."""
+    w, h, _ = Game.grid(g)
+    b = g.sym['gBackupMapLayout']; W = g.u(b, 4); ptr = g.u(b + 8, 4)
+    roh = g.mem(ptr, W * (h + 14) * 2)
+    v = [int.from_bytes(roh[((y + 7) * W + x + 7) * 2:][:2], 'little') for y in range(h) for x in range(w)]
+    return w, h, v
+
+
+def station(g):
+    """Funkstation: Aufnahmen beim Betreten, Schalter-Raetsel per Suche, Trainer, ILKA, Funkfeuer."""
+    import random
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    g.grid = lambda: laufzeit_grid(g) if g.map() == 'MauvilleCity_Gym' else Game.grid(g)
+    def hinein():                                   # von ueberall (auch aus dem Center) in die Station
+        for _ in range(10):
+            m = g.map()
+            if m == 'MauvilleCity_Gym': return
+            if m == 'Funkhoehe':
+                if g.goto(11, 8): g.step(UP); g.run(60); g.mash(shots=('aufnahmen', 5) if g.var(STORY) == 36 else None)
+            else: g.step(DOWN); g.run(40); g.mash()
+    def erreichbar(meiden=()):
+        w, h, v = g.grid(); p = g.pos(); seen = {p}; q = [p]
+        while q:
+            c = q.pop()
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                n = (c[0] + dx, c[1] + dy)
+                if 0 <= n[0] < w and 0 <= n[1] < h and n not in seen and not v[n[1] * w + n[0]] >> 10 & 3:
+                    seen.add(n)
+                    if n not in meiden: q.append(n)
+        return seen
+    letzter = None; versuche = 0
+    while g.var(STORY) < 38 and versuche < 80:
+        versuche += 1
+        hinein()
+        if versuche == 1 or g.var(STORY) == 37 and versuche == 2: status('in der Station'); g.shot('station_innen')
+        r = erreichbar(set(SCHALTER) - {g.pos()})
+        def hin(x, y):                              # nur ueber den Zielschalter laufen, keine anderen
+            try: return g.goto(x, y, avoid=[s for s in SCHALTER if s != (x, y)])
+            except RuntimeError: pass                # besiegte Trainer bleiben stehen, wo sie den Spieler trafen
+            try: return g.goto(x, y)
+            except RuntimeError: return False
+        if (5, 3) in r:
+            print(f'  Station {versuche}: zu ILKA ab {g.pos()}', flush=True)
+            if hin(5, 3):
+                g.cmd(f'k {UP} 3'); g.run(20); g.shot('vor_ilka')
+                g.cmd('F /tmp/vor_ilka.state')
+                g.key(A, 3, 60); g.mash(shots=('ilka_kampf', 25)); status('nach dem ILKA-Kampf')
+            continue
+        print(f'  Station {versuche}: {g.map()} {g.pos()} Schalter={g.var(0x4093)} Ilka erreichbar={(5, 3) in r}', flush=True)
+        frei = [s for s in SCHALTER if s in r and s != letzter]
+        if not frei: frei = [s for s in SCHALTER if s in r]
+        z = random.choice(frei); letzter = z
+        hin(*z); g.run(20); g.mash()
+    status('nach der Station'); assert g.var(STORY) >= 38, g.var(STORY)
+    g.run(60); g.mash(shots=('funkfeuer', 4)); status('Funkfeuer')
+    assert g.var(STORY) == 39, g.var(STORY)
+    g.goto(11, 9); g.shot('funkhoehe_nacht')
+    g.goto(13, 10); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60); g.mash(shots=('ilka_danach', 3))
+    g.goto(11, 8); g.step(UP); g.run(60); g.mash(); g.shot('station_danach')
+    print('Kaempfe in der Station', g.battles[-8:])
+    g.cmd('F /tmp/station.state')
+    status('v2.3 fertig')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck
@@ -103,5 +178,7 @@ def sperre(g):                                     # vor Stand 33 schickt der Tr
 if __name__ == '__main__':
     g = Game(*[a for a in sys.argv[1:] if a.endswith('.gba')]); g.run(10)
     if '--sperre' in sys.argv: sperre(g)
+    elif '--station' in sys.argv:
+        g.cmd('G /tmp/funkhoehe.state'); g.run(10); spieler_attacken(g); station(g)
     else:
         g.cmd('G /tmp/finale.state'); g.run(10); run(g)

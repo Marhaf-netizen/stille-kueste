@@ -1240,8 +1240,24 @@ Zufall_EventScript_Sven_ab0_1:
 Zufall_EventScript_FunkHinrich::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 39, Zufall_EventScript_FunkHinrich_ab39
 	goto_if_ge VAR_UNUSED_0x404E, 36, Zufall_EventScript_FunkHinrich_ab36
 	goto Zufall_EventScript_FunkHinrich_ab0
+Zufall_EventScript_FunkHinrich_ab39:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkHinrich_ab39_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_FunkHinrich_ab39_2
+	msgbox Zufall_Text_FunkHinrich_39_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab39_1:
+	msgbox Zufall_Text_FunkHinrich_39_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkHinrich_ab39_2:
+	msgbox Zufall_Text_FunkHinrich_39_2, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_FunkHinrich_ab36:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkHinrich_ab36_1
@@ -1276,7 +1292,18 @@ Zufall_EventScript_FunkHinrich_ab0_2:
 Zufall_EventScript_FunkGesa::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 39, Zufall_EventScript_FunkGesa_ab39
 	goto Zufall_EventScript_FunkGesa_ab0
+Zufall_EventScript_FunkGesa_ab39:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkGesa_ab39_1
+	msgbox Zufall_Text_FunkGesa_39_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_FunkGesa_ab39_1:
+	msgbox Zufall_Text_FunkGesa_39_1, MSGBOX_DEFAULT
+	release
+	end
 Zufall_EventScript_FunkGesa_ab0:
 	random 3
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_FunkGesa_ab0_1
@@ -1290,6 +1317,81 @@ Zufall_EventScript_FunkGesa_ab0_1:
 	end
 Zufall_EventScript_FunkGesa_ab0_2:
 	msgbox Zufall_Text_FunkGesa_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_StationJonte::
+	lock
+	faceplayer
+	goto Zufall_EventScript_StationJonte_ab0
+Zufall_EventScript_StationJonte_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_StationJonte_ab0_1
+	msgbox Zufall_Text_StationJonte_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StationJonte_ab0_1:
+	msgbox Zufall_Text_StationJonte_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_StationMareike::
+	lock
+	faceplayer
+	goto Zufall_EventScript_StationMareike_ab0
+Zufall_EventScript_StationMareike_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_StationMareike_ab0_1
+	msgbox Zufall_Text_StationMareike_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StationMareike_ab0_1:
+	msgbox Zufall_Text_StationMareike_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_StationFinn::
+	lock
+	faceplayer
+	goto Zufall_EventScript_StationFinn_ab0
+Zufall_EventScript_StationFinn_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_StationFinn_ab0_1
+	msgbox Zufall_Text_StationFinn_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StationFinn_ab0_1:
+	msgbox Zufall_Text_StationFinn_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_StationKalle::
+	lock
+	faceplayer
+	goto Zufall_EventScript_StationKalle_ab0
+Zufall_EventScript_StationKalle_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_StationKalle_ab0_1
+	msgbox Zufall_Text_StationKalle_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StationKalle_ab0_1:
+	msgbox Zufall_Text_StationKalle_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_StationArne::
+	lock
+	faceplayer
+	goto Zufall_EventScript_StationArne_ab0
+Zufall_EventScript_StationArne_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_StationArne_ab0_1
+	msgbox Zufall_Text_StationArne_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_StationArne_ab0_1:
+	msgbox Zufall_Text_StationArne_0_1, MSGBOX_DEFAULT
 	release
 	end
 
@@ -2572,6 +2674,22 @@ Zufall_Text_FunkHinrich_36_2:
 	.string "ELEKTRO-POKéMON. BODEN-POKéMON\l"
 	.string "helfen dagegen.$"
 
+Zufall_Text_FunkHinrich_39_0:
+	.string "HINRICH: Das Funkfeuer blinkt\n"
+	.string "wieder. Ich hab es eine Stunde\l"
+	.string "lang angestarrt. Wie ein Kind.$"
+
+Zufall_Text_FunkHinrich_39_1:
+	.string "HINRICH: Ein grünes LANTURN?\n"
+	.string "ILKA spinnt nicht. Wenn sie\l"
+	.string "sagt, es ist ein LANTURN, dann\l"
+	.string "ist es eins.$"
+
+Zufall_Text_FunkHinrich_39_2:
+	.string "HINRICH: Aufs Wasser kommst du\n"
+	.string "nur mit einem Boot. Oder mit\l"
+	.string "einem POKéMON, das dich trägt.$"
+
 Zufall_Text_FunkGesa_0_0:
 	.string "GESA: Von hier oben hab ich\n"
 	.string "früher die Boote gezählt.\l"
@@ -2588,6 +2706,70 @@ Zufall_Text_FunkGesa_0_2:
 	.string "Watt. Bei Ebbe läuft man bis\l"
 	.string "zur alten Kirche. Sagen die\l"
 	.string "Alten.$"
+
+Zufall_Text_FunkGesa_39_0:
+	.string "GESA: Das rote Licht da oben!\n"
+	.string "Mein Mann hat immer gesagt:\l"
+	.string "Solange das blinkt, findet er\l"
+	.string "heim.$"
+
+Zufall_Text_FunkGesa_39_1:
+	.string "GESA: Heute Nacht hab ich das\n"
+	.string "grüne Licht auch gesehen. Ich\l"
+	.string "hab das Fenster zugemacht.$"
+
+Zufall_Text_StationJonte_0_0:
+	.string "JONTE: Die Bänder hören Musik,\n"
+	.string "sagt ILKA. Darum spiele ich\l"
+	.string "ihnen was vor. Glaub ich\l"
+	.string "jedenfalls.$"
+
+Zufall_Text_StationJonte_0_1:
+	.string "JONTE: Nachts, wenn das Meer\n"
+	.string "singt, spiele ich nicht. Da\l"
+	.string "hört man nur noch zu.$"
+
+Zufall_Text_StationMareike_0_0:
+	.string "MAREIKE: Wer über ein Kabel\n"
+	.string "stolpert, reißt ILKA den Kopf\l"
+	.string "ab. Meinen auch.$"
+
+Zufall_Text_StationMareike_0_1:
+	.string "MAREIKE: ILKA war früher\n"
+	.string "Funkerin auf einem Frachter.\l"
+	.string "Die hört Sachen, die keiner\l"
+	.string "hört.$"
+
+Zufall_Text_StationFinn_0_0:
+	.string "FINN: Wenn ich groß bin, baue\n"
+	.string "ich auch einen Mast. Einen\l"
+	.string "höheren!$"
+
+Zufall_Text_StationFinn_0_1:
+	.string "FINN: ILKA sagt, Strom ist wie\n"
+	.string "das Meer. Er geht immer den\l"
+	.string "leichtesten Weg.$"
+
+Zufall_Text_StationKalle_0_0:
+	.string "KALLE: Die Schalter im Boden\n"
+	.string "hat ILKA selbst gelötet. Einer\l"
+	.string "davon brummt falsch. Hör mal\l"
+	.string "hin.$"
+
+Zufall_Text_StationKalle_0_1:
+	.string "KALLE: Seit das Funkfeuer aus\n"
+	.string "ist, sind wir alle hier drin.\l"
+	.string "Draußen ist es zu still.$"
+
+Zufall_Text_StationArne_0_0:
+	.string "ARNE: WATTZAPF klettert in die\n"
+	.string "Geräte und frisst den Strom.\l"
+	.string "ILKA hasst das.$"
+
+Zufall_Text_StationArne_0_1:
+	.string "ARNE: Das AKKUP ist eine\n"
+	.string "Batterie mit Beinen. Ich lade\l"
+	.string "damit nachts mein Radio.$"
 
 Zufall_Text_CenterFunkMann_0_0:
 	.string "Ich war Funker auf einem\n"

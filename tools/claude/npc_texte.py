@@ -361,12 +361,39 @@ fig('FunkHinrich', 'Funkhoehe', '-', {0: [
     'HINRICH: ILKA hat sich eingeschlossen. Das macht sie nur, wenn sie was gefunden hat.',
     'HINRICH: Eine Stimme auf ihrer Frequenz? Dann ist das kein Zufall. Auf die hört sonst keiner.',
     'HINRICH: Wenn ILKA so weit ist, will sie kämpfen. ELEKTRO-POKéMON. BODEN-POKéMON helfen dagegen.',
+], 39: [
+    'HINRICH: Das Funkfeuer blinkt wieder. Ich hab es eine Stunde lang angestarrt. Wie ein Kind.',
+    'HINRICH: Ein grünes LANTURN? ILKA spinnt nicht. Wenn sie sagt, es ist ein LANTURN, dann ist es eins.',
+    'HINRICH: Aufs Wasser kommst du nur mit einem Boot. Oder mit einem POKéMON, das dich trägt.',
 ]})
 fig('FunkGesa', 'Funkhoehe', '-', {0: [
     'GESA: Von hier oben hab ich früher die Boote gezählt. Jetzt zähle ich die Tage.',
     'GESA: Nachts, wenn der Wind still ist, hört man das Wasser unten summen. Wie ein Lied ohne Worte.',
     'GESA: Im Norden kommt das Watt. Bei Ebbe läuft man bis zur alten Kirche. Sagen die Alten.',
+], 39: [
+    'GESA: Das rote Licht da oben! Mein Mann hat immer gesagt: Solange das blinkt, findet er heim.',
+    'GESA: Heute Nacht hab ich das grüne Licht auch gesehen. Ich hab das Fenster zugemacht.',
 ]})
+fig('StationJonte', 'MauvilleCity_Gym', 'Funkstation_Text_JonteDanach', {0: [
+    'JONTE: Die Bänder hören Musik, sagt ILKA. Darum spiele ich ihnen was vor. Glaub ich jedenfalls.',
+    'JONTE: Nachts, wenn das Meer singt, spiele ich nicht. Da hört man nur noch zu.',
+]}, kampf=True)
+fig('StationMareike', 'MauvilleCity_Gym', 'Funkstation_Text_MareikeDanach', {0: [
+    'MAREIKE: Wer über ein Kabel stolpert, reißt ILKA den Kopf ab. Meinen auch.',
+    'MAREIKE: ILKA war früher Funkerin auf einem Frachter. Die hört Sachen, die keiner hört.',
+]}, kampf=True)
+fig('StationFinn', 'MauvilleCity_Gym', 'Funkstation_Text_FinnDanach', {0: [
+    'FINN: Wenn ich groß bin, baue ich auch einen Mast. Einen höheren!',
+    'FINN: ILKA sagt, Strom ist wie das Meer. Er geht immer den leichtesten Weg.',
+]}, kampf=True)
+fig('StationKalle', 'MauvilleCity_Gym', 'Funkstation_Text_KalleDanach', {0: [
+    'KALLE: Die Schalter im Boden hat ILKA selbst gelötet. Einer davon brummt falsch. Hör mal hin.',
+    'KALLE: Seit das Funkfeuer aus ist, sind wir alle hier drin. Draußen ist es zu still.',
+]}, kampf=True)
+fig('StationArne', 'MauvilleCity_Gym', 'Funkstation_Text_ArneDanach', {0: [
+    'ARNE: WATTZAPF klettert in die Geräte und frisst den Strom. ILKA hasst das.',
+    'ARNE: Das AKKUP ist eine Batterie mit Beinen. Ich lade damit nachts mein Radio.',
+]}, kampf=True)
 fig('CenterFunkMann', 'FortreeCity_PokemonCenter_1F', '-', {0: [
     'Ich war Funker auf einem Fischkutter. Jetzt sitze ich hier und höre nichts mehr.',
     'Gegen ELEKTRO-POKéMON helfen BODEN-POKéMON. In der WINDHEIDE laufen PAMPULI herum.',

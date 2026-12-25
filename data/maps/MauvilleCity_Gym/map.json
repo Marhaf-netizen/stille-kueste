@@ -4,7 +4,7 @@
   "layout": "LAYOUT_MAUVILLE_CITY_GYM",
   "music": "MUS_GYM",
   "region": "REGION_HOENN",
-  "region_map_section": "MAPSEC_MAUVILLE_CITY",
+  "region_map_section": "MAPSEC_FORTREE_CITY",
   "requires_flash": false,
   "weather": "WEATHER_NONE",
   "map_type": "MAP_TYPE_INDOOR",
@@ -16,7 +16,8 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_WATTSON",
+      "local_id": "LOCALID_STATION_ILKA",
+      "graphics_id": "OBJ_EVENT_GFX_ROXANNE",
       "x": 5,
       "y": 2,
       "elevation": 0,
@@ -25,10 +26,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MauvilleCity_Gym_EventScript_Wattson",
-      "flag": "FLAG_HIDE_MAUVILLE_GYM_WATTSON"
+      "script": "Funkstation_EventScript_Ilka",
+      "flag": "FLAG_DEFEATED_MAUVILLE_GYM"
     },
     {
+      "local_id": "LOCALID_STATION_JONTE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
       "x": 7,
       "y": 8,
@@ -38,10 +40,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
-      "script": "MauvilleCity_Gym_EventScript_Shawn",
+      "script": "Funkstation_EventScript_Jonte",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_STATION_MAREIKE",
       "graphics_id": "OBJ_EVENT_GFX_GIRL_3",
       "x": 1,
       "y": 16,
@@ -51,10 +54,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "MauvilleCity_Gym_EventScript_Vivian",
+      "script": "Funkstation_EventScript_Mareike",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_STATION_FINN",
       "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
       "x": 5,
       "y": 10,
@@ -64,10 +68,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "MauvilleCity_Gym_EventScript_Ben",
+      "script": "Funkstation_EventScript_Finn",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_STATION_KALLE",
       "graphics_id": "OBJ_EVENT_GFX_MAN_5",
       "x": 1,
       "y": 13,
@@ -77,11 +82,12 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "2",
-      "script": "MauvilleCity_Gym_EventScript_Kirk",
+      "script": "Funkstation_EventScript_Kalle",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "local_id": "LOCALID_STATION_HELFER",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
       "x": 7,
       "y": 20,
       "elevation": 0,
@@ -90,10 +96,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MauvilleCity_Gym_EventScript_GymGuide",
+      "script": "Funkstation_EventScript_Helfer",
       "flag": "0"
     },
     {
+      "local_id": "LOCALID_STATION_ARNE",
       "graphics_id": "OBJ_EVENT_GFX_MANIAC",
       "x": 7,
       "y": 10,
@@ -103,7 +110,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "1",
-      "script": "MauvilleCity_Gym_EventScript_Angelo",
+      "script": "Funkstation_EventScript_Arne",
       "flag": "0"
     }
   ],
@@ -112,15 +119,15 @@
       "x": 4,
       "y": 20,
       "elevation": 0,
-      "dest_map": "MAP_MAUVILLE_CITY",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_FUNKHOEHE",
+      "dest_warp_id": "2"
     },
     {
       "x": 5,
       "y": 20,
       "elevation": 0,
-      "dest_map": "MAP_MAUVILLE_CITY",
-      "dest_warp_id": "0"
+      "dest_map": "MAP_FUNKHOEHE",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [
@@ -168,7 +175,7 @@
       "y": 18,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "MauvilleCity_Gym_EventScript_LeftGymStatue"
+      "script": "Funkstation_EventScript_Schrank"
     },
     {
       "type": "sign",
@@ -176,7 +183,7 @@
       "y": 18,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
-      "script": "MauvilleCity_Gym_EventScript_RightGymStatue"
+      "script": "Funkstation_EventScript_Schrank"
     }
   ]
 }

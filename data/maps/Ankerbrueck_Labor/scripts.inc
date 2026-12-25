@@ -168,8 +168,15 @@ Ankerbrueck_Labor_EventScript_MapFeuer2::
 
 @ v1.9: auch das Siedefeuer in Salzhöft ist eingetragen
 Ankerbrueck_Labor_EventScript_MapFeuer3::
+	goto_if_ge VAR_UNUSED_0x404E, 39, Ankerbrueck_Labor_EventScript_MapFeuer4
 	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
 	msgbox Ankerbrueck_Labor_Text_MapFeuer3, MSGBOX_SIGN
+	end
+
+@ v2.3: das Funkfeuer in der Funkhöhe brennt wieder
+Ankerbrueck_Labor_EventScript_MapFeuer4::
+	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
+	msgbox Ankerbrueck_Labor_Text_MapFeuer4, MSGBOX_SIGN
 	end
 
 Ankerbrueck_Labor_EventScript_Bookshelf::
@@ -433,6 +440,16 @@ Ankerbrueck_Labor_Text_MapFeuer3:
 	.string "hat KLIPP Flammen gemalt.\p"
 	.string "Darunter: “Das Siedefeuer\n"
 	.string "brennt! {STR_VAR_1} von 8.”$"
+
+Ankerbrueck_Labor_Text_MapFeuer4:
+	.string "Die Karte der acht Leuchtfeuer.\p"
+	.string "Neben FENNHUSEN, SALZHÖFT und\n"
+	.string "der FUNKHÖHE hat KLIPP Flammen\l"
+	.string "gemalt.\p"
+	.string "Darunter: “Das Funkfeuer\n"
+	.string "blinkt! {STR_VAR_1} von 8.”\p"
+	.string "Daneben, dick unterstrichen:\n"
+	.string "“Grünes Licht = LANTURN?”$"
 
 Ankerbrueck_Labor_Text_MapFeuer:
 	.string "Die Karte der acht Leuchtfeuer.\n"
