@@ -121,7 +121,7 @@ static const u16 sRegionMapCursorPal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sRegionMapCursorSmallGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_small.png", ".4bpp.smol");
 static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/cursor_large.png", ".4bpp.smol");
 static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
-static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
+static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 240 -Wnum_tiles");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
 static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
 static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
@@ -294,7 +294,7 @@ static const u16 sFlyTargetIcons_Pal[] = INCGFX_U16("graphics/pokenav/region_map
 static const u32 sFlyTargetIcons_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/fly_target_icons.png", ".4bpp.smol");
 
 static const u16 ALIGNED(4) sPokedexAreaMap_Pal[] = INCGFX_U16("graphics/pokedex/region_map.pal", ".gbapal");
-static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 232 -Wnum_tiles");
+static const u32 sPokedexAreaMap_Gfx[] = INCGFX_U32("graphics/pokedex/region_map.png", ".8bpp.smol", "-num_tiles 240 -Wnum_tiles");
 static const u32 sPokedexAreaMap_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map.bin", ".smolTM");
 
 static const u16 ALIGNED(4) sPokedexAreaMapKanto_Pal[] = INCGFX_U16("graphics/pokedex/region_map_kanto.pal", ".gbapal");
@@ -1366,6 +1366,30 @@ static void InitMapBasedOnPlayerLocation(void)
     }
     sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
+
+    // v2.3.11: Routen der Stillen Küste können L-förmig sein. Liegt das errechnete Feld nicht
+    // auf dem MAPSEC, nimm das nächste Feld des MAPSECs im Rechteck.
+    if (GetRegionMapType(sRegionMap->mapSecId) == REGION_MAP_HOENN
+        && GetMapSecIdAt(sRegionMap->cursorPosX, sRegionMap->cursorPosY) != sRegionMap->mapSecId)
+    {
+        u16 bx = sRegionMap->cursorPosX, by = sRegionMap->cursorPosY, cx, cy;
+        u16 best = 0xFFFF;
+        const struct RegionMapLocation *e = &gRegionMapEntries[sRegionMap->mapSecId];
+
+        for (cy = e->y + MAPCURSOR_Y_MIN; cy < e->y + e->height + MAPCURSOR_Y_MIN; cy++)
+        {
+            for (cx = e->x + MAPCURSOR_X_MIN; cx < e->x + e->width + MAPCURSOR_X_MIN; cx++)
+            {
+                u16 d = (cx > bx ? cx - bx : bx - cx) + (cy > by ? cy - by : by - cy);
+                if (GetMapSecIdAt(cx, cy) == sRegionMap->mapSecId && d < best)
+                {
+                    best = d;
+                    sRegionMap->cursorPosX = cx;
+                    sRegionMap->cursorPosY = cy;
+                }
+            }
+        }
+    }
 }
 
 static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
@@ -1418,6 +1442,30 @@ static void RegionMap_InitializeStateBasedOnSSTidalLocation(void)
     sRegionMap->playerIsInCave = FALSE;
     sRegionMap->cursorPosX = gRegionMapEntries[sRegionMap->mapSecId].x + x + MAPCURSOR_X_MIN;
     sRegionMap->cursorPosY = gRegionMapEntries[sRegionMap->mapSecId].y + y + MAPCURSOR_Y_MIN;
+
+    // v2.3.11: Routen der Stillen Küste können L-förmig sein. Liegt das errechnete Feld nicht
+    // auf dem MAPSEC, nimm das nächste Feld des MAPSECs im Rechteck.
+    if (GetRegionMapType(sRegionMap->mapSecId) == REGION_MAP_HOENN
+        && GetMapSecIdAt(sRegionMap->cursorPosX, sRegionMap->cursorPosY) != sRegionMap->mapSecId)
+    {
+        u16 bx = sRegionMap->cursorPosX, by = sRegionMap->cursorPosY, cx, cy;
+        u16 best = 0xFFFF;
+        const struct RegionMapLocation *e = &gRegionMapEntries[sRegionMap->mapSecId];
+
+        for (cy = e->y + MAPCURSOR_Y_MIN; cy < e->y + e->height + MAPCURSOR_Y_MIN; cy++)
+        {
+            for (cx = e->x + MAPCURSOR_X_MIN; cx < e->x + e->width + MAPCURSOR_X_MIN; cx++)
+            {
+                u16 d = (cx > bx ? cx - bx : bx - cx) + (cy > by ? cy - by : by - cy);
+                if (GetMapSecIdAt(cx, cy) == sRegionMap->mapSecId && d < best)
+                {
+                    best = d;
+                    sRegionMap->cursorPosX = cx;
+                    sRegionMap->cursorPosY = cy;
+                }
+            }
+        }
+    }
 }
 
 static u8 GetMapsecType(mapsec_u16_t mapSecId)
@@ -1510,6 +1558,18 @@ static u8 GetMapsecType(mapsec_u16_t mapSecId)
 mapsec_u16_t GetRegionMapSecIdAt(u16 x, u16 y)
 {
     return GetMapSecIdAt(x, y);
+}
+
+// v2.3.11: Liegt das MAPSEC auf der Karte der Stillen Küste? (Hoenn-MAPSECs ohne Feld: nein)
+bool32 RegionMap_MapSecAufKarte(mapsec_u16_t mapSecId)
+{
+    u32 x, y;
+
+    for (y = 0; y < MAP_HEIGHT; y++)
+        for (x = 0; x < MAP_WIDTH; x++)
+            if (sRegionMap_MapSectionLayout[y][x] == mapSecId)
+                return TRUE;
+    return FALSE;
 }
 
 static mapsec_u16_t CorrectSpecialMapSecId_Internal(mapsec_u16_t mapSecId)
@@ -2340,6 +2400,8 @@ static void CreateFlyDestIcons(void)
     for (i = 0; i < ARRAY_COUNT(sFlyLocations); i++)
     {
         if (sFlyLocations[i].regionMapType != regionMapType)
+            continue;
+        if (regionMapType == REGION_MAP_HOENN && !RegionMap_MapSecAufKarte(sFlyLocations[i].mapsec))
             continue;
 
         GetMapSecDimensions(sFlyLocations[i].mapsec, &x, &y, &width, &height);

@@ -13,6 +13,7 @@ Grauwasser_MapScripts::
 	.byte 0
 
 Grauwasser_OnTransition:
+	setflag FLAG_VISITED_DEWFORD_TOWN   @ v2.3.11: Flugziel
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_UNUSED_0x033

@@ -391,6 +391,9 @@ static void SetSpecialMapHasMon(u16 mapGroup, u16 mapNum)
     if (sPokedexAreaScreen->numSpecialAreas < MAX_AREA_MARKERS)
     {
         mapsec_u16_t regionMapSectionId = GetRegionMapSectionId(mapGroup, mapNum);
+        // v2.3.11: Höhlen aus Hoenn ohne Feld auf der Karte der Stillen Küste nicht markieren
+        if (GetRegionMapType(regionMapSectionId) == REGION_MAP_HOENN && !RegionMap_MapSecAufKarte(regionMapSectionId))
+            return;
         if (regionMapSectionId < MAPSEC_NONE)
         {
             // Don't highlight the area if it's a moving area (Marine/Terra Cave)

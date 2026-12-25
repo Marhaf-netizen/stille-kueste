@@ -11,6 +11,7 @@ Ankerbrueck_MapScripts::
 	.byte 0
 
 Ankerbrueck_OnTransition:
+	setflag FLAG_VISITED_SLATEPORT_CITY   @ v2.3.11: Flugziel
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	clearflag FLAG_UNUSED_0x02C

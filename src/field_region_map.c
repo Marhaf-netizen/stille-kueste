@@ -85,9 +85,9 @@ static const struct WindowTemplate sFieldRegionMapWindowTemplates[] =
     },
     [WIN_TITLE] = {
         .bg = 0,
-        .tilemapLeft = 22,
+        .tilemapLeft = 20,   // v2.3.11: breiter für „STILLE KÜSTE“
         .tilemapTop = 1,
-        .width = 7,
+        .width = 9,
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 25
@@ -230,14 +230,15 @@ static void PrintRegionMapSecName(void)
 
 static void PrintTitleWindowText(void)
 {
-    static const u8 FlyPromptText[] = _("{R_BUTTON} FLY");
+    static const u8 FlyPromptText[] = _("{R_BUTTON} FLIEGEN");
+    static const u8 sText_StilleKueste[] = _("STILLE KÜSTE");
     const u8 *region;
     if (IS_FRLG)
         region = gText_Kanto;
     else
-        region = gText_Hoenn;
-    u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x38);
-    u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x38);
+        region = sText_StilleKueste;
+    u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x48);
+    u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x48);
 
     FillWindowPixelBuffer(WIN_TITLE, PIXEL_FILL(1));
 

@@ -19,7 +19,7 @@
     {
       "id": "MAPSEC_DEWFORD_TOWN",
       "name": "GRAUWASSER",
-      "x": 2,
+      "x": 10,
       "y": 14,
       "width": 1,
       "height": 1
@@ -35,15 +35,15 @@
     {
       "id": "MAPSEC_FALLARBOR_TOWN",
       "name": "FENNHUSEN",
-      "x": 3,
-      "y": 0,
+      "x": 13,
+      "y": 8,
       "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_VERDANTURF_TOWN",
       "name": "SALZHÖFT",
-      "x": 4,
+      "x": 16,
       "y": 6,
       "width": 1,
       "height": 1
@@ -67,10 +67,10 @@
     {
       "id": "MAPSEC_SLATEPORT_CITY",
       "name": "ANKERBRÜCK",
-      "x": 8,
-      "y": 10,
+      "x": 10,
+      "y": 11,
       "width": 1,
-      "height": 2
+      "height": 1
     },
     {
       "id": "MAPSEC_MAUVILLE_CITY",
@@ -91,8 +91,8 @@
     {
       "id": "MAPSEC_FORTREE_CITY",
       "name": "FUNKHÖHE",
-      "x": 12,
-      "y": 0,
+      "x": 16,
+      "y": 3,
       "width": 1,
       "height": 1
     },
@@ -171,26 +171,26 @@
     {
       "id": "MAPSEC_ROUTE_106",
       "name": "GRAUWASSER-STRAND",
-      "x": 0,
-      "y": 13,
+      "x": 8,
+      "y": 14,
       "width": 2,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_107",
       "name": "KLIPPENPFAD",
-      "x": 3,
-      "y": 14,
-      "width": 3,
-      "height": 1
+      "x": 10,
+      "y": 12,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_108",
       "name": "DEICHWEG",
-      "x": 6,
-      "y": 14,
-      "width": 2,
-      "height": 1
+      "x": 11,
+      "y": 9,
+      "width": 3,
+      "height": 3
     },
     {
       "id": "MAPSEC_ROUTE_109",
@@ -227,10 +227,10 @@
     {
       "id": "MAPSEC_ROUTE_113",
       "name": "IRRLICHTMOOR",
-      "x": 4,
-      "y": 0,
-      "width": 4,
-      "height": 1
+      "x": 14,
+      "y": 7,
+      "width": 3,
+      "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_114",
@@ -275,10 +275,10 @@
     {
       "id": "MAPSEC_ROUTE_119",
       "name": "WINDHEIDE",
-      "x": 11,
-      "y": 0,
+      "x": 16,
+      "y": 4,
       "width": 1,
-      "height": 6
+      "height": 2
     },
     {
       "id": "MAPSEC_ROUTE_120",
@@ -443,8 +443,8 @@
     {
       "id": "MAPSEC_GRANITE_CAVE",
       "name": "NEBELGROTTE",
-      "x": 1,
-      "y": 13,
+      "x": 9,
+      "y": 12,
       "width": 1,
       "height": 1
     },
