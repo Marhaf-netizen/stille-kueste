@@ -4192,9 +4192,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .holdEffectParam = 10,
         .description = COMPOUND_STRING(
-            "Seltsame Haut zum Tragen für\n"
-            "POKéMON der Elementklasse\n"
-            "DRACHE."),
+            "Harte Schuppe, die DRACHE-\n"
+            "Attacken stärkt.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4210,8 +4210,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Upgrade"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "Eine seltsame Box der Silph\n"
-            "Co."),
+            "Eine seltsame Box voller\n"
+            "Technik.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4227,8 +4228,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Schützer"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "Eine Art Schutzvorrichtung.\n"
-            "Steif und schwer."),
+            "Eine steife, schwere\n"
+            "Schutzvorrichtung.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4245,7 +4247,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
             "Eine Schachtel voller\n"
-            "elektrischer Energie."),
+            "elektrischer Energie.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4262,7 +4265,8 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
             "Eine Schachtel voller\n"
-            "Magmaenergie."),
+            "Magmaenergie.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4278,9 +4282,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Dubiosdisc"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "Eine Scheibe voller seltsamer\n"
-            "Daten. Ihr Ursprung ist\n"
-            "unbekannt."),
+            "Scheibe voller seltsamer\n"
+            "Daten unbekannter Herkunft.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4296,9 +4300,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Düsterumhang"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "Ein Stoffumhang mit geistiger\n"
-            "Energie. Das Lieblingsstück\n"
-            "eines bestimmten POKéMON."),
+            "Ein Umhang voller\n"
+            "geistiger Energie.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4320,9 +4324,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = 500,
     #endif
         .description = COMPOUND_STRING(
-            "Eine seltsame Schuppe, durch\n"
-            "die sich bestimmte POKéMON\n"
-            "entwickeln."),
+            "Eine schillernde Schuppe\n"
+            "in allen Farben.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4338,8 +4342,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Sahnehäubchen"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "Ein lockeres, leicht süßliches\n"
-            "Häubchen aus Schlagsahne."),
+            "Ein lockeres, süßliches\n"
+            "Häubchen aus Schlagsahne.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -4355,9 +4360,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Duftbeutel"),
         .price = (I_PRICE >= GEN_7) ? 2000 * TREASURE_FACTOR : 2100,
         .description = COMPOUND_STRING(
-            "Ein mit Parfüm gefüllter\n"
-            "Beutel, der einen\n"
-            "penetranten Duft verströmt."),
+            "Ein Beutel mit Parfüm, der\n"
+            "penetrant duftet.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -8041,8 +8046,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 : 200,
         .holdEffect = HOLD_EFFECT_DEEP_SEA_SCALE,
         .description = COMPOUND_STRING(
-            "Item (Tragen) hebt SP. VERT.\n"
-            "von PERLU."),
+            "Hebt SP. VERT. von PERLU.\n"
+            "Eingesetzt entwickelt sich\n"
+            "PERLU."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -8060,8 +8066,9 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_PRICE >= GEN_7) ? 2000 : 200,
         .holdEffect = HOLD_EFFECT_DEEP_SEA_TOOTH,
         .description = COMPOUND_STRING(
-            "Item (Tragen) hebt SP. ANGR.\n"
-            "von PERLU."),
+            "Hebt SP. ANGR. von PERLU.\n"
+            "Eingesetzt entwickelt sich\n"
+            "PERLU."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -8869,8 +8876,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_TYPE_POWER,
         .holdEffectParam = TYPE_BOOST_PARAM,
         .description = COMPOUND_STRING(
-            "Item (Tragen) verstärkt\n"
-            "STAHL- Attacken."),
+            "Getragen verstärkt er\n"
+            "STAHL-Attacken.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_TYPE_BOOST_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -9445,8 +9453,9 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_FLINCH,
         .holdEffectParam = 10,
         .description = COMPOUND_STRING(
-            "Item (Tragen) kann Gegner\n"
-            "zurück- weichen lassen."),
+            "Getragen kann er Gegner\n"
+            "zurückschrecken lassen.\n"
+            "Entwickelt manche POKéMON."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_HELD_ITEM,
         .type = EVO_HELD_ITEM_TYPE,
@@ -14863,8 +14872,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Verbindungsschnur"),
         .price = 8000,
         .description = COMPOUND_STRING(
-            "Eine Schnur voller Energie,\n"
-            "die manche POKéMON mögen."),
+            "Eine Schnur voller Energie.\n"
+            "Ersetzt den Tausch bei\n"
+            "Tausch-Entwicklungen."),
         .pocket = POCKET_ITEMS,
         .sortType = ITEM_TYPE_EVOLUTION_ITEM,
         .type = ITEM_USE_PARTY_MENU,
