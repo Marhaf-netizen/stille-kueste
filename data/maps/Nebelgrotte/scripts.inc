@@ -243,6 +243,8 @@ Nebelgrotte_Text_Chamber:
 	.string "Dinge, dicht an dicht.\p"
 	.string "Und POKéBÄLLE. Alle offen.\n"
 	.string "Alle leer.\p"
+	.string "Was mit den POKéMON passiert\n"
+	.string "ist, steht nirgends.\p"
 	.string "Das sind die Opfer der TIEFE.\p"
 	.string "Das Meer hat sie nie geholt.$"
 
@@ -287,7 +289,10 @@ Nebelgrotte_Text_Tag:
 	.string "Namen hineingeritzt.\p"
 	.string "Es ist nicht wild. Es hat\n"
 	.string "einmal jemandem gehört.\p"
-	.string "Auch ZOBIRIS war ein Opfer.$"
+	.string "Auch ZOBIRIS war ein Opfer.\p"
+	.string "Wer es hier ausgesetzt hat,\n"
+	.string "hat nicht damit gerechnet,\l"
+	.string "dass es überlebt.$"
 
 Nebelgrotte_Text_TakeCap:
 	.string "Es verschwindet im Dunkeln.\p"
@@ -354,7 +359,9 @@ Nebelgrotte_Text_Ball:
 Nebelgrotte_Text_Doll:
 	.string "Eine nasse Stoffpuppe.\p"
 	.string "Ein Ohr ist ganz dünn. Jemand\n"
-	.string "hat sie oft daran gehalten.$"
+	.string "hat sie oft daran gehalten.\p"
+	.string "Ein Kind gibt so etwas nicht\n"
+	.string "her. Nicht, solange es lebt.$"
 
 Nebelgrotte_Text_Lantern:
 	.string "Eine Bootslaterne.\n"

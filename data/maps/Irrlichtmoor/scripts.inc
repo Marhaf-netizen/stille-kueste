@@ -147,7 +147,10 @@ Irrlichtmoor_Text_Graben1:
 	.string "Die Bohle gibt nach!\p"
 	.string "Du stürzt in den Graben.\n"
 	.string "Das Wasser ist eiskalt und\l"
-	.string "schwarz wie Teer.$"
+	.string "schwarz wie Teer.\p"
+	.string "Unten streift etwas dein Bein.\n"
+	.string "Ein Ast? Ein Stiefel?\l"
+	.string "Eine Hand?$"
 
 Irrlichtmoor_Text_Graben2:
 	.string "Etwas packt dich am Ärmel.\p"
@@ -200,8 +203,10 @@ Irrlichtmoor_Text_MarinNiederlage:
 	.string "Du warst immer schon besser.$"
 
 Irrlichtmoor_Text_Marin2:
-	.string "MARIN: Glaubst du, ich weiß\n"
-	.string "nicht, wie das aussieht?\p"
+	.string "MARIN: Hör auf, mich so\n"
+	.string "anzuglotzen, verdammt!\p"
+	.string "Glaubst du, ich weiß nicht,\n"
+	.string "wie das aussieht?\p"
 	.string "Mein Onkel ist da draußen.\n"
 	.string "Dein Vater auch.\p"
 	.string "Der PROPHET sagt, das Meer\n"

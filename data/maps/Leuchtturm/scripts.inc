@@ -294,6 +294,9 @@ Leuchtturm_Text_Gestaendnis:
 	.string "Es ging an und wieder aus.\n"
 	.string "Dreiundvierzig Sekunden an,\l"
 	.string "dreiundvierzig aus.\p"
+	.string "Ich hab gesehen, wie die\n"
+	.string "Laterne am Boot darauf\l"
+	.string "zufuhr. Dann ging sie aus.\p"
 	.string "Am Morgen lag das KRABBY\n"
 	.string "allein am Strand.\p"
 	.string "Vielleicht sind sie dem\n"
@@ -301,7 +304,8 @@ Leuchtturm_Text_Gestaendnis:
 	.string "Und meins hat sie nicht\n"
 	.string "zurückgeholt.\p"
 	.string "Ich habe es keinem erzählt.\n"
-	.string "Wer glaubt schon einer Frau,\l"
+	.string "Feige war das. Verdammt feige.\p"
+	.string "Wer glaubt schon einer Frau,\n"
 	.string "die nachts aufs Wasser starrt?$"
 
 Leuchtturm_Text_EddaDanach:

@@ -24,13 +24,13 @@ def moebel(name, datei, alt, texte):
 
 # ---------------------------------------------------------------- Grauwasser
 fig('GrauwasserFrau', 'Grauwasser', 'Grauwasser_EventScript_Woman', {0: [
-    'Seit das Boot weg ist, fährt keiner mehr raus.|Die Männer sitzen nur noch am Steg und starren aufs Wasser.',
+    'Seit das Boot weg ist, fährt keiner mehr raus.|Die Männer sitzen nur noch am Steg und starren aufs Wasser.|Der alte PEERS ist letzte Woche hinterhergeschwommen. Angespült hat\'s ihn nicht.',
     'Ich habe heute Morgen Brot gebacken. Für sechs.|Dabei sind wir nur noch drei.',
     'Die Möwen kommen nicht mehr bis ins Dorf. Früher haben sie uns die Fische geklaut.|Ich vermisse sogar das.',
     'Deine Mutter ist stark. Stärker als wir alle.|Pass trotzdem auf sie auf.',
 ]})
 fig('GrauwasserFischer', 'Grauwasser', 'Grauwasser_EventScript_Fisher', {0: [
-    'Drei Wochen. Kein Wrack, keine Planke, gar nichts.|Als hätte das Meer sie einfach verschluckt.',
+    'Drei Wochen. Kein Wrack, keine Planke, gar nichts.|Als hätte das Meer sie einfach verschluckt.|Die Frauen kochen noch für sie. Jeden Abend. Keiner traut sich, was zu sagen.',
     'Ich flicke Netze, die keiner mehr auswirft.|Was soll ich sonst mit meinen Händen machen?',
     'Das Wasser hat die falsche Farbe. Zu dunkel für diese Jahreszeit.',
     'Dein Vater hat nie ein Wetter falsch gelesen. Nie.|Es war kein Sturm, das sage ich dir.',
@@ -42,7 +42,7 @@ fig('GrauwasserJunge', 'Grauwasser', 'Grauwasser_EventScript_Boy', {0: [
     'Spielst du mit mir Fangen? Nein? Keiner will mehr spielen.',
 ]})
 fig('StrandFischer', 'GrauwasserStrand', 'GrauwasserStrand_EventScript_Fisher', {0: [
-    'Seit drei Wochen beißt kein einziger Fisch mehr an.|Und nachts… da singt das Wasser. Ich schwör\'s dir.',
+    'Seit drei Wochen beißt kein einziger Fisch mehr an.|Und nachts… da singt das Wasser. Ich schwör\'s dir.|Wer zu lange zuhört, geht irgendwann rein. Einfach so. Mit den Stiefeln an.',
     'Ich sitze hier jeden Tag. Vielleicht spült das Meer noch etwas an.|Irgendwas. Irgendwen.',
     'Im hohen Gras laufen wilde POKéMON herum. Ein bisschen Training schadet deinem KRABBY nicht.',
     'Hörst du das? Nein?|Genau. Keine einzige Welle.',
@@ -147,6 +147,7 @@ fig('WiebkesTochter', 'SlateportCity_House', 'SlateportCity_House_EventScript_Gi
 # ---------------------------------------------------------------- besiegte Trainer am Klippenpfad
 fig('Hinnerk', 'Klippenpfad', 'Klippenpfad_Text_HinnerkPost', {0: [
     'HINNERK: Dein Vater und ich haben zwanzig Jahre gefischt.|Nie war das Meer so still.',
+    'HINNERK: Letzte Woche trieb ein Ölzeug vorbei. Leer.|Ich hab\'s nicht rausgeholt. Ich wollte den Namen im Kragen nicht lesen.',
     'HINNERK: Ich angle hier oben, weil unten nichts mehr beißt. Hier oben auch nicht.',
     'HINNERK: Wenn du deinen Vater findest, sag ihm, er schuldet mir noch ein Bier.',
 ]}, kampf=True)
@@ -156,7 +157,8 @@ fig('Ole', 'Klippenpfad', 'Klippenpfad_Text_OlePost', {0: [
     'OLE: Oben am Pfad liegt manchmal etwas Nützliches im Gras. Halt die Augen offen.',
 ]}, kampf=True)
 fig('Novize', 'Klippenpfad', 'Klippenpfad_Text_NovizePost', {0: [
-    'Sie haben gesagt, ich sehe meinen Bruder wieder.|Ich muss nur genug geben.',
+    'Sie haben gesagt, ich sehe meinen Bruder wieder.|Sie haben ihn nie gefunden. Keinen Körper, kein Grab.|Also lebt er noch. Oder? Ich muss nur genug geben.',
+    'Scheiße, warum hab ich verloren? Jetzt denken die, ich glaub nicht genug.|Die werfen mich raus. Oder ins Wasser.',
     'Die Kutte kratzt. Aber man gewöhnt sich daran, sagen sie.',
     'Der Prophet spricht nie laut. Trotzdem hört man ihn überall.',
 ]}, kampf=True)

@@ -377,19 +377,25 @@ Klippenpfad_Text_KrabbyNoise:
 	.string "Scheren!$"
 
 Klippenpfad_Text_RueneIntro:
-	.string "Da ist jemand! Ohne Kutte!\p"
+	.string "Scheiße, da ist jemand!\n"
+	.string "Ohne Kutte!\p"
 	.string "Das KRABBY… Das Meer hat es\n"
-	.string "ausgespuckt. Gib es zurück!$"
+	.string "ausgespuckt. Gib's zurück, du\l"
+	.string "kleiner Dieb!$"
 
 Klippenpfad_Text_RueneDefeat:
-	.string "Es wehrt sich…?$"
+	.string "Verdammt… es wehrt sich?$"
 
 Klippenpfad_Text_ImkeIntro:
-	.string "Geh beiseite, RUNE.\p"
+	.string "Geh beiseite, RUNE, du\n"
+	.string "Jammerlappen.\p"
 	.string "Wer das Meer bestiehlt, den\n"
-	.string "holt es sich selbst!$"
+	.string "zieht es runter. Ich hab\l"
+	.string "gesehen, wie das aussieht.\p"
+	.string "Die Augen bleiben offen.$"
 
 Klippenpfad_Text_ImkeDefeat:
+	.string "Du kleines Arschloch.\n"
 	.string "Das wirst du bereuen.$"
 
 Klippenpfad_Text_Prophet4:
@@ -401,7 +407,8 @@ Klippenpfad_Text_Prophet4:
 Klippenpfad_Text_Marin1:
 	.string "MARIN: {PLAYER}…\n"
 	.string "Warum bist du hergekommen?\p"
-	.string "Du hast alles kaputt gemacht.\p"
+	.string "Du hast alles kaputt gemacht,\n"
+	.string "verdammt!\p"
 	.string "Er hat mich gehört! Zum ersten\n"
 	.string "Mal hat mir jemand zugehört!$"
 

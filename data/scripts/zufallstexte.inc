@@ -476,9 +476,10 @@ Zufall_EventScript_Hinnerk::
 	faceplayer
 	goto Zufall_EventScript_Hinnerk_ab0
 Zufall_EventScript_Hinnerk_ab0:
-	random 3
+	random 4
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hinnerk_ab0_1
 	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Hinnerk_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Hinnerk_ab0_3
 	msgbox Zufall_Text_Hinnerk_0_0, MSGBOX_DEFAULT
 	release
 	end
@@ -488,6 +489,10 @@ Zufall_EventScript_Hinnerk_ab0_1:
 	end
 Zufall_EventScript_Hinnerk_ab0_2:
 	msgbox Zufall_Text_Hinnerk_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hinnerk_ab0_3:
+	msgbox Zufall_Text_Hinnerk_0_3, MSGBOX_DEFAULT
 	release
 	end
 
@@ -516,9 +521,10 @@ Zufall_EventScript_Novize::
 	faceplayer
 	goto Zufall_EventScript_Novize_ab0
 Zufall_EventScript_Novize_ab0:
-	random 3
+	random 4
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Novize_ab0_1
 	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Novize_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Novize_ab0_3
 	msgbox Zufall_Text_Novize_0_0, MSGBOX_DEFAULT
 	release
 	end
@@ -528,6 +534,10 @@ Zufall_EventScript_Novize_ab0_1:
 	end
 Zufall_EventScript_Novize_ab0_2:
 	msgbox Zufall_Text_Novize_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Novize_ab0_3:
+	msgbox Zufall_Text_Novize_0_3, MSGBOX_DEFAULT
 	release
 	end
 
@@ -1601,7 +1611,10 @@ Zufall_Text_GrauwasserFrau_0_0:
 	.string "Seit das Boot weg ist, fährt\n"
 	.string "keiner mehr raus.\p"
 	.string "Die Männer sitzen nur noch am\n"
-	.string "Steg und starren aufs Wasser.$"
+	.string "Steg und starren aufs Wasser.\p"
+	.string "Der alte PEERS ist letzte\n"
+	.string "Woche hinterhergeschwommen.\l"
+	.string "Angespült hat's ihn nicht.$"
 
 Zufall_Text_GrauwasserFrau_0_1:
 	.string "Ich habe heute Morgen Brot\n"
@@ -1623,7 +1636,10 @@ Zufall_Text_GrauwasserFischer_0_0:
 	.string "Drei Wochen. Kein Wrack, keine\n"
 	.string "Planke, gar nichts.\p"
 	.string "Als hätte das Meer sie einfach\n"
-	.string "verschluckt.$"
+	.string "verschluckt.\p"
+	.string "Die Frauen kochen noch für\n"
+	.string "sie. Jeden Abend. Keiner traut\l"
+	.string "sich, was zu sagen.$"
 
 Zufall_Text_GrauwasserFischer_0_1:
 	.string "Ich flicke Netze, die keiner\n"
@@ -1668,7 +1684,10 @@ Zufall_Text_StrandFischer_0_0:
 	.string "Seit drei Wochen beißt kein\n"
 	.string "einziger Fisch mehr an.\p"
 	.string "Und nachts… da singt das\n"
-	.string "Wasser. Ich schwör's dir.$"
+	.string "Wasser. Ich schwör's dir.\p"
+	.string "Wer zu lange zuhört, geht\n"
+	.string "irgendwann rein. Einfach so.\l"
+	.string "Mit den Stiefeln an.$"
 
 Zufall_Text_StrandFischer_0_1:
 	.string "Ich sitze hier jeden Tag.\n"
@@ -1994,11 +2013,18 @@ Zufall_Text_Hinnerk_0_0:
 	.string "Nie war das Meer so still.$"
 
 Zufall_Text_Hinnerk_0_1:
+	.string "HINNERK: Letzte Woche trieb\n"
+	.string "ein Ölzeug vorbei. Leer.\p"
+	.string "Ich hab's nicht rausgeholt.\n"
+	.string "Ich wollte den Namen im Kragen\l"
+	.string "nicht lesen.$"
+
+Zufall_Text_Hinnerk_0_2:
 	.string "HINNERK: Ich angle hier oben,\n"
 	.string "weil unten nichts mehr beißt.\l"
 	.string "Hier oben auch nicht.$"
 
-Zufall_Text_Hinnerk_0_2:
+Zufall_Text_Hinnerk_0_3:
 	.string "HINNERK: Wenn du deinen Vater\n"
 	.string "findest, sag ihm, er schuldet\l"
 	.string "mir noch ein Bier.$"
@@ -2023,13 +2049,23 @@ Zufall_Text_Ole_0_2:
 Zufall_Text_Novize_0_0:
 	.string "Sie haben gesagt, ich sehe\n"
 	.string "meinen Bruder wieder.\p"
-	.string "Ich muss nur genug geben.$"
+	.string "Sie haben ihn nie gefunden.\n"
+	.string "Keinen Körper, kein Grab.\p"
+	.string "Also lebt er noch. Oder? Ich\n"
+	.string "muss nur genug geben.$"
 
 Zufall_Text_Novize_0_1:
+	.string "Scheiße, warum hab ich\n"
+	.string "verloren? Jetzt denken die,\l"
+	.string "ich glaub nicht genug.\p"
+	.string "Die werfen mich raus. Oder ins\n"
+	.string "Wasser.$"
+
+Zufall_Text_Novize_0_2:
 	.string "Die Kutte kratzt. Aber man\n"
 	.string "gewöhnt sich daran, sagen sie.$"
 
-Zufall_Text_Novize_0_2:
+Zufall_Text_Novize_0_3:
 	.string "Der Prophet spricht nie laut.\n"
 	.string "Trotzdem hört man ihn überall.$"
 

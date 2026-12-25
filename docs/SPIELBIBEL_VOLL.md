@@ -10,7 +10,7 @@ Dieser Entwurf setzt die Demo (`docs/SPIELBIBEL.md`, v1.0–v1.2) zum vollen Spi
 
 **Leitmotiv Leuchtfeuer:** Jede Arena hütet ein Feuer. Ein Orden heißt: Das Feuer brennt wieder, und die Küste ist ein Stück sichtbarer. Die Orden sind damit kein Weg zum Champion, sondern Teil der Suche. Eddas Versprechen am Ende der Demo („Ich lasse mein Licht jede Nacht brennen“) ist der Auftakt.
 
-**Ton (Entscheidung des Nutzers, 23.12.2026):** düster und rau, ein Hack ab 16/18. Tod darf ausdrücklich vorkommen und Folgen haben, nicht nur angedeutet werden. Die Sprache darf derb sein: Kraftausdrücke wie „Arschloch“, „Wichser“ oder „Hurensohn“ sind erlaubt. Sie sollen zu den Figuren passen (Rüpel der TIEFE, Rabe und die Schmuggler, Grete, Marin im Streit) und gezielt fallen, nicht in jedem Satz, damit sie wirken. Die Demo-Texte können später in diesem Ton nachgeschärft werden.
+**Ton (Entscheidung des Nutzers, 23.12.2026):** düster und rau, ein Hack ab 16/18. Tod darf ausdrücklich vorkommen und Folgen haben, nicht nur angedeutet werden. Die Sprache darf derb sein: Kraftausdrücke wie „Arschloch“, „Wichser“ oder „Hurensohn“ sind erlaubt. Sie sollen zu den Figuren passen (Rüpel der TIEFE, Rabe und die Schmuggler, Grete, Marin im Streit) und gezielt fallen, nicht in jedem Satz, damit sie wirken. Die Texte von Demo, Akt 1 und Akt-2-Anfang sind seit v2.3.2 in diesem Ton nachgeschärft.
 
 **Kernideen (zusätzlich zur Demo):**
 

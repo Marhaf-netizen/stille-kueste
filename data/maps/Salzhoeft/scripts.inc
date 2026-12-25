@@ -590,15 +590,22 @@ Salzhoeft_Text_TelseHinweis:
 
 Salzhoeft_Text_KnutIntro:
 	.string "He! Verpiss dich, Kleiner.\n"
-	.string "Das Lager gehört der TIEFE.$"
+	.string "Das Lager gehört der TIEFE.\p"
+	.string "Oder willst du wissen, wie\n"
+	.string "tief das Becken am Kai ist?\l"
+	.string "Mit 'nem Stein am Bein?$"
 
 Salzhoeft_Text_KnutDefeat:
-	.string "Scheiße…$"
+	.string "Scheiße…\n"
+	.string "Du verdammter Hurensohn.$"
 
 Salzhoeft_Text_KnutDanach:
 	.string "KNUT: Mach doch, was du willst.\n"
 	.string "Drinnen ist SÜNJE.\p"
-	.string "Die ist nicht so nett wie ich.$"
+	.string "Die ist nicht so nett wie ich.\p"
+	.string "Der Letzte, der ihr dumm kam,\n"
+	.string "liegt jetzt im Becken. Der\l"
+	.string "kam nicht wieder hoch.$"
 
 Salzhoeft_Text_Ortsschild:
 	.string "SALZHÖFT\n"
@@ -740,8 +747,9 @@ Salzhoeft_Text_Grete1:
 Salzhoeft_Text_Marin1:
 	.string "MARIN: Lass ihn, GRETE. Das\n"
 	.string "mach ich.\p"
-	.string "Ich hab dir gesagt, du sollst\n"
-	.string "nach Hause gehen.\p"
+	.string "Verdammt, {PLAYER}! Ich hab\n"
+	.string "dir gesagt, du sollst nach\l"
+	.string "Hause gehen!\p"
 	.string "Jedes Feuer an der Küste ist\n"
 	.string "eine Lüge, sagt ER.\p"
 	.string "Das Meer soll nur ein Licht\n"
@@ -759,11 +767,15 @@ Salzhoeft_Text_MarinNiederlage:
 
 Salzhoeft_Text_Marin2:
 	.string "MARIN: Das ändert nichts. Gar\n"
-	.string "nichts.$"
+	.string "nichts.\p"
+	.string "Hör auf, mich zu retten.\n"
+	.string "Ich bin nicht dein\l"
+	.string "Scheißprojekt.$"
 
 Salzhoeft_Text_Grete2:
 	.string "GRETE: Erbärmlich, MARIN.\p"
-	.string "Geh mir aus dem Weg.$"
+	.string "Heul woanders. Geh mir aus\n"
+	.string "dem Weg, du Rotzlöffel.$"
 
 Salzhoeft_Text_HeilTelse1:
 	.string "TELSE: Hier, fang! Sole-\n"
@@ -780,7 +792,10 @@ Salzhoeft_Text_Grete3:
 	.string "Ich glaube an das, was\n"
 	.string "funktioniert.\p"
 	.string "Und du funktionierst nicht\n"
-	.string "mehr lange.$"
+	.string "mehr lange.\p"
+	.string "Leute wie dich hab ich schon\n"
+	.string "ins Wasser gestoßen. Die\l"
+	.string "singen jetzt auch nicht mehr.$"
 
 Salzhoeft_Text_GreteNiederlage:
 	.string "GRETE: …Interessant.$"

@@ -245,7 +245,7 @@ Grauwasser_Text_Mom2:
 	.string "Das ganze Dorf ist oben an den\n"
 	.string "Klippen. Bei diesen Kutten.\p"
 	.string "Ich kann da nicht hin.\n"
-	.string "Nicht zu denen.\p"
+	.string "Nicht zu diesen Aasgeiern.\p"
 	.string "Bitte, {PLAYER}.\n"
 	.string "Hol Marin da raus.\p"
 	.string "Auf dich hört er noch.\p"
@@ -255,6 +255,9 @@ Grauwasser_Text_Mom2:
 	.string "Leer.\n"
 	.string "Die Fischer haben es am Steg\l"
 	.string "festgemacht.\p"
+	.string "Drei Wochen hab ich auf das\n"
+	.string "Boot gewartet. Jetzt ist es\l"
+	.string "da. Und er nicht.\p"
 	.string "Ich bringe es nicht über mich,\n"
 	.string "es anzusehen. Vielleicht du…$"
 

@@ -83,6 +83,8 @@ Windheide_Text_PietDefeat:
 Windheide_Text_MalteIntro:
 	.string "Siehst du die Möwen? Nein?\n"
 	.string "Eben. Keine einzige.\p"
+	.string "Die liegen unten im Watt.\n"
+	.string "Dutzende. Keiner weiß, warum.\p"
 	.string "Meine Vögel fliegen trotzdem.\n"
 	.string "Pass auf!$"
 

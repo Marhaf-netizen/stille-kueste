@@ -59,7 +59,10 @@ Salzhoeft_Lagerhaus_Text_SuenjeDefeat:
 Salzhoeft_Lagerhaus_Text_SuenjeDanach:
 	.string "SÜNJE: Bald sind die Glocken\n"
 	.string "wach. Dann braucht keiner mehr\l"
-	.string "Salz. Und keine Leuchtfeuer.$"
+	.string "Salz. Und keine Leuchtfeuer.\p"
+	.string "Die Ketten? Keine Sorge.\n"
+	.string "Die sind nicht für dich.\p"
+	.string "Noch nicht.$"
 
 Salzhoeft_Lagerhaus_Text_FingerWeg:
 	.string "SÜNJE: Finger weg von der Kiste!$"
@@ -74,7 +77,10 @@ Salzhoeft_Lagerhaus_Text_Helme2:
 	.string "Darunter Ketten. Lange, schwere\n"
 	.string "Ketten.\p"
 	.string "An den Enden Schellen. Gerade\n"
-	.string "groß genug für ein Fußgelenk.$"
+	.string "groß genug für ein Fußgelenk.\p"
+	.string "An einer Schelle klebt etwas\n"
+	.string "Dunkles, längst getrocknet.\l"
+	.string "Kein Rost.$"
 
 Salzhoeft_Lagerhaus_Text_Helme3:
 	.string "KRABBY springt aus dem Ball und\n"

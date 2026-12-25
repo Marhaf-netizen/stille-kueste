@@ -1,6 +1,6 @@
 # Testtreiber ohne Fenster: steuert gba.c, liest Position/Variablen aus dem RAM.
 # Bauen: apt-get install libmgba-dev; gcc -O2 -o /tmp/gba tools/claude/headless/gba.c -lmgba
-import subprocess, struct, json, re, os
+import subprocess, struct, json, re, os, bisect
 from collections import deque
 A, B, SEL, START, RIGHT, LEFT, UP, DOWN = 1, 2, 4, 8, 16, 32, 64, 128
 ROOT = os.path.abspath(os.path.dirname(__file__) + '/../../..')
@@ -19,6 +19,28 @@ class Game:
         self.maps = {(i, j): m for i, n in enumerate(g['group_order']) for j, m in enumerate(g[n])}
         self.lay = {l.get('id'): l for l in json.load(open(ROOT + '/data/layouts/layouts.json'))['layouts']}
         self.battles = []; self.last = ()
+        # v2.3.2: TEXTSHOTS=Label1,Label2,Praefix* macht in mash() je wartender Textbox dieser Labels einen Screenshot
+        self.tshots = [s for s in os.environ.get('TEXTSHOTS', '').split(',') if s]
+        if self.tshots:
+            self.tlab = sorted((a, n) for n, a in self.sym.items() if '_Text_' in n)
+            self.taddr = [a for a, n in self.tlab]; self.tdone = set(); self.tcount = {}
+    def textshot(self):
+        # Quelle der Box: msgbox-Text (sGlobalScriptContext.data[0]) oder Trainer-Intro (gTrainerBattleParameter.introTextA)
+        n = None
+        for src in (self.u(self.sym['sGlobalScriptContext'] + 100, 4), self.u(self.sym['gTrainerBattleParameter'] + 4, 4)):
+            i = bisect.bisect_right(self.taddr, src) - 1
+            if i >= 0 and any(self.tlab[i][1] == s or s.endswith('*') and self.tlab[i][1].startswith(s[:-1]) for s in self.tshots):
+                n = self.tlab[i][1]; break
+        if not n: return
+        cur = lambda: (lambda a: self.u(a, 4) if a else 0)(self.u(self.sym['sFirstTextPrinter'], 4))
+        p = cur()
+        for _ in range(100):                       # warten, bis die Box fertig geschrieben ist
+            self.run(6); q = cur()
+            if q == p: break
+            p = q
+        if (src, p) in self.tdone: return
+        self.tdone.add((src, p)); k = self.tcount.get(n, 0) + 1; self.tcount[n] = k
+        self.shot(f'text_{n}_{k:02d}')
     def cmd(self, s):
         self.p.stdin.write(s + '\n'); self.p.stdin.flush(); return self.p.stdout.readline().strip()
     def run(self, n=1): self.cmd(f'r {n}')
@@ -78,6 +100,7 @@ class Game:
                 self.run(10); continue
             calm = 0
             if b and self.mon(0)[3] and self.mon(1)[3]: self.choose(); self.last = [self.mon(0)[2:], self.mon(1)[0], self.mon(1)[2:]]
+            if self.tshots and not b: self.textshot()
             self.key(btn, 3, 14)
             if shots and i % shots[1] == 0: self.shot(f'{shots[0]}_{n:03d}'); n += 1
         return False
