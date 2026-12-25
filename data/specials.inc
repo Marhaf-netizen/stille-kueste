@@ -646,3 +646,5 @@ gSpecials::
 	def_special Leuchtfeuer_Merken
 	def_special Funkraum_Ort
 	def_special Funkraum_Kartenname
+	def_special Strandgut_Pruefen
+	def_special Strandgut_Geben

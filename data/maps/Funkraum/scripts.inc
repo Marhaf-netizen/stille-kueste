@@ -5,7 +5,7 @@
 @ Funkraum_Kartenname setzt den Kartennamen (Speichern, Karte) auf den des Centers, ohne
 @ VAR_RESULT zu ändern (ON_RESUME läuft auch nach dem Attacken-Erinnerer).
 @ Links die Funkerin am Funkgerät, Mitte der ATTACKEN-ERINNERER (5.000 P je Attacke),
-@ rechts bleibt die Theke frei für die Pflegestation (v2.3.6). Davor das VERMISSTENBRETT.
+@ rechts TOMKE mit der Pflegestation (v2.3.6, ganz unten). Davor das VERMISSTENBRETT.
 
 Funkraum_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Funkraum_OnTransition
@@ -474,3 +474,174 @@ Funkraum_Text_FunkBenno:
 	.string "Es sucht: die Funkstation.\p"
 	.string "“Wer ihn findet: Ohne BENNO\n"
 	.string "fällt uns bald der Strom aus.”$"
+
+@ ---------------------------------------------------------------- PFLEGESTATION (v2.3.6)
+@ TOMKE an der rechten Theke pflegt angespülte POKéMON. Für 10.000 P gibt sie ein zufälliges
+@ (special Strandgut_Pruefen / Strandgut_Geben in src/strandgut.c, Level 5 x Orden).
+@ FLAG_UNUSED_0x046: ihre Vorstellung gehört. Kein VAR_RESULT im ON_RESUME (siehe oben).
+
+Funkraum_EventScript_Pflegerin::
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x046, Funkraum_EventScript_PflegerinFrage
+	msgbox Funkraum_Text_PflegerinIntro, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x046
+Funkraum_EventScript_PflegerinFrage:
+	special Strandgut_Pruefen
+	goto_if_eq VAR_RESULT, 0, Funkraum_EventScript_PflegerinKeinOrden
+	goto_if_eq VAR_RESULT, 1, Funkraum_EventScript_PflegerinVoll
+	checkmoney 10000
+	goto_if_eq VAR_RESULT, FALSE, Funkraum_EventScript_PflegerinKeinGeld
+	showmoneybox 0, 0
+	buffernumberstring STR_VAR_2, VAR_0x8005
+	msgbox Funkraum_Text_PflegerinPreis, MSGBOX_YESNO
+	hidemoneybox
+	goto_if_eq VAR_RESULT, NO, Funkraum_EventScript_PflegerinNein
+	special Strandgut_Geben
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Funkraum_EventScript_PflegerinVoll
+	copyvar VAR_0x8007, VAR_RESULT
+	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8006
+	removemoney 10000
+	playse SE_SHOP
+	msgbox Funkraum_Text_PflegerinDanke, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FUNKRAUM_PFLEGERIN, Common_Movement_FaceUp
+	waitmovement 0
+	delay 30
+	applymovement LOCALID_FUNKRAUM_PFLEGERIN, Common_Movement_FaceDown
+	waitmovement 0
+	bufferspeciesname STR_VAR_1, VAR_0x8006
+	random 3
+	switch VAR_RESULT
+	case 0, Funkraum_EventScript_PflegerinFund1
+	case 1, Funkraum_EventScript_PflegerinFund2
+	msgbox Funkraum_Text_PflegerinFund3, MSGBOX_DEFAULT
+	goto Funkraum_EventScript_PflegerinUebergabe
+	end
+
+Funkraum_EventScript_PflegerinFund1:
+	msgbox Funkraum_Text_PflegerinFund1, MSGBOX_DEFAULT
+	goto Funkraum_EventScript_PflegerinUebergabe
+	end
+
+Funkraum_EventScript_PflegerinFund2:
+	msgbox Funkraum_Text_PflegerinFund2, MSGBOX_DEFAULT
+	goto Funkraum_EventScript_PflegerinUebergabe
+	end
+
+Funkraum_EventScript_PflegerinUebergabe:
+	playfanfare MUS_OBTAIN_ITEM
+	message Funkraum_Text_PflegerinErhalten
+	waitmessage
+	waitfanfare
+	bufferspeciesname STR_VAR_1, VAR_0x8006
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Funkraum_EventScript_PflegerinOhneName
+	goto_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Funkraum_EventScript_PflegerinNameBox
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Funkraum_EventScript_PflegerinOhneName
+	end
+
+Funkraum_EventScript_PflegerinNameBox:
+	call Common_EventScript_NameReceivedBoxMon
+Funkraum_EventScript_PflegerinOhneName:
+	call_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	msgbox Funkraum_Text_PflegerinAbschied, MSGBOX_DEFAULT
+	release
+	end
+
+Funkraum_EventScript_PflegerinKeinOrden:
+	msgbox Funkraum_Text_PflegerinKeinOrden, MSGBOX_DEFAULT
+	release
+	end
+
+Funkraum_EventScript_PflegerinVoll:
+	msgbox Funkraum_Text_PflegerinVoll, MSGBOX_DEFAULT
+	release
+	end
+
+Funkraum_EventScript_PflegerinKeinGeld:
+	msgbox Funkraum_Text_PflegerinKeinGeld, MSGBOX_DEFAULT
+	release
+	end
+
+Funkraum_EventScript_PflegerinNein:
+	msgbox Funkraum_Text_PflegerinNein, MSGBOX_DEFAULT
+	release
+	end
+
+Funkraum_Text_PflegerinIntro:
+	.string "Ich bin TOMKE. Ich pflege die\n"
+	.string "POKéMON, die angespült werden.\p"
+	.string "Manche treiben halb tot im Tang.\n"
+	.string "Manche liegen am Strand und\l"
+	.string "schreien nach jemandem.\p"
+	.string "Ob sie einen Trainer hatten,\n"
+	.string "weiß keiner. Manche sind wild.\l"
+	.string "Manche haben einfach nur Angst.\p"
+	.string "Futter, Tränke, Decken.\n"
+	.string "Das kostet alles.\p"
+	.string "Wer 10.000 P spendet, nimmt\n"
+	.string "eins mit.\p"
+	.string "Welches, such ich nicht aus.\n"
+	.string "Es kommt das, das wieder\l"
+	.string "jemandem trauen kann.$"
+
+Funkraum_Text_PflegerinPreis:
+	.string "Eine Spende von 10.000 P.\n"
+	.string "Die hier sind etwa Level {STR_VAR_2}.\p"
+	.string "Willst du eins mitnehmen?$"
+
+Funkraum_Text_PflegerinDanke:
+	.string "Danke. Wirklich.\n"
+	.string "Warte kurz.$"
+
+Funkraum_Text_PflegerinFund1:
+	.string "Das hier ist {STR_VAR_1}.\p"
+	.string "Es lag im Spülsaum, zwischen\n"
+	.string "Tang und Netzresten. Es hat\l"
+	.string "tagelang nichts gefressen.$"
+
+Funkraum_Text_PflegerinFund2:
+	.string "Das hier ist {STR_VAR_1}.\p"
+	.string "Ein Fischer hat es aus dem\n"
+	.string "Hafenbecken gezogen. Es hat\l"
+	.string "nach ihm geschnappt.\p"
+	.string "Jetzt nicht mehr. Jetzt wartet\n"
+	.string "es nur noch.$"
+
+Funkraum_Text_PflegerinFund3:
+	.string "Das hier ist {STR_VAR_1}.\p"
+	.string "Es saß drei Nächte auf einem\n"
+	.string "Stein im Watt und hat aufs Meer\l"
+	.string "gestarrt. Als würde es auf\l"
+	.string "jemanden warten.$"
+
+Funkraum_Text_PflegerinErhalten:
+	.string "{PLAYER} erhält {STR_VAR_1}!$"
+
+Funkraum_Text_PflegerinAbschied:
+	.string "Sei gut zu ihm.\n"
+	.string "Es hat schon genug verloren.$"
+
+Funkraum_Text_PflegerinKeinOrden:
+	.string "Die hier sind noch zu verstört.\p"
+	.string "Ich gebe sie nur Trainern, die\n"
+	.string "schon einen Orden haben.$"
+
+Funkraum_Text_PflegerinVoll:
+	.string "Dein Team ist voll, und im PC\n"
+	.string "ist auch kein Platz mehr.\p"
+	.string "Mach erst Platz. Ich will nicht,\n"
+	.string "dass wieder eins irgendwo\l"
+	.string "liegen bleibt.$"
+
+Funkraum_Text_PflegerinKeinGeld:
+	.string "Du hast keine 10.000 P.\p"
+	.string "Ist schon gut. Die laufen\n"
+	.string "nicht weg. Wohin auch.$"
+
+Funkraum_Text_PflegerinNein:
+	.string "Schon gut. Ich bin hier.\n"
+	.string "Jeden Tag.$"
