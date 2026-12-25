@@ -118,7 +118,7 @@ Drei Akte, jeder einzeln spielbar und veröffentlicht. Die Demo ist der Prolog.
 ### Akt 2: Das Watt (Orden 4–6)
 
 1. **Funkhöhe:** Ilka spielt die Aufnahmen vom singenden Wasser ab und erkennt im Takt ein Lebewesen. Orden 4. Sie entschlüsselt das grüne Licht: ein Lanturn, das jemand im Takt aufleuchten lässt.
-2. **Lapras:** Klipp leiht dem Spieler sein Lapras (Surfer).
+2. **Lapras:** Klipp leiht dem Spieler sein Lapras; es trägt ihn übers Wasser, die VM SURFER kommt erst später.
 3. **Wattenhaven und Rungholt:** Die Gezeitenuhr legt das Watt trocken. In Rungholt findet der Spieler frische Spuren von Tauchern und Zobiris' früheren Trainer, der fliehen konnte. Er erzählt von der Insel. Orden 5 im Kirchturm bei Smilla.
 4. **Kloster Stillwasser:** Mutter Agnes erzählt, wie die Sekte begann, und nennt den Namen des Propheten nicht, nur: „Er hat seine Frau ans Meer verloren.“ Orden 6.
 5. **Ende von Akt 2:** Rivalenkampf 4 auf dem Deich. Danach spielt der Spieler Marin die Funkaufnahme vor. Marin erkennt seinen Onkel und flieht.
@@ -202,7 +202,7 @@ Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt, drei weitere am
 | Arena 8 | Entschieden: Eis, Gunnar als Eddas Vater | – |
 | Gibt es eine Liga? | Entschieden: keine Liga, Finale im Tempel und in Rungholt; **danach ein Nachspiel (Aftergame) ist Pflicht** (Inhalt offen, gehört in Akt 4 / v4.x; dort auch das Fangen des schwarzen Lugia) | – |
 | Ebbe und Flut | Entschieden: Gezeitenuhr als Schalter | – |
-| Surfer | Entschieden: über Klipps Lapras im zweiten Akt | – |
+| Surfer | Entschieden: über Klipps Lapras im zweiten Akt; ergänzt (Nutzer, 25.12.2026): Lapras trägt den Spieler zuerst, die VM SURFER gibt es erst danach (Vorschlag: von SMILLA nach Orden 5) | – |
 | Wann kommt die Weiche zum Beitritt zur TIEFE? | Entschieden (Nutzer, 25.12.2026): als erstes Paket von Akt 3, direkt nach Marins Flucht; das Akt-2-Finale v3.0 bleibt ohne Weiche | – |
 | Feuerzähler am Kap Nordfeuer | Entschieden (Nutzer, 25.12.2026): Das Nordfeuer brennt bis kurz vor Gunnars Arena, dann greift die TIEFE es an und löscht es; nach Orden 8 wird es neu entzündet, erst dann „8 von 8“ | – |
 | Texte im neuen Ton | Entschieden (Nutzer, 25.12.2026): eigenes Paket v2.3.2 vor v2.4, das die vorhandenen Texte nachschärft | – |

@@ -47,6 +47,7 @@ routen = [
     ('Weg nach Norden', [(560, 310), (480, 220), (410, 150)], False, False),
     ('Kapweg', [(415, 130), (520, 90), (610, 65)], False, False),
     ('Überfahrt', [(390, 140), (260, 120), (135, 120)], False, True),
+    ('Rundweg übers Meer (Idee, mit VM Surfer)', [(150, 440), (170, 640), (230, 850), (250, 1050), (270, 1230), (400, 1290)], False, True),
 ]
 # Gebiete ohne eigenen Ort (Fläche): Name, Mitte, Radius, gebaut?, Farbe
 gebiete = [
@@ -99,6 +100,7 @@ for name, pts, gebaut, wasser in routen:
         gestrichelt(pts, farbe, 4)
     mx, my = pts[len(pts) // 2]
     if name.startswith('Seeweg'): mx, my = 440, 272
+    if name.startswith('Rundweg'): mx, my = 20, 760
     d.text((mx + 14, my), name, font=KLEIN if gebaut else MINI, fill=TEXT if gebaut else (225, 230, 235) if wasser else PLAN, anchor='lm')
 
 def flamme(x, y, an=True):
@@ -122,7 +124,7 @@ for name, (x, y), art, gebaut, akt, feuer, notiz in orte:
 # Titel und Legende
 d.rectangle((600, 1150, 985, 1385), fill=(232, 224, 196), outline=(60, 50, 40), width=2)
 d.text((792, 1172), 'DIE STILLE KÜSTE', font=font('DejaVuSerif-Bold.ttf', 26), fill=TEXT, anchor='mm')
-d.text((792, 1200), 'Kartenentwurf · Stand v2.3.5', font=KLEIN, fill=PLAN, anchor='mm')
+d.text((792, 1200), 'Kartenentwurf 2 · 10 Orte, 8 Arenen', font=KLEIN, fill=PLAN, anchor='mm')
 ly = 1228
 d.rectangle((618, ly - 9, 636, ly + 9), fill=(200, 60, 50), outline=(40, 20, 10), width=2); d.text((648, ly), 'Ort, gebaut', font=KLEIN, fill=TEXT, anchor='lm')
 d.rectangle((800, ly - 8, 816, ly + 8), fill=(190, 170, 150), outline=PLAN, width=2); d.text((826, ly), 'Ort, geplant', font=KLEIN, fill=TEXT, anchor='lm')
@@ -133,7 +135,7 @@ ly += 30
 flamme(627, ly + 2); d.text((648, ly), 'Leuchtfeuer brennt', font=KLEIN, fill=TEXT, anchor='lm')
 flamme(809, ly + 2, False); d.text((826, ly), 'noch aus', font=KLEIN, fill=TEXT, anchor='lm')
 ly += 32
-for z in ('Meer im Westen, Weg von Süd nach Nord.', 'Wasserwege erst mit Surfer (Lapras).',
+for z in ('Ohne Arena: Grauwasser, Wattenhaven.', 'Lapras bringt dich übers Wasser, VM Surfer kommt später.',
           'Lage der geplanten Orte ist ein Vorschlag.'):
     d.text((618, ly), z, font=MINI, fill=PLAN, anchor='lm'); ly += 17
 # Nordpfeil
