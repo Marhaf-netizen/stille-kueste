@@ -13,6 +13,7 @@ Nebelgrotte_MapScripts::
 	.byte 0
 
 Nebelgrotte_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	setflag FLAG_UNUSED_0x027
 	end
 

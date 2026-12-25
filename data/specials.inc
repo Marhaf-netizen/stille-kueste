@@ -648,3 +648,6 @@ gSpecials::
 	def_special Funkraum_Kartenname
 	def_special Strandgut_Pruefen
 	def_special Strandgut_Geben
+	def_special Vermisst_Figuren
+	def_special Vermisst_HatPlatz
+	def_special Vermisst_GibAbra

@@ -149,11 +149,11 @@ Funkraum_EventScript_Brett::
 	case 3, Funkraum_EventScript_BrettSalz
 	case 4, Funkraum_EventScript_BrettFunk
 @ Grauwasser
-	msgbox Funkraum_Text_BrettDrei, MSGBOX_DEFAULT
+	msgbox Funkraum_Text_Brett, MSGBOX_DEFAULT
 	msgbox Funkraum_Text_GrauMutter, MSGBOX_DEFAULT
 	msgbox Funkraum_Text_GrauHauke, MSGBOX_DEFAULT
 	call_if_ge VAR_UNUSED_0x404E, 6, Funkraum_EventScript_GrauKreide
-	msgbox Funkraum_Text_GrauWingull, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettPieps
 	releaseall
 	end
 
@@ -161,12 +161,13 @@ Funkraum_EventScript_GrauKreide:
 	msgbox Funkraum_Text_GrauKreide, MSGBOX_DEFAULT
 	return
 
+@ v2.3.7: Zettel mit Auftrag laufen über data/scripts/vermisst.inc (abnehmen, Stempel)
 Funkraum_EventScript_BrettAnker:
-	msgbox Funkraum_Text_BrettDrei, MSGBOX_DEFAULT
-	msgbox Funkraum_Text_AnkerKai, MSGBOX_DEFAULT
+	msgbox Funkraum_Text_Brett, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettKai
 	msgbox Funkraum_Text_AnkerZobiris, MSGBOX_DEFAULT
 	call_if_ge VAR_UNUSED_0x404E, 9, Funkraum_EventScript_AnkerMarke
-	msgbox Funkraum_Text_AnkerAbra, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettAbra
 	releaseall
 	end
 
@@ -175,23 +176,22 @@ Funkraum_EventScript_AnkerMarke:
 	return
 
 Funkraum_EventScript_BrettFenn:
+	msgbox Funkraum_Text_Brett, MSGBOX_DEFAULT
 	goto_if_ge VAR_UNUSED_0x404E, 23, Funkraum_EventScript_BrettFennSpaet
-	msgbox Funkraum_Text_BrettZwei, MSGBOX_DEFAULT
 	msgbox Funkraum_Text_FennFiete, MSGBOX_DEFAULT
-	msgbox Funkraum_Text_FennUbbo, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettUbbo
 	releaseall
 	end
 
 Funkraum_EventScript_BrettFennSpaet:
-	msgbox Funkraum_Text_BrettEiner, MSGBOX_DEFAULT
-	msgbox Funkraum_Text_FennUbbo, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettUbbo
 	msgbox Funkraum_Text_FennFieteWeg, MSGBOX_DEFAULT
 	releaseall
 	end
 
 Funkraum_EventScript_BrettSalz:
-	msgbox Funkraum_Text_BrettZwei, MSGBOX_DEFAULT
-	msgbox Funkraum_Text_SalzJork, MSGBOX_DEFAULT
+	msgbox Funkraum_Text_Brett, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettJork
 	msgbox Funkraum_Text_SalzBarne, MSGBOX_DEFAULT
 	call_if_ge VAR_UNUSED_0x404E, 27, Funkraum_EventScript_SalzHelme
 	releaseall
@@ -202,8 +202,8 @@ Funkraum_EventScript_SalzHelme:
 	return
 
 Funkraum_EventScript_BrettFunk:
-	msgbox Funkraum_Text_BrettZwei, MSGBOX_DEFAULT
-	msgbox Funkraum_Text_FunkWiebke, MSGBOX_DEFAULT
+	msgbox Funkraum_Text_Brett, MSGBOX_DEFAULT
+	call Vermisst_EventScript_BrettWiebke
 	msgbox Funkraum_Text_FunkBenno, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -320,17 +320,9 @@ Funkraum_Text_ErinnererTschuess:
 	.string "Komm wieder, wenn eins deiner\n"
 	.string "POKéMON etwas vergessen hat.$"
 
-Funkraum_Text_BrettDrei:
+Funkraum_Text_Brett:
 	.string "Das VERMISSTENBRETT.\n"
-	.string "Drei Zettel hängen daran.$"
-
-Funkraum_Text_BrettZwei:
-	.string "Das VERMISSTENBRETT.\n"
-	.string "Zwei Zettel hängen daran.$"
-
-Funkraum_Text_BrettEiner:
-	.string "Das VERMISSTENBRETT.\n"
-	.string "Ein Zettel hängt daran.$"
+	.string "Zettel neben Zettel.$"
 
 Funkraum_Text_GrauMutter:
 	.string "VERMISST\n"
@@ -358,7 +350,7 @@ Funkraum_Text_GrauKreide:
 	.string "geschrieben:\p"
 	.string "“DAS MEER GIBT ZURÜCK.”$"
 
-Funkraum_Text_GrauWingull:
+Funkraum_Text_GrauWingull::
 	.string "VERMISST: WINGULL\n"
 	.string "Hört auf den Namen PIEPS.\p"
 	.string "Ist am KLIPPENPFAD weggeflogen\n"
@@ -366,9 +358,10 @@ Funkraum_Text_GrauWingull:
 	.string "Ein Flügel ist verletzt.\p"
 	.string "Es sucht: TJADE, 8 Jahre.\p"
 	.string "“Bitte. Es kann doch nicht\n"
-	.string "richtig fliegen.”$"
+	.string "richtig fliegen.”\p"
+	.string "Finderlohn: 3 SUPERTRÄNKE.$"
 
-Funkraum_Text_AnkerKai:
+Funkraum_Text_AnkerKai::
 	.string "VERMISST: KAI LÜDERS\n"
 	.string "Hafenarbeiter, ANKERBRÜCK.\p"
 	.string "Seit der Versammlung an den\n"
@@ -377,7 +370,8 @@ Funkraum_Text_AnkerKai:
 	.string "Es sucht: ANKE LÜDERS, seine\n"
 	.string "Frau.\p"
 	.string "“Wenn du bei denen bist, komm\n"
-	.string "heim. Die Kinder fragen.”$"
+	.string "heim. Die Kinder fragen.”\p"
+	.string "Finderlohn: 3.000 P.$"
 
 Funkraum_Text_AnkerZobiris:
 	.string "GESUCHT: ZOBIRIS\n"
@@ -392,7 +386,7 @@ Funkraum_Text_AnkerMarke:
 	.string "Das ZOBIRIS aus der Grotte…\n"
 	.string "Es trug genau so eine Marke.$"
 
-Funkraum_Text_AnkerAbra:
+Funkraum_Text_AnkerAbra::
 	.string "VERMISST: ABRA\n"
 	.string "Schläft fast immer.\p"
 	.string "Wenn es Angst hat, teleportiert\n"
@@ -400,7 +394,8 @@ Funkraum_Text_AnkerAbra:
 	.string "es nicht zurückgekommen.\p"
 	.string "Es sucht: LENE, Hafengasse 4.\p"
 	.string "“Es findet sonst immer heim.\n"
-	.string "Immer.”$"
+	.string "Immer.”\p"
+	.string "Finderlohn: 2.000 P.$"
 
 Funkraum_Text_FennFiete:
 	.string "VERMISST: FIETE\n"
@@ -419,7 +414,7 @@ Funkraum_Text_FennFieteWeg:
 	.string "Hier hing FIETEs Zettel.\n"
 	.string "HANNE hat ihn abgenommen.$"
 
-Funkraum_Text_FennUbbo:
+Funkraum_Text_FennUbbo::
 	.string "VERMISST: UBBO\n"
 	.string "Torfstecher, FENNHUSEN.\p"
 	.string "Ging nachts ins Moor. Er wollte\n"
@@ -427,9 +422,10 @@ Funkraum_Text_FennUbbo:
 	.string "sie rufen ihn.\p"
 	.string "Es sucht: GESINE, seine Frau.\p"
 	.string "“Du Sturkopf. Ich stell dir\n"
-	.string "jeden Abend einen Teller hin.”$"
+	.string "jeden Abend einen Teller hin.”\p"
+	.string "Belohnung: ein WASSERSTEIN.$"
 
-Funkraum_Text_SalzJork:
+Funkraum_Text_SalzJork::
 	.string "VERMISST: JORK\n"
 	.string "Salzsieder, SALZHÖFT.\p"
 	.string "Zuletzt nachts am alten\n"
@@ -437,7 +433,8 @@ Funkraum_Text_SalzJork:
 	.string "die Kisten gezählt.\p"
 	.string "Es sucht: TELSE, Vorarbeiterin.\p"
 	.string "“Er hat zu viele Fragen\n"
-	.string "gestellt. Ich hab's ihm gesagt.”$"
+	.string "gestellt. Ich hab's ihm gesagt.”\p"
+	.string "Finderlohn: 5.000 P.$"
 
 Funkraum_Text_SalzBarne:
 	.string "VERMISST: BARNE\n"
@@ -455,7 +452,7 @@ Funkraum_Text_SalzHelme:
 	.string "Taucher… Die zwölf Helme im\n"
 	.string "Lagerhaus fallen dir ein.$"
 
-Funkraum_Text_FunkWiebke:
+Funkraum_Text_FunkWiebke::
 	.string "VERMISST: WIEBKE\n"
 	.string "Funkerin, FUNKHÖHE.\p"
 	.string "Hat bei ILKA die Nachtschicht\n"
@@ -463,7 +460,8 @@ Funkraum_Text_FunkWiebke:
 	.string "nicht mehr gekommen.\p"
 	.string "Es sucht: ihr Vater.\p"
 	.string "“Sie hat nachts so lange\n"
-	.string "zugehört. Viel zu lange.”$"
+	.string "zugehört. Viel zu lange.”\p"
+	.string "Finderlohn: 10.000 P.$"
 
 Funkraum_Text_FunkBenno:
 	.string "VERMISST: BENNO\n"

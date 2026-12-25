@@ -308,7 +308,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_BIRD_KEEPER] = { _("VOGELFÄNGER"), 8 },
     [TRAINER_CLASS_COLLECTOR] = { _("SAMMLER"), 15, BALL_PREMIER },
     [TRAINER_CLASS_SWIMMER_M] = { _("SCHWIMMER"), 2, BALL_DIVE },
-    [TRAINER_CLASS_TEAM_MAGMA] = { _("TEAM MAGMA") },
+    [TRAINER_CLASS_TEAM_MAGMA] = { _("KUTTE"), 5 },   // Stille Kueste v2.3.7: Uebergelaufene mit Namen (KUTTE KAI)
     [TRAINER_CLASS_EXPERT] = { _("EXPERTE"), 10 },
     [TRAINER_CLASS_AQUA_ADMIN] = { _("KOMMANDANTIN"), 10 },
     [TRAINER_CLASS_BLACK_BELT] = { _("SCHWARZGURT"), 8, BALL_ULTRA },
@@ -5675,7 +5675,7 @@ enum Type GetDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId
         }
         break;
     case EFFECT_NATURAL_GIFT:
-        if (GetItemPocket(heldItem) == POCKET_BERRIES)
+        if (IsItemBerry(heldItem))
             return gBerries[ItemIdToBerryType(heldItem)].naturalGiftType;
         else
             return moveType;

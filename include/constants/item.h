@@ -12,6 +12,10 @@ enum Pocket
     POCKET_DUMMY = POCKETS_COUNT,
 };
 
+// Stille Kueste (v2.3.7): Die Beeren-Tasche ist die Tasche VERMISST (Zettel vom Vermisstenbrett).
+// Beeren liegen in der Item-Tasche; Kampfcode erkennt sie mit IsItemBerry() statt ueber die Tasche.
+#define POCKET_VERMISST POCKET_BERRIES
+
 #define REPEL_LURE_MASK         (1 << 15)
 #define IS_LAST_USED_LURE(var)  (var & REPEL_LURE_MASK)
 #define REPEL_LURE_STEPS(var)   (var & (REPEL_LURE_MASK - 1))

@@ -2448,5 +2448,15 @@
 #define TESTING_FLAG_UNUSED_7                   (TESTING_FLAGS_START + 0x7)
 #endif // TESTING
 
+// Stille Kueste (v2.3.7): Figuren der Vermisstenauftraege, gesetzt = versteckt (special Vermisst_Figuren)
+#define FLAG_VERMISST_TJADE         FLAG_UNUSED_0x047   // TJADE in Grauwasser
+#define FLAG_VERMISST_PIEPS_HEIM    FLAG_UNUSED_0x048   // PIEPS neben TJADE
+#define FLAG_VERMISST_PIEPS         FLAG_UNUSED_0x049   // verletztes WINGULL am Klippenpfad
+#define FLAG_VERMISST_KAI_KLIPPE    FLAG_UNUSED_0x04A   // KUTTE KAI am Klippenpfad
+#define FLAG_VERMISST_KAI_HEIM      FLAG_UNUSED_0x04B   // KAI bei ANKE in Ankerbrueck
+#define FLAG_VERMISST_ABRA          FLAG_UNUSED_0x04C   // ABRA in der Nebelgrotte
+#define FLAG_VERMISST_UBBO          FLAG_UNUSED_0x04D   // UBBO im Irrlichtmoor
+#define FLAG_VERMISST_JORK_LAGER    FLAG_UNUSED_0x04E   // JORK im Lagerhaus
+#define FLAG_VERMISST_JORK_HEIM     FLAG_UNUSED_0x04F   // JORK in Salzhoeft
 
 #endif // GUARD_CONSTANTS_FLAGS_H

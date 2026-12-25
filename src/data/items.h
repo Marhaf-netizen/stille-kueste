@@ -6985,6 +6985,150 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
+    // Stille Kueste (v2.3.7): Vermisstenauftraege. Zettel in der Tasche VERMISST, EINSETZEN liest sie vor.
+
+    [ITEM_ZETTEL_PIEPS] =
+    {
+        .name = ITEM_NAME("Zettel: PIEPS"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: WINGULL PIEPS.\n"
+            "Finderlohn: 3 Supertränke.\n"
+            "TJADE, GRAUWASSER"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_KAI] =
+    {
+        .name = ITEM_NAME("Zettel: KAI LÜDERS"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: KAI LÜDERS.\n"
+            "Finderlohn: 3.000 P.\n"
+            "ANKE LÜDERS, ANKERBRÜCK"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_ABRA] =
+    {
+        .name = ITEM_NAME("Zettel: ABRA"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: ABRA.\n"
+            "Finderlohn: 2.000 P.\n"
+            "LENE, ANKERBRÜCK"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_UBBO] =
+    {
+        .name = ITEM_NAME("Zettel: UBBO"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: UBBO, Torfstecher.\n"
+            "Belohnung: Wasserstein.\n"
+            "GESINE, FENNHUSEN"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_JORK] =
+    {
+        .name = ITEM_NAME("Zettel: JORK"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: JORK, Salzsieder.\n"
+            "Finderlohn: 5.000 P.\n"
+            "TELSE, SALZHÖFT"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_WIEBKE] =
+    {
+        .name = ITEM_NAME("Zettel: WIEBKE"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: WIEBKE, Funkerin.\n"
+            "Finderlohn: 10.000 P.\n"
+            "Ihr Vater, FUNKHÖHE"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_BALL_MIT_WINGULL] =
+    {
+        .name = ITEM_NAME("Ball mit WINGULL"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Das WINGULL von TJADE.\n"
+            "Es will nach Hause."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PokeBall,
+        .iconPalette = gItemIconPalette_PokeBall,
+    },
+
+    [ITEM_BALL_MIT_ABRA] =
+    {
+        .name = ITEM_NAME("Ball mit ABRA"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Das ABRA von LENE.\n"
+            "Es will nach Hause."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PokeBall,
+        .iconPalette = gItemIconPalette_PokeBall,
+    },
+
+    [ITEM_TASCHENUHR] =
+    {
+        .name = ITEM_NAME("Taschenuhr"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "UBBOS Taschenuhr. Sie ist\n"
+            "um halb drei stehen\n"
+            "geblieben."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_AmuletCoin,
+        .iconPalette = gItemIconPalette_AmuletCoin,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000
@@ -10537,7 +10681,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) be- wirkt\n"
             "Selbstheilung bei Paralyse."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10557,7 +10701,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) weckt\n"
             "schlafendes POKéMON im\n"
             "Kampf."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10576,7 +10720,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) be- wirkt\n"
             "Selbstheilung bei Vergiftung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10596,7 +10740,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) be- wirkt\n"
             "Selbstheilung bei\n"
             "Verbrennung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10615,7 +10759,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Zum Tragen. Taut ein\n"
             "gefrorenes POKéMON auf."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10635,7 +10779,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt AP im\n"
             "Kampf um 10 Punkte auf."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU_MOVES,
         .fieldUseFunc = ItemUseOutOfBattle_PPRecovery,
         .battleUsage = EFFECT_ITEM_RESTORE_PP,
@@ -10655,7 +10799,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt KP im\n"
             "Kampf um 10 Punkte auf."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
@@ -10674,7 +10818,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) be- wirkt\n"
             "Selbstheilung bei Verwirrung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10694,7 +10838,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) be- wirkt\n"
             "Selbstheilung bei\n"
             "Statusproblem."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
@@ -10723,7 +10867,7 @@ const struct ItemInfo gItemsInfo[] =
             "restores 30 HP in\n"
             "battle."),
     #endif
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_Medicine,
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
@@ -10744,7 +10888,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt KP auf,\n"
             "bewirkt evtl. Verwirrung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10763,7 +10907,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt KP auf,\n"
             "bewirkt evtl. Verwirrung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10782,7 +10926,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt KP auf,\n"
             "bewirkt evtl. Verwirrung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10801,7 +10945,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt KP auf,\n"
             "bewirkt evtl. Verwirrung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10820,7 +10964,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) füllt KP auf,\n"
             "bewirkt evtl. Verwirrung."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10837,7 +10981,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10854,7 +10998,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10871,7 +11015,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10888,7 +11032,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10905,7 +11049,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -10922,7 +11066,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
         .effect = gItemEffect_PomegBerry,
@@ -10940,7 +11084,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
         .effect = gItemEffect_KelpsyBerry,
@@ -10958,7 +11102,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
         .effect = gItemEffect_QualotBerry,
@@ -10976,7 +11120,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
         .effect = gItemEffect_HondewBerry,
@@ -10994,7 +11138,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
         .effect = gItemEffect_GrepaBerry,
@@ -11012,7 +11156,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_ReduceEV,
         .effect = gItemEffect_TamatoBerry,
@@ -11030,7 +11174,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11047,7 +11191,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11064,7 +11208,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11081,7 +11225,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11098,7 +11242,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11115,7 +11259,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11132,7 +11276,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11149,7 +11293,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11166,7 +11310,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11185,7 +11329,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Normal."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11204,7 +11348,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Feuer."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11223,7 +11367,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Wasser."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11242,7 +11386,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Elektro."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11261,7 +11405,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Pflanze."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11280,7 +11424,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Eis."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11299,7 +11443,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Kampf."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11318,7 +11462,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Gift."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11337,7 +11481,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Boden."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11356,7 +11500,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Flug."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11375,7 +11519,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Psycho."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11394,7 +11538,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Käfer."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11413,7 +11557,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Gestein."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11432,7 +11576,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Geist."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11451,7 +11595,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Drachen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11470,7 +11614,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Unlicht."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11489,7 +11633,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) schwächt sehr\n"
             "effektive gegnerische\n"
             "Attacken vom Typ Stahl."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11507,7 +11651,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Schwächt einen sehr\n"
             "effektiven FEE-Angriff."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11525,7 +11669,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) hebt\n"
             "ANGR.-Wert in einer Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11543,7 +11687,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) hebt\n"
             "VERT.-Wert in einer Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11561,7 +11705,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) hebt\n"
             "INIT.-Wert in einer Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11579,7 +11723,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) hebt SP.\n"
             "ANG.-Wert in einer Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11597,7 +11741,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) hebt SP.\n"
             "VER.-Wert in einer Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11616,7 +11760,7 @@ const struct ItemInfo gItemsInfo[] =
             "Item (Tragen) hebt\n"
             "Volltrefferquote in einer\n"
             "Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11634,7 +11778,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Item (Tragen) hebt einen\n"
             "Statuswert in einer Notlage."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11652,7 +11796,7 @@ const struct ItemInfo gItemsInfo[] =
             "Kann zu einem Pulver gemahlen\n"
             "werden, um Medizin\n"
             "herzustellen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11668,7 +11812,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_MICLE_BERRY,
         .holdEffectParam = 4,
         .description = COMPOUND_STRING("Knursp-Zutat."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11684,7 +11828,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_CUSTAP_BERRY,
         .holdEffectParam = 4,
         .description = COMPOUND_STRING("Eine Knursp-Zutat."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11699,7 +11843,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_JABOCA_BERRY,
         .description = COMPOUND_STRING("Eine Knursp-Zutat."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11714,7 +11858,7 @@ const struct ItemInfo gItemsInfo[] =
         .price = (I_BERRY_PRICE >= GEN_8) ? 80 : 20,
         .holdEffect = HOLD_EFFECT_ROWAP_BERRY,
         .description = COMPOUND_STRING("Eine Knursp-Zutat."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11731,7 +11875,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Erhöht die VERT. nach einem\n"
             "physischen Treffer."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11748,7 +11892,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Erhöht die SP.-VERT. nach\n"
             "einem Spezial-Treffer."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
         .flingPower = 10,
@@ -11764,7 +11908,7 @@ const struct ItemInfo gItemsInfo[] =
         .description = COMPOUND_STRING(
             "Zutat für POKéRIEGEL. In\n"
             "Lehmerde pflanzen."),
-        .pocket = POCKET_BERRIES,
+        .pocket = POCKET_ITEMS,
         .type = ITEM_USE_BAG_MENU, // Type handled by ItemUseOutOfBattle_EnigmaBerry
         .fieldUseFunc = ItemUseOutOfBattle_EnigmaBerry,
         .battleUsage = EFFECT_ITEM_ENIGMA_BERRY_EREADER,

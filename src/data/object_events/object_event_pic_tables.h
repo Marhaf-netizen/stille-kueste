@@ -1360,6 +1360,20 @@ static const struct SpriteFrameImage sPicTable_WoodenSign[] = {
     overworld_frame(gObjectEventPic_WoodenSign, 2, 2, 0),
 };
 
+// Stille Kueste (v2.3.7): auch ohne FRLG, liegender Mann (toter Torfstecher UBBO im Irrlichtmoor)
+static const struct SpriteFrameImage sPicTable_OldManLyingDown[] = {
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
+};
+
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
@@ -1561,18 +1575,6 @@ static const struct SpriteFrameImage sPicTable_OldMan2[] = {
     overworld_frame(gObjectEventPic_OldMan2, 2, 4, 2),
     overworld_frame(gObjectEventPic_OldMan2, 2, 4, 2),
     overworld_frame(gObjectEventPic_OldWoman, 2, 4, 0),
-};
-
-static const struct SpriteFrameImage sPicTable_OldManLyingDown[] = {
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
-    overworld_frame(gObjectEventPic_OldManLyingDown, 4, 4, 0),
 };
 
 static const struct SpriteFrameImage sPicTable_OldWomanFrlg[] = {

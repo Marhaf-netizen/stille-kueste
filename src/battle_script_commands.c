@@ -3846,7 +3846,7 @@ static void Cmd_cancelallactions(void)
 
 static bool32 TryCheekPouch(enum BattlerId battler, enum Item itemId, const u8 *nextInstr)
 {
-    if (GetItemPocket(itemId) == POCKET_BERRIES
+    if (IsItemBerry(itemId)
         && GetBattlerAbility(battler) == ABILITY_CHEEK_POUCH
         && !gBattleMons[battler].volatiles.healBlockTimer
         && gSpecialStatuses[battler].ateBerry
@@ -3888,7 +3888,7 @@ static void Cmd_removeitem(void)
      && GetMoveEffect(gCurrentMove) != EFFECT_CORROSIVE_GAS)
         GetBattlerPartyState(battler)->usedHeldItem = itemId; // Remember if switched out
 
-    if (GetItemPocket(itemId) == POCKET_BERRIES && GetBattlerAbility(battler) == ABILITY_CUD_CHEW)
+    if (IsItemBerry(itemId) && GetBattlerAbility(battler) == ABILITY_CUD_CHEW)
     {
         gBattleMons[battler].volatiles.cudChewTimer = 2;
     }
@@ -8634,7 +8634,7 @@ void BS_ConsumeBerry(void)
         gBattlescriptCurrInstr = cmd->nextInstr;
         return;
     }
-    if (GetItemPocket(gLastUsedItem) != POCKET_BERRIES)
+    if (!IsItemBerry(gLastUsedItem))
     {
         gBattleScripting.overrideBerryRequirements = 0;
         gBattlescriptCurrInstr = cmd->nextInstr;

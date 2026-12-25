@@ -1,4 +1,4 @@
-# Verfügbare Pokémon (Stand v2.3.6)
+# Verfügbare Pokémon (Stand v2.3.7)
 
 Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenchecken mit dem Nutzer: Was fehlt, was soll weg?
 
@@ -7,6 +7,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Pokémon | Wo | Level |
 | --- | --- | --- |
 | Krabby | vom Vater, Startszene in Grauwasser | 5 |
+| Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
 | zufällig aus dem Strandgut-Pool (siehe unten) | TOMKE im FUNKRAUM jedes Centers, 10.000 P je Spende, ab Orden 1 | 5 × Orden |
 
 ## Wilde Pokémon (nur im hohen Gras bzw. Höhlenboden; Wasser, Angeln und Zertrümmerer gibt es noch nicht)
@@ -22,7 +23,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
 | Funkhöhe | Pampuli, Pachirisu, Waaty, Panzaeron, Zapplardin, selten Rotom | 26–28 |
 
-Zusammen 36 Arten (35 wild, dazu Krabby).
+Zusammen 37 Arten (35 wild, dazu Krabby und Abra).
 
 ## Strandgut-Pool (v2.3.6)
 
@@ -36,7 +37,7 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 - **FEUER**: erst im Glutmoor (v2.9.1).
 - **EIS**, **DRACHE**, **FEE**: gar nicht. Eis kommt mit der Schneeheide (Akt 3).
 - **KAMPF**: nur Glibunkel (Gift/Kampf).
-- **PSYCHO**: nur Spoink.
+- **PSYCHO**: Spoink, dazu Abra als Geschenk (v2.3.7).
 - **WASSER** zum Angeln und Surfen: erst ab v2.4 (Lapras, Seeweg).
 
 ## Geplant laut Bibel (noch nicht fangbar)

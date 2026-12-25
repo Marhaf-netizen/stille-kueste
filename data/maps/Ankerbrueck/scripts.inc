@@ -11,6 +11,7 @@ Ankerbrueck_MapScripts::
 	.byte 0
 
 Ankerbrueck_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	clearflag FLAG_UNUSED_0x02C
 	goto_if_lt VAR_UNUSED_0x404E, 10, Ankerbrueck_EventScript_End

@@ -143,6 +143,48 @@
       "trainer_sight_or_berry_tree_id": "LIGHT_TYPE_BALL",
       "script": "0",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_VERMISST_ANKE",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1",
+      "x": 4,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Vermisst_EventScript_Anke",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_VERMISST_KAI_HEIM",
+      "graphics_id": "OBJ_EVENT_GFX_SAILOR",
+      "x": 5,
+      "y": 18,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Vermisst_EventScript_KaiHeim",
+      "flag": "FLAG_VERMISST_KAI_HEIM"
+    },
+    {
+      "local_id": "LOCALID_VERMISST_LENE",
+      "graphics_id": "OBJ_EVENT_GFX_LASS",
+      "x": 21,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Vermisst_EventScript_Lene",
+      "flag": "0"
     }
   ],
   "warp_events": [

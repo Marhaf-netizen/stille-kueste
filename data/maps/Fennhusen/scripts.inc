@@ -46,6 +46,7 @@ Fennhusen_EventScript_LaterneAn::
 	return
 
 Fennhusen_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_VISITED_FALLARBOR_TOWN
 	@ Wer am Deich an der Fernsicht vorbeigelaufen ist, kommt mit Stand 15 an

@@ -1,4 +1,5 @@
 #include "global.h"
+void Vermisst_SpielstandUmziehen(void);
 #include "overworld.h"
 #include "battle_pyramid.h"
 #include "battle_setup.h"
@@ -2146,6 +2147,7 @@ void CB2_ContinueSavedGame(void)
     else
         InitMapFromSavedGame();
 
+    Vermisst_SpielstandUmziehen();   // Stille Kueste v2.3.7: Beeren aus der Tasche VERMISST
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();

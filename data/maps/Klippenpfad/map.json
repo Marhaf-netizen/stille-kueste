@@ -227,6 +227,34 @@
       "trainer_sight_or_berry_tree_id": "LIGHT_TYPE_BALL",
       "script": "0",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_VERMISST_PIEPS",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(WINGULL)",
+      "x": 14,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Vermisst_EventScript_Pieps",
+      "flag": "FLAG_VERMISST_PIEPS"
+    },
+    {
+      "local_id": "LOCALID_VERMISST_KAI",
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 14,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Vermisst_EventScript_KaiKlippe",
+      "flag": "FLAG_VERMISST_KAI_KLIPPE"
     }
   ],
   "warp_events": [

@@ -1052,6 +1052,17 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+    // Stille Kueste (v2.3.7): Vermisstenauftraege (Tasche VERMISST und Basis-Items)
+    ITEM_ZETTEL_PIEPS = 874,
+    ITEM_ZETTEL_KAI = 875,
+    ITEM_ZETTEL_ABRA = 876,
+    ITEM_ZETTEL_UBBO = 877,
+    ITEM_ZETTEL_JORK = 878,
+    ITEM_ZETTEL_WIEBKE = 879,
+    ITEM_BALL_MIT_WINGULL = 880,
+    ITEM_BALL_MIT_ABRA = 881,
+    ITEM_TASCHENUHR = 882,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

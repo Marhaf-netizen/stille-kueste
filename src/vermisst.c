@@ -1,0 +1,129 @@
+// Die Stille Kueste (v2.3.7): Vermisstenauftraege.
+// Zettel vom VERMISSTENBRETT im FUNKRAUM liegen als eigene Items in der Tasche VERMISST (die
+// fruehere Beeren-Tasche, POCKET_VERMISST). Je Auftrag eine Variable (VAR_AUFTRAG_*):
+// 0 unbekannt, 1 Zettel genommen, 2 gefunden, 3 Lohn abgeholt. Die Figuren der Auftraege
+// (vermisste Personen und Pokemon, Familien) blendet special Vermisst_Figuren ueber
+// FLAG_VERMISST_* ein und aus; jede beteiligte Karte ruft es in ON_TRANSITION auf.
+#include "global.h"
+#include "event_data.h"
+#include "item.h"
+#include "pokemon.h"
+#include "pokemon_storage_system.h"
+#include "random.h"
+#include "string_util.h"
+#include "constants/flags.h"
+#include "constants/items.h"
+#include "constants/pokemon.h"
+#include "constants/species.h"
+#include "constants/vars.h"
+
+#define STORY VAR_UNUSED_0x404E
+
+// Texte der Zettel stehen in data/maps/Funkraum/scripts.inc (dieselben wie am Brett)
+extern const u8 Funkraum_Text_GrauWingull[];
+extern const u8 Funkraum_Text_AnkerKai[];
+extern const u8 Funkraum_Text_AnkerAbra[];
+extern const u8 Funkraum_Text_FennUbbo[];
+extern const u8 Funkraum_Text_SalzJork[];
+extern const u8 Funkraum_Text_FunkWiebke[];
+
+const u8 *Vermisst_ZettelText(u32 itemId)
+{
+    switch (itemId)
+    {
+    case ITEM_ZETTEL_PIEPS:  return Funkraum_Text_GrauWingull;
+    case ITEM_ZETTEL_KAI:    return Funkraum_Text_AnkerKai;
+    case ITEM_ZETTEL_ABRA:   return Funkraum_Text_AnkerAbra;
+    case ITEM_ZETTEL_UBBO:   return Funkraum_Text_FennUbbo;
+    case ITEM_ZETTEL_JORK:   return Funkraum_Text_SalzJork;
+    case ITEM_ZETTEL_WIEBKE: return Funkraum_Text_FunkWiebke;
+    }
+    return NULL;
+}
+
+static void Zeige(u32 flag, bool32 sichtbar)
+{
+    if (sichtbar)
+        FlagClear(flag);
+    else
+        FlagSet(flag);
+}
+
+// Setzt alle Versteck-Flags der Auftragsfiguren nach Story-Stand und Auftragsstand.
+// Aendert VAR_RESULT nicht (darf auch aus ON_RESUME aufgerufen werden).
+void Vermisst_Figuren(void)
+{
+    u32 story = VarGet(STORY);
+    bool32 nachEdda = story >= 13;                    // Funkraum ist erst nach EDDAs Orden offen
+    bool32 nacht = story >= 31 && story <= 32;        // Neumondnacht in Salzhoeft
+
+    Zeige(FLAG_VERMISST_TJADE, nachEdda);
+    Zeige(FLAG_VERMISST_PIEPS_HEIM, nachEdda && VarGet(VAR_AUFTRAG_PIEPS) >= 3);
+    Zeige(FLAG_VERMISST_PIEPS, nachEdda && VarGet(VAR_AUFTRAG_PIEPS) < 2);
+    Zeige(FLAG_VERMISST_KAI_KLIPPE, nachEdda && VarGet(VAR_AUFTRAG_KAI) < 2);
+    Zeige(FLAG_VERMISST_KAI_HEIM, VarGet(VAR_AUFTRAG_KAI) >= 2);
+    Zeige(FLAG_VERMISST_ABRA, nachEdda && VarGet(VAR_AUFTRAG_ABRA) < 2);
+    Zeige(FLAG_VERMISST_UBBO, VarGet(VAR_AUFTRAG_UBBO) < 3);
+    Zeige(FLAG_VERMISST_JORK_LAGER, VarGet(VAR_AUFTRAG_JORK) < 2);
+    Zeige(FLAG_VERMISST_JORK_HEIM, VarGet(VAR_AUFTRAG_JORK) >= 2 && !nacht);
+}
+
+// VAR_RESULT: TRUE, wenn im Team oder in einer Box noch Platz ist.
+void Vermisst_HatPlatz(void)
+{
+    u32 box, pos;
+
+    gSpecialVar_Result = TRUE;
+    if (CalculatePlayerPartyCount() < PARTY_SIZE)
+        return;
+    for (box = 0; box < TOTAL_BOXES_COUNT; box++)
+    {
+        for (pos = 0; pos < IN_BOX_COUNT; pos++)
+        {
+            if (GetBoxMonDataAt(box, pos, MON_DATA_SPECIES) == SPECIES_NONE)
+                return;
+        }
+    }
+    gSpecialVar_Result = FALSE;
+}
+
+// LENE schenkt dem Spieler ihr ABRA (Lv 10, Originaltrainerin LENE, damit es mit einem Orden
+// noch gehorcht). VAR_RESULT = MON_GIVEN_TO_PARTY, MON_GIVEN_TO_PC oder MON_CANT_GIVE.
+void Vermisst_GibAbra(void)
+{
+    static const u8 sLene[] = _("LENE");
+    struct Pokemon mon;
+    u8 name[PLAYER_NAME_LENGTH + 1];
+    u32 gender = FEMALE;
+    u32 ball = ITEM_POKE_BALL;
+
+    CreateMonWithIVs(&mon, SPECIES_ABRA, 10, Random32(), OTID_STRUCT_PRESET(48211), USE_RANDOM_IVS);
+    GiveMonInitialMoveset(&mon);
+    StringCopy(name, sLene);
+    SetMonData(&mon, MON_DATA_OT_NAME, name);
+    SetMonData(&mon, MON_DATA_OT_GENDER, &gender);
+    SetMonData(&mon, MON_DATA_POKEBALL, &ball);
+    gSpecialVar_Result = GiveScriptedMonToPlayer(&mon, PARTY_SIZE);
+    gSpecialVar_0x8006 = SPECIES_ABRA;
+}
+
+// Alte Spielstaende (bis v2.3.6): Was noch in der frueheren Beeren-Tasche liegt und kein Zettel
+// ist, wandert in die Item-Tasche. Wird beim Laden (WEITER) aufgerufen.
+void Vermisst_SpielstandUmziehen(void)
+{
+    u32 i;
+    bool32 geaendert = FALSE;
+    struct BagPocket *tasche = &gBagPockets[POCKET_VERMISST];
+
+    for (i = 0; i < tasche->capacity; i++)
+    {
+        struct ItemSlot slot = BagPocket_GetSlotData(tasche, i);
+        if (slot.itemId == ITEM_NONE || GetItemPocket(slot.itemId) == POCKET_VERMISST)
+            continue;
+        BagPocket_SetSlotItemIdAndCount(tasche, i, ITEM_NONE, 0);
+        AddBagItem(slot.itemId, slot.quantity);
+        geaendert = TRUE;
+    }
+    if (geaendert)
+        CompactItemsInBagPocket(POCKET_VERMISST);
+}

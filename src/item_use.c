@@ -771,6 +771,21 @@ void ItemUseOutOfBattle_Funkgeraet(u8 taskId)
         DisplayItemMessageOnField(taskId, sText_Funkgeraet, Task_CloseCantUseKeyItemMessage);
 }
 
+// v2.3.7: Zettel vom VERMISSTENBRETT vorlesen (Text in data/maps/Funkraum/scripts.inc)
+const u8 *Vermisst_ZettelText(u32 itemId);
+
+void ItemUseOutOfBattle_Zettel(u8 taskId)
+{
+    const u8 *text = Vermisst_ZettelText(gSpecialVar_ItemId);
+
+    if (text == NULL)
+        text = gText_DadsAdvice;
+    if (!gTasks[taskId].tUsingRegisteredKeyItem)
+        DisplayItemMessage(taskId, FONT_NORMAL, text, CloseItemMessage);
+    else
+        DisplayItemMessageOnField(taskId, text, Task_CloseCantUseKeyItemMessage);
+}
+
 void ItemUseOutOfBattle_CoinCase(u8 taskId)
 {
     ConvertIntToDecimalStringN(gStringVar1, GetCoins(), STR_CONV_MODE_LEFT_ALIGN, 4);

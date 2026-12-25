@@ -26,6 +26,7 @@ Salzhoeft_OnFrame:
 	.2byte 0
 
 Salzhoeft_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_VISITED_VERDANTURF_TOWN
 	setflag FLAG_UNUSED_0x03C
@@ -113,6 +114,7 @@ Salzhoeft_EventScript_Ankunft::
 Salzhoeft_EventScript_Telse::
 	lock
 	faceplayer
+	goto_if_eq VAR_AUFTRAG_JORK, 2, Vermisst_EventScript_TelseLohn   @ v2.3.7
 	goto_if_ge VAR_UNUSED_0x404E, 27, Zufall_EventScript_Telse
 	goto_if_eq VAR_UNUSED_0x404E, 26, Salzhoeft_EventScript_TelseHinweis
 	msgbox Salzhoeft_Text_Telse1, MSGBOX_DEFAULT

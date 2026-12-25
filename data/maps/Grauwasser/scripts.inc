@@ -13,6 +13,7 @@ Grauwasser_MapScripts::
 	.byte 0
 
 Grauwasser_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_UNUSED_0x033
 	goto_if_ge VAR_UNUSED_0x404E, 1, Grauwasser_EventScript_SetEvening

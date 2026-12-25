@@ -619,7 +619,7 @@ static void HandleSetEffectIncinerate(struct BattleCalcValues *cv, struct SetEff
     if (cv->abilities[se->effectBattler] == ABILITY_STICKY_HOLD || gSpecialStatuses[se->effectBattler].berryReduced)
         return;
 
-    if (gItemsInfo[gBattleMons[se->effectBattler].item].pocket == POCKET_BERRIES
+    if (IsItemBerry(gBattleMons[se->effectBattler].item)
      || (B_INCINERATE_GEMS >= GEN_6 && GetItemHoldEffect(gBattleMons[se->effectBattler].item) == HOLD_EFFECT_GEMS))
     {
         gLastUsedItem = gBattleMons[se->effectBattler].item;
@@ -640,7 +640,7 @@ static void HandleSetEffectBugBite(struct BattleCalcValues *cv, struct SetEffect
         // jaboca berry / resist berries trigger instead of being stolen
         gBattlescriptCurrInstr = se->script;
     }
-    else if (GetItemPocket(gBattleMons[se->effectBattler].item) == POCKET_BERRIES
+    else if (IsItemBerry(gBattleMons[se->effectBattler].item)
         && cv->abilities[se->effectBattler] != ABILITY_STICKY_HOLD)
     {
         // target loses their berry
@@ -1084,7 +1084,7 @@ static void HandleSetEffectFling(struct BattleCalcValues *cv, struct SetEffect *
             return;
         }
 
-        if (GetItemPocket(item) == POCKET_BERRIES)
+        if (IsItemBerry(item))
         {
             BattleScriptPushAndSet(se->script, BattleScript_FlingConsumeBerry);
             return;
@@ -3737,7 +3737,7 @@ static void HandleSetEffectFairyLock(struct BattleCalcValues *cv, struct SetEffe
 
 static bool32 IsTeatimeAffected(enum BattlerId battler)
 {
-    if (GetItemPocket(gBattleMons[battler].item) != POCKET_BERRIES)
+    if (!IsItemBerry(gBattleMons[battler].item))
         return FALSE;
     if (IsSemiInvulnerable(battler, CHECK_ALL))
         return FALSE;

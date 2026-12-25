@@ -270,6 +270,11 @@ const u8 *GetItemDescription(enum Item itemId);
 u8 GetItemImportance(enum Item itemId);
 u8 GetItemConsumability(enum Item itemId);
 enum Pocket GetItemPocket(enum Item itemId);
+// Stille Kueste (v2.3.7): Beeren liegen in der Item-Tasche, erkannt werden sie an ihrer Nummer
+static inline bool32 IsItemBerry(u32 itemId)
+{
+    return itemId >= FIRST_BERRY_INDEX && itemId <= LAST_BERRY_INDEX;
+}
 enum ItemType GetItemType(enum Item itemId);
 ItemUseFunc GetItemFieldFunc(enum Item itemId);
 enum EffectItem GetItemBattleUsage(enum Item itemId);

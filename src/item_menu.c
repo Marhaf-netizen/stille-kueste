@@ -333,10 +333,9 @@ static const u8 sContextMenuItems_TmHmPocket[] = {
     ACTION_DUMMY,       ACTION_CANCEL
 };
 
-static const u8 sContextMenuItems_BerriesPocket[] = {
-    ACTION_CHECK_TAG,   ACTION_DUMMY,
-    ACTION_USE,         ACTION_GIVE,
-    ACTION_TOSS,        ACTION_CANCEL
+// Stille Kueste (v2.3.7): Tasche VERMISST, Zettel lassen sich nur lesen
+static const u8 sContextMenuItems_VermisstPocket[] = {
+    ACTION_CHECK,       ACTION_CANCEL
 };
 
 static const u8 sContextMenuItems_BattleUse[] = {
@@ -959,12 +958,6 @@ static void GetItemNameFromPocket(u8 *dest, enum Item itemId)
             StringExpandPlaceholders(dest, gText_NumberItem_TMBerry);
         }
         break;
-    case POCKET_BERRIES:
-        ConvertIntToDecimalStringN(gStringVar1, ItemIdToBerryType(itemId), STR_CONV_MODE_LEADING_ZEROS, 2);
-        end = CopyItemName(itemId, gStringVar2);
-        PrependFontIdToFit(gStringVar2, end, FONT_NARROW, 61);
-        StringExpandPlaceholders(dest, gText_NumberItem_TMBerry);
-        break;
     default:
         end = CopyItemName(itemId, dest);
         PrependFontIdToFit(dest, end, FONT_NARROW, 88);
@@ -1164,7 +1157,6 @@ void UpdatePocketItemList(enum Pocket pocketId)
     switch (pocketId)
     {
     case POCKET_TM_HM:
-    case POCKET_BERRIES:
         SortItemsInBag(pocket, SORT_BY_INDEX);
         break;
     default:
@@ -1511,8 +1503,7 @@ static bool8 CanSwapItems(void)
      || gBagPosition.location == ITEMMENULOCATION_BATTLE)
     {
         // TMHMs and berries are numbered, and so may not be swapped
-        if (gBagPosition.pocket != POCKET_TM_HM
-         && gBagPosition.pocket != POCKET_BERRIES)
+        if (gBagPosition.pocket != POCKET_TM_HM)   // Stille Kueste v2.3.7: VERMISST darf sortiert werden
             return TRUE;
     }
     return FALSE;
@@ -1725,9 +1716,9 @@ static void OpenContextMenu(u8 taskId)
                 gBagMenu->contextMenuItemsPtr = sContextMenuItems_TmHmPocket;
                 gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_TmHmPocket);
                 break;
-            case POCKET_BERRIES:
-                gBagMenu->contextMenuItemsPtr = sContextMenuItems_BerriesPocket;
-                gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_BerriesPocket);
+            case POCKET_VERMISST:   // Stille Kueste v2.3.7: Zettel lesen
+                gBagMenu->contextMenuItemsPtr = sContextMenuItems_VermisstPocket;
+                gBagMenu->contextMenuNumItems = ARRAY_COUNT(sContextMenuItems_VermisstPocket);
                 break;
             }
         }
@@ -1889,10 +1880,7 @@ static void ItemMenu_UseOutOfBattle(u8 taskId)
         {
             FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
             ScheduleBgCopyTilemapToVram(0);
-            if (gBagPosition.pocket != POCKET_BERRIES)
-                GetItemFieldFunc(gSpecialVar_ItemId)(taskId);
-            else
-                ItemUseOutOfBattle_Berry(taskId);
+            GetItemFieldFunc(gSpecialVar_ItemId)(taskId);   // Stille Kueste v2.3.7: Beeren haben ihre eigene Funktion
         }
     }
 }
@@ -2793,7 +2781,6 @@ static void AddBagSortSubMenu(void)
         memcpy(&gBagMenu->contextMenuItemsBuffer, &sBagMenuSortPokeBalls, NELEMS(sBagMenuSortPokeBalls));
         gBagMenu->contextMenuNumItems = NELEMS(sBagMenuSortPokeBalls);
         break;
-    case POCKET_BERRIES:
     case POCKET_TM_HM:
         gBagMenu->contextMenuItemsPtr = sBagMenuSortBerriesTMsHMs;
         memcpy(&gBagMenu->contextMenuItemsBuffer, &sBagMenuSortBerriesTMsHMs, NELEMS(sBagMenuSortBerriesTMsHMs));

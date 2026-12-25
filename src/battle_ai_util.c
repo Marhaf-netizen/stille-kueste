@@ -622,7 +622,7 @@ bool32 IsDamageMoveUnusable(struct DamageContext *ctx)
     switch (GetMoveEffect(ctx->move))
     {
     case EFFECT_NATURAL_GIFT:
-        if (GetItemPocket(gBattleMons[ctx->battlerAtk].item) != POCKET_BERRIES || !IsBattlerItemEnabled(ctx->battlerAtk))
+        if (!IsItemBerry(gBattleMons[ctx->battlerAtk].item) || !IsBattlerItemEnabled(ctx->battlerAtk))
             return TRUE;
         break;
     case EFFECT_FLING:

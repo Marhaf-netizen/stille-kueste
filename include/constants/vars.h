@@ -388,4 +388,13 @@
 #define TESTING_VAR_UNUSED_7                (TESTING_VARS_START + 0x7)
 #endif // TESTING
 
+// Stille Kueste (v2.3.7): Vermisstenauftraege, je Auftrag 0 unbekannt, 1 Zettel genommen,
+// 2 gefunden, 3 Lohn abgeholt
+#define VAR_AUFTRAG_PIEPS   VAR_UNUSED_0x409B   // WINGULL von TJADE, Grauwasser
+#define VAR_AUFTRAG_KAI     VAR_UNUSED_0x409D   // KAI LUEDERS, Ankerbrueck (KUTTE am Klippenpfad)
+#define VAR_AUFTRAG_ABRA    VAR_UNUSED_0x40A1   // ABRA von LENE, Ankerbrueck (Nebelgrotte)
+#define VAR_AUFTRAG_UBBO    VAR_UNUSED_0x40A8   // UBBO, Fennhusen (tot im Irrlichtmoor)
+#define VAR_AUFTRAG_JORK    VAR_UNUSED_0x40B8   // JORK, Salzhoeft (im Lagerhaus eingesperrt)
+#define VAR_AUFTRAG_WIEBKE  VAR_UNUSED_0x40BB   // WIEBKE, Funkhoehe (Kampf in einem spaeteren Paket)
+
 #endif // GUARD_CONSTANTS_VARS_H

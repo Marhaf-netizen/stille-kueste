@@ -11,6 +11,7 @@ Irrlichtmoor_MapScripts::
 	.byte 0
 
 Irrlichtmoor_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_UNUSED_0x035
 	end

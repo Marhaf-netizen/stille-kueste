@@ -12,6 +12,7 @@ Klippenpfad_MapScripts::
 	.byte 0
 
 Klippenpfad_OnTransition:
+	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_lt VAR_TEMP_1, 35, Klippenpfad_EventScript_SetFog

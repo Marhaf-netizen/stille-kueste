@@ -3,7 +3,13 @@
 @ Ansehen setzt VAR_UNUSED_0x404E auf 27.
 
 Salzhoeft_Lagerhaus_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, Salzhoeft_Lagerhaus_OnTransition
 	.byte 0
+
+@ v2.3.7: JORK (Vermisstenauftrag) sitzt hinter den Kisten
+Salzhoeft_Lagerhaus_OnTransition:
+	special Vermisst_Figuren
+	end
 
 Salzhoeft_Lagerhaus_EventScript_Suenje::
 	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_4, Salzhoeft_Lagerhaus_Text_SuenjeIntro, Salzhoeft_Lagerhaus_Text_SuenjeDefeat
