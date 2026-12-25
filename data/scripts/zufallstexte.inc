@@ -2008,24 +2008,24 @@ Zufall_Text_WiebkesTochter_0_2:
 	.string "dass ich schlafe.$"
 
 Zufall_Text_Hinnerk_0_0:
-	.string "HINNERK: Dein Vater und ich\n"
+	.string "BROER: Dein Vater und ich\n"
 	.string "haben zwanzig Jahre gefischt.\p"
 	.string "Nie war das Meer so still.$"
 
 Zufall_Text_Hinnerk_0_1:
-	.string "HINNERK: Letzte Woche trieb\n"
-	.string "ein Ölzeug vorbei. Leer.\p"
+	.string "BROER: Letzte Woche trieb ein\n"
+	.string "Ölzeug vorbei. Leer.\p"
 	.string "Ich hab's nicht rausgeholt.\n"
 	.string "Ich wollte den Namen im Kragen\l"
 	.string "nicht lesen.$"
 
 Zufall_Text_Hinnerk_0_2:
-	.string "HINNERK: Ich angle hier oben,\n"
+	.string "BROER: Ich angle hier oben,\n"
 	.string "weil unten nichts mehr beißt.\l"
 	.string "Hier oben auch nicht.$"
 
 Zufall_Text_Hinnerk_0_3:
-	.string "HINNERK: Wenn du deinen Vater\n"
+	.string "BROER: Wenn du deinen Vater\n"
 	.string "findest, sag ihm, er schuldet\l"
 	.string "mir noch ein Bier.$"
 

@@ -292,7 +292,7 @@ Klippenpfad_Text_HinnerkDefeat:
 	.string "Stur wie dein Vater.$"
 
 Klippenpfad_Text_HinnerkPost:
-	.string "HINNERK: Dein Vater und ich\n"
+	.string "BROER: Dein Vater und ich\n"
 	.string "haben zwanzig Jahre gefischt.\p"
 	.string "Nie war das Meer so still.$"
 

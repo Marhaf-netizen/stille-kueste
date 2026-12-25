@@ -146,10 +146,10 @@ fig('WiebkesTochter', 'SlateportCity_House', 'SlateportCity_House_EventScript_Gi
 
 # ---------------------------------------------------------------- besiegte Trainer am Klippenpfad
 fig('Hinnerk', 'Klippenpfad', 'Klippenpfad_Text_HinnerkPost', {0: [
-    'HINNERK: Dein Vater und ich haben zwanzig Jahre gefischt.|Nie war das Meer so still.',
-    'HINNERK: Letzte Woche trieb ein Ölzeug vorbei. Leer.|Ich hab\'s nicht rausgeholt. Ich wollte den Namen im Kragen nicht lesen.',
-    'HINNERK: Ich angle hier oben, weil unten nichts mehr beißt. Hier oben auch nicht.',
-    'HINNERK: Wenn du deinen Vater findest, sag ihm, er schuldet mir noch ein Bier.',
+    'BROER: Dein Vater und ich haben zwanzig Jahre gefischt.|Nie war das Meer so still.',
+    'BROER: Letzte Woche trieb ein Ölzeug vorbei. Leer.|Ich hab\'s nicht rausgeholt. Ich wollte den Namen im Kragen nicht lesen.',
+    'BROER: Ich angle hier oben, weil unten nichts mehr beißt. Hier oben auch nicht.',
+    'BROER: Wenn du deinen Vater findest, sag ihm, er schuldet mir noch ein Bier.',
 ]}, kampf=True)
 fig('Ole', 'Klippenpfad', 'Klippenpfad_Text_OlePost', {0: [
     'OLE: Mein WUFFELS hat keine Angst vor Vögeln. Gestein ist gut gegen alles, was fliegt.|Im Gras hier oben leben wilde. Fang dir eins, es hilft dir.',
