@@ -19,6 +19,7 @@ Fennhusen_MapScripts::
 Fennhusen_OnLoad:
 	call_if_lt VAR_UNUSED_0x404E, 22, Fennhusen_EventScript_TuerZu
 	call_if_ge VAR_UNUSED_0x404E, 24, Fennhusen_EventScript_LaterneAn
+	call_if_lt VAR_TRITTBRETT, 2, Trittbrett_EventScript_TuerZu   @ v2.3.8: APOTHEKE erst mit dem Zettel
 	end
 
 Fennhusen_OnFrame:
@@ -55,6 +56,7 @@ Fennhusen_OnTransition:
 Fennhusen_OnTransition_Ende:
 	call_if_eq VAR_UNUSED_0x404E, 23, Fennhusen_EventScript_Abend
 	call_if_ge VAR_UNUSED_0x404E, 24, Fennhusen_EventScript_HanneDaneben
+	call Trittbrett_EventScript_Laden   @ v2.3.8: LORENZEN sperrt den Weg ins Moor (VAR_TEMP_2)
 	end
 
 @ Ab Stand 24 steht Hanne neben der Kapellentür, damit der Weg hinein frei ist
@@ -116,7 +118,7 @@ Fennhusen_EventScript_Okke::
 	lock
 	faceplayer
 	goto_if_lt VAR_UNUSED_0x404E, 18, Fennhusen_EventScript_OkkeVorHanne
-	goto_if_ge VAR_UNUSED_0x404E, 24, Fennhusen_EventScript_OkkeBohlen
+	goto_if_ge VAR_UNUSED_0x404E, 24, Trittbrett_EventScript_Okke
 	goto_if_ge VAR_UNUSED_0x404E, 20, Fennhusen_EventScript_OkkeDanach
 	msgbox Fennhusen_Text_OkkeHinweis, MSGBOX_DEFAULT
 	release
@@ -132,7 +134,7 @@ Fennhusen_EventScript_OkkeDanach:
 	release
 	end
 
-Fennhusen_EventScript_OkkeBohlen:
+Fennhusen_EventScript_OkkeBohlen::
 	msgbox Fennhusen_Text_OkkeBohlen, MSGBOX_DEFAULT
 	release
 	end

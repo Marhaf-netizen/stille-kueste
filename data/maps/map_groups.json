@@ -188,7 +188,9 @@
     "FallarborTown_MoveRelearnersHouse",
     "Irrlichtmoor_Versteck",
     "Moorkapelle",
-    "Salzhoeft_Lagerhaus"
+    "Salzhoeft_Lagerhaus",
+    "Fennhusen_Apotheke",
+    "Fennhusen_Keller"
   ],
   "gMapGroup_IndoorVerdanturf": [
     "VerdanturfTown_BattleTentLobby",

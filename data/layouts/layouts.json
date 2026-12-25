@@ -9466,6 +9466,17 @@
       "border_filepath": "data/layouts/Funkhoehe/border.bin",
       "blockdata_filepath": "data/layouts/Funkhoehe/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_HINNERK_KELLER",
+      "name": "HinnerkKeller_Layout",
+      "width": 21,
+      "height": 15,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Facility",
+      "border_filepath": "data/layouts/HinnerkKeller/border.bin",
+      "blockdata_filepath": "data/layouts/HinnerkKeller/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

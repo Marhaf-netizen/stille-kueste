@@ -2459,4 +2459,18 @@
 #define FLAG_VERMISST_JORK_LAGER    FLAG_UNUSED_0x04E   // JORK im Lagerhaus
 #define FLAG_VERMISST_JORK_HEIM     FLAG_UNUSED_0x04F   // JORK in Salzhoeft
 
+// Stille Kueste (v2.3.8): Figuren der Nebenquest "Der Trittbrettfahrer", gesetzt = versteckt (special Trittbrett_Figuren)
+#define FLAG_TRITT_LORENZEN       FLAG_UNUSED_0x264   // LORENZEN in Fennhusen
+#define FLAG_TRITT_ANTJE          FLAG_UNUSED_0x265   // ANTJE (Mutter von JELLE) in Fennhusen
+#define FLAG_TRITT_SOENKE         FLAG_UNUSED_0x266   // SOENKE in Fennhusen
+#define FLAG_TRITT_JELLE_HEIM     FLAG_UNUSED_0x267   // JELLE neben ANTJE
+#define FLAG_TRITT_FLOCKE_HEIM    FLAG_UNUSED_0x268   // EVOLI neben SOENKE
+#define FLAG_TRITT_BRUNO_HEIM     FLAG_UNUSED_0x269   // FUKANO neben OKKE
+#define FLAG_TRITT_HINNERK        FLAG_UNUSED_0x26A   // HINNERK im Keller
+#define FLAG_TRITT_LEICHE         FLAG_UNUSED_0x26B   // der liegende HINNERK (nur in der Szene)
+#define FLAG_TRITT_KRABBY         FLAG_UNUSED_0x26C   // KRABBY im Keller (nur in der Szene)
+#define FLAG_TRITT_LORENZEN_KELLER FLAG_UNUSED_0x26D  // LORENZEN im Keller (nur in der Szene)
+#define FLAG_TRITT_KAEFIGE        FLAG_UNUSED_0x26E   // EVOLI und FUKANO in den Kaefigen
+#define FLAG_TRITT_JELLE_KELLER   FLAG_UNUSED_0x26F   // JELLE hinter dem Gitter
+
 #endif // GUARD_CONSTANTS_FLAGS_H

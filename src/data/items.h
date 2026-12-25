@@ -7129,6 +7129,71 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_AmuletCoin,
     },
 
+
+    [ITEM_ZETTEL_CODE] =
+    {
+        .name = ITEM_NAME("Zettel mit Code"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Ein zerknülltes Rezept der\n"
+            "APOTHEKE. Am Rand vier\n"
+            "Ziffern. Von LORENZEN."),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_JELLE] =
+    {
+        .name = ITEM_NAME("Zettel: JELLE"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: JELLE, 9 Jahre.\n"
+            "Belohnung: 2 Hypertränke.\n"
+            "Seine Mutter ANTJE"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_FLOCKE] =
+    {
+        .name = ITEM_NAME("Zettel: FLOCKE"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: FLOCKE, ein EVOLI.\n"
+            "Finderlohn: 1.500 P.\n"
+            "SÖNKE, FENNHUSEN"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_ZETTEL_BRUNO] =
+    {
+        .name = ITEM_NAME("Zettel: BRUNO"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "VERMISST: BRUNO, ein FUKANO.\n"
+            "Belohnung: ein FEUERSTEIN.\n"
+            "OKKE, Torfstecher"),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

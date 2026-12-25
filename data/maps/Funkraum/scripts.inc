@@ -186,6 +186,7 @@ Funkraum_EventScript_BrettFenn:
 Funkraum_EventScript_BrettFennSpaet:
 	call Vermisst_EventScript_BrettUbbo
 	msgbox Funkraum_Text_FennFieteWeg, MSGBOX_DEFAULT
+	call_if_ge VAR_UNUSED_0x404E, 24, Trittbrett_EventScript_Brett   @ v2.3.8: JELLE, FLOCKE, BRUNO
 	releaseall
 	end
 

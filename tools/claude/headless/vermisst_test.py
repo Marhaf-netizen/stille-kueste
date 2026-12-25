@@ -213,6 +213,7 @@ if 'C' in NUR:   # Fennhusen: UBBO im Irrlichtmoor, GESINE
     runter(); raus()
     talk(21, 16, RIGHT)
     heilen(); schutz()
+    setze_var(0x40DB, 4); setze_var(0x4002, 0)   # v2.3.8: Quest in Fennhusen als erledigt setzen (LORENZEN sperrt sonst)
     g.goto(8, 1); cross(UP, 'Irrlichtmoor')
     print('Moor', g.pos(), flush=True)
     g.goto(7, 34); g.shot('c_ubbo'); talk(7, 33, RIGHT)

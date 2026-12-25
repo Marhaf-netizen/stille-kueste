@@ -39,7 +39,7 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | --- | --- | --- | --- | --- |
 | Demo | Grauwasser, Strand, Klippenpfad, Nebelgrotte, Ankerbrück | – | fertig (v1.0) | Leuchtturm Ankerbrück (Edda) |
 | 1 | Deichweg | Route | Deich nach Norden, Schafe, Trainer, erstes gelöschtes Feuer in der Ferne (fertig v1.4; seit v1.5 oben mit Fennhusen verbunden) | – |
-| 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher (fertig v1.5 ohne Arena; seit v1.6 oben mit dem Irrlichtmoor verbunden; Arena und Moorlaterne seit v1.7) | Moorlaterne im Kapellenturm |
+| 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher (fertig v1.5 ohne Arena; seit v1.6 oben mit dem Irrlichtmoor verbunden; Arena und Moorlaterne seit v1.7; seit v2.3.8 Pflichtquest „Der Trittbrettfahrer“: APOTHEKE von HINNERK, Keller als Basis des Spielers) | Moorlaterne im Kapellenturm |
 | 1 | Irrlichtmoor | Route | Nebel, Irrlichter als Rätsel (falsche Lichter führen in die Irre), Marin-Kampf 2 (fertig v1.6; seit v1.8 oben mit Salzhöft verbunden) | – |
 | 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE (fertig v1.8 ohne Arena: eigene Karte mit Gradierwerk, Siedehaus und Lagerhaus, Center, Laden, TELSE, Lagerhaus mit Taucherhelmen und Ketten; Siedehaus bis v1.9 verschlossen; Arena mit BERTOLD, SALZORDEN und Siedefeuer seit v1.9; Akt-1-Finale mit Überfall in der Neumondnacht, GRETE, Marin-Kampf 3 und Funkgerät seit v2.0; seit v2.2 oben mit der Windheide verbunden) | Siedefeuer auf dem Gradierwerk |
 | 2 | Windheide | Route | Heide über der Steilküste von Salzhöft hinauf zur Funkhöhe, drei Trainer, Titel „AKT 2“ (fertig v2.2) | – |
@@ -67,7 +67,7 @@ Die Figuren der Demo bleiben. Neu dazu kommen die Arenaleiter 2–8 und einige N
 
 ### Krabbys Weg (Wunsch des Nutzers, 25.12.2026)
 
-Das Krabby des Vaters hat eine eigene Reise: Es sieht, was an der Küste passiert, und radikalisiert sich dabei immer mehr. Erster Schritt ist die Nebenquest „Der Trittbrettfahrer“ in Fennhusen (v2.3.8): Nach dem Kampf befreit es sich selbst aus seinem Ball und tötet den Täter, der den gefangenen Pokémon die Energie entziehen will. Der Spieler deckt die Tat als Unfall. Weitere Schritte (entschieden, Nutzer 25.12.2026): Krabby reagiert in späteren Szenen auf die TIEFE, etwa beim Anblick der Ketten oder in Rungholt; das Wiedersehen mit dem Vater auf Tiefholm zeigt, ob er sein Pokémon noch wiedererkennt; die Weiche zum Beitritt zur TIEFE in Akt 3 kann darauf eingehen).
+Das Krabby des Vaters hat eine eigene Reise: Es sieht, was an der Küste passiert, und radikalisiert sich dabei immer mehr. Erster Schritt ist die Nebenquest „Der Trittbrettfahrer“ in Fennhusen (v2.3.8): Nach dem Kampf befreit es sich selbst aus seinem Ball und tötet den Täter, der den gefangenen Pokémon die Energie entziehen will. Der Spieler deckt die Tat als Unfall (umgesetzt in v2.3.8). Weitere Schritte (entschieden, Nutzer 25.12.2026): Krabby reagiert in späteren Szenen auf die TIEFE, etwa beim Anblick der Ketten oder in Rungholt; das Wiedersehen mit dem Vater auf Tiefholm zeigt, ob er sein Pokémon noch wiedererkennt; die Weiche zum Beitritt zur TIEFE in Akt 3 kann darauf eingehen).
 
 ### Kommissar Lorenzen (Wunsch des Nutzers, 25.12.2026)
 

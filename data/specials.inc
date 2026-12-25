@@ -651,3 +651,6 @@ gSpecials::
 	def_special Vermisst_Figuren
 	def_special Vermisst_HatPlatz
 	def_special Vermisst_GibAbra
+	def_special Trittbrett_HatKrabby
+	def_special Trittbrett_RotEin
+	def_special Trittbrett_RotAus

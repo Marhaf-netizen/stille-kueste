@@ -396,5 +396,11 @@
 #define VAR_AUFTRAG_UBBO    VAR_UNUSED_0x40A8   // UBBO, Fennhusen (tot im Irrlichtmoor)
 #define VAR_AUFTRAG_JORK    VAR_UNUSED_0x40B8   // JORK, Salzhoeft (im Lagerhaus eingesperrt)
 #define VAR_AUFTRAG_WIEBKE  VAR_UNUSED_0x40BB   // WIEBKE, Funkhoehe (Kampf in einem spaeteren Paket)
+// v2.3.8: Nebenquest "Der Trittbrettfahrer" in Fennhusen
+#define VAR_TRITTBRETT      VAR_UNUSED_0x40DB   // 0 LORENZEN nicht gesprochen, 1 gesprochen, 2 Zettel mit Code,
+                                                // 3 Kellertuer offen, 4 Kellerszene vorbei (Keller = Basis)
+#define VAR_AUFTRAG_JELLE   VAR_UNUSED_0x40DC   // JELLE (Kind), Fennhusen, Mutter ANTJE
+#define VAR_AUFTRAG_FLOCKE  VAR_UNUSED_0x40E5   // EVOLI FLOCKE von SOENKE, Fennhusen
+#define VAR_AUFTRAG_BRUNO   VAR_UNUSED_0x40F7   // FUKANO BRUNO von OKKE, Fennhusen
 
 #endif // GUARD_CONSTANTS_VARS_H

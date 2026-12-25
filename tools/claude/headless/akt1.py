@@ -167,7 +167,84 @@ def kapelle(g, cross):                             # v1.7: Tonband, dunkle Kapel
     in_kapelle(); g.shot('kapelle_hell'); talk(5, 25, UP, 'kuester_danach', 4)
     g.goto(5, 26); cross(DOWN, 'Fennhusen'); g.run(60); status('wieder draussen')
     g.cmd('F /tmp/kapelle.state')
+    trittbrett(g, cross)
     salzhoeft(g, cross)
+
+
+TRITT = 0x40DB                                     # VAR_TRITTBRETT
+HINNERK = (81, 100, 88)                            # Magnetilo, Voltobal, Sleima
+def menu_offen(g, name='Task_HandleScrollingMultichoiceInput'):
+    a, f = g.sym['gTasks'], g.sym[name] & ~1
+    return any(g.u(a + 40 * i, 4) & ~1 == f and g.mem(a + 40 * i + 4, 1)[0] for i in range(16))
+def code_eingeben(g, ziffern, shots=None):         # an der Kellertuer: A, Texte, Ja, vier Raedchen
+    g.key(A, 3, 60)
+    for n, z in enumerate(ziffern):
+        for _ in range(60):
+            if menu_offen(g): break
+            g.key(A, 3, 40)
+        g.run(20)
+        for _ in range(z): g.key(DOWN, 3, 12)
+        if shots: g.shot(f'{shots}_{n + 1}')
+        g.key(A, 3, 30)
+def hinnerk_choose(g, traenke=3):                  # Lehmschuss (4x gegen Magnetilo) und simulierte Supertraenke
+    import edda_hilfe
+    edda_hilfe.EDDA = HINNERK
+    alt = g.choose; edda_hilfe.install(g, 0, False, traenke); hilfe = g.choose
+    def choose():
+        a = g.sym['gBattleMons']
+        if g.mon(1)[0] in HINNERK and g.mon(0)[1] != [341, 61, 106, 232]:
+            for i, m in enumerate((341, 61, 106, 232)): edda_hilfe.w16(g, a + 12 + 2 * i, m)
+            for i, pp in enumerate((15, 30, 30, 35)): g.cmd(f'w {a + 37 + i:x} {pp:x}')
+        vorher = g.traenke; hilfe()
+        if g.mon(1)[0] in HINNERK and g.traenke == vorher and g.mem(a + 37, 1)[0]:   # Metallklaue gegen Sleima
+            g.cmd(f"w {g.sym['gMoveSelectionCursor']:x} {3 if g.mon(1)[0] == 88 else 0:x}")
+    g.choose = choose
+    return alt
+
+
+def trittbrett(g, cross):                          # v2.3.8: LORENZEN, APOTHEKE, Keller, HINNERK, Basis
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Trittbrett={g.var(TRITT)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k, name=None, n=6):
+        g.goto(x, y); g.run(10); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+        g.mash(shots=(name, n) if name else None)
+    def zur_tuer():                                # von ueberall in Fennhusen (auch aus dem Center) vor die Kellertuer
+        for _ in range(20):
+            m = g.map()
+            if m == 'Fennhusen_Apotheke': g.goto(5, 4); g.cmd(f'k {UP} 3'); g.run(20); return
+            if m == 'Fennhusen': g.goto(19, 16); cross(UP, 'Fennhusen_Apotheke'); g.run(40)
+            else: g.step(DOWN); g.mash()
+    status('vor LORENZEN')
+    g.goto(8, 2); g.step(UP); g.run(30); g.mash(shots=('lorenzen', 6)); status('LORENZEN')
+    assert g.var(TRITT) == 2, g.var(TRITT)
+    g.goto(8, 2); g.step(UP); g.run(30); g.shot('lorenzen_sperre'); g.mash(); print('Sperre', g.pos())
+    assert g.map() == 'Fennhusen', g.map()
+    talk(9, 2, RIGHT, 'lorenzen_hinweis', 4)
+    talk(19, 16, UP)                               # Tuer ist jetzt offen: hinein
+    if g.map() != 'Fennhusen_Apotheke': cross(UP, 'Fennhusen_Apotheke')
+    g.run(40); g.shot('apotheke'); status('APOTHEKE')
+    zur_tuer(); g.cmd('F /tmp/vor_hinnerk.state')  # fuer hinnerk_test.py (Stand 2, vor der Kellertuer)
+    code_eingeben(g, (1, 2, 3, 4)); g.mash(); g.shot('code_falsch'); print('falscher Code', g.var(TRITT), g.map())
+    assert g.var(TRITT) == 2
+    zur_tuer(); alt = hinnerk_choose(g)
+    for versuch in range(10):
+        g.traenke = 3
+        if versuch == 0: code_eingeben(g, (7, 3, 0, 9), 'code')
+        else: zur_tuer(); g.key(A, 3, 60)
+        g.mash(shots=('keller', 8)); status(f'HINNERK, Versuch {versuch + 1}')
+        if g.var(TRITT) >= 4: break
+    g.choose = alt
+    assert g.var(TRITT) == 4, g.var(TRITT)
+    g.run(60); g.shot('basis'); print('Auftraege', [g.var(v) for v in (0x40DC, 0x40E5, 0x40F7)])
+    g.goto(9, 2); g.step(UP); g.run(60); g.mash(); status('wieder oben')
+    g.goto(3, 6)
+    for _ in range(6):
+        if g.map() != 'Fennhusen_Apotheke': break
+        g.step(DOWN)
+    g.run(60); g.mash(); status('draussen')
+    talk(12, 17, DOWN, 'antje', 6); talk(13, 17, DOWN, 'jelle', 3)
+    talk(5, 9, DOWN, 'soenke', 5); talk(7, 2, LEFT, 'okke_bruno', 6)
+    print('Auftraege nach Lohn', [g.var(v) for v in (0x40DC, 0x40E5, 0x40F7)])
+    g.cmd('F /tmp/trittbrett.state')
 
 
 def salzhoeft(g, cross):                           # v1.8: Moor nach Norden, Salzhöft, TELSE, KNUT, Lagerhaus
@@ -426,8 +503,10 @@ if __name__ == '__main__':
         g.cmd('G /tmp/siedehaus.state'); g.run(10); finale(g, cross)
     elif '--siedehaus' in sys.argv:                  # ab /tmp/salzhoeft.state nur das Siedehaus
         g.cmd('G /tmp/salzhoeft.state'); g.run(10); siedehaus(g, cross)
-    elif '--salzhoeft' in sys.argv:                  # ab /tmp/kapelle.state nur Salzhoeft
-        g.cmd('G /tmp/kapelle.state'); g.run(10); salzhoeft(g, cross)
+    elif '--salzhoeft' in sys.argv:                  # ab /tmp/trittbrett.state nur Salzhoeft
+        g.cmd('G /tmp/trittbrett.state'); g.run(10); salzhoeft(g, cross)
+    elif '--trittbrett' in sys.argv:                 # ab /tmp/kapelle.state nur die Quest in Fennhusen (v2.3.8)
+        g.cmd('G /tmp/kapelle.state'); g.run(10); trittbrett(g, cross)
     elif '--kapelle' in sys.argv:                    # ab /tmp/moor.state nur die Kapelle
         g.cmd('G /tmp/moor.state'); g.run(10); kapelle(g, cross)
     elif '--moor' in sys.argv:                       # ab /tmp/fennhusen.state nur das Moor

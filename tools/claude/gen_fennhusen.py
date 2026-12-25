@@ -104,8 +104,9 @@ CENTER, LADEN = (2, 4), (2, 12)
 stamp(*CENTER, [r4(0x2A0), r4(0x050), r4(0x058), [0x2A9, 0x061, 0x062, 0x2AA]], {0x061})              # Pokemon-Center
 stamp(*LADEN, [[0x2BB, 0x2A8, 0x2A8, 0x2BC], r4(0x030), r4(0x038), [0x2A9, 0x041, 0x042, 0x2AB]], {0x041})  # Laden
 HAUS = [[0x322, 0x323, 0x323, 0x324], [0x285, 0x286, 0x286, 0x287], [0x28D, 0x29D, 0x29E, 0x28F], [0x295, 0x2A5, 0x2A6, 0x297]]
-HAEUSER = [(13, 12), (18, 12)]                         # Hannes Haus, Okkes Haus (Tueren verschlossen)
-for hx, hy in HAEUSER: stamp(hx, hy, HAUS)
+HAEUSER = [(13, 12), (18, 12)]                         # Hannes Haus (verschlossen), HINNERKs Apotheke (v2.3.8)
+stamp(*HAEUSER[0], HAUS)
+stamp(*HAEUSER[1], HAUS, {0x2A5})                      # Tuer (19,15) begehbar, ON_LOAD sperrt sie vor der Quest
 put(6, 19, 0x003); put(10, 7, 0x003)                   # Schilder: Ortsschild, Kapelle
 
 # ---------------------------------------------------------------- Moorkapelle 80x128 (5x8 Metatiles)
@@ -192,6 +193,9 @@ for i in range(len(mts)):
         if v & 0x3FF >= 512:
             t = tile(src((v & 0x3FF) - 512)); mts[i][j] = t ^ (v & 0xC00) | v & 0xF000
 GRUND = mts[0x279 - 512][:4]                           # Moorboden als untere Ebene
+# v2.3.8: verschlossene Tuer der APOTHEKE = Kopie der Haustuer 0x2A5 ohne Tuer-Verhalten im freien Platz 0x2FE
+# (ON_LOAD setzt sie vor der Quest per setmetatile; eine animierte Tuer oeffnet sich trotz Kollision)
+assert not any(mts[0x2FE - 512]); mts[0x2FE - 512] = list(mts[0x2A5 - 512]); att[0x2FE - 512] = 0
 TX, TY = 15, 0
 LATERNE = {}                                           # (mx,my) -> Metatile der brennenden Fassung
 def kachel(px, mx, my):

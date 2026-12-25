@@ -26,6 +26,11 @@ extern const u8 Funkraum_Text_AnkerAbra[];
 extern const u8 Funkraum_Text_FennUbbo[];
 extern const u8 Funkraum_Text_SalzJork[];
 extern const u8 Funkraum_Text_FunkWiebke[];
+extern const u8 Trittbrett_Text_CodeZettel[];
+extern const u8 Funkraum_Text_FennJelle[];
+extern const u8 Funkraum_Text_FennFlocke[];
+extern const u8 Funkraum_Text_FennBruno[];
+void Trittbrett_Figuren(void);
 
 const u8 *Vermisst_ZettelText(u32 itemId)
 {
@@ -37,6 +42,10 @@ const u8 *Vermisst_ZettelText(u32 itemId)
     case ITEM_ZETTEL_UBBO:   return Funkraum_Text_FennUbbo;
     case ITEM_ZETTEL_JORK:   return Funkraum_Text_SalzJork;
     case ITEM_ZETTEL_WIEBKE: return Funkraum_Text_FunkWiebke;
+    case ITEM_ZETTEL_CODE:   return Trittbrett_Text_CodeZettel;
+    case ITEM_ZETTEL_JELLE:  return Funkraum_Text_FennJelle;
+    case ITEM_ZETTEL_FLOCKE: return Funkraum_Text_FennFlocke;
+    case ITEM_ZETTEL_BRUNO:  return Funkraum_Text_FennBruno;
     }
     return NULL;
 }
@@ -66,6 +75,7 @@ void Vermisst_Figuren(void)
     Zeige(FLAG_VERMISST_UBBO, VarGet(VAR_AUFTRAG_UBBO) < 3);
     Zeige(FLAG_VERMISST_JORK_LAGER, VarGet(VAR_AUFTRAG_JORK) < 2);
     Zeige(FLAG_VERMISST_JORK_HEIM, VarGet(VAR_AUFTRAG_JORK) >= 2 && !nacht);
+    Trittbrett_Figuren();                             // v2.3.8: Fennhusen und HINNERKs Keller
 }
 
 // VAR_RESULT: TRUE, wenn im Team oder in einer Box noch Platz ist.
