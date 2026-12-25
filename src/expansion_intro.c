@@ -17,207 +17,33 @@
 
 #if EXPANSION_INTRO == TRUE
 
-#define TAG_DIZZY   20000
-#define TAG_PORYGON 20001
+// Stille Küste: Einspieler „MARHAF GAMES“ statt „POWERED BY PRET x RHH“.
+// Ein Leuchtturm am Meer, sein Strahl kreist und lässt den Schriftzug
+// aufleuchten. Bild aus tools/claude/gen_marhaf_intro.py.
 
-#define PAL_TAG_DIZZY   20000
-#define PAL_TAG_PORYGON 20001
+#define COL_LAMP    6
+#define COL_BEAM_R  7
+#define COL_BEAM_L  8
+#define COL_TEXT    9
 
-#define DIZZY_POS_X 300
-#define DIZZY_POS_Y 138
-#define DIZZY_COLLISION_POS_X   172
-#define PORY_POS_X  -32
-#define PORY_POS_Y  115
-#define PORYGON_COLLISION_POS_X 140
-#define PORYGON_WAIT_TIME   99
+#define INTRO_FRAMES 240
+#define BEAM_SPEED   2      // Schritte der Sinustabelle pro Bild (256 = eine Umdrehung)
+#define BEAM_START   192    // Strahl zeigt anfangs vom Betrachter weg
 
-#define DIZZY_ANIM_SPEED    4
-#define DIZZY_STARS_SPEED   12
+static const u32 sBgTiles_Marhaf[] = INCGFX_U32("graphics/expansion_intro/marhaf.png", ".4bpp.smol");
+static const u32 sBgMap_Marhaf[] = INCGFX_U32("graphics/expansion_intro/marhaf.bin", ".smolTM");
+static const u16 sBgPal_Marhaf[] = INCGFX_U16("graphics/expansion_intro/marhaf.png", ".gbapal");
 
-enum
-{
-    EXPANSION_INTRO_BG2,
-    EXPANSION_INTRO_BG3
-};
-
-enum
-{
-    ANIM_PORY_IDLE,
-    ANIM_PORY_HIT,
-    ANIM_PORY_GO_UP
-};
-
-enum
-{
-    ANIM_DIZZY_WALKING,
-    ANIM_DIZZY_DIZZY
-};
-
-static const u32 sBgTiles_PoweredBy[] = INCGFX_U32("graphics/expansion_intro/powered_by.png", ".4bpp.smol");
-static const u32 sBgTiles_RhhCredits[] = INCGFX_U32("graphics/expansion_intro/rhh_credits.png", ".8bpp.smol");
-static const u32 sBgMap_PoweredBy[] = INCGFX_U32("graphics/expansion_intro/powered_by.bin", ".smolTM");
-static const u32 sBgMap_RhhCredits[] = INCGFX_U32("graphics/expansion_intro/rhh_credits.bin", ".smolTM");
-static const u16 sBgPal_Credits[] = INCGFX_U16("graphics/expansion_intro/credits.pal", ".gbapal");
-static const u32 sSpriteTiles_DizzyEgg[] = INCGFX_U32("graphics/expansion_intro/sprites/dizzy_egg.png", ".4bpp.smol");
-static const u32 sSpriteTiles_Porygon[] = INCGFX_U32("graphics/expansion_intro/sprites/porygon.png", ".4bpp.smol");
-static const u16 sSpritePal_DizzyEgg[] = INCGFX_U16("graphics/expansion_intro/sprites/dizzy_egg.png", ".gbapal");
-static const u16 sSpritePal_Porygon[] = INCGFX_U16("graphics/expansion_intro/sprites/porygon.png", ".gbapal");
-static const u16 sSpritePal_PorygonShiny[] = INCGFX_U16("graphics/expansion_intro/sprites/shiny.pal", ".gbapal");
-
-static void SpriteCallback_DizzyWalking(struct Sprite* sprite);
-static void SpriteCallback_PorygonFlying(struct Sprite* sprite);
-static void Task_ExpansionIntro_HandleBlend(u8 taskId);
 static void VBlankCB_ExpansionIntro(void);
-static void ExpansionIntro_InitBgs();
-static void ExpansionIntro_StartBlend();
-static void ExpansionIntro_LoadGraphics();
-static void ExpansionIntro_CreateSprites();
 
-static const union AnimCmd sAnimCmd_DizzyWalking[] =
+static const struct BgTemplate sBgTemplates_MarhafIntro[] =
 {
-    ANIMCMD_FRAME(32, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(16, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(0, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(16, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(32, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(48, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(64, DIZZY_ANIM_SPEED),
-    ANIMCMD_FRAME(48, DIZZY_ANIM_SPEED),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd sAnimCmd_DizzyisDizzy[] =
-{
-    ANIMCMD_FRAME(80, DIZZY_STARS_SPEED),
-    ANIMCMD_FRAME(96, DIZZY_STARS_SPEED),
-    ANIMCMD_FRAME(112, DIZZY_STARS_SPEED),
-    ANIMCMD_FRAME(96, DIZZY_STARS_SPEED),
-    ANIMCMD_JUMP(0),
-};
-
-static const union AnimCmd *const sAnimCmdTable_DizzyEgg[] =
-{
-    [ANIM_DIZZY_WALKING] = sAnimCmd_DizzyWalking,
-    [ANIM_DIZZY_DIZZY] = sAnimCmd_DizzyisDizzy,
-};
-
-static const union AnimCmd sAnimCmd_PorygonIdle[] =
-{
-    ANIMCMD_FRAME(0, 0),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnimCmd_PorygonHitted[] =
-{
-    ANIMCMD_FRAME(64, 0),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd sAnimCmd_PorygonGoUp[] =
-{
-    ANIMCMD_FRAME(64, 20),
-    ANIMCMD_FRAME(128, 10),
-    ANIMCMD_END,
-};
-
-static const union AnimCmd *const sAnimCmdTable_Porygon[] =
-{
-    [ANIM_PORY_IDLE] = sAnimCmd_PorygonIdle,
-    [ANIM_PORY_HIT] = sAnimCmd_PorygonHitted,
-    [ANIM_PORY_GO_UP] = sAnimCmd_PorygonGoUp,
-};
-
-static const union AffineAnimCmd sAffineAnimCmd_PorygonScale[] =
-{
-    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
-    AFFINEANIMCMD_END,
-};
-
-static const union AffineAnimCmd *const sAffineAnimCmdTable_Porygon[] =
-{
-    sAffineAnimCmd_PorygonScale,
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_DizzyEgg =
-{
-    .data = sSpriteTiles_DizzyEgg,
-    .size = 0x1000,
-    .tag = TAG_DIZZY,
-};
-
-static const struct CompressedSpriteSheet sSpriteSheet_Porygon =
-{
-    .data = sSpriteTiles_Porygon,
-    .size = 0x2800,
-    .tag = PAL_TAG_PORYGON,
-};
-
-static const struct SpritePalette sSpritePalette_DizzyEgg =
-{
-    .data = sSpritePal_DizzyEgg,
-    .tag = PAL_TAG_DIZZY,
-};
-
-static const struct SpritePalette sSpritePalette_Porygon =
-{
-    .data = sSpritePal_Porygon,
-    .tag = PAL_TAG_PORYGON,
-};
-
-static const struct OamData sOamData_DizzyEgg =
-{
-    .affineMode = ST_OAM_AFFINE_OFF,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = 0,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(32x32),
-    .size = SPRITE_SIZE(32x32),
-    .priority = 0,
-};
-
-static const struct OamData sOamData_Porygon =
-{
-    .affineMode = ST_OAM_AFFINE_NORMAL,
-    .objMode = ST_OAM_OBJ_NORMAL,
-    .mosaic = 0,
-    .bpp = ST_OAM_4BPP,
-    .shape = SPRITE_SHAPE(64x64),
-    .size = SPRITE_SIZE(64x64),
-    .priority = 0,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_DizzyEgg =
-{
-    .tileTag = TAG_DIZZY,
-    .paletteTag = PAL_TAG_DIZZY,
-    .oam = &sOamData_DizzyEgg,
-    .anims = sAnimCmdTable_DizzyEgg,
-    .callback = SpriteCallback_DizzyWalking,
-};
-
-static const struct SpriteTemplate sSpriteTemplate_Porygon =
-{
-    .tileTag = TAG_PORYGON,
-    .paletteTag = PAL_TAG_PORYGON,
-    .oam = &sOamData_Porygon,
-    .anims = sAnimCmdTable_Porygon,
-    .affineAnims = sAffineAnimCmdTable_Porygon,
-    .callback = SpriteCallback_PorygonFlying,
-};
-
-static const struct BgTemplate sBgTemplates_RhhCopyrightScreen[] =
-{
-    [EXPANSION_INTRO_BG2] = {
-        .bg = 2,
-        .charBaseIndex = 1,
-        .mapBaseIndex = 20,
-        .screenSize = 2,
-        .paletteMode = 1
-    },
-    [EXPANSION_INTRO_BG3] = {
+    {
         .bg = 3,
+        .charBaseIndex = 0,
         .mapBaseIndex = 22,
-        .screenSize = 2
+        .screenSize = 0,
+        .paletteMode = 0,
     },
 };
 
@@ -229,6 +55,45 @@ void CB2_ExpansionIntro(void)
     UpdatePaletteFade();
 }
 
+// Farbe zwischen a und b, t von 0 bis 256
+static u16 MixColor(u32 r1, u32 g1, u32 b1, u32 r2, u32 g2, u32 b2, s32 t)
+{
+    if (t < 0)
+        t = 0;
+    if (t > 256)
+        t = 256;
+    return RGB(r1 + ((s32)(r2 - r1) * t) / 256,
+               g1 + ((s32)(g2 - g1) * t) / 256,
+               b1 + ((s32)(b2 - b1) * t) / 256);
+}
+
+static void SetIntroColor(u32 index, u16 color)
+{
+    gPlttBufferUnfaded[BG_PLTT_ID(0) + index] = color;
+    gPlttBufferFaded[BG_PLTT_ID(0) + index] = color;
+}
+
+static void AnimateLighthouse(u32 frame)
+{
+    u8 angle = BEAM_START + frame * BEAM_SPEED;
+    s32 side = Cos(angle, 256);     // > 0: Strahl rechts, < 0: links
+    s32 front = Sin(angle, 256);    // > 0: Strahl zeigt zum Betrachter
+    s32 text;
+
+    SetIntroColor(COL_BEAM_R, MixColor(1, 1, 3, 12, 13, 18, side));
+    SetIntroColor(COL_BEAM_L, MixColor(1, 1, 3, 12, 13, 18, -side));
+    SetIntroColor(COL_LAMP, MixColor(20, 16, 8, 31, 31, 26, front));
+
+    // Schrift: dunkel, bis der Strahl zum ersten Mal nach vorn zeigt, dann hell
+    if (frame * BEAM_SPEED < 64)
+        text = 0;
+    else if (frame * BEAM_SPEED < 96)
+        text = (frame * BEAM_SPEED - 64) * 8;
+    else
+        text = 200 + (front > 0 ? front / 4 : 0);
+    SetIntroColor(COL_TEXT, MixColor(7, 7, 11, 31, 31, 31, text));
+}
+
 #define tState gTasks[taskId].data[0]
 #define tFrameCounter gTasks[taskId].data[1]
 void Task_HandleExpansionIntro(u8 taskId)
@@ -237,13 +102,19 @@ void Task_HandleExpansionIntro(u8 taskId)
     {
     case 0:
         SetVBlankCallback(VBlankCB_ExpansionIntro);
-        ExpansionIntro_InitBgs();
-        ExpansionIntro_LoadGraphics();
-        CpuFastFill16(RGB_BLACK, gPlttBufferFaded, 32);
+        ResetBgsAndClearDma3BusyFlags(0);
+        InitBgsFromTemplates(0, sBgTemplates_MarhafIntro, ARRAY_COUNT(sBgTemplates_MarhafIntro));
+        SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        HideBg(0);
+        HideBg(1);
+        HideBg(2);
+        DecompressDataWithHeaderVram(sBgTiles_Marhaf, (void *)BG_CHAR_ADDR(0));
+        DecompressDataWithHeaderVram(sBgMap_Marhaf, (u16 *)BG_SCREEN_ADDR(22));
+        LoadPalette(sBgPal_Marhaf, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
+        AnimateLighthouse(0);
         ShowBg(3);
-        BeginNormalPaletteFade(1, 0, 16, 0, RGB_BLACK);
-        ExpansionIntro_StartBlend();
-        ExpansionIntro_CreateSprites();
+        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         tState++;
         break;
     case 1:
@@ -251,7 +122,8 @@ void Task_HandleExpansionIntro(u8 taskId)
             tState++;
         break;
     case 2:
-        if (tFrameCounter == 208)
+        AnimateLighthouse(tFrameCounter);
+        if (tFrameCounter == INTRO_FRAMES)
         {
             tState++;
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
@@ -259,10 +131,6 @@ void Task_HandleExpansionIntro(u8 taskId)
         else if (gMain.newKeys != 0)
         {
             CpuFill16(0, gPlttBufferFaded, sizeof(gPlttBufferFaded));
-            if (IsCryPlaying())
-                StopCry();
-            m4aSongNumStop(SE_BIKE_HOP);
-            m4aSongNumStop(SE_M_DOUBLE_SLAP);
             tState++;
         }
         else
@@ -273,8 +141,6 @@ void Task_HandleExpansionIntro(u8 taskId)
     case 3:
         if (!gPaletteFade.active)
         {
-            ResetSpriteData();
-            FreeAllSpritePalettes();
             DestroyTask(taskId);
             if (IS_FRLG)
             {
@@ -290,6 +156,7 @@ void Task_HandleExpansionIntro(u8 taskId)
     }
 }
 #undef tState
+#undef tFrameCounter
 
 static void VBlankCB_ExpansionIntro(void)
 {
@@ -297,126 +164,5 @@ static void VBlankCB_ExpansionIntro(void)
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
 }
-
-static void ExpansionIntro_InitBgs(void)
-{
-    ResetBgsAndClearDma3BusyFlags(0);
-    InitBgsFromTemplates(0, sBgTemplates_RhhCopyrightScreen, ARRAY_COUNT(sBgTemplates_RhhCopyrightScreen));
-    SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
-    SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_TGT2_BG3 | BLDCNT_EFFECT_DARKEN);
-    SetGpuReg(REG_OFFSET_BLDY, 0x1F);
-    HideBg(0);
-    HideBg(1);
-    HideBg(2);
-    HideBg(3);
-}
-
-static void ExpansionIntro_LoadGraphics(void)
-{
-    DecompressDataWithHeaderVram(sBgTiles_PoweredBy, (void*) BG_CHAR_ADDR(sBgTemplates_RhhCopyrightScreen[EXPANSION_INTRO_BG3].charBaseIndex));
-    DecompressDataWithHeaderVram(sBgMap_PoweredBy, (u16*) BG_SCREEN_ADDR(sBgTemplates_RhhCopyrightScreen[EXPANSION_INTRO_BG3].mapBaseIndex));
-    DecompressDataWithHeaderVram(sBgTiles_RhhCredits, (void*) BG_CHAR_ADDR(sBgTemplates_RhhCopyrightScreen[EXPANSION_INTRO_BG2].charBaseIndex));
-    DecompressDataWithHeaderVram(sBgMap_RhhCredits, (u16*) BG_SCREEN_ADDR(sBgTemplates_RhhCopyrightScreen[EXPANSION_INTRO_BG2].mapBaseIndex));
-    LoadPalette(sBgPal_Credits, BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-
-    LoadCompressedSpriteSheet(&sSpriteSheet_DizzyEgg);
-    LoadCompressedSpriteSheet(&sSpriteSheet_Porygon);
-    LoadSpritePalette(&sSpritePalette_DizzyEgg);
-    LoadSpritePalette(&sSpritePalette_Porygon);
-}
-
-static void ExpansionIntro_CreateSprites(void)
-{
-    u32 dizzyId, poryId;
-
-    dizzyId = CreateSprite(&sSpriteTemplate_DizzyEgg, 0, DIZZY_POS_Y, 0);
-    gSprites[dizzyId].x2 = DIZZY_POS_X;
-
-    poryId = CreateSprite(&sSpriteTemplate_Porygon, 0, PORY_POS_Y, 0);
-    gSprites[poryId].x2 = PORY_POS_X;
-}
-
-static void ExpansionIntro_StartBlend(void)
-{
-    ShowBg(2);
-    CreateTask(Task_ExpansionIntro_HandleBlend, 0);
-}
-
-static void Task_ExpansionIntro_HandleBlend(u8 taskId)
-{
-    if (GetGpuReg(REG_OFFSET_BLDY) != 0)
-    {
-        SetGpuReg(REG_OFFSET_BLDY, GetGpuReg(REG_OFFSET_BLDY) - 1);
-    }
-    else
-    {
-        SetGpuReg(REG_OFFSET_BLDCNT, 0);
-        DestroyTask(taskId);
-    }
-}
-
-#define sTimer data[0]
-static void SpriteCallback_DizzyWalking(struct Sprite* sprite)
-{
-    sprite->x2--;
-
-    if (sprite->x2 <= DIZZY_COLLISION_POS_X)
-    {
-        StartSpriteAnim(sprite, ANIM_DIZZY_DIZZY);
-        sprite->callback = SpriteCallbackDummy;
-    }
-
-    if (sprite->sTimer % 16 == 0 && sprite->sTimer / 16 > 2)
-        PlaySE(SE_BIKE_HOP);
-
-    sprite->sTimer++;
-}
-
-
-static void SpriteCallback_PorygonHit(struct Sprite* sprite)
-{
-    sprite->x2-=2;
-    sprite ->y2 = Sin2(180 + sprite->sTimer * 4) / 128;
-
-    if (sprite->sTimer >= 48)
-    {
-        StartSpriteAnim(sprite, ANIM_PORY_GO_UP);
-        sprite->callback = SpriteCallbackDummy;
-    }
-
-    if (sprite->sTimer % 8 == 0)
-    {
-        if (sprite->sTimer % 16 == 0)
-            LoadPalette(sSpritePal_PorygonShiny, PLTT_ID(16 + sprite->oam.paletteNum), PLTT_SIZE_4BPP);
-        else
-            LoadPalette(sSpritePal_Porygon, PLTT_ID(16 + sprite->oam.paletteNum), PLTT_SIZE_4BPP);
-    }
-
-    sprite->sTimer++;
-}
-
-static void SpriteCallback_PorygonFlying(struct Sprite* sprite)
-{
-    if (sprite->sTimer >= PORYGON_WAIT_TIME)
-    {
-        sprite->x2 += 6;
-
-        if (sprite->sTimer % 32 >= 16)
-            sprite->y2--;
-        else
-            sprite->y2++;
-
-        if (sprite->x2 >= PORYGON_COLLISION_POS_X)
-        {
-            StartSpriteAnim(sprite, ANIM_PORY_HIT);
-            sprite->callback = SpriteCallback_PorygonHit;
-            sprite->sTimer = 0;
-            PlaySE(SE_M_DOUBLE_SLAP);
-            PlayCryInternal(SPECIES_NONE, 0, 120, 10, 0);
-        }
-    }
-    sprite->sTimer++;
-}
-#undef sTimer
 
 #endif //EXPANSION_INTRO
