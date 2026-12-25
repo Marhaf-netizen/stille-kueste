@@ -1,39 +1,39 @@
 MoveRelearner_Text_WouldLearnNewMoves:
-	.string "Hi, I'm the Move Relearner.\n"
-	.string "Would you like to learn new moves?$"
+	.string "Ich bin der ATTACKEN-ERINNERER.\n"
+	.string "Soll ich Attacken beibringen?$"
 
 MoveRelearner_Text_LevelUpMoves:
-	.string "Level Up Moves$"
+	.string "Level-Attacken$"
 
 MoveRelearner_Text_EggMoves:
-	.string "Egg Moves$"
+	.string "Ei-Attacken$"
 
 MoveRelearner_Text_TMMoves:
-	.string "TM Moves$"
+	.string "TM-Attacken$"
 
 MoveRelearner_Text_TutormoveMoves:
-	.string "Tutor Moves$"
+	.string "Lehrer-Attacken$"
 
 MoveRelearner_Text_SeeYa:
-	.string "See ya!$"
+	.string "Bis dann!$"
 
 MoveRelearner_Text_AnythingElse:
-	.string "Is there anything else I may do for you?$"
+	.string "Kann ich sonst noch helfen?$"
 
 MoveRelearner_Text_ChoosePkmn:
-	.string "Please choose your Pokémon.$"
+	.string "Wähle ein POKéMON.$"
 
 MoveRelearner_Text_HaveNoPkmn:
-	.string "You have no Pokémon.$"
+	.string "Du hast keine POKéMON.$"
 
 MoveRelearner_Text_CantTeachMoveToEgg:
-	.string "Sorry…\n"
-	.string "But an Egg can't learn moves.$"
+	.string "Tut mir leid…\n"
+	.string "Ein EI lernt keine Attacken.$"
 
 MoveRelearner_Text_CantTeachMoveToPkmn:
-	.string "Sorry…\p"
-	.string "It doesn't appear as if I have any move\n"
-	.string "I can teach that Pokémon.$"
+	.string "Tut mir leid…\p"
+	.string "Diesem POKéMON kann ich\n"
+	.string "nichts beibringen.$"
 
 MoveRelearner_Text_LevelUpMoveLWR::
 	.string "Attacke$"
@@ -51,8 +51,8 @@ MoveRelearner_Text_MoveLWR::
 	.string "Attacke$"
 
 MoveRelearner_Text_WhichXmoveShouldTeach:
-	.string "Which {STR_VAR_3} should I teach?$"
+	.string "Welche {STR_VAR_3} soll ich\n"
+	.string "beibringen?$"
 
 MoveRelearner_Text_ThankYouComeAgain:
-	.string "Thank you for using our services.\n"
-	.string "Please come again!$"
+	.string "Danke! Bis zum nächsten Mal.$"
