@@ -50,7 +50,7 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | 3 | Krähenkai | Schmugglerhafen | halb in der Hand der Sekte, Arena im Hafenspeicher | Hafenfeuer |
 | 3 | Kap Nordfeuer | Kap mit Turm | letzte Arena, Blick auf Tiefholm | Nordfeuer |
 | 3 | Tiefholm | Tempelinsel | Tempel der TIEFE, gefangene Fischer, Abstieg nach Rungholt | – |
-| Nachspiel | offen | – | nach dem Abspann; u. a. das schwarze Lugia fangen (Wahl an HINNERKs Maschine) und Kyogre fangen | – |
+| Nachspiel | offen | – | nach dem Abspann; u. a. das schwarze Lugia fangen (Wahl an HINNERKs Maschine) und Kyogre fangen; der Spieler wird selbst Arenaleiter (Ideen N1–N5 in `SPIELBIBEL.md`, Wunsch des Nutzers 25.12.2026) | – |
 
 ## Figuren
 
