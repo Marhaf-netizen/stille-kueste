@@ -1,4 +1,5 @@
 #include "global.h"
+#include "event_data.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
 #include "fldeff.h"
@@ -14,6 +15,9 @@ static void StartTeleportFieldEffect(void);
 
 bool32 SetUpFieldMove_Teleport(void)
 {
+    if (FlagGet(FLAG_FLUGSPERRE))    // Stille Kueste: Szene haelt den Spieler hier
+        return FALSE;
+
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 

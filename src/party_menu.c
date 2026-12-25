@@ -4325,6 +4325,9 @@ static void DisplayCantUseSurfMessage(void)
 
 bool32 SetUpFieldMove_Fly(void)
 {
+    if (FlagGet(FLAG_FLUGSPERRE))    // Stille Kueste: Szene haelt den Spieler hier
+        return FALSE;
+
     if (!CheckFollowerNPCFlag(FOLLOWER_NPC_FLAG_CAN_LEAVE_ROUTE))
         return FALSE;
 

@@ -117,6 +117,9 @@ Fennhusen_EventScript_Hanne::
 Fennhusen_EventScript_Okke::
 	lock
 	faceplayer
+	goto_if_unset FLAG_BADGE02_GET, Fennhusen_EventScript_OkkeWeiter
+	goto_if_unset FLAG_RECEIVED_HM_CUT, VM_EventScript_Okke     @ v2.3.12: ZERSCHNEIDER
+Fennhusen_EventScript_OkkeWeiter:
 	goto_if_lt VAR_UNUSED_0x404E, 18, Fennhusen_EventScript_OkkeVorHanne
 	goto_if_ge VAR_UNUSED_0x404E, 24, Trittbrett_EventScript_Okke
 	goto_if_ge VAR_UNUSED_0x404E, 20, Fennhusen_EventScript_OkkeDanach

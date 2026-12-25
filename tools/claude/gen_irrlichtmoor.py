@@ -3,6 +3,7 @@
 # Gabelungen; in jeder ist nur ein Zweig sicher, auf den anderen liegt ein Trigger "Graben" (in map.json).
 # Oben die Huette der TIEFE (Tuer = Warp in MAP_IRRLICHTMOOR_VERSTECK); seit v1.8 fuehrt rechts daneben
 # ein Bohlenweg (x 15-17) nach Salzhoeft (Verbindung oben, Versatz 0).
+# v2.3.12: unten rechts die alte Torfinsel (x 19-22, y 39-40) mit Bohlen (17-18,40); Gestruepp (ZERSCHNEIDER) auf (18,40) in map.json.
 # usage: gen_irrlichtmoor.py ROOT
 import sys, struct, os
 root = sys.argv[1]
@@ -20,8 +21,8 @@ OBEN = '''
 ~~~~~~~~~~~=~~~~~~~~~~~~
 '''
 UNTEN = '''
-~~~~~~~~~..=..~~~~~~~~~~
-~~~~~~,,,..=..,,,~~~~~~~
+~~~~~~~~~..=..~~~~~....~
+~~~~~~,,,..=..,,,==....~
 ~~~~~,,,,..=...,,,,~~~~~
 ~~~~,,,,b..=..b.,,,,~~~~
 ~~~.,,,....=......,,.~~~

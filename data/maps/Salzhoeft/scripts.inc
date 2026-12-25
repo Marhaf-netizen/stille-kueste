@@ -310,6 +310,7 @@ Salzhoeft_Movement_KameraZurueck:
 Salzhoeft_EventScript_Bertold::
 	lock
 	faceplayer
+	goto_if_ge VAR_UNUSED_0x404E, 33, VM_EventScript_Bertold     @ v2.3.12: STÄRKE
 	goto_if_ne VAR_UNUSED_0x404E, 30, Zufall_EventScript_Bertold
 	msgbox Salzhoeft_Text_BertoldNacht1, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Salzhoeft_EventScript_BertoldNochNicht

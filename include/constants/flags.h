@@ -2481,4 +2481,7 @@
 #define FLAG_VERMISST_BENNO_HEIM  FLAG_UNUSED_0x274   // BENNO in der Funkhoehe
 #define FLAG_BASIS_BENNO          FLAG_UNUSED_0x275   // BENNO in der Basis (nur beim Einbau)
 
+// v2.3.12: VMs
+#define FLAG_FLUGSPERRE           FLAG_UNUSED_0x276   // gesetzt = FLIEGEN und TELEPORT gehen nicht (fuer Story-Szenen, die den Spieler halten)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

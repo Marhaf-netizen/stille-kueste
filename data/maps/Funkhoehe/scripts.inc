@@ -108,6 +108,8 @@ Funkhoehe_EventScript_IlkaDanach::
 	end
 
 Funkhoehe_EventScript_IlkaZuletzt::
+	goto VM_EventScript_Ilka                                     @ v2.3.12: BLITZ, dann FLIEGEN per Funk
+Funkhoehe_EventScript_IlkaZuletztText::
 	msgbox Funkhoehe_Text_IlkaZuletzt, MSGBOX_DEFAULT
 	release
 	end

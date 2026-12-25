@@ -232,6 +232,7 @@ gStdScripts_End::
 	.include "data/maps/Leuchtturm/scripts.inc"
 	.include "data/maps/Leuchtturmspitze/scripts.inc"
 	.include "data/scripts/zufallstexte.inc"
+	.include "data/scripts/vm.inc"
 	.include "data/maps/LavaridgeTown_HerbShop/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_1F/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_B1F/scripts.inc"

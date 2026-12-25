@@ -4,6 +4,8 @@
 # Karte gezeichnet und umgekehrt). Alles darueber besteht nur aus General-Metatiles, damit der Uebergang oben zur
 # Funkhoehe (General + Fortree) passt. Land liegt eine Stufe ueber dem Meer; die Kante setzt das Skript wie am Deichweg.
 # Unten muendet der Weg bei x 21-22 in Salzhoeft, oben bei x 10-12 in die Funkhoehe (beide Versatz 0).
+# v2.3.12: links eine Nische (7-9,16) hinter einem rissigen Felsen (9,16, ZERTRUEMMERER), rechts eine Nische (20-22,10 und 21,9)
+# hinter einem Findling (20,10, STAERKE: zweimal nach rechts schieben); Objekte in map.json.
 # usage: gen_windheide.py ROOT
 import sys, struct, os
 root = sys.argv[1]
@@ -18,14 +20,14 @@ KARTE = '''
 ~~~~~~,,,.===S.....TTTTT
 ~~~~~~....======...TTTTT
 ~~~~~~.......===...TTTTT
-~~~~~~~......===....TTTT
-~~~~~~~..,,,,===....TTTT
+~~~~~~~......===....T.TT
+~~~~~~~..,,,,===.......T
 ~~~~~~~..,,,,===,,,,,TTT
 ~~~~~~~..,,,,===,,,,,TTT
 ~~~~~~~......===,,,,,TTT
 ~~~~~~~TT....===.....TTT
 ~~~~~~TTTT...===....TTTT
-~~~~~~TTTT=======...TTTT
+~~~~~~T...=======...TTTT
 ~~~~~~TTTT===TTTTT..TTTT
 ~~~~~~~...===TTTTT..TTTT
 ~~~~~~~...===TTTT,,,TTTT

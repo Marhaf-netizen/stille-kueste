@@ -809,7 +809,8 @@ void rockSmashRNG(struct ScriptContext *ctx)
     if (headerId != HEADER_NONE)
     {
         timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_ROCKS);
-        encounterChance = WildEncounterOdds(gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo->encounterRate, TRUE);
+        if (gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo != NULL)   // Stille Kueste: Karten ohne Felsen-Tabelle
+            encounterChance = WildEncounterOdds(gWildMonHeaders[headerId].encounterTypes[timeOfDay].rockSmashMonsInfo->encounterRate, TRUE);
     }
 
     if (OW_ROCK_SMASH_ITEMS >= GEN_6)
