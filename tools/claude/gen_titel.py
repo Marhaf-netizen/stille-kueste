@@ -198,3 +198,39 @@ if '--vorschau' in sys.argv:
     v.paste(b, (66, 66), b)
     v.resize((W * 3, H * 3), Image.NEAREST).save(out)
 print('Tiles:', len(tiles))
+
+# Wasserzeichen „MARHAF GAMES 2026“ statt „© 2005 GAMEFREAK inc.“ in press_start.png
+# (Kacheln 21–40 = Zeile 2 ab x 8 und die erste Kachel von Zeile 3; Sprites des Copyright-Banners)
+GLYPHEN = {
+    'M': '10001 11011 10101 10001 10001', 'A': '01110 10001 11111 10001 10001',
+    'R': '11110 10001 11110 10010 10001', 'H': '10001 10001 11111 10001 10001',
+    'F': '11111 10000 11110 10000 10000', 'G': '01111 10000 10011 10001 01111',
+    'E': '11111 10000 11110 10000 11111', 'S': '01111 10000 01110 00001 11110',
+    '2': '11110 00001 01110 10000 11111', '0': '01110 10011 10101 11001 01110',
+    '6': '01110 10000 11110 10001 01110', ' ': '00000 00000 00000 00000 00000',
+}
+ps = Image.open(GFX + 'press_start.png')
+pp = ps.load()
+for y in range(8, 16):
+    for x in range(8, 160):
+        pp[x, y] = 0
+for y in range(16, 24):
+    for x in range(0, 8):
+        pp[x, y] = 0
+TEXT = 'MARHAF GAMES 2026'
+breite = len(TEXT) * 6 - 1
+x0 = 80 - breite // 2
+koerper = set()
+for i, ch in enumerate(TEXT):
+    for r, zeile in enumerate(GLYPHEN[ch].split()):
+        for c, b in enumerate(zeile):
+            if b == '1':
+                koerper.add((x0 + i * 6 + c, 9 + r))
+for (x, y) in koerper:
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            if (x + dx, y + dy) not in koerper:
+                pp[x + dx, y + dy] = 1
+for (x, y) in koerper:
+    pp[x, y] = 3
+ps.save(GFX + 'press_start.png')

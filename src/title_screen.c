@@ -53,6 +53,7 @@ static void CB2_GoToResetRtcScreen(void);
 static void CB2_GoToBerryFixScreen(void);
 static void CB2_GoToCopyrightScreen(void);
 static void UpdateLegendaryMarkingColor(u8);
+static void UpdateNightColors(u16);
 
 static void SpriteCB_VersionBannerLeft(struct Sprite *sprite);
 static void SpriteCB_VersionBannerRight(struct Sprite *sprite);
@@ -430,7 +431,7 @@ static void CreatePressStartBanner(s16 x, s16 y)
     }
 }
 
-static void UNUSED CreateCopyrightBanner(s16 x, s16 y)
+static void CreateCopyrightBanner(s16 x, s16 y)
 {
     u8 i;
     u8 spriteId;
@@ -628,7 +629,7 @@ void CB2_InitTitleScreen(void)
         break;
     }
     case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(PALETTES_ALL, 1, 16, 0, RGB_BLACK); // Stille Küste: aus dem Dunkel statt aus Weiß
         SetVBlankCallback(VBlankCB);
         gMain.state = 4;
         break;
@@ -693,9 +694,9 @@ static void Task_TitleScreenPhase1(u8 taskId)
     {
         u16 frameNum = gTasks[taskId].tCounter;
         if (frameNum == 176)
-            StartPokemonLogoShine(SHINE_MODE_DOUBLE);
+            StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR); // Stille Küste: kein weißes Aufblitzen
         else if (frameNum == 64)
-            StartPokemonLogoShine(SHINE_MODE_SINGLE);
+            StartPokemonLogoShine(SHINE_MODE_SINGLE_NO_BG_COLOR);
 
         gTasks[taskId].tCounter--;
     }
@@ -746,6 +747,9 @@ static void Task_TitleScreenPhase2(u8 taskId)
     else
     {
         gTasks[taskId].tSkipToNext = TRUE;
+        // Stille Küste: Nachtmeer und Lugia tauchen langsam aus dem Dunkel auf
+        CpuFill16(RGB_BLACK, &gPlttBufferFaded[BG_PLTT_ID(14)], PLTT_SIZE_4BPP);
+        BeginNormalPaletteFade(1 << 14, 10, 16, 0, RGB_BLACK);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG1 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_BG0 | BLDCNT_TGT2_BD);
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(6, 15));
         SetGpuReg(REG_OFFSET_BLDY, 0);
@@ -756,8 +760,8 @@ static void Task_TitleScreenPhase2(u8 taskId)
                                     | DISPCNT_BG2_ON
                                     | DISPCNT_OBJ_ON);
         CreatePressStartBanner(START_BANNER_X, 108);
-        // Stille Küste: keine Zeile „© 2005 GAME FREAK inc.“ auf dem Titel
-        // CreateCopyrightBanner(START_BANNER_X, 148);
+        // Stille Küste: Wasserzeichen „MARHAF GAMES 2026“ statt „© 2005 GAME FREAK inc.“
+        CreateCopyrightBanner(START_BANNER_X, 148);
         if (QUICKSTART && QUICKSTART_HUD)
             CreateQuickstartHud();
         gTasks[taskId].tBg1Y = 0;
@@ -817,7 +821,11 @@ static void Task_TitleScreenPhase3(u8 taskId)
             gBattle_BG1_Y = gTasks[taskId].tBg1Y / 2;
             gBattle_BG1_X = 0;
         }
-        UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
+        if (!gPaletteFade.active)
+        {
+            UpdateLegendaryMarkingColor(gTasks[taskId].tCounter);
+            UpdateNightColors(gTasks[taskId].tCounter);
+        }
         if ((gMPlayInfo_BGM.status & 0xFFFF) == 0)
         {
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITEALPHA);
@@ -856,6 +864,26 @@ static void CB2_GoToBerryFixScreen(void)
     {
         m4aMPlayAllStop();
         SetMainCallback2(CB2_InitBerryFixProgram);
+    }
+}
+
+// Stille Küste: Himmel und Wellen ändern langsam ihre Farbe
+static void UpdateNightColors(u16 frameNum)
+{
+    if ((frameNum % 4) == 0)
+    {
+        s32 slow = Sin((frameNum / 4) & 0xFF, 256);         // ca. 17 Sekunden
+        s32 fast = Sin((frameNum / 2) & 0xFF, 256);         // ca. 8 Sekunden
+        u16 colors[4];
+
+        colors[0] = RGB(1, 1, 3 + (slow > 128 ? 1 : 0));                                   // Himmel oben
+        colors[1] = RGB(2 + (slow > 0 ? 1 : 0), 2, 5 + (slow > 0 ? 1 : 0));                 // Himmel Mitte
+        colors[2] = RGB(4 + (slow > 64 ? 1 : 0), 4 - (slow < -64 ? 1 : 0), 8 + (slow > -64 ? 1 : 0)); // Horizont
+        colors[3] = RGB(6 + (fast > 96 ? 2 : 0), 9 + (fast > 96 ? 2 : 0), 13 + (fast > 0 ? 2 : 0));  // Wellen
+        LoadPalette(&colors[0], BG_PLTT_ID(14) + 1, sizeof(u16));
+        LoadPalette(&colors[1], BG_PLTT_ID(14) + 3, sizeof(u16));
+        LoadPalette(&colors[2], BG_PLTT_ID(14) + 4, sizeof(u16));
+        LoadPalette(&colors[3], BG_PLTT_ID(14) + 6, sizeof(u16));
     }
 }
 
