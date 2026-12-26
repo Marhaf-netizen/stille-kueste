@@ -1,0 +1,18 @@
+# Spielstände für Tests
+
+Echte Spielstände (128 KB Flash, wie „SICHERN“ im Spiel). Sie passen zu jeder neuen ROM,
+anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `sichere`).
+
+| Datei | Ort | Story-Stand |
+| --- | --- | --- |
+| 01_vor_edda.sav | Leuchtturm, vor EDDA | 12 |
+| 02_deichweg.sav | Deichweg, oben | 16 |
+| 03_fennhusen.sav | Fennhusen, nach Okkes Hinweis (vor LORENZEN) | 18 |
+| 04_salzhoeft.sav | Salzhöft, vor dem Siedehaus | 28 |
+| 05_funkhoehe.sav | Funkhöhe, ILKA in der Station | 36 |
+| 06_stand39.sav | Funkstation, nach dem Funkfeuer (Ende v2.3.14) | 39 |
+
+Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
+Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,
+z. B. `07_wattenhaven.sav`) und trägt ihn hier ein. Ein Prüfpaket erneuert alle Stände
+aus seinem vollen Durchlauf.

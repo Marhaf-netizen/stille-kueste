@@ -13,8 +13,9 @@ Balancing in `docs/SPIELBIBEL_VOLL.md`; diese Datei vor jedem Paket mitlesen.
 2. Umgebung einrichten (siehe unten) und einmal bauen.
 3. Paket umsetzen. Alle Texte, die der Spieler sieht, auf Deutsch,
    höchstens 32 Zeichen pro Zeile.
-4. Testen: im Emulator vom Spielstart bis zur neuen Szene spielen und
-   Screenshots prüfen. Neue Karten vorher mit `tools/claude/render_map.py` rendern.
+4. Testen (sparsam, Regeln seit 26.12.2026, siehe „Testregeln“ unten): nur das
+   Neue, ab einem gespeicherten Spielstand aus `tools/claude/headless/spielstaende/`.
+   Neue Karten vorher mit `tools/claude/render_map.py` rendern.
 5. Fertig heißt: baut fehlerfrei, läuft im Emulator, Texte deutsch.
 6. In `docs/SPIELBIBEL.md` das Paket abhaken, neu belegte Variablen und Flags
    unter „Technik und Konventionen“ eintragen, Stand der Orte aktualisieren.
@@ -25,6 +26,26 @@ Balancing in `docs/SPIELBIBEL_VOLL.md`; diese Datei vor jedem Paket mitlesen.
 Entscheidungen, die die Story oder die Bibel ändern würden, nicht selbst
 treffen: als offene Frage in die Tabelle „Offene Entscheidungen“ eintragen
 und mit dem Vorschlag weiterbauen.
+
+## Testregeln (Wunsch des Nutzers, 26.12.2026: Ressourcen sparen)
+
+- **Normales Paket:** Kein voller Durchlauf. Getestet wird nur das Neue mit einem
+  eigenen Testskript, das von einem Spielstand aus `tools/claude/headless/spielstaende/`
+  startet (`spielstand.py`: `lade`, `sichere`). Spielstände passen auch nach einem
+  Neubau, Savestates (/tmp/*.state) nicht.
+- **Alte Tests nur bei Bedarf:** nur die Testskripte, deren Bereich das Paket berührt
+  (z. B. Funkraum, Center, Beutel, Basis, Karte). Sonst nicht.
+- **Screenshots:** höchstens etwa 10 Bilder pro Paket ansehen, nur fertige Textboxen
+  und ein bis zwei Bilder pro Szene, gern als Übersicht mit `montage`.
+- **Am Ende jedes Pakets:** einen Spielstand direkt nach den neuen Inhalten anlegen
+  (nächste Nummer, z. B. `07_wattenhaven.sav`), in `spielstaende/README.md` eintragen
+  und mit committen. Muss der Testbot neue Pflicht-Szenen spielen, `durchspielen.py`
+  bzw. `akt*.py` trotzdem ergänzen, aber nicht laufen lassen.
+- **Prüfpaket (alle 5 Pakete, steht in der Roadmap):** voller Durchlauf mit
+  `durchspielen.py` vom Intro bis zum aktuellen Story-Ende, alle Testskripte, gefundene
+  Fehler beheben, alle Spielstände in `spielstaende/` aus dem Durchlauf erneuern.
+- **Ausnahme:** Ändert ein Paket Startszene, Intro oder das Spielstand-Format, zusätzlich
+  einmal vom Spielstart bis ins Dorf testen.
 
 ## Umgebung
 
@@ -46,6 +67,8 @@ Ergebnis: `pokeemerald.gba` (32 MB).
   (Timing kann abweichen, mit Screenshots kontrollieren).
 - `headless/durchspielen.py` spielt ohne Fenster in wenigen Minuten alles durch
   (Bauanleitung in `headless/gba.py`); bevorzugt vor `emu.sh` nutzen.
+- `headless/spielstand.py` lädt und sichert Spielstände aus `headless/spielstaende/`
+  (Start für die Tests eines Pakets).
 - `render_map.py ROOT LAYOUT_ID OUT.png [--grid]` rendert eine Karte;
   `--grid` markiert Kollisionen rot.
 - `tr_core.py`, `tr_battle.py`: bereits angewendete Übersetzungen als Referenz.

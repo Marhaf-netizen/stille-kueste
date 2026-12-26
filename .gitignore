@@ -71,3 +71,6 @@ tools/aif2pcm/aif2pcm
 __pycache__
 .map_version
 memory
+
+# Test-Spielstände (v2.3.14+) gehören ins Repository
+!tools/claude/headless/spielstaende/*.sav
