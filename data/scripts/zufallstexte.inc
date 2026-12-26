@@ -1247,6 +1247,56 @@ Zufall_EventScript_Sven_ab0_1:
 	release
 	end
 
+Zufall_EventScript_Lasse::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Lasse_ab0
+Zufall_EventScript_Lasse_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Lasse_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Lasse_ab0_2
+	msgbox Zufall_Text_Lasse_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Lasse_ab0_1:
+	msgbox Zufall_Text_Lasse_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Lasse_ab0_2:
+	msgbox Zufall_Text_Lasse_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Jasper::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Jasper_ab0
+Zufall_EventScript_Jasper_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Jasper_ab0_1
+	msgbox Zufall_Text_Jasper_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Jasper_ab0_1:
+	msgbox Zufall_Text_Jasper_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Hauke::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Hauke_ab0
+Zufall_EventScript_Hauke_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hauke_ab0_1
+	msgbox Zufall_Text_Hauke_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Hauke_ab0_1:
+	msgbox Zufall_Text_Hauke_0_1, MSGBOX_DEFAULT
+	release
+	end
+
 Zufall_EventScript_FunkHinrich::
 	lock
 	faceplayer
@@ -2674,6 +2724,44 @@ Zufall_Text_Sven_0_1:
 	.string "SVEN: Mein PACHIRISU mag\n"
 	.string "keinen Regen. Hier oben regnet\l"
 	.string "es immer.$"
+
+Zufall_Text_Lasse_0_0:
+	.string "LASSE: Mein Opa sagt, im\n"
+	.string "Uhlenwald verläuft man sich\l"
+	.string "nicht. Der Wald verläuft sich\l"
+	.string "um einen herum.$"
+
+Zufall_Text_Lasse_0_1:
+	.string "LASSE: Ganz hinten wohnen\n"
+	.string "Leute in den Bäumen. Echt\l"
+	.string "jetzt. Die reden mit keinem.$"
+
+Zufall_Text_Lasse_0_2:
+	.string "LASSE: HORNLIU sticht. Aber\n"
+	.string "nur, wenn man es an der Nase\l"
+	.string "packt. Frag nicht.$"
+
+Zufall_Text_Jasper_0_0:
+	.string "JASPER: Zu Hause redet keiner\n"
+	.string "mehr. Seit Papa nicht vom\l"
+	.string "Fischen zurück ist.\p"
+	.string "Hier zirpt wenigstens was.$"
+
+Zufall_Text_Jasper_0_1:
+	.string "JASPER: VOLBEAT leuchten, wenn\n"
+	.string "es dunkel wird. Im Nebel sieht\l"
+	.string "man sie trotzdem. Als würden\l"
+	.string "sie wen suchen.$"
+
+Zufall_Text_Hauke_0_0:
+	.string "HAUKE: Beim alten Uhlenbaum\n"
+	.string "ist es hell. Nur da. Als ob\l"
+	.string "der Wald Luft holt.$"
+
+Zufall_Text_Hauke_0_1:
+	.string "HAUKE: Die Leute aus dem Hain\n"
+	.string "sagen, das Meer lügt.\p"
+	.string "Mehr sagen sie nicht. Nie.$"
 
 Zufall_Text_FunkHinrich_0_0:
 	.string "HINRICH: Ich mach hier oben\n"

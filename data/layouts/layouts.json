@@ -9499,6 +9499,17 @@
       "border_filepath": "data/layouts/GrauwasserZimmer/border.bin",
       "blockdata_filepath": "data/layouts/GrauwasserZimmer/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_UHLENWALD",
+      "name": "Uhlenwald_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rustboro",
+      "border_filepath": "data/layouts/Uhlenwald/border.bin",
+      "blockdata_filepath": "data/layouts/Uhlenwald/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

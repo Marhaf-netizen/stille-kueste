@@ -2,6 +2,8 @@
 # Land liegt eine Stufe ueber dem Meer; die Kante zum Wasser (der Deich) setzt das Skript.
 # Der Sandweg muendet unten bei x 9-11 auf die Strasse von Ankerbrueck (Verbindung mit Versatz 0).
 # v2.3.12: unten rechts eine zugewachsene Lichtung (x 14-16, y 40-41); Gestruepp (ZERSCHNEIDER) auf (13,40) in map.json.
+# v2.3.13: Abzweigung nach Osten in den Uhlenwald (Sandweg y 27-28 bis x 20, Wiese bis zum Rand, Schild (11,26));
+#          rechts mit MAP_UHLENWALD verbunden (Versatz 1).
 # usage: gen_deichweg.py ROOT
 import sys, struct, os
 root = sys.argv[1]
@@ -33,9 +35,9 @@ KARTE = '''
 ~~~~~..===..PPPPPPPPPPTT
 ~~~~~..===..PPPPPPPPPPTT
 ~~~~~..===..PPPPPPPPPPTT
-~~~~~..===..PPPPPPPPPPTT
-~~~~~..===...........TTT
-~~~~~..===..,,,,,,...TTT
+~~~~~..===.SPPPPPPPPPPTT
+~~~~~..==============...
+~~~~~..==============...
 ~~~~~..===..,,,,,,...TTT
 ~~~~~..===..,,,,,,..TTTT
 ~~~~~..===..........TTTT

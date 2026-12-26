@@ -63,13 +63,14 @@ ROUTEN = [
     ('DEICHWEG', [(11, 11), (12, 11), (13, 11), (13, 10), (13, 9)], 'MAPSEC_ROUTE_108', 'weg'),
     ('IRRLICHTMOOR', [(14, 8), (15, 8), (16, 8), (16, 7)], 'MAPSEC_ROUTE_113', 'weg'),
     ('WINDHEIDE', [(16, 5), (16, 4)], 'MAPSEC_ROUTE_119', 'weg'),
+    ('UHLENWALD', [(c, 11) for c in range(14, 20)], 'MAPSEC_PETALBURG_WOODS', 'weg'),   # v2.3.13
     # geplant
     ('Seeweg (Lapras)', [(16, 3), (15, 3), (14, 3), (13, 3), (13, 2)], None, 'wasser'),
     ('Watt bei Ebbe', [(13, 3), (12, 3), (11, 3), (10, 3), (9, 3), (8, 3), (8, 4), (7, 4)], None, 'wasser'),
     ('Weg nach Norden', [(16, 3), (16, 2), (16, 1), (15, 1), (14, 1), (13, 1), (12, 1)], None, 'weg'),
     ('Kapweg', [(16, 1), (17, 1), (17, 0)], None, 'weg'),
     ('Weg zum Kloster', [(16, 3), (17, 3), (18, 3), (19, 3), (20, 3), (21, 3), (22, 3)], None, 'weg'),
-    ('Uhlenwald', [(13, 11)] + [(c, 11) for c in range(14, 24)], None, 'weg'),
+    ('Weg nach Lindenhag', [(c, 11) for c in range(19, 24)], None, 'weg'),
     ('Überfahrt', [(12, 1), (11, 1), (10, 1), (9, 1), (8, 1), (7, 1), (6, 1), (5, 1), (4, 1), (3, 1)], None, 'wasser'),
     ('Rundweg übers Meer', [(7, 4)] + [(7, r) for r in range(5, 15)] + [(8, 14)], None, 'wasser'),
 ]
@@ -78,7 +79,7 @@ GEBIETE = [
     ('moor', (14.5, 8.2), (2.6, 1.6)),        # Irrlichtmoor um Fennhusen
     ('salz', (17.4, 6.0), (1.3, 0.9)),        # Salzwiese bei Salzhöft
     ('heide', (17.6, 4.2), (1.6, 1.4)),       # Windheide
-    ('wald', (19.5, 11.0), (2.8, 1.7)),       # Uhlenwald (geplant)
+    ('wald', (18.5, 11.0), (3.4, 1.7)),       # Uhlenwald (v2.3.13) bis vor Lindenhag
     ('glut', (20.5, 7.8), (1.8, 1.3)),        # Glutmoor (geplant)
     ('schnee', (22.0, 0.6), (3.2, 1.6)),      # Schneeheide (geplant)
     ('duene', (14.6, 1.0), (1.4, 0.9)),       # Wanderdünen (geplant)

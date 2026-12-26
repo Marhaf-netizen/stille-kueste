@@ -23,6 +23,11 @@
       "map": "MAP_FENNHUSEN",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_UHLENWALD",
+      "offset": 1,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -217,6 +222,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Deichweg_EventScript_Schild"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 26,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Deichweg_EventScript_SchildUhlenwald"
     }
   ]
 }

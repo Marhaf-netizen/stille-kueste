@@ -1,4 +1,4 @@
-# Verfügbare Pokémon (Stand v2.3.7)
+# Verfügbare Pokémon (Stand v2.3.13)
 
 Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenchecken mit dem Nutzer: Was fehlt, was soll weg?
 
@@ -18,12 +18,13 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Klippenpfad | Meikro, Kleptifux, Wingull, Wuffels, Spoink | 5–8 |
 | Nebelgrotte | Zubat, Gruff, Bithora, Muschas, selten Quabbel | 7–10 |
 | Deichweg | Voltilamm, Wolly, Kleptifux, Wuffels, Wingull | 12–15 |
+| Uhlenwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 13–17 |
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
 | Salzhöft (Salzwiese) | Geosali, Klonkett, Kiesling, Bithora | 19–23 |
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
 | Funkhöhe | Pampuli, Pachirisu, Waaty, Panzaeron, Zapplardin, selten Rotom | 26–28 |
 
-Zusammen 37 Arten (35 wild, dazu Krabby und Abra).
+Zusammen 47 Arten (45 wild, dazu Krabby und Abra). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald; Steinentwicklungen noch nicht).
 
 ## Strandgut-Pool (v2.3.6)
 
@@ -33,7 +34,7 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 
 ## Was noch fehlt (Typen ohne fangbares Pokémon)
 
-- **PFLANZE** und **KÄFER**: gar nicht. Dafür ist der Uhlenwald geplant (v2.3.13).
+- **PFLANZE** und **KÄFER**: seit v2.3.13 im Uhlenwald (freiwillige Abzweigung vom Deichweg). Volbeat und Illumise gibt es dort immer (selten), nicht nur nachts: Die Tageszeit-Tabellen (`OW_TIME_OF_DAY_ENCOUNTERS`) sind aus, und die Uhr steht ohnehin meist auf Story-Zeit.
 - **FEUER**: erst im Glutmoor (v2.9.1).
 - **EIS**, **DRACHE**, **FEE**: gar nicht. Eis kommt mit der Schneeheide (Akt 3).
 - **KAMPF**: nur Glibunkel (Gift/Kampf).
@@ -46,6 +47,5 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 - Wanderdünen (v2.5.1): Sandan, Knacklion, Hippopotas, Sankabuh
 - Glutmoor (v2.9.1): Schneckmag, Qurtel, Molunk, Lichtel, Fukano
 - Kap Nordfeuer: Snomnom, Seemops, Frospino, Shnebedeck; Schneeheide: Schneppke, Shnebedeck, Petznief, Gelatini
-- Uhlenwald (v2.3.13, Vorschlag): Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, nachts Volbeat und Illumise, selten Skaraborn und Pinsir
 - Belohnung im Baumdorf (v2.3.14): eins von Bisasam, Geckarbor, Chelast, Endivie
 - Legendäre laut Bibel: Regirock, Registeel, Regice, Regigigas, Kyogre, dunkles Lugia, Suicune, Arktos, Zekrom

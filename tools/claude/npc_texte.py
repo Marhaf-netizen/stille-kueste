@@ -355,6 +355,20 @@ fig('Sven', 'Windheide', 'Windheide_Text_SvenPost', {0: [
     'SVEN: Die ILKA da oben sagt, das Meer singt nachts. Ich hab versucht, es nachzuspielen.|Klingt scheiße.',
     'SVEN: Mein PACHIRISU mag keinen Regen. Hier oben regnet es immer.',
 ]}, kampf=True)
+# ---------------------------------------------------------------- Uhlenwald (v2.3.13)
+fig('Lasse', 'Uhlenwald', 'Uhlenwald_Text_LassePost', {0: [
+    'LASSE: Mein Opa sagt, im Uhlenwald verläuft man sich nicht. Der Wald verläuft sich um einen herum.',
+    'LASSE: Ganz hinten wohnen Leute in den Bäumen. Echt jetzt. Die reden mit keinem.',
+    'LASSE: HORNLIU sticht. Aber nur, wenn man es an der Nase packt. Frag nicht.',
+]}, kampf=True)
+fig('Jasper', 'Uhlenwald', 'Uhlenwald_Text_JasperPost', {0: [
+    'JASPER: Zu Hause redet keiner mehr. Seit Papa nicht vom Fischen zurück ist.|Hier zirpt wenigstens was.',
+    'JASPER: VOLBEAT leuchten, wenn es dunkel wird. Im Nebel sieht man sie trotzdem. Als würden sie wen suchen.',
+]}, kampf=True)
+fig('Hauke', 'Uhlenwald', 'Uhlenwald_Text_HaukePost', {0: [
+    'HAUKE: Beim alten Uhlenbaum ist es hell. Nur da. Als ob der Wald Luft holt.',
+    'HAUKE: Die Leute aus dem Hain sagen, das Meer lügt.|Mehr sagen sie nicht. Nie.',
+]}, kampf=True)
 fig('FunkHinrich', 'Funkhoehe', '-', {0: [
     'HINRICH: Ich mach hier oben das Wetter. Also, ich messe es. Machen tut es keiner.',
     'HINRICH: Der Mast fürs Funkfeuer steht wie immer. Strom ist auch da. Und trotzdem bleibt er dunkel.',

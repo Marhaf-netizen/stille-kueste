@@ -218,6 +218,7 @@ gStdScripts_End::
 	.include "data/maps/Salzhoeft_Lagerhaus/scripts.inc"
 	.include "data/maps/Windheide/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"
+	.include "data/maps/Uhlenwald/scripts.inc"
 	.include "data/scripts/leuchtfeuer.inc"
 	.include "data/scripts/funkraum.inc"
 	.include "data/scripts/vermisst.inc"

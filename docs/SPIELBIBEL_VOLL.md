@@ -42,6 +42,7 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | 1 | Fennhusen | Moordorf | Center, Laden, Moorkapelle (Arena), Torfstecher (fertig v1.5 ohne Arena; seit v1.6 oben mit dem Irrlichtmoor verbunden; Arena und Moorlaterne seit v1.7; seit v2.3.8 Pflichtquest „Der Trittbrettfahrer“: APOTHEKE von HINNERK, Keller als Basis des Spielers; seit v2.3.12 gibt OKKE nach Orden 2 die VM ZERSCHNEIDER) | Moorlaterne im Kapellenturm |
 | 1 | Irrlichtmoor | Route | Nebel, Irrlichter als Rätsel (falsche Lichter führen in die Irre), Marin-Kampf 2 (fertig v1.6; seit v1.8 oben mit Salzhöft verbunden; seit v2.3.12 Gestrüpp vor der alten Torfinsel unten rechts, ZERSCHNEIDER) | – |
 | 1 | Salzhöft | Salzwerk-Stadt | Siedehaus (Arena), Gradierwerk, Lagerhaus der TIEFE (fertig v1.8 ohne Arena: eigene Karte mit Gradierwerk, Siedehaus und Lagerhaus, Center, Laden, TELSE, Lagerhaus mit Taucherhelmen und Ketten; Siedehaus bis v1.9 verschlossen; Arena mit BERTOLD, SALZORDEN und Siedefeuer seit v1.9; Akt-1-Finale mit Überfall in der Neumondnacht, GRETE, Marin-Kampf 3 und Funkgerät seit v2.0; seit v2.2 oben mit der Windheide verbunden; seit v2.3.12 VMs ZERTRÜMMERER vom Salzsieder am Gradierwerk und STÄRKE von BERTOLD) | Siedefeuer auf dem Gradierwerk |
+| 1 | Uhlenwald | Wald (freiwillig) | Abzweigung vom Deichweg nach Osten ins Landesinnere: alter, nebliger Wald mit wilden PFLANZE- und KÄFER-Pokémon, drei KÄFERSAMMLER, SICHTLOCH (Lichtung am Uhlenbaum, an der der Nebel aufreißt), hinten der Weg zu den HAINLEUTEN (fertig v2.3.13; der Weg ins Baumdorf ist bis v2.3.14 von einem Hainwächter gesperrt) | – |
 | 2 | Windheide | Route | Heide über der Steilküste von Salzhöft hinauf zur Funkhöhe, drei Trainer, Titel „AKT 2“ (fertig v2.2; seit v2.3.12 ein rissiger Fels links und ein Findling rechts vor Nischen mit Items) | – |
 | 2 | Funkhöhe | Station auf der Klippe | Funkstation (Arena), Aufnahmen vom „singenden Wasser“ (fertig v2.2 ohne Arena: Center, Laden, ILKA vor der Station, die die Stimme vom Funkgerät kopiert und sich einschließt; Arena mit ILKA, FUNKORDEN, Funkfeuer und LANTURN-Hinweis seit v2.3; seit v2.3.12 gibt ILKA BLITZ, EDDA schickt per Funk FLIEGEN) | Funkfeuer |
 | 2 | Wattenhaven | Hafen am Watt | Gezeitenuhr, Taucherhaus, Zugang zum Watt | – |
@@ -154,6 +155,7 @@ Wilde Pokémon je Gebiet, Vorschlag:
 | Salzhöft | Nacli, Rolycoly, Roggenrola, Binacle |
 | Windheide (v2.2) | Mudbray, Pachirisu, Flaaffy, Pelipper, Skarmory, Tynamo |
 | Funkhöhe | Tynamo, Pachirisu, Rotom (selten), Skarmory |
+| Uhlenwald (v2.3.13) | Caterpie, Weedle, Wurmple, Oddish, Bellsprout, Seedot, Volbeat, Illumise, selten Heracross und Pinsir |
 | Watt und Rungholt | Wiglett, Clauncher, Shellos, Relicanth (selten), Frillish |
 | Kloster | Natu, Hatenna, Duskull, Inkay |
 | Krähenkai | Murkrow, Grimer, Bombirdier, Carvanha |

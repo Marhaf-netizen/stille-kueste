@@ -54,6 +54,11 @@ Deichweg_EventScript_Schild::
 	msgbox Deichweg_Text_Schild, MSGBOX_SIGN
 	end
 
+@ v2.3.13: Abzweigung in den Uhlenwald
+Deichweg_EventScript_SchildUhlenwald::
+	msgbox Deichweg_Text_SchildUhlenwald, MSGBOX_SIGN
+	end
+
 Deichweg_EventScript_Item::
 	finditem ITEM_SUPER_POTION
 	end
@@ -134,6 +139,12 @@ Deichweg_Text_Schild:
 	.string "DEICHWEG\n"
 	.string "Norden: FENNHUSEN\p"
 	.string "Süden: ANKERBRÜCK$"
+
+Deichweg_Text_SchildUhlenwald:
+	.string "Osten: UHLENWALD\p"
+	.string "Darunter, in alter Schrift\n"
+	.string "eingeritzt: “Wer zum Hain will,\l"
+	.string "lässt das Meer hinter sich.”$"
 
 Deichweg_Text_Fernsicht:
 	.string "Von hier oben sieht man weit\n"
