@@ -66,6 +66,8 @@ for i in range(3000):
     if besiegt and not g.overworld() and (i - nach) % 12 == 0 and i - nach < 120:
         g.shot(f'sieg_{(i - nach) // 12:02d}')
     if not g.overworld() and g.mon(0)[3] and g.mon(1)[3]:
+        a = g.sym['gBattleMons']; mx = g.u(a + 46, 2)   # eigenes POKéMON bleibt bei vollen KP
+        g.cmd(f'w {a + 42:x} {mx & 0xFF:x}'); g.cmd(f'w {a + 43:x} {mx >> 8:x}')
         # Attacke reihum waehlen: AUSSETZER sperrt sonst immer dieselbe
         pp = g.mem(g.sym['gBattleMons'] + 37, 4); gut = [k for k in range(4) if pp[k]]
         g.cmd(f"w {g.sym['gMoveSelectionCursor']:x} {gut[(i // 40) % len(gut)]:x}")

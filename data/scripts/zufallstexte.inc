@@ -3050,9 +3050,10 @@ Zufall_Text_Duellant_0_2:
 	.string "… Du bist dran. Hallo?$"
 
 Zufall_Text_Duellant_0_3:
-	.string "TORBEN: Mein MAGIER trägt den\n"
-	.string "Hut nicht zum Spaß. Darunter\l"
-	.string "ist er vor dem Wind sicher.$"
+	.string "TORBEN: Mein D. MAGIER trägt\n"
+	.string "den Hut nicht zum Spaß.\l"
+	.string "Darunter ist er vor dem Wind\l"
+	.string "sicher.$"
 
 Zufall_Text_Duellant_0_4:
 	.string "TORBEN: Hier oben auf der\n"
