@@ -2,7 +2,7 @@
 @   ZERSCHNEIDER  OKKE in Fennhusen, ab Orden 2 (Gestrüpp am Deich und im Moor)
 @   ZERTRÜMMERER  ein Salzsieder in Salzhöft (MAN_4 am Gradierwerk), ab Orden 3 (rissiger Fels in der Windheide)
 @   STÄRKE        BERTOLD in Salzhöft, ab Stand 33 (Findling in der Windheide)
-@   BLITZ         ILKA in der Funkhöhe, ab Stand 39 (dunkle Höhlen, kommen später)
+@   BLITZ         gestrichen (Entscheidung des Nutzers, 26.12.2026): alle Höhlen bleiben hell
 @   FLIEGEN       EDDA per Funk über ILKAs Empfänger, ihr PELIPPER bringt die VM (ab Stand 39)
 @   SURFER, TAUCHER, KASKADE kommen mit ihren Paketen (v2.4 ff.).
 @ Flags: Smaragd-Einträge FLAG_RECEIVED_HM_* (deren Karten sind unerreichbar).
@@ -46,15 +46,9 @@ VM_EventScript_Bertold::
 	release
 	end
 
-@ ---------------------------------------------------------------- ILKA: BLITZ, dann EDDA per Funk: FLIEGEN
+@ ---------------------------------------------------------------- ILKA: EDDA meldet sich per Funk: FLIEGEN
+@ (bis v2.3.13 gab ILKA vorher BLITZ; seit v2.3.14 gestrichen, alle Höhlen bleiben hell)
 VM_EventScript_Ilka::
-	goto_if_set FLAG_RECEIVED_HM_FLASH, VM_EventScript_Edda
-	msgbox VM_Text_Ilka1, MSGBOX_DEFAULT
-	giveitem ITEM_HM_FLASH
-	goto_if_eq VAR_RESULT, FALSE, VM_EventScript_Ende
-	setflag FLAG_RECEIVED_HM_FLASH
-	msgbox VM_Text_Ilka2, MSGBOX_DEFAULT
-	closemessage
 VM_EventScript_Edda::
 	goto_if_set FLAG_RECEIVED_HM_FLY, Funkhoehe_EventScript_IlkaZuletztText
 	goto_if_unset FLAG_BADGE04_GET, Funkhoehe_EventScript_IlkaZuletztText
@@ -137,20 +131,6 @@ VM_Text_Bertold2:
 	.string "beiseite. Mein ORDEN reicht.\p"
 	.string "Und komm heil wieder. Hier\n"
 	.string "hat schon genug gefehlt.$"
-
-VM_Text_Ilka1:
-	.string "ILKA: Warte. Bevor du gehst.\p"
-	.string "Wo du hinmusst, ist es\n"
-	.string "dunkel. Alte Gänge, Höhlen,\l"
-	.string "vielleicht unter Wasser.\p"
-	.string "Nimm das. Mein LAMPI macht\n"
-	.string "damit die Station hell, wenn\l"
-	.string "der Strom wieder weg ist.$"
-
-VM_Text_Ilka2:
-	.string "ILKA: BLITZ. Mit meinem ORDEN\n"
-	.string "geht das bei jedem POKéMON,\l"
-	.string "das es lernen kann.$"
 
 VM_Text_Funk1:
 	.string "Der Empfänger piept.\p"

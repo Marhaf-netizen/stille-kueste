@@ -1,8 +1,7 @@
 #!/bin/bash
 # v2.3.12: baut die Test-ROM fuer vm_test.py nach /tmp/v2312t.gba (+ .elf) und stellt den Baum wieder her.
 # In der Test-ROM lehrt der Blick auf die Wandkarte im Center das erste Pokemon vier Feldattacken:
-#   VAR_TEMP_F = 0: ZERSCHNEIDER, ZERTRUEMMERER, STAERKE, BLITZ
-#   VAR_TEMP_F = 1: ZERSCHNEIDER, ZERTRUEMMERER, STAERKE, FLIEGEN
+#   ZERSCHNEIDER, ZERTRUEMMERER, STAERKE, FLIEGEN (BLITZ ist seit v2.3.14 gestrichen)
 # Orden setzt die Test-ROM nicht (die Orden-Pruefung soll echt bleiben).
 set -e
 cd "$(dirname "$0")/../../.."
@@ -18,7 +17,7 @@ void Test_VM(void)
     SetMonMoveSlot(&gPlayerParty[0], MOVE_CUT, 0);
     SetMonMoveSlot(&gPlayerParty[0], MOVE_ROCK_SMASH, 1);
     SetMonMoveSlot(&gPlayerParty[0], MOVE_STRENGTH, 2);
-    SetMonMoveSlot(&gPlayerParty[0], VarGet(VAR_TEMP_F) ? MOVE_FLY : MOVE_FLASH, 3);
+    SetMonMoveSlot(&gPlayerParty[0], MOVE_FLY, 3);
 }
 C
 echo '	def_special Test_VM' >> data/specials.inc

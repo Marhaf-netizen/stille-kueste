@@ -1,4 +1,4 @@
-# Verfügbare Pokémon (Stand v2.3.13)
+# Verfügbare Pokémon (Stand v2.3.14)
 
 Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenchecken mit dem Nutzer: Was fehlt, was soll weg?
 
@@ -8,6 +8,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | --- | --- | --- |
 | Krabby | vom Vater, Startszene in Grauwasser | 5 |
 | Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
+| Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Uhlenwald) | 10 |
 | zufällig aus dem Strandgut-Pool (siehe unten) | TOMKE im FUNKRAUM jedes Centers, 10.000 P je Spende, ab Orden 1 | 5 × Orden |
 
 ## Wilde Pokémon (nur im hohen Gras bzw. Höhlenboden; Wasser, Angeln und Zertrümmerer gibt es noch nicht)
@@ -24,7 +25,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
 | Funkhöhe | Pampuli, Pachirisu, Waaty, Panzaeron, Zapplardin, selten Rotom | 26–28 |
 
-Zusammen 47 Arten (45 wild, dazu Krabby und Abra). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald; Steinentwicklungen noch nicht).
+Zusammen 51 Arten (45 wild, dazu Krabby, Abra und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie.
 
 ## Strandgut-Pool (v2.3.6)
 
@@ -34,7 +35,7 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 
 ## Was noch fehlt (Typen ohne fangbares Pokémon)
 
-- **PFLANZE** und **KÄFER**: seit v2.3.13 im Uhlenwald (freiwillige Abzweigung vom Deichweg). Volbeat und Illumise gibt es dort immer (selten), nicht nur nachts: Die Tageszeit-Tabellen (`OW_TIME_OF_DAY_ENCOUNTERS`) sind aus, und die Uhr steht ohnehin meist auf Story-Zeit.
+- **PFLANZE** und **KÄFER**: seit v2.3.13 im Uhlenwald (freiwillige Abzweigung vom Deichweg), seit v2.3.14 dazu ein PFLANZE-Starter nach der Prüfung der Harmonie in Lindenhag. Volbeat und Illumise gibt es dort immer (selten), nicht nur nachts: Die Tageszeit-Tabellen (`OW_TIME_OF_DAY_ENCOUNTERS`) sind aus, und die Uhr steht ohnehin meist auf Story-Zeit.
 - **FEUER**: erst im Glutmoor (v2.9.1).
 - **EIS**, **DRACHE**, **FEE**: gar nicht. Eis kommt mit der Schneeheide (Akt 3).
 - **KAMPF**: nur Glibunkel (Gift/Kampf).
@@ -47,5 +48,5 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 - Wanderdünen (v2.5.1): Sandan, Knacklion, Hippopotas, Sankabuh
 - Glutmoor (v2.9.1): Schneckmag, Qurtel, Molunk, Lichtel, Fukano
 - Kap Nordfeuer: Snomnom, Seemops, Frospino, Shnebedeck; Schneeheide: Schneppke, Shnebedeck, Petznief, Gelatini
-- Belohnung im Baumdorf (v2.3.14): eins von Bisasam, Geckarbor, Chelast, Endivie
+- CELEBI: Schrein in Lindenhag seit v2.3.14, Fang-Ereignis erst im Nachspiel (N6)
 - Legendäre laut Bibel: Regirock, Registeel, Regice, Regigigas, Kyogre, dunkles Lugia, Suicune, Arktos, Zekrom

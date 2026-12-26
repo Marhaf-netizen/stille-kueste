@@ -52,7 +52,7 @@ ORTE = [
     ('KLOSTER STILLWASSER', (22, 3), 'arena', None),
     ('KRÄHENKAI', (12, 1), 'arena', None),
     ('KAP NORDFEUER', (17, 0), 'arena', None),
-    ('LINDENHAG', (23, 11), 'ort', None),
+    ('LINDENHAG', (20, 11), 'ort', 'MAPSEC_ROUTE_120'),   # v2.3.14, Baumdorf hinter dem Uhlenwald
     ('TIEFHOLM', (3, 1), 'insel', None),
 ]
 # Routen und Gebiete mit Feldern: Name, Felder, MAPSEC oder None, Art (weg / wasser / strand / hoehle)
@@ -70,7 +70,6 @@ ROUTEN = [
     ('Weg nach Norden', [(16, 3), (16, 2), (16, 1), (15, 1), (14, 1), (13, 1), (12, 1)], None, 'weg'),
     ('Kapweg', [(16, 1), (17, 1), (17, 0)], None, 'weg'),
     ('Weg zum Kloster', [(16, 3), (17, 3), (18, 3), (19, 3), (20, 3), (21, 3), (22, 3)], None, 'weg'),
-    ('Weg nach Lindenhag', [(c, 11) for c in range(19, 24)], None, 'weg'),
     ('Überfahrt', [(12, 1), (11, 1), (10, 1), (9, 1), (8, 1), (7, 1), (6, 1), (5, 1), (4, 1), (3, 1)], None, 'wasser'),
     ('Rundweg übers Meer', [(7, 4)] + [(7, r) for r in range(5, 15)] + [(8, 14)], None, 'wasser'),
 ]

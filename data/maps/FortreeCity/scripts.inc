@@ -1,156 +1,104 @@
+@ LINDENHAG – Baumdorf der HAINLEUTE hinter dem Uhlenwald (v2.3.14), freiwillig, kein Center.
+@ Die Karte ist Baumhausen (MAP_FORTREE_CITY, unerreichbar) mit eigenem Layout LAYOUT_LINDENHAG
+@ (tools/claude/gen_lindenhag.py). Links mit dem Uhlenwald verbunden (Versatz 0), Eingang auf Zeile 6-7.
+@ Häuser: FortreeCity_House1-5 und FortreeCity_DecorationShop (Vorratshaus); Halle der Harmonie = FortreeCity_Gym.
+@ CELEBI-Schrein links oben (Steinfigur, Objekt LOCALID_LINDEN_SCHREIN); das Fang-Ereignis kommt im Nachspiel (N6).
+@ FLAG_UNUSED_0x1E3: Ankunft gesehen (VAR_TEMP_1 = 0 lässt die Trigger auf (0,6-7) laufen).
+@ Kein FLAG_VISITED_FORTREE_CITY mehr setzen: das gehört seit v2.2 der Funkhöhe (Flugziel).
+
 FortreeCity_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_OnTransition
 	map_script MAP_SCRIPT_ON_RESUME, FortreeCity_OnResume
 	.byte 0
 
 FortreeCity_OnTransition:
-	setflag FLAG_VISITED_FORTREE_CITY
+	call Grauwasser_EventScript_SetTime
+	setvar VAR_TEMP_1, 1
+	goto_if_set FLAG_UNUSED_0x1E3, FortreeCity_OnTransitionEnde
+	setvar VAR_TEMP_1, 0
+FortreeCity_OnTransitionEnde:
 	end
 
 FortreeCity_OnResume:
 	setstepcallback STEP_CB_FORTREE_BRIDGE
 	end
 
-FortreeCity_EventScript_Man::
-	msgbox FortreeCity_Text_SawGiganticPokemonInSky, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_Woman::
-	lock
-	faceplayer
-	goto_if_set FLAG_KECLEON_FLED_FORTREE, FortreeCity_EventScript_WomanGymAccessible
-	msgbox FortreeCity_Text_SomethingBlockingGym, MSGBOX_DEFAULT
-	release
-	end
-
-FortreeCity_EventScript_WomanGymAccessible::
-	msgbox FortreeCity_Text_ThisTimeIllBeatWinona, MSGBOX_DEFAULT
-	release
-	end
-
-FortreeCity_EventScript_Girl::
-	msgbox FortreeCity_Text_TreesGrowByDrinkingRainwater, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_OldMan::
-	msgbox FortreeCity_Text_EveryoneHealthyAndLively, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_Boy::
-	msgbox FortreeCity_Text_BugPokemonComeThroughWindow, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_GameboyKid::
-	msgbox FortreeCity_Text_PokemonThatEvolveWhenTraded, MSGBOX_NPC
-	end
-
-FortreeCity_EventScript_CitySign::
-	msgbox FortreeCity_Text_CitySign, MSGBOX_SIGN
-	end
-
-FortreeCity_EventScript_GymSign::
-	msgbox FortreeCity_Text_GymSign, MSGBOX_SIGN
-	end
-
-FortreeCity_EventScript_Kecleon::
-	lock
-	faceplayer
-	checkitem ITEM_DEVON_SCOPE
-	goto_if_eq VAR_RESULT, TRUE, FortreeCity_EventScript_AskUseDevonScope
-	msgbox FortreeCity_Text_SomethingUnseeable, MSGBOX_DEFAULT
-	release
-	end
-
-FortreeCity_EventScript_AskUseDevonScope::
-	msgbox FortreeCity_Text_UnseeableUseDevonScope, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, YES, FortreeCity_EventScript_UseDevonScope
-	release
-	end
-
-FortreeCity_EventScript_UseDevonScope::
-	msgbox FortreeCity_Text_UsedDevonScopePokemonFled, MSGBOX_DEFAULT
+@ ---------------------------------------------------------------
+@ Ankunft aus dem Uhlenwald (nur beim ersten Mal)
+Lindenhag_EventScript_Ankunft::
+	lockall
+	setvar VAR_TEMP_1, 1
+	setflag FLAG_UNUSED_0x1E3
+	delay 20
+	msgbox Lindenhag_Text_Ankunft, MSGBOX_DEFAULT
 	closemessage
-	applymovement VAR_LAST_TALKED, Movement_KecleonAppears
-	waitmovement 0
-	waitse
-	playmoncry SPECIES_KECLEON, CRY_MODE_ENCOUNTER
-	delay 40
-	waitmoncry
-	applymovement VAR_LAST_TALKED, FortreeCity_Movement_KecleonFlee
-	waitmovement 0
-	removeobject VAR_LAST_TALKED
-	setflag FLAG_KECLEON_FLED_FORTREE
-	release
+	releaseall
 	end
 
-FortreeCity_Movement_KecleonFlee:
-	walk_right
-	step_end
+Lindenhag_EventScript_Schild::
+	msgbox Lindenhag_Text_Schild, MSGBOX_SIGN
+	end
 
-FortreeCity_Text_SawGiganticPokemonInSky:
-	.string "No one believes me, but I saw this\n"
-	.string "gigantic POKéMON in the sky.\p"
-	.string "It seemed to squirm as it flew toward\n"
-	.string "ROUTE 131.\p"
-	.string "By the way… Sniff…\n"
-	.string "Um… You, uh…smell singed.\p"
-	.string "Were you at a volcano or something?$"
+Lindenhag_EventScript_Halle::
+	msgbox Lindenhag_Text_Halle, MSGBOX_SIGN
+	end
 
-FortreeCity_Text_SomethingBlockingGym:
-	.string "I want to go to the POKéMON GYM,\n"
-	.string "but something's blocking the way.\p"
-	.string "After all the bother I went through\n"
-	.string "training on ROUTE 120…$"
+@ ---------------------------------------------------------------
+@ Der Schrein des CELEBI (Platz für das Ereignis im Nachspiel, N6)
+Lindenhag_EventScript_Schrein::
+	lockall
+	msgbox Lindenhag_Text_Schrein, MSGBOX_DEFAULT
+	goto_if_set FLAG_UNUSED_0x1E2, Lindenhag_EventScript_SchreinDanach
+	msgbox Lindenhag_Text_SchreinStill, MSGBOX_DEFAULT
+	releaseall
+	end
 
-FortreeCity_Text_ThisTimeIllBeatWinona:
-	.string "I've got my pride-and-joy POKéMON\n"
-	.string "with me. This time, I'll beat WINONA.$"
+Lindenhag_EventScript_SchreinDanach:
+	msgbox Lindenhag_Text_SchreinDanach, MSGBOX_DEFAULT
+	releaseall
+	end
 
-FortreeCity_Text_TreesGrowByDrinkingRainwater:
-	.string "The ground absorbs rainwater, and\n"
-	.string "trees grow by drinking that water…\p"
-	.string "Our FORTREE CITY exists because\n"
-	.string "there's both water and soil.$"
+@ ---------------------------------------------------------------
+Lindenhag_Text_Ankunft:
+	.string "Nebel hängt zwischen den\n"
+	.string "Stämmen. Über dir knarrt Holz.\p"
+	.string "Oben in den Kronen stehen\n"
+	.string "Häuser, verbunden mit Brücken\l"
+	.string "aus Seilen und Brettern.\p"
+	.string "Leute sehen auf dich herab.\n"
+	.string "Keiner sagt etwas.\p"
+	.string "Es riecht nach Harz und Rauch.\n"
+	.string "Zum ersten Mal seit Wochen\l"
+	.string "nicht nach Salz.$"
 
-FortreeCity_Text_EveryoneHealthyAndLively:
-	.string "The CITY consists of homes built on\n"
-	.string "trees.\p"
-	.string "Perhaps because of that lifestyle,\n"
-	.string "everyone is healthy and lively.\p"
-	.string "Why, even myself--I feel as if I've\n"
-	.string "grown thirty years younger.$"
+Lindenhag_Text_Schild:
+	.string "LINDENHAG\n"
+	.string "Sprich leise. Der Hain hört zu.$"
 
-FortreeCity_Text_BugPokemonComeThroughWindow:
-	.string "Living on top of trees is okay.\p"
-	.string "But sometimes BUG POKéMON come in\n"
-	.string "through windows.\l"
-	.string "It can be really startling.$"
+Lindenhag_Text_Halle:
+	.string "HALLE DER HARMONIE\n"
+	.string "Wer nichts nimmt, dem wird\l"
+	.string "gegeben.$"
 
-FortreeCity_Text_PokemonThatEvolveWhenTraded:
-	.string "There are POKéMON that evolve when\n"
-	.string "you trade them! That's what I heard.$"
+Lindenhag_Text_Schrein:
+	.string "Eine Figur aus Stein, grün vor\n"
+	.string "Moos. Ein kleines Wesen mit\l"
+	.string "großen Augen und Flügeln wie\l"
+	.string "Blätter.\p"
+	.string "Zu ihren Füßen liegen Eicheln,\n"
+	.string "Beeren und ein Kranz aus\l"
+	.string "frischem Farn.\p"
+	.string "Im Sockel steht, kaum noch zu\n"
+	.string "lesen: CELEBI. DER ÜBER DIE\l"
+	.string "ZEIT WACHT.$"
 
-FortreeCity_Text_SomethingUnseeable:
-	.string "Something unseeable is in the way.$"
+Lindenhag_Text_SchreinStill:
+	.string "Für einen Moment ist es ganz\n"
+	.string "still. Selbst der Nebel steht.$"
 
-FortreeCity_Text_UnseeableUseDevonScope:
-	.string "Something unseeable is in the way.\p"
-	.string "Want to use the DEVON SCOPE?$"
-
-FortreeCity_Text_UsedDevonScopePokemonFled:
-	.string "{PLAYER} used the DEVON SCOPE.\p"
-	.string "An invisible POKéMON became completely\n"
-	.string "visible!\p"
-	.string "The startled POKéMON fled!$"
-
-FortreeCity_Text_CitySign:
-	.string "FORTREE CITY\n"
-	.string "“The treetop city that frolics with\l"
-	.string "nature.”$"
-
-FortreeCity_Text_GymSign:
-	.string "FORTREE CITY POKéMON GYM\n"
-	.string "LEADER: WINONA\p"
-	.string "“The bird user taking flight into\n"
-	.string "the world.”$"
-
+Lindenhag_Text_SchreinDanach:
+	.string "Der Farn ist frisch. Jemand war\n"
+	.string "eben noch hier.\p"
+	.string "Du siehst dich um. Niemand.\n"
+	.string "Nur ein Blatt dreht sich in der\l"
+	.string "Luft, obwohl kein Wind geht.$"

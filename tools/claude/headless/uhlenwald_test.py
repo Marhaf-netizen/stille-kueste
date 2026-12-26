@@ -1,5 +1,5 @@
 # Uhlenwald (v2.3.13) ohne Fenster pruefen: Abzweigung am Deichweg, Wald, Wildpokemon, drei KAEFERSAMMLER,
-# zwei Items, Sichtloch (Nebel reisst auf), Felskante, Sperre zum Hain, Rueckweg.
+# zwei Items, Sichtloch (Nebel reisst auf), Felskante, Weg nach LINDENHAG (seit v2.3.14 offen), Rueckweg.
 # Braucht /tmp/deichweg.state aus durchspielen.py (STATE_ROM/STATE_ELF, falls die ROM eine andere ist).
 # Weil libmgba nach dem Laden eines Zustands keine Schrift zeichnet, sichert das Skript erst im Spiel und
 # startet dann neu ueber WEITER. Screenshots: $SHOTS/uhlenwald/
@@ -9,7 +9,7 @@ os.environ['SHOTS'] = os.environ.get('SHOTS', '/home/claude/shots') + '/uhlenwal
 from gba import *
 ROM = [a for a in sys.argv[1:2] if a.endswith('.gba')]
 ELF0 = os.environ.get('ELF', ROOT + '/pokeemerald.elf')
-TRAINER = {'LASSE': 0x500 + 615, 'JASPER': 0x500 + 616, 'HAUKE': 0x500 + 618}
+TRAINER = {'LASSE': 0x500 + 615, 'JASPER': 0x500 + 616, 'MATTIS': 0x500 + 618}
 fehler = []
 g = None
 
@@ -107,13 +107,16 @@ check(g.flag(TRAINER['JASPER']), 'JASPER besiegt')
 heilen(); talk(34, 31, DOWN, 'item2', 4)
 check(g.flag(0x1AB), 'SILBERSTAUB eingesammelt')
 
-# Trainer HAUKE (29,9), Blick nach unten
-heilen(); g.goto(29, 14); g.step(UP); g.run(30); g.mash(shots=('hauke', 6))
-check(g.flag(TRAINER['HAUKE']), 'HAUKE besiegt')
+# Trainer MATTIS (29,9), Blick nach unten
+heilen(); g.goto(29, 14); g.step(UP); g.run(30); g.mash(shots=('mattis', 6))
+check(g.flag(TRAINER['MATTIS']), 'MATTIS besiegt')
 
-# Sperre zum Hain
-g.goto(35, 7); g.shot('vor_waechter'); g.step(RIGHT); g.run(30); g.mash(shots=('waechter', 4))
-check(g.map() == 'Uhlenwald' and g.pos()[0] == 35, f'Hainwaechter schickt zurueck: {g.pos()}')
+# Weg zum Hain (seit v2.3.14 offen): Hainwaechter neben dem Pfad, rechts LINDENHAG
+g.goto(35, 6); g.shot('vor_waechter'); talk(38, 6, DOWN, 'waechter', 4)
+g.goto(39, 6); cross(RIGHT, 'FortreeCity')
+check(g.map() == 'FortreeCity' and g.pos() == (0, 6), f'rechts weiter nach LINDENHAG: {g.map()} {g.pos()}')
+g.mash(); g.step(LEFT); g.run(40); g.mash()
+check(g.map() == 'Uhlenwald' and g.pos() == (39, 6), f'zurueck aus LINDENHAG: {g.map()} {g.pos()}')
 
 # Sichtloch
 g.goto(27, 6); g.shot('vor_sichtloch'); g.step(LEFT); g.run(20); g.step(LEFT); g.run(20); g.step(LEFT); g.run(30)

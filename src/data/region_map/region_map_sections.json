@@ -282,11 +282,11 @@
     },
     {
       "id": "MAPSEC_ROUTE_120",
-      "name": "ROUTE 120",
-      "x": 13,
-      "y": 0,
+      "name": "LINDENHAG",
+      "x": 20,
+      "y": 11,
       "width": 1,
-      "height": 4
+      "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_121",

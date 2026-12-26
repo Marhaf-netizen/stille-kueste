@@ -40,8 +40,9 @@ ZIELE = [   # Name, Feld, MAPSEC
     ('DEICHWEG2', (13, 9), 'MAPSEC_ROUTE_108'), ('FENNHUSEN', (13, 8), 'MAPSEC_FALLARBOR_TOWN'),
     ('IRRLICHTMOOR', (15, 8), 'MAPSEC_ROUTE_113'), ('SALZHOEFT', (16, 6), 'MAPSEC_VERDANTURF_TOWN'),
     ('WINDHEIDE', (16, 5), 'MAPSEC_ROUTE_119'), ('FUNKHOEHE', (16, 3), 'MAPSEC_FORTREE_CITY'),
+    ('UHLENWALD', (17, 11), 'MAPSEC_PETALBURG_WOODS'), ('LINDENHAG', (20, 11), 'MAPSEC_ROUTE_120'),   # v2.3.13 / v2.3.14
 ]
-GEPLANT = [('WATTENHAVEN', (13, 2)), ('LINDENHAG', (23, 11)), ('RUNGHOLT', (7, 4))]
+GEPLANT = [('WATTENHAVEN', (13, 2)), ('KLOSTER', (22, 3)), ('RUNGHOLT', (7, 4))]
 
 def wandkarte(name='karte'):
     g.goto(11, 2); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60); g.run(60); g.shot(f'{name}_text')

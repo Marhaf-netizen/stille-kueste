@@ -1,3 +1,11 @@
+@ HALLE DER HARMONIE in LINDENHAG (v2.3.14): Prüfung des wahren Glaubens, freiwillig.
+@ Layout und Drehtür-Rätsel der Arena von Baumhausen (MAP_FORTREE_CITY_GYM, unverändert).
+@ Drei Stationen: STILLE (4,14), EINKLANG (10,10), GABE (1,10); Flags FLAG_UNUSED_0x1DF / 0x1E0 / 0x1E1.
+@ Hüter: ERLE = TRAINER_HUMBERTO, HOLM = TRAINER_ASHLEY, TANNE = TRAINER_EDWARDO (Klassen HAINHÜTERIN/HAINHÜTER).
+@ VATER EIK = TRAINER_WINONA_1 (Klasse HAINVATER) kämpft erst nach allen drei Stationen; nach dem Sieg wählt
+@ der Spieler BISASAM, GECKARBOR, CHELAST oder ENDIVIE (Lv 10, givemon); FLAG_UNUSED_0x1E2 = Starter erhalten.
+@ NOTE: Das Drehtür-Rätsel benutzt VAR_TEMP_0 bis VAR_TEMP_3.
+
 FortreeCity_Gym_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, FortreeCity_Gym_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, FortreeCity_Gym_OnWarp
@@ -5,315 +13,618 @@ FortreeCity_Gym_MapScripts::
 
 FortreeCity_Gym_OnTransition:
 	special RotatingGate_InitPuzzle
-	setflag FLAG_TEMP_HIDE_FOLLOWER @ Hide follower bc of rotating gates
+	setflag FLAG_TEMP_HIDE_FOLLOWER @ Mitläufer versteckt, wegen der Drehtüren
 	end
 
 FortreeCity_Gym_OnWarp:
 	map_script_2 VAR_TEMP_0, VAR_TEMP_0, FortreeCity_Gym_EventScript_InitRotatingGates
 	.2byte 0
 
-@ NOTE: This rotating gate puzzle makes use of VAR_TEMP_0 - VAR_TEMP_3
 FortreeCity_Gym_EventScript_InitRotatingGates::
 	special RotatingGate_InitPuzzleAndGraphics
 	end
 
-FortreeCity_Gym_EventScript_Winona::
-	trainerbattle_single TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaIntro, FortreeCity_Gym_Text_WinonaDefeat, FortreeCity_Gym_EventScript_WinonaDefeated, NO_MUSIC
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_WinonaRematch
-	goto_if_unset FLAG_RECEIVED_TM_AERIAL_ACE, FortreeCity_Gym_EventScript_GiveAerialAce2
-	msgbox FortreeCity_Gym_Text_WinonaPostBattle, MSGBOX_DEFAULT
-	release
+FortreeCity_Gym_EventScript_Figur::
+	msgbox FortreeCity_Gym_Text_Figur, MSGBOX_SIGN
 	end
 
-FortreeCity_Gym_EventScript_WinonaDefeated::
-	message FortreeCity_Gym_Text_ReceivedFeatherBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_FORTREE_GYM
-	setflag FLAG_BADGE06_GET
-	setvar VAR_0x8008, 6
-	call Common_EventScript_SetGymTrainers
-	call FortreeCity_Gym_EventScript_GiveAerialAce
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox FortreeCity_Gym_Text_RegisteredWinona, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_WINONA_MATCH_CALL
-	setvar VAR_SCOTT_FORTREE_CALL_STEP_COUNTER, 0
-	setflag FLAG_SCOTT_CALL_FORTREE_GYM
-	release
-	end
-
-FortreeCity_Gym_EventScript_GiveAerialAce2::
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
-	release
-	end
-
-FortreeCity_Gym_EventScript_GiveAerialAce::
-	giveitem ITEM_TM_AERIAL_ACE
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox FortreeCity_Gym_Text_ExplainAerialAce, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_AERIAL_ACE
-	return
-
-FortreeCity_Gym_EventScript_WinonaRematch::
-	trainerbattle_rematch_double TRAINER_WINONA_1, FortreeCity_Gym_Text_WinonaPreRematch, FortreeCity_Gym_Text_WinonaRematchDefeat, FortreeCity_Gym_Text_WinonaRematchNeedTwoMons
-	msgbox FortreeCity_Gym_Text_WinonaPostRematch, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_Jared::
-	trainerbattle_single TRAINER_JARED, FortreeCity_Gym_Text_JaredIntro, FortreeCity_Gym_Text_JaredDefeat
-	msgbox FortreeCity_Gym_Text_JaredPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_Edwardo::
-	trainerbattle_single TRAINER_EDWARDO, FortreeCity_Gym_Text_EdwardoIntro, FortreeCity_Gym_Text_EdwardoDefeat
-	msgbox FortreeCity_Gym_Text_EdwardoPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_Flint::
-	trainerbattle_single TRAINER_FLINT, FortreeCity_Gym_Text_FlintIntro, FortreeCity_Gym_Text_FlintDefeat
-	msgbox FortreeCity_Gym_Text_FlintPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_Ashley::
-	trainerbattle_single TRAINER_ASHLEY, FortreeCity_Gym_Text_AshleyIntro, FortreeCity_Gym_Text_AshleyDefeat
-	msgbox FortreeCity_Gym_Text_AshleyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_Humberto::
-	trainerbattle_single TRAINER_HUMBERTO, FortreeCity_Gym_Text_HumbertoIntro, FortreeCity_Gym_Text_HumbertoDefeat
-	msgbox FortreeCity_Gym_Text_HumbertoPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_Darius::
-	trainerbattle_single TRAINER_DARIUS, FortreeCity_Gym_Text_DariusIntro, FortreeCity_Gym_Text_DariusDefeat
-	msgbox FortreeCity_Gym_Text_DariusPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-FortreeCity_Gym_EventScript_GymGuide::
+@ ---------------------------------------------------------------- GINSTER am Eingang
+FortreeCity_Gym_EventScript_Ginster::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_FORTREE_GYM, FortreeCity_Gym_EventScript_GymGuidePostVictory
-	msgbox FortreeCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	goto_if_set FLAG_UNUSED_0x1E2, FortreeCity_Gym_EventScript_GinsterDanach
+	goto_if_unset FLAG_UNUSED_0x1DF, FortreeCity_Gym_EventScript_GinsterAnfang
+	goto_if_unset FLAG_UNUSED_0x1E0, FortreeCity_Gym_EventScript_GinsterNochNicht
+	goto_if_unset FLAG_UNUSED_0x1E1, FortreeCity_Gym_EventScript_GinsterNochNicht
+	msgbox FortreeCity_Gym_Text_GinsterAlle, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_Gym_EventScript_GymGuidePostVictory::
-	msgbox FortreeCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_GinsterAnfang:
+	msgbox FortreeCity_Gym_Text_GinsterAnfang, MSGBOX_DEFAULT
 	release
 	end
 
-FortreeCity_Gym_EventScript_LeftGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
-	goto FortreeCity_Gym_EventScript_GymStatue
+FortreeCity_Gym_EventScript_GinsterNochNicht:
+	msgbox FortreeCity_Gym_Text_GinsterNochNicht, MSGBOX_DEFAULT
+	release
 	end
 
-FortreeCity_Gym_EventScript_RightGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE06_GET, FortreeCity_Gym_EventScript_GymStatueCertified
-	goto FortreeCity_Gym_EventScript_GymStatue
+FortreeCity_Gym_EventScript_GinsterDanach:
+	msgbox FortreeCity_Gym_Text_GinsterDanach, MSGBOX_DEFAULT
+	release
 	end
 
-FortreeCity_Gym_EventScript_GymStatueCertified::
-	msgbox FortreeCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
-	releaseall
+@ ---------------------------------------------------------------- Station 1: STILLE
+FortreeCity_Gym_EventScript_Stille::
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x1DF, FortreeCity_Gym_EventScript_StilleDanach
+	msgbox FortreeCity_Gym_Text_Stille1, MSGBOX_DEFAULT
+	closemessage
+	delay 60
+	msgbox FortreeCity_Gym_Text_Stille2, MSGBOX_DEFAULT
+	message FortreeCity_Gym_Text_StilleFrage
+	waitmessage
+	dynmultichoice 19, 1, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, FortreeCity_Gym_Text_WahlMeer, FortreeCity_Gym_Text_WahlWald, FortreeCity_Gym_Text_WahlNichts
+	switch VAR_RESULT
+	case 0, FortreeCity_Gym_EventScript_StilleMeer
+	case 1, FortreeCity_Gym_EventScript_StilleWald
+	case 2, FortreeCity_Gym_EventScript_StilleNichts
+	msgbox FortreeCity_Gym_Text_SpaeterWieder, MSGBOX_DEFAULT
+	release
 	end
 
-FortreeCity_Gym_EventScript_GymStatue::
-	msgbox FortreeCity_Gym_Text_GymStatue, MSGBOX_DEFAULT
-	releaseall
+FortreeCity_Gym_EventScript_StilleMeer:
+	msgbox FortreeCity_Gym_Text_StilleMeer, MSGBOX_DEFAULT
+	release
 	end
 
-FortreeCity_Gym_Text_GymGuideAdvice:
-	.string "Yo, how's it going, CHAMPION-\n"
-	.string "bound {PLAYER}?\p"
-	.string "FORTREE GYM LEADER WINONA is\n"
-	.string "a master of FLYING-type POKéMON.\p"
-	.string "She's waiting at the back of this GYM,\n"
-	.string "behind the rotating doors.\p"
-	.string "She's waiting for new challengers\n"
-	.string "who are trying to take wing!\p"
-	.string "Okay, go for it!$"
+FortreeCity_Gym_EventScript_StilleWald:
+	msgbox FortreeCity_Gym_Text_StilleWald, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_EventScript_StilleBestanden
 
-FortreeCity_Gym_Text_GymGuidePostVictory:
-	.string "You did it!\n"
-	.string "You've achieved liftoff!$"
+FortreeCity_Gym_EventScript_StilleNichts:
+	msgbox FortreeCity_Gym_Text_StilleNichts, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_StilleBestanden:
+	setflag FLAG_UNUSED_0x1DF
+	bufferstring STR_VAR_1, FortreeCity_Gym_Text_NameStille
+	goto FortreeCity_Gym_EventScript_Bestanden
 
-FortreeCity_Gym_Text_JaredIntro:
-	.string "Behold the elegant battle style of\n"
-	.string "BIRD POKéMON!$"
+FortreeCity_Gym_EventScript_StilleDanach:
+	msgbox FortreeCity_Gym_Text_StilleDanach, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_JaredDefeat:
-	.string "You…\n"
-	.string "You're strong…$"
+@ ---------------------------------------------------------------- Station 2: EINKLANG
+FortreeCity_Gym_EventScript_Einklang::
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x1E0, FortreeCity_Gym_EventScript_EinklangDanach
+	bufferleadmonspeciesname STR_VAR_1
+	msgbox FortreeCity_Gym_Text_Einklang1, MSGBOX_DEFAULT
+	specialvar VAR_RESULT, GetLeadMonFriendshipScore
+	goto_if_ge VAR_RESULT, 5, FortreeCity_Gym_EventScript_EinklangSehrGut
+	goto_if_ge VAR_RESULT, 3, FortreeCity_Gym_EventScript_EinklangGut
+	msgbox FortreeCity_Gym_Text_EinklangNeu, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_EventScript_EinklangFrage
 
-FortreeCity_Gym_Text_JaredPostBattle:
-	.string "A TRAINER has to be smart to keep\n"
-	.string "up with unexpected turns of events.\p"
-	.string "Do you have the smarts to get to\n"
-	.string "our LEADER?$"
+FortreeCity_Gym_EventScript_EinklangGut:
+	msgbox FortreeCity_Gym_Text_EinklangGut, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_EventScript_EinklangFrage
 
-FortreeCity_Gym_Text_EdwardoIntro:
-	.string "The lovers of BIRD POKéMON aspire\n"
-	.string "to join this GYM.\p"
-	.string "As a member of the FORTREE GYM,\n"
-	.string "I'm not allowed to lose!$"
+FortreeCity_Gym_EventScript_EinklangSehrGut:
+	msgbox FortreeCity_Gym_Text_EinklangSehrGut, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_EinklangFrage:
+	message FortreeCity_Gym_Text_EinklangFrage
+	waitmessage
+	dynmultichoice 19, 1, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, FortreeCity_Gym_Text_WahlFangen, FortreeCity_Gym_Text_WahlHeilen, FortreeCity_Gym_Text_WahlLiegen
+	switch VAR_RESULT
+	case 0, FortreeCity_Gym_EventScript_EinklangFangen
+	case 1, FortreeCity_Gym_EventScript_EinklangHeilen
+	case 2, FortreeCity_Gym_EventScript_EinklangLiegen
+	msgbox FortreeCity_Gym_Text_SpaeterWieder, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_EdwardoDefeat:
-	.string "It was too much of a load for me\n"
-	.string "to bear…$"
+FortreeCity_Gym_EventScript_EinklangFangen:
+	msgbox FortreeCity_Gym_Text_EinklangFangen, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_EdwardoPostBattle:
-	.string "The world is huge, and there are\n"
-	.string "countless tough TRAINERS.\p"
-	.string "I'm going to keep training and make\n"
-	.string "myself even stronger.$"
+FortreeCity_Gym_EventScript_EinklangLiegen:
+	msgbox FortreeCity_Gym_Text_EinklangLiegen, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_FlintIntro:
-	.string "There's no need for WINONA, our GYM\n"
-	.string "LEADER, to deal with you!\p"
-	.string "I'm plenty good enough for you!$"
+FortreeCity_Gym_EventScript_EinklangHeilen:
+	msgbox FortreeCity_Gym_Text_EinklangHeilen, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x1E0
+	bufferstring STR_VAR_1, FortreeCity_Gym_Text_NameEinklang
+	goto FortreeCity_Gym_EventScript_Bestanden
 
-FortreeCity_Gym_Text_FlintDefeat:
-	.string "WINONA, I…\n"
-	.string "I lost!$"
+FortreeCity_Gym_EventScript_EinklangDanach:
+	msgbox FortreeCity_Gym_Text_EinklangDanach, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_FlintPostBattle:
-	.string "WINONA is cute and she's strong.\n"
-	.string "She's the ultimate LEADER!\p"
-	.string "Blush…$"
+@ ---------------------------------------------------------------- Station 3: GABE
+FortreeCity_Gym_EventScript_Gabe::
+	lock
+	faceplayer
+	goto_if_set FLAG_UNUSED_0x1E1, FortreeCity_Gym_EventScript_GabeDanach
+	msgbox FortreeCity_Gym_Text_Gabe1, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_GabeFrage:
+	message FortreeCity_Gym_Text_GabeFrage
+	waitmessage
+	dynmultichoice 19, 1, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, FortreeCity_Gym_Text_WahlTrank, FortreeCity_Gym_Text_WahlSalz, FortreeCity_Gym_Text_WahlPokemon
+	switch VAR_RESULT
+	case 0, FortreeCity_Gym_EventScript_GabeTrank
+	case 1, FortreeCity_Gym_EventScript_GabeSalz
+	case 2, FortreeCity_Gym_EventScript_GabePokemon
+	msgbox FortreeCity_Gym_Text_SpaeterWieder, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_AshleyIntro:
-	.string "WINONA taught me personally!\n"
-	.string "You can't beat me easily!$"
+FortreeCity_Gym_EventScript_GabeSalz:
+	msgbox FortreeCity_Gym_Text_GabeSalz, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_AshleyDefeat:
-	.string "I was beaten…$"
+FortreeCity_Gym_EventScript_GabePokemon:
+	msgbox FortreeCity_Gym_Text_GabePokemon, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_AshleyPostBattle:
-	.string "Thanks to WINONA, the people of\n"
-	.string "FORTREE can live without fear.$"
+@ Ein Trank: der billigste, den der Spieler hat (TRANK, SUPERTRANK, HYPERTRANK)
+FortreeCity_Gym_EventScript_GabeTrank:
+	setvar VAR_0x8004, ITEM_POTION
+	checkitem ITEM_POTION
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GabeGeben
+	setvar VAR_0x8004, ITEM_SUPER_POTION
+	checkitem ITEM_SUPER_POTION
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GabeGeben
+	setvar VAR_0x8004, ITEM_HYPER_POTION
+	checkitem ITEM_HYPER_POTION
+	goto_if_eq VAR_RESULT, TRUE, FortreeCity_Gym_EventScript_GabeGeben
+	msgbox FortreeCity_Gym_Text_GabeKeinTrank, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_HumbertoIntro:
-	.string "When WINONA takes to battle, her face\n"
-	.string "shines with beautiful determination…\p"
-	.string "I'm not letting you witness that\n"
-	.string "lovely sight!$"
+FortreeCity_Gym_EventScript_GabeGeben:
+	removeitem VAR_0x8004
+	bufferitemname STR_VAR_2, VAR_0x8004
+	msgbox FortreeCity_Gym_Text_GabeGegeben, MSGBOX_DEFAULT
+	setflag FLAG_UNUSED_0x1E1
+	bufferstring STR_VAR_1, FortreeCity_Gym_Text_NameGabe
+	goto FortreeCity_Gym_EventScript_Bestanden
 
-FortreeCity_Gym_Text_HumbertoDefeat:
-	.string "Urk!\n"
-	.string "I couldn't stop you.$"
+FortreeCity_Gym_EventScript_GabeDanach:
+	msgbox FortreeCity_Gym_Text_GabeDanach, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_HumbertoPostBattle:
-	.string "You'd better watch it!\n"
-	.string "Don't get distracted staring at WINONA\l"
-	.string "or you'll go crashing down in a heap!$"
+@ ---------------------------------------------------------------- Station bestanden (STR_VAR_1 = Name)
+FortreeCity_Gym_EventScript_Bestanden:
+	playse SE_SUCCESS
+	msgbox FortreeCity_Gym_Text_Bestanden, MSGBOX_DEFAULT
+	call FortreeCity_Gym_EventScript_Zaehlen
+	goto_if_eq VAR_0x8005, 3, FortreeCity_Gym_EventScript_AlleDrei
+	release
+	end
 
-FortreeCity_Gym_Text_DariusIntro:
-	.string "You'd better know that there are all\n"
-	.string "sorts of FLYING-type POKéMON.\p"
-	.string "You do know that, right?$"
+FortreeCity_Gym_EventScript_AlleDrei:
+	msgbox FortreeCity_Gym_Text_AlleDrei, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_DariusDefeat:
-	.string "You seem to know your stuff!$"
+FortreeCity_Gym_EventScript_Zaehlen:
+	setvar VAR_0x8005, 0
+	call_if_set FLAG_UNUSED_0x1DF, FortreeCity_Gym_EventScript_Plus
+	call_if_set FLAG_UNUSED_0x1E0, FortreeCity_Gym_EventScript_Plus
+	call_if_set FLAG_UNUSED_0x1E1, FortreeCity_Gym_EventScript_Plus
+	return
 
-FortreeCity_Gym_Text_DariusPostBattle:
-	.string "Sure, you beat me all right.\n"
-	.string "But you'd better watch it! Our LEADER\l"
-	.string "WINONA's POKéMON are all business.$"
+FortreeCity_Gym_EventScript_Plus:
+	addvar VAR_0x8005, 1
+	return
 
-FortreeCity_Gym_Text_WinonaIntro:
-	.string "I am WINONA. I am the LEADER of\n"
-	.string "the FORTREE POKéMON GYM.\p"
-	.string "I have become one with BIRD POKéMON\n"
-	.string "and have soared the skies…\p"
-	.string "However grueling the battle, we have\n"
-	.string "triumphed with grace…\p"
-	.string "Witness the elegant choreography\n"
-	.string "of BIRD POKéMON and I!$"
+@ ---------------------------------------------------------------- Hüter (Trainer)
+FortreeCity_Gym_EventScript_Erle::
+	trainerbattle_single TRAINER_HUMBERTO, FortreeCity_Gym_Text_ErleIntro, FortreeCity_Gym_Text_ErleDefeat
+	goto Zufall_EventScript_HalleErle
+	end
 
-FortreeCity_Gym_Text_WinonaDefeat:
-	.string "Never before have I seen a TRAINER\n"
-	.string "command POKéMON with more grace\l"
-	.string "than I…\p"
-	.string "In recognition of your prowess,\n"
-	.string "I present to you this GYM BADGE.$"
+FortreeCity_Gym_EventScript_Holm::
+	trainerbattle_single TRAINER_ASHLEY, FortreeCity_Gym_Text_HolmIntro, FortreeCity_Gym_Text_HolmDefeat
+	goto Zufall_EventScript_HalleHolm
+	end
 
-FortreeCity_Gym_Text_ReceivedFeatherBadge:
-	.string "{PLAYER} received the FEATHER BADGE\n"
-	.string "from WINONA.$"
+FortreeCity_Gym_EventScript_Tanne::
+	trainerbattle_single TRAINER_EDWARDO, FortreeCity_Gym_Text_TanneIntro, FortreeCity_Gym_Text_TanneDefeat
+	goto Zufall_EventScript_HalleTanne
+	end
 
-FortreeCity_Gym_Text_ExplainFeatherBadgeTakeThis:
-	.string "With the FEATHER BADGE, all POKéMON up\n"
-	.string "to LV 70, even those received through\l"
-	.string "trades, will obey your every command.\p"
-	.string "You will also be able to use\n"
-	.string "the HM move FLY outside of battle.\p"
-	.string "And this…\n"
-	.string "This is a gift from me.$"
+@ ---------------------------------------------------------------- VATER EIK
+FortreeCity_Gym_EventScript_Eik::
+	lock
+	faceplayer
+	goto_if_defeated TRAINER_WINONA_1, FortreeCity_Gym_EventScript_EikWahl
+	call FortreeCity_Gym_EventScript_Zaehlen
+	goto_if_lt VAR_0x8005, 3, FortreeCity_Gym_EventScript_EikZuFrueh
+	msgbox FortreeCity_Gym_Text_EikVorKampf, MSGBOX_DEFAULT
+	trainerbattle_no_intro TRAINER_WINONA_1, FortreeCity_Gym_Text_EikDefeat
+	msgbox FortreeCity_Gym_Text_EikSieg, MSGBOX_DEFAULT
+	goto FortreeCity_Gym_EventScript_EikWahl2
 
-FortreeCity_Gym_Text_ExplainAerialAce:
-	.string "TM40 contains AERIAL ACE.\p"
-	.string "Its speed…\n"
-	.string "No POKéMON should be able to avoid it.\p"
-	.string "… … … … … …$"
+FortreeCity_Gym_EventScript_EikZuFrueh:
+	msgbox FortreeCity_Gym_Text_EikZuFrueh, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_RegisteredWinona:
-	.string "Registered GYM LEADER WINONA\n"
-	.string "in the POKéNAV.$"
+FortreeCity_Gym_EventScript_EikWahl:
+	goto_if_set FLAG_UNUSED_0x1E2, FortreeCity_Gym_EventScript_EikDanach
+	msgbox FortreeCity_Gym_Text_EikNochmal, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_EikWahl2:
+	message FortreeCity_Gym_Text_EikWelches
+	waitmessage
+	dynmultichoice 17, 1, FALSE, 5, 0, DYN_MULTICHOICE_CB_NONE, FortreeCity_Gym_Text_Bisasam, FortreeCity_Gym_Text_Geckarbor, FortreeCity_Gym_Text_Chelast, FortreeCity_Gym_Text_Endivie, FortreeCity_Gym_Text_Spaeter
+	switch VAR_RESULT
+	case 0, FortreeCity_Gym_EventScript_WahlBisasam
+	case 1, FortreeCity_Gym_EventScript_WahlGeckarbor
+	case 2, FortreeCity_Gym_EventScript_WahlChelast
+	case 3, FortreeCity_Gym_EventScript_WahlEndivie
+	msgbox FortreeCity_Gym_Text_EikSpaeter, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_WinonaPostBattle:
-	.string "Though I fell to you, I will remain\n"
-	.string "devoted to BIRD POKéMON.$"
+FortreeCity_Gym_EventScript_WahlBisasam:
+	setvar VAR_0x8004, SPECIES_BULBASAUR
+	goto FortreeCity_Gym_EventScript_WahlZeigen
+FortreeCity_Gym_EventScript_WahlGeckarbor:
+	setvar VAR_0x8004, SPECIES_TREECKO
+	goto FortreeCity_Gym_EventScript_WahlZeigen
+FortreeCity_Gym_EventScript_WahlChelast:
+	setvar VAR_0x8004, SPECIES_TURTWIG
+	goto FortreeCity_Gym_EventScript_WahlZeigen
+FortreeCity_Gym_EventScript_WahlEndivie:
+	setvar VAR_0x8004, SPECIES_CHIKORITA
+FortreeCity_Gym_EventScript_WahlZeigen:
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	showmonpic VAR_0x8004, 10, 3
+	playmoncry VAR_0x8004, CRY_MODE_NORMAL
+	msgbox FortreeCity_Gym_Text_WahlFrage, MSGBOX_YESNO
+	hidemonpic
+	waitmoncry
+	goto_if_eq VAR_RESULT, NO, FortreeCity_Gym_EventScript_EikWahl2
+	givemon VAR_0x8004, 10
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, FortreeCity_Gym_EventScript_KeinPlatz
+	copyvar VAR_0x8007, VAR_RESULT
+	copyvar VAR_TEMP_TRANSFERRED_SPECIES, VAR_0x8004
+	setflag FLAG_UNUSED_0x1E2
+	bufferspeciesname STR_VAR_1, VAR_0x8004
+	playfanfare MUS_OBTAIN_ITEM
+	message FortreeCity_Gym_Text_Erhalten
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, FortreeCity_Gym_EventScript_OhneName
+	goto_if_eq VAR_0x8007, MON_GIVEN_TO_PC, FortreeCity_Gym_EventScript_NameBox
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto FortreeCity_Gym_EventScript_OhneName
+	end
 
-FortreeCity_Gym_Text_GymStatue:
-	.string "FORTREE CITY POKéMON GYM$"
+FortreeCity_Gym_EventScript_NameBox:
+	call Common_EventScript_NameReceivedBoxMon
+FortreeCity_Gym_EventScript_OhneName:
+	call_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	msgbox FortreeCity_Gym_Text_EikAbschied, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_GymStatueCertified:
-	.string "FORTREE CITY POKéMON GYM\p"
-	.string "WINONA'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
+FortreeCity_Gym_EventScript_KeinPlatz:
+	msgbox FortreeCity_Gym_Text_KeinPlatz, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_WinonaPreRematch:
-	.string "WINONA: We humans can never escape\n"
-	.string "gravity's pull on the ground.\p"
-	.string "But by striving for excellence,\n"
-	.string "we have the power to soar!\p"
-	.string "You have scaled the pinnacle as\n"
-	.string "the reigning CHAMPION.\p"
-	.string "Please, allow me to see your power\n"
-	.string "at full flight!$"
+FortreeCity_Gym_EventScript_EikDanach:
+	msgbox FortreeCity_Gym_Text_EikDanach, MSGBOX_DEFAULT
+	release
+	end
 
-FortreeCity_Gym_Text_WinonaRematchDefeat:
-	.string "I failed to reach your height again…$"
+@ ---------------------------------------------------------------- Texte
+FortreeCity_Gym_Text_Figur:
+	.string "Eine Figur aus Stein: CELEBI.\n"
+	.string "Darunter eingeschnitzt:\p"
+	.string "“Wer nichts nimmt,\n"
+	.string "dem wird gegeben.”$"
 
-FortreeCity_Gym_Text_WinonaPostRematch:
-	.string "WINONA: Even though I have lost,\n"
-	.string "the wings of my heart remain unbroken.\p"
-	.string "I can rise and soar again and\n"
-	.string "yet again.\p"
-	.string "I am convinced of it!$"
+FortreeCity_Gym_Text_GinsterAnfang:
+	.string "GINSTER: Ein Kind des Salzes.\n"
+	.string "In der Halle der Harmonie.\p"
+	.string "Du willst die Prüfung des\n"
+	.string "wahren Glaubens ablegen?\l"
+	.string "So nennen es die Alten.\p"
+	.string "Drei Alte warten in der Halle:\n"
+	.string "die Alte der STILLE, der Alte\l"
+	.string "des EINKLANGS und die Alte\l"
+	.string "der GABE.\p"
+	.string "Geh zu allen dreien. Danach zu\n"
+	.string "VATER EIK, ganz oben.\p"
+	.string "Die Türen drehen sich, wenn du\n"
+	.string "dagegen gehst. Merk dir, wie.\l"
+	.string "Wer sich verläuft, geht hinaus\l"
+	.string "und fängt von vorn an.$"
 
-FortreeCity_Gym_Text_WinonaRematchNeedTwoMons:
-	.string "WINONA: We humans can never escape\n"
-	.string "gravity's pull on the ground.\p"
-	.string "But by striving for excellence,\n"
-	.string "we have the power to soar!\p"
-	.string "You have scaled the pinnacle as\n"
-	.string "the reigning CHAMPION.\p"
-	.string "Please, allow me to see your power\n"
-	.string "at full flight!\p"
-	.string "Oh, no… Do you have but one\n"
-	.string "POKéMON with you?\p"
-	.string "Please return with two POKéMON\n"
-	.string "at the very least.$"
+FortreeCity_Gym_Text_GinsterNochNicht:
+	.string "GINSTER: Noch nicht alle drei.\n"
+	.string "Der Wald hat Zeit. Du auch.$"
+
+FortreeCity_Gym_Text_GinsterAlle:
+	.string "GINSTER: Alle drei Alten haben\n"
+	.string "dich gesehen.\p"
+	.string "Geh hinauf zu VATER EIK.$"
+
+FortreeCity_Gym_Text_GinsterDanach:
+	.string "GINSTER: Ein Kind des Waldes\n"
+	.string "geht jetzt mit dir ans Meer.\p"
+	.string "Pass gut darauf auf. Es kennt\n"
+	.string "das Wasser nicht.$"
+
+FortreeCity_Gym_Text_WahlMeer:
+	.string "Das Meer$"
+FortreeCity_Gym_Text_WahlWald:
+	.string "Den Wald$"
+FortreeCity_Gym_Text_WahlNichts:
+	.string "Nichts$"
+FortreeCity_Gym_Text_WahlFangen:
+	.string "Fangen$"
+FortreeCity_Gym_Text_WahlHeilen:
+	.string "Heilen$"
+FortreeCity_Gym_Text_WahlLiegen:
+	.string "Liegen lassen$"
+FortreeCity_Gym_Text_WahlTrank:
+	.string "Einen TRANK$"
+FortreeCity_Gym_Text_WahlSalz:
+	.string "Salz vom Meer$"
+FortreeCity_Gym_Text_WahlPokemon:
+	.string "Ein POKéMON$"
+
+FortreeCity_Gym_Text_SpaeterWieder:
+	.string "Komm wieder, wenn du so weit\n"
+	.string "bist.$"
+
+FortreeCity_Gym_Text_Stille1:
+	.string "ALTE: Setz dich. Sag nichts.\p"
+	.string "Hör hin.$"
+
+FortreeCity_Gym_Text_Stille2:
+	.string "…\p"
+	.string "……\p"
+	.string "Irgendwo knackt ein Ast.\n"
+	.string "Blätter reiben aneinander.\l"
+	.string "Dein Herz schlägt.$"
+
+FortreeCity_Gym_Text_StilleFrage:
+	.string "ALTE: Was hast du gehört?$"
+
+FortreeCity_Gym_Text_StilleMeer:
+	.string "ALTE: Das Meer? Hier oben?\p"
+	.string "…Dann trägst du es in dir.\n"
+	.string "Komm wieder, wenn es leiser\l"
+	.string "geworden ist.$"
+
+FortreeCity_Gym_Text_StilleWald:
+	.string "ALTE: Den Wald. Ja.\p"
+	.string "Er redet immer. Man muss ihn\n"
+	.string "nur lassen.$"
+
+FortreeCity_Gym_Text_StilleNichts:
+	.string "ALTE: Nichts. Gut.\p"
+	.string "Wer nichts hört, hört alles.$"
+
+FortreeCity_Gym_Text_StilleDanach:
+	.string "ALTE: …\p"
+	.string "Sie schweigt. Aber sie nickt.$"
+
+FortreeCity_Gym_Text_Einklang1:
+	.string "ALTER: Zeig mir dein POKéMON.\n"
+	.string "Das, das neben dir geht.\p"
+	.string "Er sieht {STR_VAR_1} lange an.$"
+
+FortreeCity_Gym_Text_EinklangNeu:
+	.string "ALTER: Ihr kennt euch noch\n"
+	.string "nicht lange. Es wartet noch,\l"
+	.string "ob du bleibst.$"
+
+FortreeCity_Gym_Text_EinklangGut:
+	.string "ALTER: Es mag dich. Es dreht\n"
+	.string "sich nach dir um, wenn du\l"
+	.string "zurückbleibst.$"
+
+FortreeCity_Gym_Text_EinklangSehrGut:
+	.string "ALTER: Ihr seid eins. Es würde\n"
+	.string "für dich ins Wasser gehen.\p"
+	.string "Lass es nie so weit kommen.$"
+
+FortreeCity_Gym_Text_EinklangFrage:
+	.string "ALTER: Im Wald liegt ein\n"
+	.string "verletztes POKéMON. Ein\l"
+	.string "wildes. Was tust du?$"
+
+FortreeCity_Gym_Text_EinklangFangen:
+	.string "ALTER: Fangen. Weil es sich\n"
+	.string "nicht wehren kann?\p"
+	.string "…Nein. Komm wieder.$"
+
+FortreeCity_Gym_Text_EinklangLiegen:
+	.string "ALTER: Der Wald sorgt für die\n"
+	.string "Seinen, das stimmt.\p"
+	.string "Aber jetzt bist du im Wald.\n"
+	.string "Denk noch einmal nach.$"
+
+FortreeCity_Gym_Text_EinklangHeilen:
+	.string "ALTER: Ja. Und dann geht ihr\n"
+	.string "ein Stück zusammen, bis es\l"
+	.string "allein laufen kann.\p"
+	.string "Das ist EINKLANG.$"
+
+FortreeCity_Gym_Text_EinklangDanach:
+	.string "ALTER: Geh weiter. Die Alte der\n"
+	.string "GABE wartet nicht gern.$"
+
+FortreeCity_Gym_Text_Gabe1:
+	.string "ALTE: Am Meer werfen sie Dinge\n"
+	.string "ins Wasser und nennen es Opfer.\p"
+	.string "Hier gibt man auch. Aber\n"
+	.string "anders.$"
+
+FortreeCity_Gym_Text_GabeFrage:
+	.string "ALTE: Was gibst du dem Wald?$"
+
+FortreeCity_Gym_Text_GabeSalz:
+	.string "ALTE: Salz! Nimm das weg.\p"
+	.string "Wo Salz liegt, wächst nichts\n"
+	.string "mehr. Nie wieder.$"
+
+FortreeCity_Gym_Text_GabePokemon:
+	.string "ALTE: Ein Leben?\p"
+	.string "…So reden die am Meer. Die in\n"
+	.string "den grauen Kutten.\p"
+	.string "Der Wald nimmt kein Leben.\n"
+	.string "Geh, und denk darüber nach.$"
+
+FortreeCity_Gym_Text_GabeKeinTrank:
+	.string "Du hast keinen TRANK dabei.\p"
+	.string "ALTE: Dann komm wieder, wenn\n"
+	.string "du einen hast.$"
+
+FortreeCity_Gym_Text_GabeGegeben:
+	.string "Du legst einen {STR_VAR_2}\n"
+	.string "zwischen die Wurzeln.\p"
+	.string "ALTE: Etwas, das heilt. Für\n"
+	.string "einen, den du nicht kennst.\p"
+	.string "Das ist die GABE.$"
+
+FortreeCity_Gym_Text_GabeDanach:
+	.string "ALTE: Der TRANK ist fort. Ein\n"
+	.string "verletztes Tier hat ihn\l"
+	.string "gefunden. So ist es richtig.$"
+
+FortreeCity_Gym_Text_NameStille:
+	.string "STILLE$"
+FortreeCity_Gym_Text_NameEinklang:
+	.string "EINKLANG$"
+FortreeCity_Gym_Text_NameGabe:
+	.string "GABE$"
+
+FortreeCity_Gym_Text_Bestanden:
+	.string "Station {STR_VAR_1} bestanden.$"
+
+FortreeCity_Gym_Text_AlleDrei:
+	.string "Irgendwo oben knarrt eine Tür.\n"
+	.string "VATER EIK erwartet dich.$"
+
+FortreeCity_Gym_Text_ErleIntro:
+	.string "ERLE: Ein Fremder in der Halle.\n"
+	.string "Zeig mir, wie du kämpfst.$"
+
+FortreeCity_Gym_Text_ErleDefeat:
+	.string "Laut. Aber ehrlich.$"
+
+FortreeCity_Gym_Text_HolmIntro:
+	.string "HOLM: Halt. Erst ich, dann\n"
+	.string "die STILLE.$"
+
+FortreeCity_Gym_Text_HolmDefeat:
+	.string "Der Wald ist dir gnädig.$"
+
+FortreeCity_Gym_Text_TanneIntro:
+	.string "TANNE: Du hast Salz an den\n"
+	.string "Schuhen. Wisch es ab. Kämpf!$"
+
+FortreeCity_Gym_Text_TanneDefeat:
+	.string "Gut. Geh zum EINKLANG.$"
+
+FortreeCity_Gym_Text_EikZuFrueh:
+	.string "VATER EIK: Du bist zu schnell,\n"
+	.string "Kind des Salzes.\p"
+	.string "Drei Alte warten in dieser\n"
+	.string "Halle. Noch haben dich nicht\l"
+	.string "alle gesehen.$"
+
+FortreeCity_Gym_Text_EikVorKampf:
+	.string "VATER EIK: Die STILLE. Der\n"
+	.string "EINKLANG. Die GABE.\p"
+	.string "Lange hat keiner mehr alle\n"
+	.string "drei bestanden.\p"
+	.string "Unsere Ahnen kamen in einer\n"
+	.string "kalten Nacht in diesen Wald.\l"
+	.string "Das Meer war still.\p"
+	.string "Warum, weiß keiner mehr. Nur,\n"
+	.string "dass man ihm nicht trauen darf.\p"
+	.string "Du kommst vom Meer. Zeig mir,\n"
+	.string "ob der Wald dir trauen kann.$"
+
+FortreeCity_Gym_Text_EikDefeat:
+	.string "Die Wurzeln halten. Auch\n"
+	.string "gegen die Flut.$"
+
+FortreeCity_Gym_Text_EikSieg:
+	.string "VATER EIK: Du kämpfst wie\n"
+	.string "einer, der etwas sucht.\p"
+	.string "Nicht für dich. Für einen,\n"
+	.string "der fehlt.\p"
+	.string "Der Hain gibt dir ein Kind\n"
+	.string "des Waldes mit. Es soll mit\l"
+	.string "dir gehen, wohin du gehst.$"
+
+FortreeCity_Gym_Text_EikNochmal:
+	.string "VATER EIK: Du bist zurück.\n"
+	.string "Das Kind des Waldes wartet.$"
+
+FortreeCity_Gym_Text_EikWelches:
+	.string "Welches wählst du?$"
+
+FortreeCity_Gym_Text_Bisasam:
+	.string "BISASAM$"
+FortreeCity_Gym_Text_Geckarbor:
+	.string "GECKARBOR$"
+FortreeCity_Gym_Text_Chelast:
+	.string "CHELAST$"
+FortreeCity_Gym_Text_Endivie:
+	.string "ENDIVIE$"
+FortreeCity_Gym_Text_Spaeter:
+	.string "Später$"
+
+FortreeCity_Gym_Text_WahlFrage:
+	.string "VATER EIK: {STR_VAR_1}.\n"
+	.string "Willst du es mitnehmen?$"
+
+FortreeCity_Gym_Text_EikSpaeter:
+	.string "VATER EIK: Lass dir Zeit. Der\n"
+	.string "Wald läuft nicht weg.$"
+
+FortreeCity_Gym_Text_Erhalten:
+	.string "{PLAYER} erhält {STR_VAR_1}!$"
+
+FortreeCity_Gym_Text_KeinPlatz:
+	.string "VATER EIK: Du trägst zu viele\n"
+	.string "bei dir. Auch im Kasten ist\l"
+	.string "kein Platz mehr.\p"
+	.string "Komm wieder, wenn eins von\n"
+	.string "ihnen frei ist.$"
+
+FortreeCity_Gym_Text_EikAbschied:
+	.string "VATER EIK: Geh jetzt.\p"
+	.string "Und wenn das Meer wieder kalt\n"
+	.string "und still wird, denk an das\l"
+	.string "Lied unserer Kinder.\p"
+	.string "Geh in die Bäume.$"
+
+FortreeCity_Gym_Text_EikDanach:
+	.string "VATER EIK: Der Wald vergisst\n"
+	.string "nichts. Nur wir vergessen.\p"
+	.string "Pass auf dein Kind des Waldes\n"
+	.string "auf. Und auf dich.$"

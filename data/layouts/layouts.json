@@ -9510,6 +9510,17 @@
       "border_filepath": "data/layouts/Uhlenwald/border.bin",
       "blockdata_filepath": "data/layouts/Uhlenwald/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_LINDENHAG",
+      "name": "Lindenhag_Layout",
+      "width": 40,
+      "height": 20,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Lindenhag/border.bin",
+      "blockdata_filepath": "data/layouts/Lindenhag/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

@@ -4,7 +4,7 @@
 # Die Karte ist aus Bloecken zu 2x2 Feldern gebaut (BLOECKE): T = Baum, . = Wiese, , = hohes Gras.
 # Darueber liegen einzelne Felder (FELDER): f = Blumen, L = Felskante (nur nach Sueden springbar).
 # Links (x 0-1, y 26-27) Verbindung zum Deichweg (Versatz 1: Deichweg-Zeile = Zeile hier + 1),
-# rechts (x 38-39, y 6-7) der Weg ins Baumdorf (v2.3.14; bis dahin sperrt der Hainwaechter).
+# rechts (x 38-39, y 6-7) der Weg ins Baumdorf LINDENHAG (seit v2.3.14 offen, Verbindung rechts, Versatz 0).
 # SICHTLOCH: Lichtung oben (x 12-25, y 2-11) mit dem alten Uhlenbaum (18-19, 6-7); Felskante (16-17, 12).
 # usage: gen_uhlenwald.py ROOT
 import sys, struct, os

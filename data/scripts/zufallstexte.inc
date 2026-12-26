@@ -1282,18 +1282,293 @@ Zufall_EventScript_Jasper_ab0_1:
 	release
 	end
 
-Zufall_EventScript_Hauke::
+Zufall_EventScript_Mattis::
 	lock
 	faceplayer
-	goto Zufall_EventScript_Hauke_ab0
-Zufall_EventScript_Hauke_ab0:
+	goto Zufall_EventScript_Mattis_ab0
+Zufall_EventScript_Mattis_ab0:
 	random 2
-	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Hauke_ab0_1
-	msgbox Zufall_Text_Hauke_0_0, MSGBOX_DEFAULT
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Mattis_ab0_1
+	msgbox Zufall_Text_Mattis_0_0, MSGBOX_DEFAULT
 	release
 	end
-Zufall_EventScript_Hauke_ab0_1:
-	msgbox Zufall_Text_Hauke_0_1, MSGBOX_DEFAULT
+Zufall_EventScript_Mattis_ab0_1:
+	msgbox Zufall_Text_Mattis_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenEspe::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenEspe_ab0
+Zufall_EventScript_LindenEspe_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenEspe_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LindenEspe_ab0_2
+	msgbox Zufall_Text_LindenEspe_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenEspe_ab0_1:
+	msgbox Zufall_Text_LindenEspe_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenEspe_ab0_2:
+	msgbox Zufall_Text_LindenEspe_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenHasel::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenHasel_ab0
+Zufall_EventScript_LindenHasel_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenHasel_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LindenHasel_ab0_2
+	msgbox Zufall_Text_LindenHasel_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenHasel_ab0_1:
+	msgbox Zufall_Text_LindenHasel_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenHasel_ab0_2:
+	msgbox Zufall_Text_LindenHasel_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenUlme::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenUlme_ab0
+Zufall_EventScript_LindenUlme_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenUlme_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LindenUlme_ab0_2
+	msgbox Zufall_Text_LindenUlme_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenUlme_ab0_1:
+	msgbox Zufall_Text_LindenUlme_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenUlme_ab0_2:
+	msgbox Zufall_Text_LindenUlme_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenAhorn::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenAhorn_ab0
+Zufall_EventScript_LindenAhorn_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenAhorn_ab0_1
+	msgbox Zufall_Text_LindenAhorn_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenAhorn_ab0_1:
+	msgbox Zufall_Text_LindenAhorn_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenWeide::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenWeide_ab0
+Zufall_EventScript_LindenWeide_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenWeide_ab0_1
+	msgbox Zufall_Text_LindenWeide_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenWeide_ab0_1:
+	msgbox Zufall_Text_LindenWeide_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenFarn::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenFarn_ab0
+Zufall_EventScript_LindenFarn_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenFarn_ab0_1
+	msgbox Zufall_Text_LindenFarn_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenFarn_ab0_1:
+	msgbox Zufall_Text_LindenFarn_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenMistel::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenMistel_ab0
+Zufall_EventScript_LindenMistel_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenMistel_ab0_1
+	msgbox Zufall_Text_LindenMistel_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenMistel_ab0_1:
+	msgbox Zufall_Text_LindenMistel_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenEibe::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenEibe_ab0
+Zufall_EventScript_LindenEibe_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenEibe_ab0_1
+	msgbox Zufall_Text_LindenEibe_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenEibe_ab0_1:
+	msgbox Zufall_Text_LindenEibe_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenBuche::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenBuche_ab0
+Zufall_EventScript_LindenBuche_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenBuche_ab0_1
+	msgbox Zufall_Text_LindenBuche_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenBuche_ab0_1:
+	msgbox Zufall_Text_LindenBuche_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenLinde::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenLinde_ab0
+Zufall_EventScript_LindenLinde_ab0:
+	random 3
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenLinde_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_LindenLinde_ab0_2
+	msgbox Zufall_Text_LindenLinde_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenLinde_ab0_1:
+	msgbox Zufall_Text_LindenLinde_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenLinde_ab0_2:
+	msgbox Zufall_Text_LindenLinde_0_2, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenEsche::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenEsche_ab0
+Zufall_EventScript_LindenEsche_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenEsche_ab0_1
+	msgbox Zufall_Text_LindenEsche_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenEsche_ab0_1:
+	msgbox Zufall_Text_LindenEsche_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenHolunder::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenHolunder_ab0
+Zufall_EventScript_LindenHolunder_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenHolunder_ab0_1
+	msgbox Zufall_Text_LindenHolunder_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenHolunder_ab0_1:
+	msgbox Zufall_Text_LindenHolunder_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenKnud::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenKnud_ab0
+Zufall_EventScript_LindenKnud_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenKnud_ab0_1
+	msgbox Zufall_Text_LindenKnud_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenKnud_ab0_1:
+	msgbox Zufall_Text_LindenKnud_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_LindenKiefer::
+	lock
+	faceplayer
+	goto Zufall_EventScript_LindenKiefer_ab0
+Zufall_EventScript_LindenKiefer_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_LindenKiefer_ab0_1
+	msgbox Zufall_Text_LindenKiefer_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_LindenKiefer_ab0_1:
+	msgbox Zufall_Text_LindenKiefer_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_HalleErle::
+	lock
+	faceplayer
+	goto Zufall_EventScript_HalleErle_ab0
+Zufall_EventScript_HalleErle_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_HalleErle_ab0_1
+	msgbox Zufall_Text_HalleErle_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_HalleErle_ab0_1:
+	msgbox Zufall_Text_HalleErle_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_HalleHolm::
+	lock
+	faceplayer
+	goto Zufall_EventScript_HalleHolm_ab0
+Zufall_EventScript_HalleHolm_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_HalleHolm_ab0_1
+	msgbox Zufall_Text_HalleHolm_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_HalleHolm_ab0_1:
+	msgbox Zufall_Text_HalleHolm_0_1, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_HalleTanne::
+	lock
+	faceplayer
+	goto Zufall_EventScript_HalleTanne_ab0
+Zufall_EventScript_HalleTanne_ab0:
+	random 2
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_HalleTanne_ab0_1
+	msgbox Zufall_Text_HalleTanne_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_HalleTanne_ab0_1:
+	msgbox Zufall_Text_HalleTanne_0_1, MSGBOX_DEFAULT
 	release
 	end
 
@@ -2753,15 +3028,260 @@ Zufall_Text_Jasper_0_1:
 	.string "man sie trotzdem. Als würden\l"
 	.string "sie wen suchen.$"
 
-Zufall_Text_Hauke_0_0:
-	.string "HAUKE: Beim alten Uhlenbaum\n"
+Zufall_Text_Mattis_0_0:
+	.string "MATTIS: Beim alten Uhlenbaum\n"
 	.string "ist es hell. Nur da. Als ob\l"
 	.string "der Wald Luft holt.$"
 
-Zufall_Text_Hauke_0_1:
-	.string "HAUKE: Die Leute aus dem Hain\n"
+Zufall_Text_Mattis_0_1:
+	.string "MATTIS: Die Leute aus dem Hain\n"
 	.string "sagen, das Meer lügt.\p"
 	.string "Mehr sagen sie nicht. Nie.$"
+
+Zufall_Text_LindenEspe_0_0:
+	.string "ESPE: Das ist CELEBI. Der\n"
+	.string "Hüter des Hains. Er wacht über\l"
+	.string "die Zeit, sagen die Alten.\p"
+	.string "Gesehen hat ihn keiner von\n"
+	.string "uns. Aber der Farn am Stein\l"
+	.string "ist jeden Morgen frisch.$"
+
+Zufall_Text_LindenEspe_0_1:
+	.string "ESPE: Wir bringen ihm Eicheln\n"
+	.string "und Beeren. Dem Meer bringt\l"
+	.string "man nichts.\p"
+	.string "Das Meer nimmt sich, was es\n"
+	.string "will.$"
+
+Zufall_Text_LindenEspe_0_2:
+	.string "ESPE: Eines Tages zeigt er\n"
+	.string "sich wieder, heißt es. Wenn\l"
+	.string "einer kommt, der nichts nimmt.$"
+
+Zufall_Text_LindenHasel_0_0:
+	.string "HASEL: Salbei, Waldmeister,\n"
+	.string "Bärlauch. Alles, was hier\l"
+	.string "wächst, heilt. Nichts davon\l"
+	.string "kommt vom Meer.$"
+
+Zufall_Text_LindenHasel_0_1:
+	.string "HASEL: Du riechst nach Salz.\n"
+	.string "Wasch dir die Hände am Bach,\l"
+	.string "bevor du in ein Haus gehst.\l"
+	.string "Das ist hier Sitte.$"
+
+Zufall_Text_LindenHasel_0_2:
+	.string "HASEL: Die KNOFENSA fressen\n"
+	.string "mir die Beete leer. Ich lass\l"
+	.string "sie. Sie waren zuerst da.$"
+
+Zufall_Text_LindenUlme_0_0:
+	.string "ULME: Meine Großmutter sagte,\n"
+	.string "wir kamen von der Küste. Vor\l"
+	.string "langer Zeit.\p"
+	.string "Warum wir gegangen sind,\n"
+	.string "wusste sie selbst nicht mehr.$"
+
+Zufall_Text_LindenUlme_0_1:
+	.string "ULME: Unten am Wasser gibt es\n"
+	.string "Leute in grauen Kutten. Zwei\l"
+	.string "waren hier. Sie wollten\l"
+	.string "wissen, wie alt unsere Lieder\l"
+	.string "sind.\p"
+	.string "VATER EIK hat sie\n"
+	.string "weggeschickt. Sie kamen nicht\l"
+	.string "wieder.$"
+
+Zufall_Text_LindenUlme_0_2:
+	.string "ULME: Fremde kommen selten.\n"
+	.string "Und wenn, dann suchen sie\l"
+	.string "etwas.\p"
+	.string "Was suchst du?$"
+
+Zufall_Text_LindenAhorn_0_0:
+	.string "AHORN: Von hier oben sieht man\n"
+	.string "das Meer nicht. Darum haben\l"
+	.string "die Ahnen so hoch gebaut, sagt\l"
+	.string "man.\p"
+	.string "Ich glaube, sie hatten Angst\n"
+	.string "vor etwas, das aus dem Wasser\l"
+	.string "kommt.$"
+
+Zufall_Text_LindenAhorn_0_1:
+	.string "AHORN: Unsere Brücken halten.\n"
+	.string "Sie haben immer gehalten. Nur\l"
+	.string "bei Wind von See knarren sie,\l"
+	.string "als würden sie reden.$"
+
+Zufall_Text_LindenWeide_0_0:
+	.string "WEIDE: Wenn der Nebel vom Meer\n"
+	.string "her kommt, geht keiner\l"
+	.string "hinunter. Nie. So war es\l"
+	.string "immer.$"
+
+Zufall_Text_LindenWeide_0_1:
+	.string "WEIDE: Das Lied, das unsere\n"
+	.string "Kinder singen, ist älter als\l"
+	.string "jeder Baum hier.\p"
+	.string "Keiner weiß mehr, was es\n"
+	.string "bedeutet. Wir singen es\l"
+	.string "trotzdem.$"
+
+Zufall_Text_LindenFarn_0_0:
+	.string "FARN: Ich sing dir das Lied\n"
+	.string "vor! “Wird das Wasser kalt und\l"
+	.string "still, geh in die Bäume, wer\l"
+	.string "leben will.”\p"
+	.string "Weiter weiß ich nicht. Keiner\n"
+	.string "weiß weiter.$"
+
+Zufall_Text_LindenFarn_0_1:
+	.string "FARN: Ich war noch nie am\n"
+	.string "Meer. Mama sagt, da gehen\l"
+	.string "Leute hinein und kommen nicht\l"
+	.string "wieder.$"
+
+Zufall_Text_LindenMistel_0_0:
+	.string "MISTEL: Warst du schon in der\n"
+	.string "Halle? Da drin drehen sich die\l"
+	.string "Türen, wenn man dagegen läuft!$"
+
+Zufall_Text_LindenMistel_0_1:
+	.string "MISTEL: Die KÄFER-POKéMON hier\n"
+	.string "sind lieb. Nur HORNLIU nicht.\l"
+	.string "Das sticht.$"
+
+Zufall_Text_LindenEibe_0_0:
+	.string "EIBE: Das ist die Halle der\n"
+	.string "Harmonie. VATER EIK nimmt dort\l"
+	.string "die Prüfung des wahren\l"
+	.string "Glaubens ab.\p"
+	.string "Keiner muss sie ablegen. Wer\n"
+	.string "sie besteht, dem schenkt der\l"
+	.string "Hain ein Kind des Waldes.$"
+
+Zufall_Text_LindenEibe_0_1:
+	.string "EIBE: Drei Stationen: STILLE,\n"
+	.string "EINKLANG, GABE. Danach VATER\l"
+	.string "EIK.\p"
+	.string "Seine POKéMON sind alt wie der\n"
+	.string "Wald. Und sie mögen kein\l"
+	.string "Wasser.$"
+
+Zufall_Text_LindenBuche_0_0:
+	.string "BUCHE: Nimm dir, was dort\n"
+	.string "liegt. Der Hain gibt gern.\p"
+	.string "Er will nur nichts zurück, was\n"
+	.string "einem anderen gehört.$"
+
+Zufall_Text_LindenBuche_0_1:
+	.string "BUCHE: Mein Mann hat früher\n"
+	.string "Holz an die Küste gebracht.\l"
+	.string "Seit die Kutten da sind, geht\l"
+	.string "keiner mehr hinunter.$"
+
+Zufall_Text_LindenLinde_0_0:
+	.string "LINDE: In meiner Truhe liegt\n"
+	.string "die Chronik des Hains. Die\l"
+	.string "ersten Seiten sind leer.\p"
+	.string "Nicht verblichen. Leer. Als\n"
+	.string "hätte jemand beschlossen, es\l"
+	.string "nicht aufzuschreiben.$"
+
+Zufall_Text_LindenLinde_0_1:
+	.string "LINDE: Die Ahnen kamen in\n"
+	.string "einer kalten Nacht. Das Meer\l"
+	.string "war still, ganz still.\p"
+	.string "Das steht auf der ersten\n"
+	.string "Seite, die beschrieben ist.\l"
+	.string "Mehr nicht.$"
+
+Zufall_Text_LindenLinde_0_2:
+	.string "LINDE: Kalt und still. So war\n"
+	.string "es damals. Und jetzt erzählen\l"
+	.string "die Kinder, unten an der Küste\l"
+	.string "ist es wieder so.$"
+
+Zufall_Text_LindenEsche_0_0:
+	.string "ESCHE: Ich schnitze CELEBI für\n"
+	.string "die Kinder. Jedes bekommt\l"
+	.string "eins, sobald es laufen kann.$"
+
+Zufall_Text_LindenEsche_0_1:
+	.string "ESCHE: Die Wurzel da drüben\n"
+	.string "nimm ruhig mit. Sie hält einen\l"
+	.string "fest, sagt man. Damit einen\l"
+	.string "nichts fortträgt.$"
+
+Zufall_Text_LindenHolunder_0_0:
+	.string "HOLUNDER: Das ist VATER EIKs\n"
+	.string "Haus. Er ist in der Halle. Er\l"
+	.string "ist fast immer in der Halle.$"
+
+Zufall_Text_LindenHolunder_0_1:
+	.string "HOLUNDER: VATER EIK ist der\n"
+	.string "Älteste. Er erinnert sich an\l"
+	.string "Dinge, an die sich sonst\l"
+	.string "keiner erinnert.\p"
+	.string "Sagt er jedenfalls.$"
+
+Zufall_Text_LindenKnud_0_0:
+	.string "KNUD: Ich war Fischer. Unten\n"
+	.string "an der Küste, lange vor deiner\l"
+	.string "Zeit.\p"
+	.string "Eines Morgens hab ich das Netz\n"
+	.string "liegen lassen und bin in den\l"
+	.string "Wald gegangen. Die hier haben\l"
+	.string "mich aufgenommen.$"
+
+Zufall_Text_LindenKnud_0_1:
+	.string "KNUD: Unten sagen sie, das\n"
+	.string "Meer gibt zurück. Hier oben\l"
+	.string "sagen sie, das Meer lügt.\p"
+	.string "Ich weiß nicht, wer recht hat.\n"
+	.string "Ich geh nicht mehr hinunter.$"
+
+Zufall_Text_LindenKiefer_0_0:
+	.string "KIEFER: Das ist das\n"
+	.string "Vorratshaus. Honig, Nüsse,\l"
+	.string "getrocknete Beeren. Für den\l"
+	.string "Winter.$"
+
+Zufall_Text_LindenKiefer_0_1:
+	.string "KIEFER: Salz haben wir keins.\n"
+	.string "Wir essen nichts, was vom Meer\l"
+	.string "kommt.$"
+
+Zufall_Text_HalleErle_0_0:
+	.string "ERLE: Du kämpfst laut. Das\n"
+	.string "Meer ist auch laut.\p"
+	.string "Die STILLE wartet weiter\n"
+	.string "hinten.$"
+
+Zufall_Text_HalleErle_0_1:
+	.string "ERLE: Hast du gemerkt, wie die\n"
+	.string "Türen knarren? Das ist der\l"
+	.string "Wald, der lacht.$"
+
+Zufall_Text_HalleHolm_0_0:
+	.string "HOLM: Mein MYRAPLA hat noch\n"
+	.string "nie einen Krebs gesehen. Jetzt\l"
+	.string "weiß es, wie die zwicken.$"
+
+Zufall_Text_HalleHolm_0_1:
+	.string "HOLM: Beim EINKLANG fragt der\n"
+	.string "Alte, was du tust. Nicht, was\l"
+	.string "du denkst.$"
+
+Zufall_Text_HalleTanne_0_0:
+	.string "TANNE: Die GABE ist die\n"
+	.string "schwerste Station. Die meisten\l"
+	.string "geben das Falsche.$"
+
+Zufall_Text_HalleTanne_0_1:
+	.string "TANNE: VATER EIK wartet ganz\n"
+	.string "oben. Er wartet schon sehr\l"
+	.string "lange.$"
 
 Zufall_Text_FunkHinrich_0_0:
 	.string "HINRICH: Ich mach hier oben\n"

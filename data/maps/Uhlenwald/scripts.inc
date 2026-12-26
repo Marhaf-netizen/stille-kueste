@@ -1,9 +1,9 @@
 @ Uhlenwald – alter, nebliger Wald östlich vom Deichweg (v2.3.13), freiwillig, ohne Voraussetzung
 @ Karte aus tools/claude/gen_uhlenwald.py. Links mit dem Deichweg verbunden (Versatz -1).
 @ SICHTLOCH: Lichtung oben mit dem Uhlenbaum; Wetter-Trigger: (25,6-7) Sonne, (27,6-7) und (16-17,13) Nebel.
-@ VAR_TEMP_3: Text am Sichtloch in diesem Besuch schon gezeigt. VAR_TEMP_1: Sperre zum Hain (bis v2.3.14 immer 0).
+@ VAR_TEMP_3: Text am Sichtloch in diesem Besuch schon gezeigt. Seit v2.3.14 rechts offen nach LINDENHAG.
 @ FLAG_UNUSED_0x1AA: Wundersamen, 0x1AB: Silberstaub.
-@ Trainer: LASSE = TRAINER_RICK, JASPER = TRAINER_LYLE, HAUKE = TRAINER_DOUG (KÄFERSAMMLER).
+@ Trainer: LASSE = TRAINER_RICK, JASPER = TRAINER_LYLE, MATTIS = TRAINER_DOUG (KÄFERSAMMLER).
 
 Uhlenwald_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Uhlenwald_OnTransition
@@ -38,18 +38,8 @@ Uhlenwald_EventScript_Hoothoot::
 	end
 
 @ ---------------------------------------------------------------
-@ Der Weg in den Hain (Baumdorf, v2.3.14) ist noch gesperrt
-Uhlenwald_EventScript_Sperre::
-	lockall
-	applymovement LOCALID_UHLEN_WAECHTER, Common_Movement_FaceLeft
-	waitmovement 0
-	msgbox Uhlenwald_Text_Waechter, MSGBOX_DEFAULT
-	closemessage
-	applymovement LOCALID_PLAYER, Common_Movement_WalkLeft
-	waitmovement 0
-	releaseall
-	end
-
+@ Der Weg in den Hain: seit v2.3.14 offen, der Hainwächter steht neben dem Pfad (38,7).
+@ Rechts (x 39, y 6-7) ist der Uhlenwald mit LINDENHAG (MAP_FORTREE_CITY) verbunden, Versatz 0.
 Uhlenwald_EventScript_Waechter::
 	lock
 	faceplayer
@@ -69,9 +59,9 @@ Uhlenwald_EventScript_Jasper::
 	goto Zufall_EventScript_Jasper
 	end
 
-Uhlenwald_EventScript_Hauke::
-	trainerbattle_single TRAINER_DOUG, Uhlenwald_Text_HaukeIntro, Uhlenwald_Text_HaukeDefeat
-	goto Zufall_EventScript_Hauke
+Uhlenwald_EventScript_Mattis::
+	trainerbattle_single TRAINER_DOUG, Uhlenwald_Text_MattisIntro, Uhlenwald_Text_MattisDefeat
+	goto Zufall_EventScript_Mattis
 	end
 
 @ ---------------------------------------------------------------
@@ -98,14 +88,12 @@ Uhlenwald_Text_Hoothoot:
 	.string "und sieht dich lange an.$"
 
 Uhlenwald_Text_Waechter:
-	.string "Halt.\p"
-	.string "Hinter mir beginnt der Hain.\n"
-	.string "Fremde gehen hier nicht\l"
-	.string "weiter.\p"
-	.string "…Du riechst nach Salz. Nach\n"
-	.string "dem Meer.\p"
-	.string "Geh zurück. Es ist noch nicht\n"
-	.string "an der Zeit.$"
+	.string "Du riechst nach Salz. Nach dem\n"
+	.string "Meer.\p"
+	.string "Der Hain hat dich trotzdem\n"
+	.string "kommen sehen. Geh nur.\p"
+	.string "Hinter mir liegt LINDENHAG.\n"
+	.string "Sprich leise da oben.$"
 
 Uhlenwald_Text_LasseIntro:
 	.string "Pssst! Du trampelst ja wie\n"
@@ -127,12 +115,12 @@ Uhlenwald_Text_JasperDefeat:
 	.string "Du hast gewonnen.$"
 
 
-Uhlenwald_Text_HaukeIntro:
+Uhlenwald_Text_MattisIntro:
 	.string "Weiter oben reißt der Nebel\n"
 	.string "auf. Da will ich hin.\p"
 	.string "Erst musst du an mir vorbei!$"
 
-Uhlenwald_Text_HaukeDefeat:
+Uhlenwald_Text_MattisDefeat:
 	.string "Na gut. Geh schon.\n"
 	.string "Aber sei still da oben.$"
 

@@ -365,9 +365,83 @@ fig('Jasper', 'Uhlenwald', 'Uhlenwald_Text_JasperPost', {0: [
     'JASPER: Zu Hause redet keiner mehr. Seit Papa nicht vom Fischen zurück ist.|Hier zirpt wenigstens was.',
     'JASPER: VOLBEAT leuchten, wenn es dunkel wird. Im Nebel sieht man sie trotzdem. Als würden sie wen suchen.',
 ]}, kampf=True)
-fig('Hauke', 'Uhlenwald', 'Uhlenwald_Text_HaukePost', {0: [
-    'HAUKE: Beim alten Uhlenbaum ist es hell. Nur da. Als ob der Wald Luft holt.',
-    'HAUKE: Die Leute aus dem Hain sagen, das Meer lügt.|Mehr sagen sie nicht. Nie.',
+fig('Mattis', 'Uhlenwald', 'Uhlenwald_Text_MattisPost', {0: [
+    'MATTIS: Beim alten Uhlenbaum ist es hell. Nur da. Als ob der Wald Luft holt.',
+    'MATTIS: Die Leute aus dem Hain sagen, das Meer lügt.|Mehr sagen sie nicht. Nie.',
+]}, kampf=True)
+# ---------------------------------------------------------------- Lindenhag (v2.3.14), Baumdorf der HAINLEUTE
+fig('LindenEspe', 'FortreeCity', '-', {0: [
+    'ESPE: Das ist CELEBI. Der Hüter des Hains. Er wacht über die Zeit, sagen die Alten.|Gesehen hat ihn keiner von uns. Aber der Farn am Stein ist jeden Morgen frisch.',
+    'ESPE: Wir bringen ihm Eicheln und Beeren. Dem Meer bringt man nichts.|Das Meer nimmt sich, was es will.',
+    'ESPE: Eines Tages zeigt er sich wieder, heißt es. Wenn einer kommt, der nichts nimmt.',
+]})
+fig('LindenHasel', 'FortreeCity', '-', {0: [
+    'HASEL: Salbei, Waldmeister, Bärlauch. Alles, was hier wächst, heilt. Nichts davon kommt vom Meer.',
+    'HASEL: Du riechst nach Salz. Wasch dir die Hände am Bach, bevor du in ein Haus gehst. Das ist hier Sitte.',
+    'HASEL: Die KNOFENSA fressen mir die Beete leer. Ich lass sie. Sie waren zuerst da.',
+]})
+fig('LindenUlme', 'FortreeCity', '-', {0: [
+    'ULME: Meine Großmutter sagte, wir kamen von der Küste. Vor langer Zeit.|Warum wir gegangen sind, wusste sie selbst nicht mehr.',
+    'ULME: Unten am Wasser gibt es Leute in grauen Kutten. Zwei waren hier. Sie wollten wissen, wie alt unsere Lieder sind.|VATER EIK hat sie weggeschickt. Sie kamen nicht wieder.',
+    'ULME: Fremde kommen selten. Und wenn, dann suchen sie etwas.|Was suchst du?',
+]})
+fig('LindenAhorn', 'FortreeCity', '-', {0: [
+    'AHORN: Von hier oben sieht man das Meer nicht. Darum haben die Ahnen so hoch gebaut, sagt man.|Ich glaube, sie hatten Angst vor etwas, das aus dem Wasser kommt.',
+    'AHORN: Unsere Brücken halten. Sie haben immer gehalten. Nur bei Wind von See knarren sie, als würden sie reden.',
+]})
+fig('LindenWeide', 'FortreeCity', '-', {0: [
+    'WEIDE: Wenn der Nebel vom Meer her kommt, geht keiner hinunter. Nie. So war es immer.',
+    'WEIDE: Das Lied, das unsere Kinder singen, ist älter als jeder Baum hier.|Keiner weiß mehr, was es bedeutet. Wir singen es trotzdem.',
+]})
+fig('LindenFarn', 'FortreeCity', '-', {0: [
+    'FARN: Ich sing dir das Lied vor! “Wird das Wasser kalt und still, geh in die Bäume, wer leben will.”|Weiter weiß ich nicht. Keiner weiß weiter.',
+    'FARN: Ich war noch nie am Meer. Mama sagt, da gehen Leute hinein und kommen nicht wieder.',
+]})
+fig('LindenMistel', 'FortreeCity', '-', {0: [
+    'MISTEL: Warst du schon in der Halle? Da drin drehen sich die Türen, wenn man dagegen läuft!',
+    'MISTEL: Die KÄFER-POKéMON hier sind lieb. Nur HORNLIU nicht. Das sticht.',
+]})
+fig('LindenEibe', 'FortreeCity', '-', {0: [
+    'EIBE: Das ist die Halle der Harmonie. VATER EIK nimmt dort die Prüfung des wahren Glaubens ab.|Keiner muss sie ablegen. Wer sie besteht, dem schenkt der Hain ein Kind des Waldes.',
+    'EIBE: Drei Stationen: STILLE, EINKLANG, GABE. Danach VATER EIK.|Seine POKéMON sind alt wie der Wald. Und sie mögen kein Wasser.',
+]})
+fig('LindenBuche', 'FortreeCity_House1', '-', {0: [
+    'BUCHE: Nimm dir, was dort liegt. Der Hain gibt gern.|Er will nur nichts zurück, was einem anderen gehört.',
+    'BUCHE: Mein Mann hat früher Holz an die Küste gebracht. Seit die Kutten da sind, geht keiner mehr hinunter.',
+]})
+fig('LindenLinde', 'FortreeCity_House2', '-', {0: [
+    'LINDE: In meiner Truhe liegt die Chronik des Hains. Die ersten Seiten sind leer.|Nicht verblichen. Leer. Als hätte jemand beschlossen, es nicht aufzuschreiben.',
+    'LINDE: Die Ahnen kamen in einer kalten Nacht. Das Meer war still, ganz still.|Das steht auf der ersten Seite, die beschrieben ist. Mehr nicht.',
+    'LINDE: Kalt und still. So war es damals. Und jetzt erzählen die Kinder, unten an der Küste ist es wieder so.',
+]})
+fig('LindenEsche', 'FortreeCity_House3', '-', {0: [
+    'ESCHE: Ich schnitze CELEBI für die Kinder. Jedes bekommt eins, sobald es laufen kann.',
+    'ESCHE: Die Wurzel da drüben nimm ruhig mit. Sie hält einen fest, sagt man. Damit einen nichts fortträgt.',
+]})
+fig('LindenHolunder', 'FortreeCity_House4', '-', {0: [
+    'HOLUNDER: Das ist VATER EIKs Haus. Er ist in der Halle. Er ist fast immer in der Halle.',
+    'HOLUNDER: VATER EIK ist der Älteste. Er erinnert sich an Dinge, an die sich sonst keiner erinnert.|Sagt er jedenfalls.',
+]})
+fig('LindenKnud', 'FortreeCity_House5', '-', {0: [
+    'KNUD: Ich war Fischer. Unten an der Küste, lange vor deiner Zeit.|Eines Morgens hab ich das Netz liegen lassen und bin in den Wald gegangen. Die hier haben mich aufgenommen.',
+    'KNUD: Unten sagen sie, das Meer gibt zurück. Hier oben sagen sie, das Meer lügt.|Ich weiß nicht, wer recht hat. Ich geh nicht mehr hinunter.',
+]})
+fig('LindenKiefer', 'FortreeCity_DecorationShop', '-', {0: [
+    'KIEFER: Das ist das Vorratshaus. Honig, Nüsse, getrocknete Beeren. Für den Winter.',
+    'KIEFER: Salz haben wir keins. Wir essen nichts, was vom Meer kommt.',
+]})
+# Halle der Harmonie (FortreeCity_Gym): Hüter nach dem Kampf
+fig('HalleErle', 'FortreeCity_Gym', 'FortreeCity_Gym_Text_ErlePost', {0: [
+    'ERLE: Du kämpfst laut. Das Meer ist auch laut.|Die STILLE wartet weiter hinten.',
+    'ERLE: Hast du gemerkt, wie die Türen knarren? Das ist der Wald, der lacht.',
+]}, kampf=True)
+fig('HalleHolm', 'FortreeCity_Gym', 'FortreeCity_Gym_Text_HolmPost', {0: [
+    'HOLM: Mein MYRAPLA hat noch nie einen Krebs gesehen. Jetzt weiß es, wie die zwicken.',
+    'HOLM: Beim EINKLANG fragt der Alte, was du tust. Nicht, was du denkst.',
+]}, kampf=True)
+fig('HalleTanne', 'FortreeCity_Gym', 'FortreeCity_Gym_Text_TannePost', {0: [
+    'TANNE: Die GABE ist die schwerste Station. Die meisten geben das Falsche.',
+    'TANNE: VATER EIK wartet ganz oben. Er wartet schon sehr lange.',
 ]}, kampf=True)
 fig('FunkHinrich', 'Funkhoehe', '-', {0: [
     'HINRICH: Ich mach hier oben das Wetter. Also, ich messe es. Machen tut es keiner.',

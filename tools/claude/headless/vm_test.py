@@ -1,10 +1,10 @@
 # v2.3.12: VMs ohne Fenster pruefen (mit Schrift in den Bildern).
 # A (normale ROM, Zustaende aus durchspielen.py; STATE_ROM/STATE_ELF wie in funkraum_test.py):
 #    OKKE gibt ZERSCHNEIDER erst nach Orden 2, der Salzsieder ZERTRUEMMERER erst nach Orden 3,
-#    BERTOLD STAERKE ab Stand 33, ILKA BLITZ und EDDA per Funk FLIEGEN ab Stand 39.
+#    BERTOLD STAERKE ab Stand 33, EDDA per Funk FLIEGEN ab Stand 39 (BLITZ gibt es seit v2.3.14 nicht mehr).
 # B (Test-ROM aus vm_testrom.sh, VM=/tmp/v2312t.gba, VM_ELF=/tmp/v2312t.elf): die Wandkarte im Center der
 #    Funkhoehe lehrt das erste Pokemon die Feldattacken. Ohne Orden: Meldung im Team-Menue, Fels und Findling
-#    bleiben liegen. Mit Orden: BLITZ (Hoehle per Speicher vorgetaeuscht), ZERTRUEMMERER und STAERKE in der
+#    bleiben liegen. Mit Orden: ZERTRUEMMERER und STAERKE in der
 #    Windheide, FLIEGEN nach Fennhusen (mit FLAG_FLUGSPERRE gesperrt), ZERSCHNEIDER im Moor und am Deichweg;
 #    hinter jedem Hindernis liegt ein Item.
 # Screenshots: /home/claude/shots/vm/
@@ -65,8 +65,8 @@ if 'A' in NUR_VM:
     ansprechen(18, 15, UP, 'a_bertold_danach', 3)
     # ILKA nach dem Funkfeuer: durchspielen.py hat sie schon angesprochen, also VMs schon da
     starte(state='/tmp/station.state')
-    check(g.var(STORY) == 39 and g.flag(HM['FLASH']) and g.flag(HM['FLY']),
-          f'Durchlauf: nach ILKA BLITZ {g.flag(HM["FLASH"])} und FLIEGEN {g.flag(HM["FLY"])} (Stand {g.var(STORY)})')
+    check(g.var(STORY) == 39 and not g.flag(HM['FLASH']) and g.flag(HM['FLY']),
+          f'Durchlauf: nach ILKA kein BLITZ ({g.flag(HM["FLASH"])}), aber FLIEGEN {g.flag(HM["FLY"])} (Stand {g.var(STORY)})')
     # Szene mit Schrift: Flags loeschen, ILKA noch einmal ansprechen
     def raus():
         g.goto(4, 19); cross(DOWN, 'Funkhoehe'); g.run(30)
@@ -75,7 +75,7 @@ if 'A' in NUR_VM:
     check(g.map() == 'Funkhoehe' and not g.flag(HM['FLY']), f'Funkhoehe, VMs zurueckgesetzt: {g.pos()}')
     g.goto(13, 10); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
     g.mash(shots=('a_ilka_edda', 2))
-    check(g.flag(HM['FLASH']) and g.flag(HM['FLY']), f'ILKA gibt BLITZ {g.flag(HM["FLASH"])}, EDDA FLIEGEN {g.flag(HM["FLY"])}')
+    check(not g.flag(HM['FLASH']) and g.flag(HM['FLY']), f'ILKA gibt keinen BLITZ ({g.flag(HM["FLASH"])}), EDDA FLIEGEN {g.flag(HM["FLY"])}')
     ansprechen(13, 10, UP, 'a_ilka_danach', 3)
     g.p.kill(); g = None
 
@@ -138,24 +138,16 @@ if 'B' in NUR_VM and os.environ.get('VM'):
     check(g.map() == 'FortreeCity_PokemonCenter_1F', f'Test-ROM im Center der Funkhoehe: {g.map()}')
     # nicht bei der Schwester heilen: danach zeichnet libmgba ohne Fenster keine Schrift mehr (schon in v2.3.5)
     setvar(0x4021, 999)                                      # VAR_REPEL_STEP_COUNT: keine wilden Pokemon unterwegs
-    wandkarte_lehrt(0)                                       # ZERSCHNEIDER, ZERTRUEMMERER, STAERKE, BLITZ
+    wandkarte_lehrt(0)                                       # ZERSCHNEIDER, ZERTRUEMMERER, STAERKE, FLIEGEN
     # ohne Orden: Meldung, nichts passiert
     for b in (2, 3, 4): setflag(BADGE[b], False)
-    for nr, name in ((1, 'zerschneider'), (2, 'zertruemmerer'), (3, 'staerke'), (4, 'blitz')):
+    for nr, name in ((1, 'zerschneider'), (2, 'zertruemmerer'), (3, 'staerke')):
         feldattacke(nr, f'b_ohne_orden_{name}')
         check(cb() == g.sym['CB2_UpdatePartyMenu'] & ~1, f'{name} ohne Orden: bleibt im Team-Menue')
         zu()
-    check(not g.flag(USE_FLASH) and not g.flag(USE_STRENGTH), 'ohne Orden: weder BLITZ noch STAERKE aktiv')
+    check(not g.flag(USE_STRENGTH), 'ohne Orden: STAERKE nicht aktiv')
     for b in (2, 3, 4): setflag(BADGE[b])
-    # BLITZ: drinnen geht es nicht, in einer (vorgetaeuschten) Hoehle schon
-    feldattacke(4, 'b_blitz_center'); zu()
-    check(not g.flag(USE_FLASH), 'BLITZ im Center: geht hier nicht')
-    hdr = g.sym['gMapHeader'] + 0x1A; alt = g.u(hdr, 1)
-    g.cmd(f'w {hdr:x} {alt | 0x20:x}')
-    feldattacke(4, 'b_blitz_hoehle'); g.run(120); g.mash(); g.shot('b_blitz_danach')
-    check(g.flag(USE_FLASH) == 1, f'BLITZ in der Hoehle eingesetzt (FLAG_SYS_USE_FLASH {g.flag(USE_FLASH)})')
-    g.cmd(f'w {hdr:x} {alt:x}'); setflag(USE_FLASH, False)
-    wandkarte_lehrt(1)                                       # ... FLIEGEN statt BLITZ
+    for _ in range(3): g.key(B, 3, 40); g.run(30)            # Startmenue schliessen (frueher tat das der BLITZ-Teil)
     g.goto(7, 8); cross(DOWN, 'Funkhoehe'); g.run(30)
     g.goto(11, 21); cross(DOWN, 'Windheide'); g.run(40)
     check(g.map() == 'Windheide', f'in der Windheide: {g.pos()}')

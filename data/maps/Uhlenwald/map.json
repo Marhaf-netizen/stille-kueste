@@ -18,6 +18,11 @@
       "map": "MAP_DEICHWEG",
       "offset": -1,
       "direction": "left"
+    },
+    {
+      "map": "MAP_FORTREE_CITY",
+      "offset": 0,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -50,7 +55,7 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_UHLEN_HAUKE",
+      "local_id": "LOCALID_UHLEN_MATTIS",
       "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
       "x": 29,
       "y": 9,
@@ -60,7 +65,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "4",
-      "script": "Uhlenwald_EventScript_Hauke",
+      "script": "Uhlenwald_EventScript_Mattis",
       "flag": "0"
     },
     {
@@ -93,9 +98,9 @@
       "local_id": "LOCALID_UHLEN_WAECHTER",
       "graphics_id": "OBJ_EVENT_GFX_EXPERT_M",
       "x": 38,
-      "y": 6,
+      "y": 7,
       "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
@@ -179,24 +184,6 @@
       "var": "VAR_TEMP_3",
       "var_value": "0",
       "script": "Uhlenwald_EventScript_Sichtloch"
-    },
-    {
-      "type": "trigger",
-      "x": 36,
-      "y": 6,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Uhlenwald_EventScript_Sperre"
-    },
-    {
-      "type": "trigger",
-      "x": 36,
-      "y": 7,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Uhlenwald_EventScript_Sperre"
     }
   ],
   "bg_events": [
