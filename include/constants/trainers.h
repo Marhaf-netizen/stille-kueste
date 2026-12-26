@@ -178,6 +178,8 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_POKEMON_BREEDER_FRLG,
     TRAINER_PIC_PAINTER_FRLG,
     TRAINER_PIC_DUELLANT,   // Stille Kueste v2.3.16
+    TRAINER_PIC_JULIAN,     // Stille Kueste v2.3.18
+    TRAINER_PIC_TISCHTENNIS,   // Stille Kueste v2.3.18
     TRAINER_PIC_COUNT,
 };
 
@@ -523,6 +525,7 @@ enum TrainerClassID
     TRAINER_CLASS_LADY_FRLG,
     TRAINER_CLASS_PAINTER_FRLG,
     TRAINER_CLASS_DUELLANT,   // Stille Kueste v2.3.16
+    TRAINER_CLASS_TISCHTENNIS,   // Stille Kueste v2.3.18
 
     TRAINER_CLASS_COUNT,
 };

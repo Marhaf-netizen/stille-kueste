@@ -2484,5 +2484,6 @@
 // v2.3.12: VMs
 #define FLAG_FLUGSPERRE           FLAG_UNUSED_0x276   // gesetzt = FLIEGEN und TELEPORT gehen nicht (fuer Story-Szenen, die den Spieler halten)
 #define FLAG_DUELLANT_DRACHE      FLAG_UNUSED_0x277   // v2.3.16: TORBEN hat vom weissen Drachen erzaehlt (Teaser fuer das Nachspiel)
+#define FLAG_JULIAN_BAUZ          FLAG_UNUSED_0x278   // v2.3.18: JULIAN hat dem Spieler ein BAUZ geschenkt
 
 #endif // GUARD_CONSTANTS_FLAGS_H

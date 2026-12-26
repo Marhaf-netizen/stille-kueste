@@ -121,6 +121,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Uhlenwald_EventScript_Hoothoot",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_UHLEN_JULIAN",
+      "graphics_id": "OBJ_EVENT_GFX_JULIAN",
+      "x": 6,
+      "y": 19,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Uhlenwald_EventScript_Julian",
+      "flag": "0"
     }
   ],
   "warp_events": [],

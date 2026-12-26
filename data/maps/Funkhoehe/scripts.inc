@@ -7,6 +7,8 @@
 @ v2.3: Die Tür (11,7) ist Warp 2 in die Funkstation (MAP_MAUVILLE_CITY_GYM); Kollision nur vor Stand 36.
 @ 38 = ILKA in der Station besiegt (Orden 4); dann 20 Uhr und ON_FRAME: Szene „Funkfeuer brennt“ mit
 @ dem grünen Licht und dem LANTURN-Hinweis (39). ILKA steht ab 39 draußen auf (13,9).
+@ v2.3.18: TISCHTENNISSPIELER CHRISTIAN = TRAINER_TAKASHI (19,2, Wiese rechts neben der Station,
+@ abseits des Wegs), RELAXO Lv 29.
 
 Funkhoehe_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Funkhoehe_OnTransition
@@ -349,3 +351,23 @@ Funkhoehe_Text_Ortsschild:
 Funkhoehe_Text_TuerZu:
 	.string "Die Tür ist verriegelt.$"
 
+
+@ ---------------------------------------------------------------
+@ v2.3.18: TISCHTENNISSPIELER CHRISTIAN (freiwillig, oben rechts)
+Funkhoehe_EventScript_Christian::
+	trainerbattle_single TRAINER_TAKASHI, Funkhoehe_Text_ChristianIntro, Funkhoehe_Text_ChristianDefeat
+	goto Zufall_EventScript_Christian
+	end
+
+Funkhoehe_Text_ChristianIntro:
+	.string "Aufschlag! Hey, du da!\n"
+	.string "Lust auf ein Match?\p"
+	.string "Ich bin CHRISTIAN. Mein\n"
+	.string "Trainingspartner bringt jeden\l"
+	.string "Ball zurück …\p"
+	.string "… wenn er wach ist.\n"
+	.string "RELAXO, aufwachen! Spiel!$"
+
+Funkhoehe_Text_ChristianDefeat:
+	.string "Netz! Das war ein Netzball!\n"
+	.string "Ich will eine Wiederholung!$"

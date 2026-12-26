@@ -1382,6 +1382,14 @@ static const struct SpriteFrameImage sPicTable_Duellant[] = {
     overworld_ascending_frames(gObjectEventPic_Duellant, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Julian[] = {
+    overworld_ascending_frames(gObjectEventPic_Julian, 2, 4),
+};
+
+static const struct SpriteFrameImage sPicTable_Tischtennis[] = {
+    overworld_ascending_frames(gObjectEventPic_Tischtennis, 2, 4),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {

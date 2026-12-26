@@ -93,8 +93,8 @@ heilen(); g.goto(9, 27); g.step(RIGHT); g.run(30); g.mash(shots=('lasse', 6))
 check(g.flag(TRAINER['LASSE']), 'LASSE besiegt')
 talk(10, 25, UP, 'lasse_danach', 3)
 
-# Wundersamen (5,14)
-heilen(); talk(5, 15, UP, 'item1', 4)
+# Wundersamen (5,14); seit v2.3.18 an JULIANs Blick (x 6, y 16-18) vorbei (eigener Test julian_christian_test.py)
+heilen(); g.goto(5, 15, avoid=[(6, 16), (6, 17), (6, 18)]); talk(5, 15, UP, 'item1', 4)
 check(g.flag(0x1AA), 'WUNDERSAMEN eingesammelt')
 
 # Trainer JASPER (24,16), Blick nach links

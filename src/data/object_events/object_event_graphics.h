@@ -483,6 +483,9 @@ const u16 gObjectEventPic_WorkerM[] = INCGFX_U16("graphics/object_events/pics/pe
 const u16 gObjectEventPic_Duellant[] = INCGFX_U16("graphics/object_events/pics/people/duellant.png", ".4bpp", "-mwidth 2 -mheight 4");   // Stille Kueste v2.3.16
 
 const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");   // Stille Kueste v2.3.16: auch ohne FRLG (DUELLANT)
+const u16 gObjectEventPic_Julian[] = INCGFX_U16("graphics/object_events/pics/people/julian.png", ".4bpp", "-mwidth 2 -mheight 4");   // Stille Kueste v2.3.18
+const u16 gObjectEventPic_Tischtennis[] = INCGFX_U16("graphics/object_events/pics/people/tischtennis.png", ".4bpp", "-mwidth 2 -mheight 4");   // Stille Kueste v2.3.18
+const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palettes/npc_green.pal", ".gbapal");   // Stille Kueste v2.3.18: auch ohne FRLG (JULIAN)
 #if IS_FRLG
 
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");
@@ -502,7 +505,6 @@ const u16 gObjectEventPic_GreenVSSeekerBike[] = INCGFX_U16("graphics/object_even
 
 const u16 gObjectEventPal_PlayerFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_frlg.pal", ".gbapal");
 const u16 gObjectEventPal_PlayerReflectionFrlg[] = INCGFX_U16("graphics/object_events/palettes/player_reflection_frlg.pal", ".gbapal");
-const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palettes/npc_green.pal", ".gbapal");
 const u16 gObjectEventPal_NpcBlueReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_blue_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_NpcPinkReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_pink_reflection.pal", ".gbapal");
 const u16 gObjectEventPal_NpcGreenReflection[] = INCGFX_U16("graphics/object_events/palettes/npc_green_reflection.pal", ".gbapal");

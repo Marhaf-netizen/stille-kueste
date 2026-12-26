@@ -7623,34 +7623,38 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_YASU ===
-Name: YASU
-Class: Ninja Boy
-Pic: Ninja Boy
+Name: JULIAN
+Class: Cooltrainer
+Pic: Julian
 Gender: Male
-Music: Suspicious
+Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Check Bad Move
 
-Ninjask
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Rowlet (M)
+Level: 15
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
+
+Dartrix (M)
+Level: 17
+IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_TAKASHI ===
-Name: TAKASHI
-Class: Ninja Boy
-Pic: Ninja Boy
+Name: CHRISTIAN
+Class: Tischtennis
+Pic: Tischtennis
 Gender: Male
-Music: Suspicious
+Music: Cool
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Check Bad Move
 
-Ninjask
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Snorlax (M)
+Level: 29
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Body Slam
+- Yawn
+- Rest
+- Snore
 
 === TRAINER_DIANNE ===
 Name: DIANNE

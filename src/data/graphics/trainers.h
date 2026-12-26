@@ -105,6 +105,10 @@ const u16 gTrainerPalette_PokemonBreederM[] = INCGFX_U16("graphics/trainers/fron
 
 const u32 gTrainerFrontPic_Duellant[] = INCGFX_U32("graphics/trainers/front_pics/duellant.png", ".4bpp.smol");   // Stille Kueste v2.3.16
 const u16 gTrainerPalette_Duellant[] = INCGFX_U16("graphics/trainers/front_pics/duellant.png", ".gbapal");
+const u32 gTrainerFrontPic_Julian[] = INCGFX_U32("graphics/trainers/front_pics/julian.png", ".4bpp.smol");   // Stille Kueste v2.3.18
+const u16 gTrainerPalette_Julian[] = INCGFX_U16("graphics/trainers/front_pics/julian.png", ".gbapal");
+const u32 gTrainerFrontPic_Tischtennis[] = INCGFX_U32("graphics/trainers/front_pics/tischtennis.png", ".4bpp.smol");   // Stille Kueste v2.3.18
+const u16 gTrainerPalette_Tischtennis[] = INCGFX_U16("graphics/trainers/front_pics/tischtennis.png", ".gbapal");
 const u32 gTrainerFrontPic_PsychicM[] = INCGFX_U32("graphics/trainers/front_pics/psychic_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_PsychicM[] = INCGFX_U16("graphics/trainers/front_pics/psychic_m.png", ".gbapal");
 
@@ -1231,5 +1235,13 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_DUELLANT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Duellant, gTrainerPalette_Duellant),
+    },
+    [TRAINER_PIC_JULIAN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Julian, gTrainerPalette_Julian),
+    },
+    [TRAINER_PIC_TISCHTENNIS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Tischtennis, gTrainerPalette_Tischtennis),
     },
 };

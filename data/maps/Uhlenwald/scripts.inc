@@ -4,6 +4,8 @@
 @ VAR_TEMP_3: Text am Sichtloch in diesem Besuch schon gezeigt. Seit v2.3.14 rechts offen nach LINDENHAG.
 @ FLAG_UNUSED_0x1AA: Wundersamen, 0x1AB: Silberstaub.
 @ Trainer: LASSE = TRAINER_RICK, JASPER = TRAINER_LYLE, MATTIS = TRAINER_DOUG (KÄFERSAMMLER).
+@ v2.3.18: ASS-TRAINER JULIAN = TRAINER_YASU (6,19, Nische links), schenkt nach dem Sieg ein BAUZ
+@ (FLAG_JULIAN_BAUZ); ist kein Platz (Team und PC voll), fragt er beim nächsten Ansprechen wieder.
 
 Uhlenwald_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Uhlenwald_OnTransition
@@ -64,7 +66,87 @@ Uhlenwald_EventScript_Mattis::
 	goto Zufall_EventScript_Mattis
 	end
 
+@ v2.3.18: ASS-TRAINER JULIAN mit BAUZ und ARBORETOSS; danach ein BAUZ als Geschenk
+Uhlenwald_EventScript_Julian::
+	trainerbattle_single TRAINER_YASU, Uhlenwald_Text_JulianIntro, Uhlenwald_Text_JulianDefeat, Uhlenwald_EventScript_JulianGeschenk
+	goto_if_unset FLAG_JULIAN_BAUZ, Uhlenwald_EventScript_JulianGeschenk
+	goto Zufall_EventScript_Julian
+	end
+
+Uhlenwald_EventScript_JulianGeschenk::
+	lock
+	faceplayer
+	msgbox Uhlenwald_Text_JulianGeschenk, MSGBOX_DEFAULT
+	givemon SPECIES_ROWLET, 5
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Uhlenwald_EventScript_JulianKeinPlatz
+	copyvar VAR_0x8007, VAR_RESULT
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_ROWLET
+	setflag FLAG_JULIAN_BAUZ
+	bufferspeciesname STR_VAR_1, SPECIES_ROWLET
+	playfanfare MUS_OBTAIN_ITEM
+	message Uhlenwald_Text_JulianErhalten
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Uhlenwald_EventScript_JulianOhneName
+	goto_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Uhlenwald_EventScript_JulianNameBox
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Uhlenwald_EventScript_JulianOhneName
+	end
+
+Uhlenwald_EventScript_JulianNameBox:
+	call Common_EventScript_NameReceivedBoxMon
+Uhlenwald_EventScript_JulianOhneName:
+	call_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	msgbox Uhlenwald_Text_JulianAbschied, MSGBOX_DEFAULT
+	release
+	end
+
+Uhlenwald_EventScript_JulianKeinPlatz:
+	msgbox Uhlenwald_Text_JulianKeinPlatz, MSGBOX_DEFAULT
+	release
+	end
+
 @ ---------------------------------------------------------------
+Uhlenwald_Text_JulianIntro:
+	.string "Hey! Du hast den Weg hierher\n"
+	.string "gefunden? Respekt.\p"
+	.string "Ich bin JULIAN, POKé-ASS.\n"
+	.string "Ass-Trainer, wenn du es\l"
+	.string "genau nimmst.\p"
+	.string "Meine Eulen und ich zeigen\n"
+	.string "dir mal, wie das geht!$"
+
+Uhlenwald_Text_JulianDefeat:
+	.string "Wow. Das nenn ich mal einen\n"
+	.string "Kampf! Respekt!$"
+
+Uhlenwald_Text_JulianGeschenk:
+	.string "JULIAN: Du bist gut.\n"
+	.string "Echt gut.\p"
+	.string "Weißt du was? Nimm eins von\n"
+	.string "meinen BAUZ mit.\p"
+	.string "Ich hab viel zu viele davon.\n"
+	.string "Ehrlich, die sind überall.\p"
+	.string "Und die kacken mir die ganze\n"
+	.string "Wohnung voll. Jeden Tag.\p"
+	.string "Bei dir hat es bestimmt\n"
+	.string "mehr Platz. Hier!$"
+
+Uhlenwald_Text_JulianErhalten:
+	.string "{PLAYER} erhält {STR_VAR_1}!$"
+
+Uhlenwald_Text_JulianAbschied:
+	.string "JULIAN: Pass gut auf es auf.\n"
+	.string "Und leg Zeitung aus!$"
+
+Uhlenwald_Text_JulianKeinPlatz:
+	.string "JULIAN: Oh, du hast gar keinen\n"
+	.string "Platz mehr? Nicht mal im PC?\p"
+	.string "Komm wieder, wenn Platz ist.\n"
+	.string "Die BAUZ laufen nicht weg.$"
+
 Uhlenwald_Text_Sichtloch:
 	.string "Der Nebel reißt auf.\p"
 	.string "Durch ein Loch im Blätterdach\n"

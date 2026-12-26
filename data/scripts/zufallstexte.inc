@@ -1284,6 +1284,66 @@ Zufall_EventScript_Duellant_ab0_5:
 	release
 	end
 
+Zufall_EventScript_Christian::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Christian_ab0
+Zufall_EventScript_Christian_ab0:
+	random 5
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Christian_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Christian_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Christian_ab0_3
+	goto_if_eq VAR_RESULT, 4, Zufall_EventScript_Christian_ab0_4
+	msgbox Zufall_Text_Christian_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Christian_ab0_1:
+	msgbox Zufall_Text_Christian_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Christian_ab0_2:
+	msgbox Zufall_Text_Christian_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Christian_ab0_3:
+	msgbox Zufall_Text_Christian_0_3, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Christian_ab0_4:
+	msgbox Zufall_Text_Christian_0_4, MSGBOX_DEFAULT
+	release
+	end
+
+Zufall_EventScript_Julian::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Julian_ab0
+Zufall_EventScript_Julian_ab0:
+	random 5
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Julian_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Julian_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Julian_ab0_3
+	goto_if_eq VAR_RESULT, 4, Zufall_EventScript_Julian_ab0_4
+	msgbox Zufall_Text_Julian_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Julian_ab0_1:
+	msgbox Zufall_Text_Julian_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Julian_ab0_2:
+	msgbox Zufall_Text_Julian_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Julian_ab0_3:
+	msgbox Zufall_Text_Julian_0_3, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Julian_ab0_4:
+	msgbox Zufall_Text_Julian_0_4, MSGBOX_DEFAULT
+	release
+	end
+
 Zufall_EventScript_Lasse::
 	lock
 	faceplayer
@@ -3072,6 +3132,65 @@ Zufall_Text_Duellant_0_5:
 	.string "ist wie früher. Das sagt mir\l"
 	.string "mein Deck.\p"
 	.string "Komm dann wieder zu mir!$"
+
+Zufall_Text_Christian_0_0:
+	.string "CHRISTIAN: Mein RELAXO steht\n"
+	.string "an der Platte wie eine Wand.\p"
+	.string "Wenn es schläft, ist es eine\n"
+	.string "Wand.$"
+
+Zufall_Text_Christian_0_1:
+	.string "CHRISTIAN: Satzball! … Ach\n"
+	.string "nein, ich rede wieder mit mir\l"
+	.string "selbst.$"
+
+Zufall_Text_Christian_0_2:
+	.string "CHRISTIAN: Beim Aufschlag muss\n"
+	.string "der Ball erst auf meiner Seite\l"
+	.string "aufkommen.\p"
+	.string "Bei RELAXO kommt er danach nie\n"
+	.string "wieder hoch.$"
+
+Zufall_Text_Christian_0_3:
+	.string "CHRISTIAN: Hier oben auf der\n"
+	.string "Klippe nimmt der Wind jeden\l"
+	.string "Ball mit. Das gibt Drall.\p"
+	.string "Und dann liegt er im Meer.$"
+
+Zufall_Text_Christian_0_4:
+	.string "CHRISTIAN: RELAXO ist der\n"
+	.string "beste Trainingspartner. Er\l"
+	.string "bringt jeden Ball zurück, wenn\l"
+	.string "er wach ist.\p"
+	.string "Er ist selten wach.$"
+
+Zufall_Text_Julian_0_0:
+	.string "JULIAN: Ein POKé-ASS trainiert\n"
+	.string "jeden Tag. Auch im Nebel.\p"
+	.string "Gerade im Nebel.$"
+
+Zufall_Text_Julian_0_1:
+	.string "JULIAN: Mein ARBORETOSS hat\n"
+	.string "sich gestern im Teich gesehen\l"
+	.string "und eine Stunde lang die\l"
+	.string "Federn gerichtet.$"
+
+Zufall_Text_Julian_0_2:
+	.string "JULIAN: Uhlen heißt Eulen,\n"
+	.string "wusstest du das? Deshalb\l"
+	.string "trainiere ich hier.$"
+
+Zufall_Text_Julian_0_3:
+	.string "JULIAN: Ich hab mal versucht,\n"
+	.string "die BAUZ stubenrein zu\l"
+	.string "kriegen.\p"
+	.string "Hat nicht geklappt.$"
+
+Zufall_Text_Julian_0_4:
+	.string "JULIAN: Wenn du das BAUZ\n"
+	.string "siehst, sag ihm, dass ich es\l"
+	.string "vermisse.\p"
+	.string "Meine Wohnung nicht.$"
 
 Zufall_Text_Lasse_0_0:
 	.string "LASSE: Mein Opa sagt, im\n"

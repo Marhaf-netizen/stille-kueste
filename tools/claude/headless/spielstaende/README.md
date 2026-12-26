@@ -14,6 +14,8 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 07_vater_kingler.sav | wie 06, KINGLER mit Merkmal des Vaters (v2.3.15, aus `vater_test.py`) | 39 |
 | 08_duellant.sav | Windheide (8,6) vor der Nische, DUELLANT TORBEN besiegt (v2.3.16, aus `duellant_test.py`) | 39 |
 | 09_kerbe.sav | wie 07 (Funkstation), KINGLER des Vaters als KINGLER mit Kerbe (v2.3.17, aus `kerbe_test.py`) | 39 |
+| 10_julian.sav | Uhlenwald (7,16) vor JULIANs Nische, JULIAN besiegt, BAUZ Lv 5 im Team (v2.3.18, aus `julian_christian_test.py` A) | 16 |
+| 11_christian.sav | Funkhöhe (19,6) unter CHRISTIAN, CHRISTIAN besiegt (v2.3.18, aus `julian_christian_test.py` C) | 36 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

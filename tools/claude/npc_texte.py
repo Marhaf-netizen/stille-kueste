@@ -364,7 +364,23 @@ fig('Duellant', 'Windheide', 'Windheide_Text_DuellantPost', {0: [
     'TORBEN: Hier oben auf der Heide ist das Spielfeld groß genug. Nur der Wind klaut die Karten.',
     'TORBEN: Der weiße Drache kommt zurück, wenn das Meer wieder ist wie früher. Das sagt mir mein Deck.|Komm dann wieder zu mir!',
 ]}, kampf=True)
+# v2.3.18: TISCHTENNISSPIELER CHRISTIAN auf der Funkhöhe (oben rechts)
+fig('Christian', 'Funkhoehe', 'Funkhoehe_Text_ChristianPost', {0: [
+    'CHRISTIAN: Mein RELAXO steht an der Platte wie eine Wand.|Wenn es schläft, ist es eine Wand.',
+    'CHRISTIAN: Satzball! … Ach nein, ich rede wieder mit mir selbst.',
+    'CHRISTIAN: Beim Aufschlag muss der Ball erst auf meiner Seite aufkommen.|Bei RELAXO kommt er danach nie wieder hoch.',
+    'CHRISTIAN: Hier oben auf der Klippe nimmt der Wind jeden Ball mit. Das gibt Drall.|Und dann liegt er im Meer.',
+    'CHRISTIAN: RELAXO ist der beste Trainingspartner. Er bringt jeden Ball zurück, wenn er wach ist.|Er ist selten wach.',
+]}, kampf=True)
 # ---------------------------------------------------------------- Uhlenwald (v2.3.13)
+# v2.3.18: ASS-TRAINER JULIAN in der Nische links
+fig('Julian', 'Uhlenwald', 'Uhlenwald_Text_JulianPost', {0: [
+    'JULIAN: Ein POKé-ASS trainiert jeden Tag. Auch im Nebel.|Gerade im Nebel.',
+    'JULIAN: Mein ARBORETOSS hat sich gestern im Teich gesehen und eine Stunde lang die Federn gerichtet.',
+    'JULIAN: Uhlen heißt Eulen, wusstest du das? Deshalb trainiere ich hier.',
+    'JULIAN: Ich hab mal versucht, die BAUZ stubenrein zu kriegen.|Hat nicht geklappt.',
+    'JULIAN: Wenn du das BAUZ siehst, sag ihm, dass ich es vermisse.|Meine Wohnung nicht.',
+]}, kampf=True)
 fig('Lasse', 'Uhlenwald', 'Uhlenwald_Text_LassePost', {0: [
     'LASSE: Mein Opa sagt, im Uhlenwald verläuft man sich nicht. Der Wald verläuft sich um einen herum.',
     'LASSE: Ganz hinten wohnen Leute in den Bäumen. Echt jetzt. Die reden mit keinem.',
