@@ -276,6 +276,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_TuberMLand;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CamperFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_PicnickerFrlg;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerM;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Duellant;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerMWater;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerFWater;
@@ -652,6 +653,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OLD_MAN_LYING_DOWN]       = &gObjectEventGraphicsInfo_OldManLyingDown,
 
     [OBJ_EVENT_GFX_WORKER_M]                 = &gObjectEventGraphicsInfo_WorkerM,
+    [OBJ_EVENT_GFX_DUELLANT]                 = &gObjectEventGraphicsInfo_Duellant,   // Stille Kueste v2.3.16
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,

@@ -1378,6 +1378,10 @@ static const struct SpriteFrameImage sPicTable_WorkerM[] = {
     overworld_ascending_frames(gObjectEventPic_WorkerM, 2, 4),
 };
 
+static const struct SpriteFrameImage sPicTable_Duellant[] = {
+    overworld_ascending_frames(gObjectEventPic_Duellant, 2, 4),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {

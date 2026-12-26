@@ -1249,6 +1249,36 @@ Zufall_EventScript_Sven_ab0_1:
 	release
 	end
 
+Zufall_EventScript_Duellant::
+	lock
+	faceplayer
+	goto Zufall_EventScript_Duellant_ab0
+Zufall_EventScript_Duellant_ab0:
+	random 5
+	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Duellant_ab0_1
+	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Duellant_ab0_2
+	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Duellant_ab0_3
+	goto_if_eq VAR_RESULT, 4, Zufall_EventScript_Duellant_ab0_4
+	msgbox Zufall_Text_Duellant_0_0, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Duellant_ab0_1:
+	msgbox Zufall_Text_Duellant_0_1, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Duellant_ab0_2:
+	msgbox Zufall_Text_Duellant_0_2, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Duellant_ab0_3:
+	msgbox Zufall_Text_Duellant_0_3, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Duellant_ab0_4:
+	msgbox Zufall_Text_Duellant_0_4, MSGBOX_DEFAULT
+	release
+	end
+
 Zufall_EventScript_Lasse::
 	lock
 	faceplayer
@@ -3001,6 +3031,34 @@ Zufall_Text_Sven_0_1:
 	.string "SVEN: Mein PACHIRISU mag\n"
 	.string "keinen Regen. Hier oben regnet\l"
 	.string "es immer.$"
+
+Zufall_Text_Duellant_0_0:
+	.string "TORBEN: Meine Lebenspunkte\n"
+	.string "sind auf null. Ich muss jetzt\l"
+	.string "eine Runde aussetzen.\p"
+	.string "Oder zwei.$"
+
+Zufall_Text_Duellant_0_1:
+	.string "TORBEN: Du hast nicht mal eine\n"
+	.string "Karte gezogen! Wie hast du das\l"
+	.string "gemacht?$"
+
+Zufall_Text_Duellant_0_2:
+	.string "TORBEN: Ich lege drei Karten\n"
+	.string "verdeckt und beende meinen\l"
+	.string "Zug.\p"
+	.string "… Du bist dran. Hallo?$"
+
+Zufall_Text_Duellant_0_3:
+	.string "TORBEN: Mein MAGIER trägt den\n"
+	.string "Hut nicht zum Spaß. Darunter\l"
+	.string "ist er vor dem Wind sicher.$"
+
+Zufall_Text_Duellant_0_4:
+	.string "TORBEN: Hier oben auf der\n"
+	.string "Heide ist das Spielfeld groß\l"
+	.string "genug. Nur der Wind klaut die\l"
+	.string "Karten.$"
 
 Zufall_Text_Lasse_0_0:
 	.string "LASSE: Mein Opa sagt, im\n"

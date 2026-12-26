@@ -2657,6 +2657,11 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    // Stille Kueste v2.3.16: KADABRA mit Hexenhut (nur Kampfbild von vorn)
+    const u32 gMonFrontPic_KadabraHut[] = INCGFX_U32("graphics/pokemon/kadabra/hut/anim_front.png", ".4bpp.smol");
+    const u16 gMonPalette_KadabraHut[] = INCGFX_U16("graphics/pokemon/kadabra/hut/normal.pal", ".gbapal");
+    const u16 gMonShinyPalette_KadabraHut[] = INCGFX_U16("graphics/pokemon/kadabra/hut/shiny.pal", ".gbapal");
+
 #if !P_GBA_STYLE_SPECIES_GFX
     const u32 gMonFrontPic_Kadabra[] = INCGFX_U32("graphics/pokemon/kadabra/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Kadabra[] = INCGFX_U16("graphics/pokemon/kadabra/normal.pal", ".gbapal");

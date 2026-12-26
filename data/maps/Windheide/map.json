@@ -147,6 +147,20 @@
       "trainer_sight_or_berry_tree_id": "ITEM_PP_UP",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_UNUSED_0x0E9"
+    },
+    {
+      "local_id": "LOCALID_WIND_DUELLANT",
+      "graphics_id": "OBJ_EVENT_GFX_DUELLANT",
+      "x": 8,
+      "y": 3,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Windheide_EventScript_Duellant",
+      "flag": "0"
     }
   ],
   "warp_events": [],

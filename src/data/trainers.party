@@ -11988,29 +11988,21 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Fire Punch
 
 === TRAINER_HIDEO ===
-Name: HIDEO
-Class: Ninja Boy
-Pic: Ninja Boy
+Name: TORBEN
+Class: Duellant
+Pic: Duellant
 Gender: Male
-Music: Suspicious
+Music: Intense
 Double Battle: No
-AI: Check Bad Move / Try To Faint
+AI: Check Bad Move
 
-Koffing
-Level: 25
+MAGIER (SPECIES_KADABRA_HUT) (M)
+Level: 27
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Self Destruct
-- Sludge
-- Smokescreen
-
-Koffing
-Level: 25
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Tackle
-- Poison Gas
-- Sludge
-- Smokescreen
+- Confusion
+- Psybeam
+- Disable
+- Reflect
 
 === TRAINER_KEIGO ===
 Name: KEIGO

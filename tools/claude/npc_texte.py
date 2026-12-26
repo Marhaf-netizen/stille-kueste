@@ -355,6 +355,14 @@ fig('Sven', 'Windheide', 'Windheide_Text_SvenPost', {0: [
     'SVEN: Die ILKA da oben sagt, das Meer singt nachts. Ich hab versucht, es nachzuspielen.|Klingt scheiße.',
     'SVEN: Mein PACHIRISU mag keinen Regen. Hier oben regnet es immer.',
 ]}, kampf=True)
+# v2.3.16 Easter Egg: DUELLANT TORBEN in der Nische oben links
+fig('Duellant', 'Windheide', 'Windheide_Text_DuellantPost', {0: [
+    'TORBEN: Meine Lebenspunkte sind auf null. Ich muss jetzt eine Runde aussetzen.|Oder zwei.',
+    'TORBEN: Du hast nicht mal eine Karte gezogen! Wie hast du das gemacht?',
+    'TORBEN: Ich lege drei Karten verdeckt und beende meinen Zug.|… Du bist dran. Hallo?',
+    'TORBEN: Mein MAGIER trägt den Hut nicht zum Spaß. Darunter ist er vor dem Wind sicher.',
+    'TORBEN: Hier oben auf der Heide ist das Spielfeld groß genug. Nur der Wind klaut die Karten.',
+]}, kampf=True)
 # ---------------------------------------------------------------- Uhlenwald (v2.3.13)
 fig('Lasse', 'Uhlenwald', 'Uhlenwald_Text_LassePost', {0: [
     'LASSE: Mein Opa sagt, im Uhlenwald verläuft man sich nicht. Der Wald verläuft sich um einen herum.',

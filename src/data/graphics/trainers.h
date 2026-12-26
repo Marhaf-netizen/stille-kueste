@@ -103,6 +103,8 @@ const u16 gTrainerPalette_BugManiac[] = INCGFX_U16("graphics/trainers/front_pics
 const u32 gTrainerFrontPic_PokemonBreederM[] = INCGFX_U32("graphics/trainers/front_pics/pokemon_breeder_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_PokemonBreederM[] = INCGFX_U16("graphics/trainers/front_pics/pokemon_breeder_m.png", ".gbapal");
 
+const u32 gTrainerFrontPic_Duellant[] = INCGFX_U32("graphics/trainers/front_pics/duellant.png", ".4bpp.smol");   // Stille Kueste v2.3.16
+const u16 gTrainerPalette_Duellant[] = INCGFX_U16("graphics/trainers/front_pics/duellant.png", ".gbapal");
 const u32 gTrainerFrontPic_PsychicM[] = INCGFX_U32("graphics/trainers/front_pics/psychic_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_PsychicM[] = INCGFX_U16("graphics/trainers/front_pics/psychic_m.png", ".gbapal");
 
@@ -1225,5 +1227,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_PAINTER_FRLG] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
+    },
+    [TRAINER_PIC_DUELLANT] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Duellant, gTrainerPalette_Duellant),
     },
 };

@@ -1,7 +1,8 @@
 @ Windheide – Route von Salzhöft nach Norden zur Funkhöhe (v2.2), Akt 2 Szene 1
 @ VAR_UNUSED_0x404E: 34 = Windheide betreten, Akt 2 beginnt (Titel „AKT 2 – DAS WATT“).
 @ FLAG_UNUSED_0x044: Hypertrank in der Heide eingesammelt.
-@ Trainer: PIET = TRAINER_BRENT, MALTE = TRAINER_DONALD, SVEN = TRAINER_TAYLOR.
+@ Trainer: PIET = TRAINER_BRENT, MALTE = TRAINER_DONALD, SVEN = TRAINER_TAYLOR,
+@ v2.3.16: DUELLANT TORBEN = TRAINER_HIDEO (8,3, Nische oben links, Easter Egg).
 
 Windheide_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Windheide_OnTransition
@@ -43,6 +44,12 @@ Windheide_EventScript_Malte::
 Windheide_EventScript_Sven::
 	trainerbattle_single TRAINER_TAYLOR, Windheide_Text_SvenIntro, Windheide_Text_SvenDefeat
 	goto Zufall_EventScript_Sven
+	end
+
+@ v2.3.16 Easter Egg: der DUELLANT hält den Kampf für ein Kartenspiel
+Windheide_EventScript_Duellant::
+	trainerbattle_single TRAINER_HIDEO, Windheide_Text_DuellantIntro, Windheide_Text_DuellantDefeat
+	goto Zufall_EventScript_Duellant
 	end
 
 @ ---------------------------------------------------------------
@@ -100,6 +107,20 @@ Windheide_Text_SvenIntro:
 
 Windheide_Text_SvenDefeat:
 	.string "Autsch. Falscher Akkord.$"
+
+Windheide_Text_DuellantIntro:
+	.string "Halt! Es ist Zeit für\n"
+	.string "ein Duell!\p"
+	.string "Wir beginnen beide mit 4000\n"
+	.string "Lebenspunkten. Ich bin am Zug!\p"
+	.string "Ich ziehe eine Karte …\n"
+	.string "und lege eine Falle verdeckt.\p"
+	.string "Und jetzt: Ich beschwöre\n"
+	.string "den DUNKLEN MAGIER!$"
+
+Windheide_Text_DuellantDefeat:
+	.string "Unmöglich! Ich hatte doch\n"
+	.string "noch eine Falle!$"
 
 Windheide_Text_Schild:
 	.string "WINDHEIDE\n"

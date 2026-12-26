@@ -8838,6 +8838,77 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
                                 {EVO_ITEM, ITEM_LINKING_CORD, SPECIES_ALAKAZAM}),
     },
 
+    // Stille Kueste v2.3.16: KADABRA mit Hexenhut, kosmetische Form nur für den DUELLANTEN.
+    // Gleiche Werte; eigenes Kampfbild von vorn, Rückansicht, Symbol und Figur wie KADABRA.
+    [SPECIES_KADABRA_HUT] =
+    {
+        .baseHP        = 40,
+        .baseAttack    = 35,
+        .baseDefense   = 30,
+        .baseSpeed     = 105,
+        .baseSpAttack  = 120,
+        .baseSpDefense = P_UPDATED_STATS >= GEN_2 ? 70 : 120,
+        .types = MON_TYPES(TYPE_PSYCHIC),
+        .catchRate = 100,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 140 : 145,
+        .evYield_SpAttack = 2,
+        .itemRare = ITEM_TWISTED_SPOON,
+        .genderRatio = PERCENT_FEMALE(25),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_SLOW,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_HUMAN_LIKE),
+        .abilities = { ABILITY_SYNCHRONIZE, ABILITY_INNER_FOCUS, ABILITY_MAGIC_GUARD },
+        .bodyColor = BODY_COLOR_BROWN,
+        .noFlip = TRUE,
+        .speciesName = _("Kadabra"),
+        .cryId = CRY_KADABRA,
+        .natDexNum = NATIONAL_DEX_KADABRA,
+        .categoryName = _("Psi"),
+        .height = 13,
+        .weight = 565,
+        .description = COMPOUND_STRING(
+            "Man sagt, dass ein Junge mit Psykräften\n"
+            "beim Assistieren von Untersuchungen im\n"
+            "Bereich des Parasinnlichen plötzlich zu\n"
+            "KADABRA wurde."),
+        .pokemonScale = 256,
+        .pokemonOffset = 3,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_KadabraHut,
+        .frontPicSize = MON_COORDS_SIZE(64, 56),
+        .frontPicYOffset = 5,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(0, 12),
+            ANIMCMD_FRAME(1, 45),
+            ANIMCMD_FRAME(0, 15),
+        ),
+        .frontAnimId = ANIM_GROW_VIBRATE,
+        .backPic = gMonBackPic_Kadabra,
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 48) : MON_COORDS_SIZE(64, 48),
+        .backPicYOffset = 8,
+        .backAnimId = BACK_ANIM_SHRINK_GROW_VIBRATE,
+        .palette = gMonPalette_KadabraHut,
+        .shinyPalette = gMonShinyPalette_KadabraHut,
+        .iconSprite = gMonIcon_Kadabra,
+        .iconPalIndex = 2,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(1, 6, SHADOW_SIZE_L)
+        FOOTPRINT(Kadabra)
+        OVERWORLD(
+            sPicTable_Kadabra,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_NONE,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_Kadabra,
+            gShinyOverworldPalette_Kadabra
+        )
+        .levelUpLearnset = sKadabraLevelUpLearnset,
+        .teachableLearnset = sKadabraTeachableLearnset,
+    },
+
 #if P_UPDATED_STATS >= GEN_6
     #define ALAKAZAM_SP_DEF 95
 #elif P_UPDATED_STATS >= GEN_2
