@@ -13,6 +13,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 06_stand39.sav | Funkstation, nach dem Funkfeuer (Ende v2.3.14) | 39 |
 | 07_vater_kingler.sav | wie 06, KINGLER mit Merkmal des Vaters (v2.3.15, aus `vater_test.py`) | 39 |
 | 08_duellant.sav | Windheide (8,6) vor der Nische, DUELLANT TORBEN besiegt (v2.3.16, aus `duellant_test.py`) | 39 |
+| 09_kerbe.sav | wie 07 (Funkstation), KINGLER des Vaters als KINGLER mit Kerbe (v2.3.17, aus `kerbe_test.py`) | 39 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

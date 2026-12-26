@@ -13148,6 +13148,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .levelUpLearnset = sKrabbyLevelUpLearnset,
         .teachableLearnset = sKrabbyTeachableLearnset,
         .eggMoveLearnset = sKrabbyEggMoveLearnset,
+        .formSpeciesIdTable = sKrabbyFormSpeciesIdTable,
         .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_KINGLER}),
     },
 
@@ -13220,6 +13221,153 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .formSpeciesIdTable = sKinglerFormSpeciesIdTable,
         .formChangeTable = sKinglerFormChangeTable,
     },
+
+    // Stille Kueste v2.3.17: KRABBY mit Kerbe in der linken Schere, das POKEMON des Vaters.
+    // Gleiche Werte; eigene Bilder (tools/claude/gen_kerbe.py), Paletten wie KRABBY.
+    [SPECIES_KRABBY_KERBE] =
+    {
+        .baseHP        = 30,
+        .baseAttack    = 105,
+        .baseDefense   = 90,
+        .baseSpeed     = 50,
+        .baseSpAttack  = 25,
+        .baseSpDefense = 25,
+        .types = MON_TYPES(TYPE_WATER),
+        .catchRate = 225,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 65 : 115,
+        .evYield_Attack = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3),
+        .abilities = { ABILITY_HYPER_CUTTER, ABILITY_SHELL_ARMOR, ABILITY_SHEER_FORCE },
+        .bodyColor = BODY_COLOR_RED,
+        .speciesName = _("Krabby"),
+        .cryId = CRY_KRABBY,
+        .natDexNum = NATIONAL_DEX_KRABBY,
+        .categoryName = _("Krabben"),
+        .height = 4,
+        .weight = 65,
+        .description = COMPOUND_STRING(
+            "KRABBY lebt an Stränden, in Löchern im\n"
+            "Sand. An Sandstränden, an denen es wenig\n"
+            "Nahrung findet, sieht man es mit\n"
+            "Artgenossen um sein Revier streiten."),
+        .pokemonScale = 469,
+        .pokemonOffset = 20,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_KrabbyKerbe,
+        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 40) : MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 13 : 14,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 16),
+            ANIMCMD_FRAME(0, 16),
+            ANIMCMD_FRAME(1, 16),
+            ANIMCMD_FRAME(0, 16),
+            ANIMCMD_FRAME(1, 16),
+            ANIMCMD_FRAME(0, 8),
+        ),
+        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_H_SLIDE : ANIM_H_SLIDE_SLOW,
+        .backPic = gMonBackPic_KrabbyKerbe,
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(48, 48) : MON_COORDS_SIZE(56, 40),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 10 : 15,
+        .backAnimId = BACK_ANIM_V_SHAKE_H_SLIDE,
+        .palette = gMonPalette_Krabby,
+        .shinyPalette = gMonShinyPalette_Krabby,
+        .iconSprite = gMonIcon_KrabbyKerbe,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_FAST,
+        SHADOW(0, -1, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Krabby)
+        OVERWORLD(
+            sPicTable_KrabbyKerbe,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_Krabby,
+            gShinyOverworldPalette_Krabby
+        )
+        .levelUpLearnset = sKrabbyLevelUpLearnset,
+        .teachableLearnset = sKrabbyTeachableLearnset,
+        .eggMoveLearnset = sKrabbyEggMoveLearnset,
+        .formSpeciesIdTable = sKrabbyFormSpeciesIdTable,
+        .evolutions = EVOLUTION({EVO_LEVEL, 28, SPECIES_KINGLER_KERBE}),
+    },
+
+    // Stille Kueste v2.3.17: KINGLER mit Kerbe in der linken Schere, das POKEMON des Vaters.
+    // Gleiche Werte; eigene Bilder (tools/claude/gen_kerbe.py), Paletten wie KINGLER.
+    [SPECIES_KINGLER_KERBE] =
+    {
+        .baseHP        = 55,
+        .baseAttack    = 130,
+        .baseDefense   = 115,
+        .baseSpeed     = 75,
+        .baseSpAttack  = 50,
+        .baseSpDefense = 50,
+        .types = MON_TYPES(TYPE_WATER),
+        .catchRate = 60,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 166 : 206,
+        .evYield_Attack = 2,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 20,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_WATER_3),
+        .abilities = { ABILITY_HYPER_CUTTER, ABILITY_SHELL_ARMOR, ABILITY_SHEER_FORCE },
+        .bodyColor = BODY_COLOR_RED,
+        .noFlip = TRUE,
+        .speciesName = _("Kingler"),
+        .cryId = CRY_KINGLER,
+        .natDexNum = NATIONAL_DEX_KINGLER,
+        .categoryName = _("Kneifer"),
+        .height = 13,
+        .weight = 600,
+        .description = COMPOUND_STRING(
+            "KINGLER hat eine riesige Schere. Es winkt\n"
+            "damit, um mit anderen zu kommunizieren. Da\n"
+            "seine Schere aber so schwer ist, wird\n"
+            "dieses POKéMON schnell müde."),
+        .pokemonScale = 256,
+        .pokemonOffset = 2,
+        .trainerScale = 256,
+        .trainerOffset = 0,
+        .frontPic = gMonFrontPic_KinglerKerbe,
+        .frontPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(64, 64) : MON_COORDS_SIZE(64, 48),
+        .frontPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 3 : 8,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 14),
+        ),
+        .frontAnimId = P_GBA_STYLE_SPECIES_GFX ? ANIM_ZIGZAG_SLOW : ANIM_V_SHAKE_TWICE,
+        .frontAnimDelay = P_GBA_STYLE_SPECIES_GFX ? 0 : 4,
+        .backPic = gMonBackPic_KinglerKerbe,
+        .backPicSize = P_GBA_STYLE_SPECIES_GFX ? MON_COORDS_SIZE(56, 56) : MON_COORDS_SIZE(64, 56),
+        .backPicYOffset = P_GBA_STYLE_SPECIES_GFX ? 4 : 5,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_Kingler,
+        .shinyPalette = gMonShinyPalette_Kingler,
+        .iconSprite = gMonIcon_KinglerKerbe,
+        .iconPalIndex = P_GBA_STYLE_SPECIES_ICONS ? 2 : 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(-2, 4, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(Kingler)
+        OVERWORLD(
+            sPicTable_KinglerKerbe,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_FOOT,
+            sAnimTable_Following_Asym,
+            gOverworldPalette_Kingler,
+            gShinyOverworldPalette_Kingler
+        )
+        .levelUpLearnset = sKinglerLevelUpLearnset,
+        .teachableLearnset = sKinglerTeachableLearnset,
+        .formSpeciesIdTable = sKinglerFormSpeciesIdTable,
+    },
+
 
 #if P_GIGANTAMAX_FORMS
     [SPECIES_KINGLER_GMAX] =

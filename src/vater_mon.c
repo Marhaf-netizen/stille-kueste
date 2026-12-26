@@ -84,6 +84,36 @@ static struct BoxPokemon *Finde(bool32 *imTeam)
     return NULL;
 }
 
+// v2.3.17: Das POKEMON des Vaters traegt die Form mit Kerbe (eigene Bilder, sonst gleich).
+// Spielstaende von vor v2.3.17 haben noch das normale KRABBY/KINGLER: Beim Laden (WEITER)
+// bekommt es die Form, Werte, Attacken und alles andere bleiben.
+void VaterMon_Nachruesten(void)
+{
+    bool32 imTeam;
+    struct BoxPokemon *mon = Finde(&imTeam);
+    u32 art, neu;
+
+    if (mon == NULL)
+        return;
+    art = GetBoxMonData(mon, MON_DATA_SPECIES);
+    if (art == SPECIES_KRABBY)
+        neu = SPECIES_KRABBY_KERBE;
+    else if (art == SPECIES_KINGLER)
+        neu = SPECIES_KINGLER_KERBE;
+    else
+        return;
+    SetBoxMonData(mon, MON_DATA_SPECIES, &neu);
+    if (imTeam)
+    {
+        u32 i;
+        for (i = 0; i < PARTY_SIZE; i++)
+        {
+            if (&gParties[B_TRAINER_PLAYER][i].box == mon)
+                CalculateMonStats(&gParties[B_TRAINER_PLAYER][i]);
+        }
+    }
+}
+
 bool32 IstVaterMon(struct Pokemon *mon)
 {
     bool32 imTeam;
@@ -133,6 +163,6 @@ void VaterMon_Puffern(void)
 void VaterMon_Figur(void)
 {
     VaterMon_Puffern();
-    VarSet(VAR_OBJ_GFX_ID_2, gSpecialVar_0x8009 == SPECIES_KINGLER ? OBJ_EVENT_GFX_SPECIES(KINGLER)
-                                                                  : OBJ_EVENT_GFX_SPECIES(KRABBY));
+    VarSet(VAR_OBJ_GFX_ID_2, gSpecialVar_0x8009 == SPECIES_KINGLER ? OBJ_EVENT_GFX_SPECIES(KINGLER_KERBE)
+                                                                  : OBJ_EVENT_GFX_SPECIES(KRABBY_KERBE));
 }

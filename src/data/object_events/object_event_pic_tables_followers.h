@@ -830,6 +830,13 @@ static const struct SpriteFrameImage sPicTable_Krabby[] = {
 static const struct SpriteFrameImage sPicTable_Kingler[] = {
     overworld_ascending_frames(gObjectEventPic_Kingler, 4, 4),
 };
+// Stille Kueste v2.3.17: mit Kerbe
+static const struct SpriteFrameImage sPicTable_KrabbyKerbe[] = {
+    overworld_ascending_frames(gObjectEventPic_KrabbyKerbe, 4, 4),
+};
+static const struct SpriteFrameImage sPicTable_KinglerKerbe[] = {
+    overworld_ascending_frames(gObjectEventPic_KinglerKerbe, 4, 4),
+};
 #if P_GIGANTAMAX_FORMS
 /*static const struct SpriteFrameImage sPicTable_KinglerGmax[] = {
     overworld_ascending_frames(gObjectEventPic_KinglerGmax, 4, 4),

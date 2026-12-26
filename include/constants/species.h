@@ -1693,6 +1693,8 @@ enum __attribute__((packed)) Species
     SPECIES_CUSTOM_START = SPECIES_GLIMMORA_MEGA,
     // Add any custom species between here and SPECIES_CUSTOM_END
     SPECIES_KADABRA_HUT,   // Stille Kueste v2.3.16: KADABRA mit Hexenhut (nur DUELLANT)
+    SPECIES_KRABBY_KERBE,  // Stille Kueste v2.3.17: KRABBY des Vaters, Kerbe in der linken Schere
+    SPECIES_KINGLER_KERBE, // Stille Kueste v2.3.17: KINGLER des Vaters, Kerbe in der linken Schere
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

@@ -401,11 +401,18 @@ static const u16 sSteelixFormSpeciesIdTable[] = {
 #endif //P_FAMILY_ONIX
 
 #if P_FAMILY_KRABBY
+// Stille Kueste v2.3.17: Form mit Kerbe (das POKEMON des Vaters)
+static const u16 sKrabbyFormSpeciesIdTable[] = {
+    SPECIES_KRABBY,
+    SPECIES_KRABBY_KERBE,
+    FORM_SPECIES_END,
+};
 static const u16 sKinglerFormSpeciesIdTable[] = {
     SPECIES_KINGLER,
 #if P_GIGANTAMAX_FORMS
     SPECIES_KINGLER_GMAX,
 #endif
+    SPECIES_KINGLER_KERBE,
     FORM_SPECIES_END,
 };
 #endif //P_FAMILY_KRABBY

@@ -2657,6 +2657,17 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
 #endif //OW_PKMN_OBJECTS_SHARE_PALETTES
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+    // Stille Kueste v2.3.17: KRABBY und KINGLER mit Kerbe (das POKEMON des Vaters),
+    // erzeugt mit tools/claude/gen_kerbe.py; Paletten wie KRABBY und KINGLER.
+    const u32 gMonFrontPic_KrabbyKerbe[] = INCGFX_U32("graphics/pokemon/krabby/kerbe/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_KrabbyKerbe[] = INCGFX_U32("graphics/pokemon/krabby/kerbe/back.png", ".4bpp.smol");
+    const u8 gMonIcon_KrabbyKerbe[] = INCGFX_U8("graphics/pokemon/krabby/kerbe/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_KrabbyKerbe[] = INCGFX_COMP("graphics/pokemon/krabby/kerbe/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+    const u32 gMonFrontPic_KinglerKerbe[] = INCGFX_U32("graphics/pokemon/kingler/kerbe/anim_front.png", ".4bpp.smol");
+    const u32 gMonBackPic_KinglerKerbe[] = INCGFX_U32("graphics/pokemon/kingler/kerbe/back.png", ".4bpp.smol");
+    const u8 gMonIcon_KinglerKerbe[] = INCGFX_U8("graphics/pokemon/kingler/kerbe/icon.png", ".4bpp.rlfast");
+    const u32 gObjectEventPic_KinglerKerbe[] = INCGFX_COMP("graphics/pokemon/kingler/kerbe/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+
     // Stille Kueste v2.3.16: KADABRA mit Hexenhut (nur Kampfbild von vorn)
     const u32 gMonFrontPic_KadabraHut[] = INCGFX_U32("graphics/pokemon/kadabra/hut/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_KadabraHut[] = INCGFX_U16("graphics/pokemon/kadabra/hut/normal.pal", ".gbapal");

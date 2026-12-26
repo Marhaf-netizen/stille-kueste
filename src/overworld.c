@@ -2118,6 +2118,8 @@ static void FieldCB_FadeTryShowMapPopup(void)
     FieldCB_WarpExitFadeFromBlack();
 }
 
+void VaterMon_Nachruesten(void);
+
 void CB2_ContinueSavedGame(void)
 {
     u8 trainerHillMapId;
@@ -2129,6 +2131,7 @@ void CB2_ContinueSavedGame(void)
 
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
+    VaterMon_Nachruesten();          // Stille Kueste v2.3.17: Form mit Kerbe fuer alte Spielstaende
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();
