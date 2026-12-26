@@ -362,6 +362,7 @@ fig('Duellant', 'Windheide', 'Windheide_Text_DuellantPost', {0: [
     'TORBEN: Ich lege drei Karten verdeckt und beende meinen Zug.|… Du bist dran. Hallo?',
     'TORBEN: Mein D. MAGIER trägt den Hut nicht zum Spaß. Darunter ist er vor dem Wind sicher.',
     'TORBEN: Hier oben auf der Heide ist das Spielfeld groß genug. Nur der Wind klaut die Karten.',
+    'TORBEN: Der weiße Drache kommt zurück, wenn das Meer wieder ist wie früher. Das sagt mir mein Deck.|Komm dann wieder zu mir!',
 ]}, kampf=True)
 # ---------------------------------------------------------------- Uhlenwald (v2.3.13)
 fig('Lasse', 'Uhlenwald', 'Uhlenwald_Text_LassePost', {0: [

@@ -1254,11 +1254,12 @@ Zufall_EventScript_Duellant::
 	faceplayer
 	goto Zufall_EventScript_Duellant_ab0
 Zufall_EventScript_Duellant_ab0:
-	random 5
+	random 6
 	goto_if_eq VAR_RESULT, 1, Zufall_EventScript_Duellant_ab0_1
 	goto_if_eq VAR_RESULT, 2, Zufall_EventScript_Duellant_ab0_2
 	goto_if_eq VAR_RESULT, 3, Zufall_EventScript_Duellant_ab0_3
 	goto_if_eq VAR_RESULT, 4, Zufall_EventScript_Duellant_ab0_4
+	goto_if_eq VAR_RESULT, 5, Zufall_EventScript_Duellant_ab0_5
 	msgbox Zufall_Text_Duellant_0_0, MSGBOX_DEFAULT
 	release
 	end
@@ -1276,6 +1277,10 @@ Zufall_EventScript_Duellant_ab0_3:
 	end
 Zufall_EventScript_Duellant_ab0_4:
 	msgbox Zufall_Text_Duellant_0_4, MSGBOX_DEFAULT
+	release
+	end
+Zufall_EventScript_Duellant_ab0_5:
+	msgbox Zufall_Text_Duellant_0_5, MSGBOX_DEFAULT
 	release
 	end
 
@@ -3060,6 +3065,13 @@ Zufall_Text_Duellant_0_4:
 	.string "Heide ist das Spielfeld groß\l"
 	.string "genug. Nur der Wind klaut die\l"
 	.string "Karten.$"
+
+Zufall_Text_Duellant_0_5:
+	.string "TORBEN: Der weiße Drache kommt\n"
+	.string "zurück, wenn das Meer wieder\l"
+	.string "ist wie früher. Das sagt mir\l"
+	.string "mein Deck.\p"
+	.string "Komm dann wieder zu mir!$"
 
 Zufall_Text_Lasse_0_0:
 	.string "LASSE: Mein Opa sagt, im\n"

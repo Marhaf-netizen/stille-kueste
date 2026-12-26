@@ -1,7 +1,7 @@
 # v2.3.16: Easter Egg „Zeit für ein Duell“ ohne Fenster pruefen.
 # Start: spielstaende/07_vater_kingler.sav (Funkstation, Stand 39). Der Test geht aus der Station
 # in die Windheide, zur Nische oben links (8,3), laeuft dem DUELLANTEN TORBEN in den Blick, kaempft
-# gegen MAGIER (KADABRA mit Hut, eigene Art SPECIES_KADABRA_HUT), prueft Texte und Zufallstexte.
+# gegen D. MAGIER (KADABRA mit Hut, eigene Art SPECIES_KADABRA_HUT), prueft Texte, die Erzaehlung vom weissen Drachen und Zufallstexte.
 # Am Ende entsteht spielstaende/08_duellant.sav (Windheide, TORBEN besiegt).
 # usage: duellant_test.py [ROM]   Screenshots: $SHOTS/duellant/
 import sys, os
@@ -80,6 +80,7 @@ for l in open(os.path.join(HIER, '../../../include/constants/species.h')):
 check(gegner == [art_hut], f'MAGIER ist KADABRA mit Hut (Art {art_hut}): {gegner}')
 check(g.flag(FLAG), 'TORBEN besiegt')
 check(besiegt, 'MAGIER im Kampf besiegt')
+check(g.flag(0x277), 'TORBEN erzaehlt danach vom weissen Drachen (FLAG_DUELLANT_DRACHE)')
 
 # Zufallstexte danach
 for i in range(3):

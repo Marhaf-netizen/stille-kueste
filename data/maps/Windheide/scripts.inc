@@ -48,8 +48,18 @@ Windheide_EventScript_Sven::
 
 @ v2.3.16 Easter Egg: der DUELLANT hält den Kampf für ein Kartenspiel
 Windheide_EventScript_Duellant::
-	trainerbattle_single TRAINER_HIDEO, Windheide_Text_DuellantIntro, Windheide_Text_DuellantDefeat
+	trainerbattle_single TRAINER_HIDEO, Windheide_Text_DuellantIntro, Windheide_Text_DuellantDefeat, Windheide_EventScript_DuellantDrache
+	goto_if_unset FLAG_DUELLANT_DRACHE, Windheide_EventScript_DuellantDrache
 	goto Zufall_EventScript_Duellant
+	end
+
+@ Direkt nach dem Sieg (einmal): der weisse Drache, Teaser fuer das Nachspiel (KYUREM)
+Windheide_EventScript_DuellantDrache::
+	lock
+	faceplayer
+	msgbox Windheide_Text_DuellantDrache, MSGBOX_DEFAULT
+	setflag FLAG_DUELLANT_DRACHE
+	release
 	end
 
 @ ---------------------------------------------------------------
@@ -121,6 +131,35 @@ Windheide_Text_DuellantIntro:
 Windheide_Text_DuellantDefeat:
 	.string "Unmöglich! Ich hatte doch\n"
 	.string "noch eine Falle!$"
+
+Windheide_Text_DuellantDrache:
+	.string "TORBEN: Weißt du, warum ich\n"
+	.string "eigentlich hier oben bin?\p"
+	.string "Nicht wegen der Duelle.\n"
+	.string "Wegen eines Drachen.\p"
+	.string "Ein weißer Drache mit\n"
+	.string "eiskaltem Blick.\p"
+	.string "Die alten Fischer erzählen\n"
+	.string "von ihm. In klaren\l"
+	.string "Winternächten zog er übers\l"
+	.string "Meer.\p"
+	.string "Wo er atmete, gefror das\n"
+	.string "Wasser zu Schollen. Morgens\l"
+	.string "lag Reif auf den Netzen.\p"
+	.string "Ich bin seiner Spur bis an\n"
+	.string "diese Küste gefolgt.\l"
+	.string "Und dann … nichts mehr.\p"
+	.string "Seit mit dem Meer etwas nicht\n"
+	.string "stimmt, hat ihn keiner mehr\l"
+	.string "gesehen.\p"
+	.string "Ich glaube, das hat ihn\n"
+	.string "verscheucht.\p"
+	.string "Wenn das Meer wieder ist wie\n"
+	.string "früher, kommt er vielleicht\l"
+	.string "zurück.\p"
+	.string "Dann komm wieder zu mir.\n"
+	.string "Diese Karte spielen wir\l"
+	.string "zusammen aus.$"
 
 Windheide_Text_Schild:
 	.string "WINDHEIDE\n"
