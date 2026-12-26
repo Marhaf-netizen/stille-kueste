@@ -1,6 +1,6 @@
 @ Fennhusen: APOTHEKE von HINNERK (v2.3.8), Layout des Kräuterladens von Bad Lavastadt.
 @ Die Kellertür (bg-Event 5,2-3) hat ein Zahlenschloss (Code 7309 auf dem ZETTEL MIT CODE).
-@ Ohne KRABBY im Team geht der Spieler nicht hinunter. Warp 2 (6,3) ist nur Ankunft aus dem Keller.
+@ Ohne das POKéMON des Vaters (KRABBY oder KINGLER) im Team geht der Spieler nicht hinunter. Warp 2 (6,3) ist nur Ankunft aus dem Keller.
 
 Fennhusen_Apotheke_MapScripts::
 	.byte 0
@@ -11,7 +11,8 @@ Fennhusen_Apotheke_EventScript_Kellertuer::
 	goto_if_eq VAR_TRITTBRETT, 3, Fennhusen_Apotheke_EventScript_Hinunter
 	special Trittbrett_HatKrabby
 	goto_if_eq VAR_RESULT, FALSE, Fennhusen_Apotheke_EventScript_OhneKrabby
-	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_NORMAL
 	msgbox Fennhusen_Apotheke_Text_Unruhig, MSGBOX_DEFAULT
 	waitmoncry
 	msgbox Fennhusen_Apotheke_Text_Schloss, MSGBOX_YESNO
@@ -59,6 +60,7 @@ Fennhusen_Apotheke_EventScript_Zu:
 	end
 
 Fennhusen_Apotheke_EventScript_OhneKrabby:
+	special VaterMon_Puffern
 	msgbox Fennhusen_Apotheke_Text_OhneKrabby, MSGBOX_DEFAULT
 	releaseall
 	end
@@ -92,7 +94,7 @@ Fennhusen_Apotheke_EventScript_Regal::
 	end
 
 Fennhusen_Apotheke_Text_Unruhig:
-	.string "KRABBY wird unruhig. Es kratzt\n"
+	.string "{STR_VAR_1} wird unruhig. Es kratzt\n"
 	.string "von innen an seinem Ball.\p"
 	.string "Hinter der Tür brummt etwas.$"
 
@@ -124,7 +126,7 @@ Fennhusen_Apotheke_Text_Offen:
 Fennhusen_Apotheke_Text_OhneKrabby:
 	.string "Eine schwere Tür mit einem\n"
 	.string "Zahlenschloss.\p"
-	.string "Ohne KRABBY gehst du da nicht\n"
+	.string "Ohne {STR_VAR_1} gehst du da nicht\n"
 	.string "hinunter.$"
 
 Fennhusen_Apotheke_Text_Basis:

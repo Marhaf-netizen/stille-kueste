@@ -101,7 +101,8 @@ Salzhoeft_EventScript_Ankunft::
 	delay 30
 	msgbox Salzhoeft_Text_Ankunft, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_NORMAL
 	msgbox Salzhoeft_Text_AnkunftKrabby, MSGBOX_DEFAULT
 	waitmoncry
 	setrespawn HEAL_LOCATION_VERDANTURF_TOWN
@@ -549,7 +550,7 @@ Salzhoeft_Text_Ankunft:
 	.string "brennen. Feuer Nummer drei.$"
 
 Salzhoeft_Text_AnkunftKrabby:
-	.string "KRABBY schnappt nach der Luft.\n"
+	.string "{STR_VAR_1} schnappt nach der Luft.\n"
 	.string "Salzig. Es sieht fast froh aus.$"
 
 Salzhoeft_Text_Telse1:

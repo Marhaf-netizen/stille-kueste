@@ -11,6 +11,8 @@
 #include "constants/species.h"
 #include "constants/vars.h"
 
+void VaterMon_ImTeam(void);
+
 #define STORY VAR_UNUSED_0x404E
 
 static void Zeige(u32 flag, bool32 sichtbar)
@@ -42,18 +44,11 @@ void Trittbrett_Figuren(void)
     Zeige(FLAG_TRITT_LORENZEN_KELLER, FALSE);
 }
 
-// VAR_RESULT = TRUE, wenn KRABBY (oder KINGLER) im Team ist.
+// VAR_RESULT = TRUE, wenn das POKEMON des Vaters (KRABBY oder KINGLER) im Team ist.
+// Seit v2.3.15 zaehlt nur das des Vaters, kein selbst gefangenes (src/vater_mon.c).
 void Trittbrett_HatKrabby(void)
 {
-    u32 i;
-
-    gSpecialVar_Result = FALSE;
-    for (i = 0; i < CalculatePlayerPartyCount(); i++)
-    {
-        u32 art = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES_OR_EGG);
-        if (art == SPECIES_KRABBY || art == SPECIES_KINGLER)
-            gSpecialVar_Result = TRUE;
-    }
+    VaterMon_ImTeam();
 }
 
 // Bildschirm blitzt rot auf (Ein) und klingt wieder ab (Aus); im Skript danach kurz warten.

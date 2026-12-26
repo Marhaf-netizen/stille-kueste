@@ -56,7 +56,8 @@ Irrlichtmoor_EventScript_Graben::
 	lockall
 	playse SE_M_DIVE
 	msgbox Irrlichtmoor_Text_Graben1, MSGBOX_DEFAULT
-	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_NORMAL
 	msgbox Irrlichtmoor_Text_Graben2, MSGBOX_DEFAULT
 	waitmoncry
 	closemessage
@@ -155,7 +156,7 @@ Irrlichtmoor_Text_Graben1:
 
 Irrlichtmoor_Text_Graben2:
 	.string "Etwas packt dich am Ärmel.\p"
-	.string "KRABBY zieht dich mit aller\n"
+	.string "{STR_VAR_1} zieht dich mit aller\n"
 	.string "Kraft ans Ufer.\p"
 	.string "Als du wieder Luft bekommst,\n"
 	.string "ist das Licht fort. Du bist\l"

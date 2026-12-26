@@ -652,6 +652,10 @@ gSpecials::
 	def_special Vermisst_HatPlatz
 	def_special Vermisst_GibAbra
 	def_special Trittbrett_HatKrabby
+	def_special VaterMon_Markiere
+	def_special VaterMon_ImTeam
+	def_special VaterMon_Puffern
+	def_special VaterMon_Figur
 	def_special Trittbrett_RotEin
 	def_special Trittbrett_RotAus
 	def_special Basis_Saeulen

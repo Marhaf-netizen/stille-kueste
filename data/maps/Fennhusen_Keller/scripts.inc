@@ -14,6 +14,7 @@ Fennhusen_Keller_MapScripts::
 
 Fennhusen_Keller_OnTransition:
 	special Vermisst_Figuren
+	special VaterMon_Figur   @ v2.3.15: KRABBY oder KINGLER in der Szene
 	call Basis_EventScript_Laden
 	end
 
@@ -71,7 +72,8 @@ Fennhusen_Keller_EventScript_Szene::
 	playse SE_BALL_OPEN
 	addobject LOCALID_KELLER_KRABBY
 	waitse
-	playmoncry SPECIES_KRABBY, CRY_MODE_ENCOUNTER
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_ENCOUNTER
 	waitmoncry
 	applymovement LOCALID_KELLER_HINNERK, Common_Movement_FaceDown
 	waitmovement 0
@@ -328,7 +330,7 @@ Fennhusen_Keller_Text_Hinnerk2:
 
 Fennhusen_Keller_Text_HinnerkNiederlage:
 	.string "Verdammt. Von einem Kind und\n"
-	.string "einem KRABBY…$"
+	.string "seinem Krebs…$"
 
 Fennhusen_Keller_Text_Hinnerk3:
 	.string "HINNERK: Das ändert gar nichts.\p"
@@ -345,7 +347,7 @@ Fennhusen_Keller_Text_Hinnerk3:
 	.string "nichts dagegen tun.$"
 
 Fennhusen_Keller_Text_Hinnerk4:
-	.string "Dein KRABBY hat sich selbst\n"
+	.string "Dein {STR_VAR_1} hat sich selbst\n"
 	.string "aus dem Ball befreit.\p"
 	.string "HINNERK: Was…? Ruf es zurück.\n"
 	.string "Ruf das Vieh zurück!$"
@@ -356,11 +358,11 @@ Fennhusen_Keller_Text_Schrei:
 Fennhusen_Keller_Text_Still:
 	.string "Ein Schnitt. Dann ist es still.\p"
 	.string "HINNERK rührt sich nicht mehr.\n"
-	.string "KRABBYs Schere tropft.$"
+	.string "{STR_VAR_1}s Schere tropft.$"
 
 Fennhusen_Keller_Text_Zurueck:
 	.string "Ohne ein Wort von dir kehrt\n"
-	.string "KRABBY in seinen Ball zurück.$"
+	.string "{STR_VAR_1} in seinen Ball zurück.$"
 
 Fennhusen_Keller_Text_Lorenzen1:
 	.string "LORENZEN: Ich hab den Schrei\n"

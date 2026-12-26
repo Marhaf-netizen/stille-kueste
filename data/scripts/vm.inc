@@ -13,6 +13,7 @@ VM_EventScript_Okke::
 	giveitem ITEM_HM_CUT
 	goto_if_eq VAR_RESULT, FALSE, VM_EventScript_Ende
 	setflag FLAG_RECEIVED_HM_CUT
+	special VaterMon_Puffern
 	msgbox VM_Text_Okke2, MSGBOX_DEFAULT
 	release
 	end
@@ -87,7 +88,7 @@ VM_Text_Okke1:
 	.string "sich ein POKéMON durch.$"
 
 VM_Text_Okke2:
-	.string "OKKE: ZERSCHNEIDER. Dein KRABBY\n"
+	.string "OKKE: ZERSCHNEIDER. Dein {STR_VAR_1}\n"
 	.string "hat Scheren, das reicht.\p"
 	.string "Unten rechts im Moor liegt\n"
 	.string "die alte Torfinsel. Da war\l"

@@ -70,7 +70,8 @@ Deichweg_EventScript_Fernsicht::
 	waitmovement 0
 	delay 30
 	msgbox Deichweg_Text_Fernsicht, MSGBOX_DEFAULT
-	playmoncry SPECIES_KRABBY, CRY_MODE_ENCOUNTER
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_ENCOUNTER
 	msgbox Deichweg_Text_FernsichtKrabby, MSGBOX_DEFAULT
 	waitmoncry
 	setvar VAR_UNUSED_0x404E, 16
@@ -157,5 +158,5 @@ Deichweg_Text_Fernsicht:
 	.string "brennen. Es ist dunkel.$"
 
 Deichweg_Text_FernsichtKrabby:
-	.string "KRABBY klappert mit den\n"
+	.string "{STR_VAR_1} klappert mit den\n"
 	.string "Scheren und starrt zum Turm.$"

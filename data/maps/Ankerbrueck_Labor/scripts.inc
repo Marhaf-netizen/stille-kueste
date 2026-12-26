@@ -146,6 +146,7 @@ Ankerbrueck_Labor_EventScript_Nils::
 	end
 
 Ankerbrueck_Labor_EventScript_Machine::
+	special VaterMon_Puffern
 	msgbox Ankerbrueck_Labor_Text_Machine, MSGBOX_SIGN
 	end
 
@@ -331,7 +332,7 @@ Ankerbrueck_Labor_Text_Nils:
 Ankerbrueck_Labor_Text_Machine:
 	.string "Ein Messgerät. Die Nadel steigt\n"
 	.string "langsam und sinkt wieder.\p"
-	.string "KRABBY atmet im selben Takt.$"
+	.string "{STR_VAR_1} atmet im selben Takt.$"
 
 Ankerbrueck_Labor_Text_Map:
 	.string "Eine Seekarte. Rote Nadeln\n"

@@ -11,6 +11,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 04_salzhoeft.sav | Salzhöft, vor dem Siedehaus | 28 |
 | 05_funkhoehe.sav | Funkhöhe, ILKA in der Station | 36 |
 | 06_stand39.sav | Funkstation, nach dem Funkfeuer (Ende v2.3.14) | 39 |
+| 07_vater_kingler.sav | wie 06, KINGLER mit Merkmal des Vaters (v2.3.15, aus `vater_test.py`) | 39 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

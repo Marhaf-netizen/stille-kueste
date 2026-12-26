@@ -32,7 +32,8 @@ Salzhoeft_Lagerhaus_EventScript_HelmeAnsehen::
 	delay 20
 	msgbox Salzhoeft_Lagerhaus_Text_Helme2, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_KRABBY, CRY_MODE_ENCOUNTER
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_ENCOUNTER
 	msgbox Salzhoeft_Lagerhaus_Text_Helme3, MSGBOX_DEFAULT
 	waitmoncry
 	msgbox Salzhoeft_Lagerhaus_Text_Zettel, MSGBOX_DEFAULT
@@ -89,7 +90,7 @@ Salzhoeft_Lagerhaus_Text_Helme2:
 	.string "Kein Rost.$"
 
 Salzhoeft_Lagerhaus_Text_Helme3:
-	.string "KRABBY springt aus dem Ball und\n"
+	.string "{STR_VAR_1} springt aus dem Ball und\n"
 	.string "kneift in eine der Ketten.\p"
 	.string "Es lässt nicht mehr los.$"
 

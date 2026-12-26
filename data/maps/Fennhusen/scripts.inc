@@ -84,7 +84,8 @@ Fennhusen_EventScript_Ankunft::
 	delay 30
 	msgbox Fennhusen_Text_Ankunft, MSGBOX_DEFAULT
 	closemessage
-	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
+	special VaterMon_Puffern
+	playmoncry VAR_0x8009, CRY_MODE_NORMAL
 	msgbox Fennhusen_Text_AnkunftKrabby, MSGBOX_DEFAULT
 	waitmoncry
 	setvar VAR_UNUSED_0x404E, 17
@@ -185,6 +186,7 @@ Fennhusen_EventScript_Tonband::
 	msgbox Fennhusen_Text_Tonband1, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
+	special VaterMon_Puffern
 	msgbox Fennhusen_Text_TonbandWarten, MSGBOX_DEFAULT
 	closemessage
 	delay 30
@@ -295,7 +297,7 @@ Fennhusen_Text_Ankunft:
 	.string "Turm der Kapelle. Er ist dunkel.$"
 
 Fennhusen_Text_AnkunftKrabby:
-	.string "KRABBY drückt sich an deine\n"
+	.string "{STR_VAR_1} drückt sich an deine\n"
 	.string "Beine. Es zittert.$"
 
 Fennhusen_Text_Hanne1:
@@ -413,7 +415,7 @@ Fennhusen_Text_TonbandWarten:
 	.string "HANNE stapft ins Moor, dem\n"
 	.string "Kabel nach.\p"
 	.string "Es wird sehr still.\n"
-	.string "KRABBY klappert leise mit\l"
+	.string "{STR_VAR_1} klappert leise mit\l"
 	.string "den Scheren.$"
 
 Fennhusen_Text_Tonband2:

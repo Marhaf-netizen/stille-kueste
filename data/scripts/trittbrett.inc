@@ -63,11 +63,12 @@ Trittbrett_EventScript_Vorstellung:
 	setvar VAR_TRITTBRETT, 1
 	return
 
-@ Den Zettel gibt es nur mit KRABBY im Team
+@ Den Zettel gibt es nur mit dem POKéMON des Vaters (KRABBY oder KINGLER) im Team
 Trittbrett_EventScript_ZettelGeben:
 	msgbox Trittbrett_Text_Rezept, MSGBOX_DEFAULT
 	special Trittbrett_HatKrabby
 	goto_if_eq VAR_RESULT, FALSE, Trittbrett_EventScript_OhneKrabby
+	special VaterMon_Puffern
 	msgbox Trittbrett_Text_MitKrabby, MSGBOX_DEFAULT
 	giveitem ITEM_ZETTEL_CODE
 	setvar VAR_TRITTBRETT, 2
@@ -77,6 +78,7 @@ Trittbrett_EventScript_ZettelGeben:
 	return
 
 Trittbrett_EventScript_OhneKrabby:
+	special VaterMon_Puffern
 	msgbox Trittbrett_Text_OhneKrabby, MSGBOX_DEFAULT
 	return
 
@@ -272,12 +274,12 @@ Trittbrett_Text_Rezept:
 	.string "Du kennst dich hier besser aus.$"
 
 Trittbrett_Text_OhneKrabby:
-	.string "Wo ist dein KRABBY?\p"
-	.string "Nimm dein KRABBY mit, es hat\n"
+	.string "Wo ist dein {STR_VAR_1}?\p"
+	.string "Nimm dein {STR_VAR_1} mit, es hat\n"
 	.string "eine gute Nase. Dann reden wir.$"
 
 Trittbrett_Text_MitKrabby:
-	.string "Nimm dein KRABBY mit, es hat\n"
+	.string "Nimm dein {STR_VAR_1} mit, es hat\n"
 	.string "eine gute Nase.$"
 
 Trittbrett_Text_NachZettel:

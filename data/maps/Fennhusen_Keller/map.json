@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_KELLER_KRABBY",
-      "graphics_id": "OBJ_EVENT_GFX_SPECIES(KRABBY)",
+      "graphics_id": "OBJ_EVENT_GFX_VAR_2",
       "x": 14,
       "y": 11,
       "elevation": 3,

@@ -44,7 +44,7 @@ fig('GrauwasserJunge', 'Grauwasser', 'Grauwasser_EventScript_Boy', {0: [
 fig('StrandFischer', 'GrauwasserStrand', 'GrauwasserStrand_EventScript_Fisher', {0: [
     'Seit drei Wochen beißt kein einziger Fisch mehr an.|Und nachts… da singt das Wasser. Ich schwör\'s dir.|Wer zu lange zuhört, geht irgendwann rein. Einfach so. Mit den Stiefeln an.',
     'Ich sitze hier jeden Tag. Vielleicht spült das Meer noch etwas an.|Irgendwas. Irgendwen.',
-    'Im hohen Gras laufen wilde POKéMON herum. Ein bisschen Training schadet deinem KRABBY nicht.',
+    'Im hohen Gras laufen wilde POKéMON herum. Ein bisschen Training schadet deinem {VATER} nicht.',
     'Hörst du das? Nein?|Genau. Keine einzige Welle.',
 ]})
 
@@ -81,7 +81,7 @@ fig('CenterGrauwasserFrau', 'DewfordTown_PokemonCenter_1F', 'DewfordTown_Pokemon
 ]})
 fig('CenterGrauwasserMann', 'DewfordTown_PokemonCenter_1F', 'DewfordTown_PokemonCenter_1F_EventScript_Man', {0: [
     'Die Schwester sagt, die POKéMON aus dem Meer sind seltsam still.|Als hätten sie vor etwas Angst.',
-    'Wenn dein KRABBY müde ist, bring es her. Die Schwester nimmt nichts dafür.',
+    'Wenn dein {VATER} müde ist, bring es her. Die Schwester nimmt nichts dafür.',
     'Ich warte auf meinen WINGULL. Es ist vorgestern nicht heimgekommen.',
 ]})
 
@@ -540,14 +540,17 @@ moebel('Fernseher', 'data/scripts/tv.inc', 'EventScript_TV', [
 ])
 
 # ---------------------------------------------------------------- Ausgabe
+# {VATER} = Name des POKéMON des Vaters (v2.3.15, KRABBY oder KINGLER, Special VaterMon_Puffern
+# setzt STR_VAR_1); umbrochen wird mit der längeren Form KINGLER.
 def wrap(t, w=30):
+    t = t.replace('{VATER}', 'QQQQQQQ')
     seiten = []
     for s in t.split('|'):
         zeilen = textwrap.wrap(s, w, break_long_words=False)
         out = zeilen[0]
         for i, z in enumerate(zeilen[1:]): out += ('\\n' if i == 0 else '\\l') + z
         seiten.append(out)
-    return '\\p'.join(seiten)
+    return '\\p'.join(seiten).replace('QQQQQQQ', '{STR_VAR_1}')
 def string(t):
     s = wrap(t) + '$'
     return ''.join(f'\t.string "{p}"\n' for p in re.split(r'(?<=\\[npl])', s) if p)
@@ -558,6 +561,7 @@ for name, f in F.items():
     if f['moebel']: out.append(f'{L}::\n\tlockall\n')
     else: out.append(f'{L}::\n\tlock\n\tfaceplayer\n')
     if f['schrei']: out.append(f'\tplaymoncry {f["schrei"]}, CRY_MODE_NORMAL\n')
+    if any('{VATER}' in t for ts in f['saetze'].values() for t in ts): out.append('\tspecial VaterMon_Puffern\n')
     stufen = sorted(f['saetze'], reverse=True)
     for st in stufen:
         if st: out.append(f'\tgoto_if_ge {STORY}, {st}, {L}_ab{st}\n')
@@ -576,7 +580,7 @@ for name, f in F.items():
 for name, f in F.items():
     for st, texte in f['saetze'].items():
         for i, t in enumerate(texte):
-            for z in re.split(r'\\[npl]', wrap(t)):
+            for z in re.split(r'\\[npl]', wrap(t).replace('{STR_VAR_1}', 'KINGLER')):
                 assert len(z) <= 32, (name, z)
             out.append(f'Zufall_Text_{name}_{st}_{i}:\n{string(t)}\n')
 open(root + '/data/scripts/zufallstexte.inc', 'w').write(''.join(out))

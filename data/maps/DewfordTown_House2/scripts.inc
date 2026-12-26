@@ -15,6 +15,7 @@ DewfordTown_House2_EventScript_Opening::
 	playse SE_PIN
 	msgbox DewfordTown_House2_Text_Opening2, MSGBOX_DEFAULT
 	givemon SPECIES_KRABBY, 5
+	special VaterMon_Markiere   @ v2.3.15: Merkmal für das POKéMON des Vaters
 	setflag FLAG_SYS_POKEMON_GET
 	playfanfare MUS_OBTAIN_ITEM
 	message DewfordTown_House2_Text_ReceivedMon

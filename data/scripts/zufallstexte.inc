@@ -77,6 +77,7 @@ Zufall_EventScript_GrauwasserJunge_ab0_3:
 Zufall_EventScript_StrandFischer::
 	lock
 	faceplayer
+	special VaterMon_Puffern
 	goto Zufall_EventScript_StrandFischer_ab0
 Zufall_EventScript_StrandFischer_ab0:
 	random 4
@@ -230,6 +231,7 @@ Zufall_EventScript_CenterGrauwasserFrau_ab0_2:
 Zufall_EventScript_CenterGrauwasserMann::
 	lock
 	faceplayer
+	special VaterMon_Puffern
 	goto Zufall_EventScript_CenterGrauwasserMann_ab0
 Zufall_EventScript_CenterGrauwasserMann_ab0:
 	random 3
@@ -2023,8 +2025,8 @@ Zufall_Text_StrandFischer_0_1:
 Zufall_Text_StrandFischer_0_2:
 	.string "Im hohen Gras laufen wilde\n"
 	.string "POKéMON herum. Ein bisschen\l"
-	.string "Training schadet deinem KRABBY\l"
-	.string "nicht.$"
+	.string "Training schadet deinem\l"
+	.string "{STR_VAR_1} nicht.$"
 
 Zufall_Text_StrandFischer_0_3:
 	.string "Hörst du das? Nein?\p"
@@ -2135,7 +2137,7 @@ Zufall_Text_CenterGrauwasserMann_0_0:
 	.string "Angst.$"
 
 Zufall_Text_CenterGrauwasserMann_0_1:
-	.string "Wenn dein KRABBY müde ist,\n"
+	.string "Wenn dein {STR_VAR_1} müde ist,\n"
 	.string "bring es her. Die Schwester\l"
 	.string "nimmt nichts dafür.$"
 

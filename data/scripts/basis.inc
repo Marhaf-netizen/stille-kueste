@@ -565,6 +565,7 @@ Basis_EventScript_Wand::
 Basis_EventScript_WandMenue:
 	message Basis_Text_WandWas
 	waitmessage
+	special VaterMon_Puffern   @ v2.3.15: Thema heißt KRABBY oder KINGLER
 	dynmultichoice 17, 1, FALSE, 6, 0, DYN_MULTICHOICE_CB_NONE, Basis_Text_ThemaTiefe, Basis_Text_ThemaProphet, Basis_Text_ThemaVater, Basis_Text_ThemaMarin, Basis_Text_ThemaKrabby, Basis_Text_MenueZurueck
 	switch VAR_RESULT
 	case 0, Basis_EventScript_WandTiefe
@@ -625,7 +626,13 @@ Basis_EventScript_Marin2:
 	return
 
 Basis_EventScript_WandKrabby:
+	special VaterMon_Puffern
+	goto_if_eq VAR_0x8009, SPECIES_KINGLER, Basis_EventScript_WandKingler
 	msgbox Basis_Text_Krabby, MSGBOX_DEFAULT
+	goto Basis_EventScript_WandMenue
+
+Basis_EventScript_WandKingler:
+	msgbox Basis_Text_Kingler, MSGBOX_DEFAULT
 	goto Basis_EventScript_WandMenue
 
 @ ---------------------------------------------------------------- Texte
@@ -1026,7 +1033,7 @@ Basis_Text_ThemaMarin:
 	.string "MARIN$"
 
 Basis_Text_ThemaKrabby:
-	.string "KRABBY$"
+	.string "{STR_VAR_1}$"
 
 Basis_Text_Tiefe1:
 	.string "DIE TIEFE. Graue Kutten. Sie\n"
@@ -1116,4 +1123,16 @@ Basis_Text_Krabby:
 	.string "LORENZEN schrieb “Unfall”.\n"
 	.string "Du weißt es besser.\p"
 	.string "Manchmal sieht KRABBY dich\n"
+	.string "an, als würde es warten.$"
+
+Basis_Text_Kingler:
+	.string "KRABBY. Kam allein an den\n"
+	.string "Strand. Vaters KRABBY.\p"
+	.string "Hier unten hat es HINNERK\n"
+	.string "getötet. Ohne Befehl.\p"
+	.string "LORENZEN schrieb “Unfall”.\n"
+	.string "Du weißt es besser.\p"
+	.string "Jetzt ist es ein KINGLER.\n"
+	.string "Die Kerbe ist geblieben.\p"
+	.string "Manchmal sieht KINGLER dich\n"
 	.string "an, als würde es warten.$"
