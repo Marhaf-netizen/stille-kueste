@@ -2495,6 +2495,7 @@
 #define FLAG_GLUMANDA_BALL        FLAG_UNUSED_0x27E   // ULF besiegt und niedergeschlagen, BALL MIT GLUMANDA aufgehoben
 #define FLAG_GLUMANDA_WEG         FLAG_UNUSED_0x27F   // gesetzt = GLUMANDA am Klippenpfad versteckt (aufgenommen)
 #define FLAG_ULF_WEG              FLAG_UNUSED_0x280   // gesetzt = ULF in Ankerbrueck versteckt (nach der Szene)
+#define FLAG_SEEKARTE_WEG         FLAG_UNUSED_0x282   // v2.4: gesetzt = Seekarte auf dem Labortisch versteckt (vor Stand 15)
 #define FLAG_GLUMANDA_SZENE       FLAG_UNUSED_0x281   // gesetzt = Szenenfiguren versteckt (POKeMON des Vaters, ULF am Boden); ON_TRANSITION setzt es
 
 #endif // GUARD_CONSTANTS_FLAGS_H

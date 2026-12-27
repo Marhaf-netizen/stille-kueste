@@ -10,7 +10,27 @@ Ankerbrueck_Labor_MapScripts::
 Ankerbrueck_Labor_OnTransition:
 	clearflag FLAG_KLIPP_LABOR_WEG
 	call_if_ge VAR_UNUSED_0x404E, 40, Ankerbrueck_Labor_EventScript_KlippWeg
+	setflag FLAG_SEEKARTE_WEG
+	call_if_ge VAR_UNUSED_0x404E, 15, Ankerbrueck_Labor_EventScript_KarteDa   @ v2.4: Seekarte liegt auf dem Tisch
 	end
+
+Ankerbrueck_Labor_EventScript_KarteDa:
+	clearflag FLAG_SEEKARTE_WEG
+	return
+
+@ v2.4: Der Spieler kommt durch die linke (6,12) oder rechte (7,12) Tür und steht danach immer
+@ auf (6,5), direkt vor KLIPP (6,4).
+Ankerbrueck_Labor_EventScript_Reinlaufen:
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto_if_eq VAR_0x8004, 7, Ankerbrueck_Labor_EventScript_ReinlaufenRechts
+	applymovement LOCALID_PLAYER, Ankerbrueck_Labor_Movement_WalkIn
+	waitmovement 0
+	return
+
+Ankerbrueck_Labor_EventScript_ReinlaufenRechts:
+	applymovement LOCALID_PLAYER, Ankerbrueck_Labor_Movement_WalkInRechts
+	waitmovement 0
+	return
 
 Ankerbrueck_Labor_EventScript_KlippWeg:
 	setflag FLAG_KLIPP_LABOR_WEG
@@ -23,8 +43,7 @@ Ankerbrueck_Labor_OnFrame:
 
 Ankerbrueck_Labor_EventScript_Scene::
 	lockall
-	applymovement LOCALID_PLAYER, Ankerbrueck_Labor_Movement_WalkIn
-	waitmovement 0
+	call Ankerbrueck_Labor_EventScript_Reinlaufen
 	msgbox Ankerbrueck_Labor_Text_Welcome, MSGBOX_DEFAULT
 	closemessage
 	fadescreen FADE_TO_BLACK
@@ -102,6 +121,35 @@ Ankerbrueck_Labor_Movement_WalkIn:
 	walk_up
 	step_end
 
+Ankerbrueck_Labor_Movement_WalkInRechts:
+	walk_up
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_up
+	step_end
+
+@ v2.4: KLIPP und der Spieler gehen zum oberen Tisch, KLIPP (7,2), Spieler (8,2)
+Ankerbrueck_Labor_Movement_KlippZumTisch:
+	walk_up
+	walk_up
+	walk_right
+	face_up
+	step_end
+
+Ankerbrueck_Labor_Movement_SpielerZumTisch:
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	face_up
+	step_end
+
 Ankerbrueck_Labor_EventScript_Klipp::
 	lock
 	faceplayer
@@ -120,8 +168,7 @@ Ankerbrueck_Labor_EventScript_KlippNorden::
 @ VAR_UNUSED_0x404E: 14 = Demo-Ende (Szene beim Betreten), 15 = Karte und Funkspruch
 Ankerbrueck_Labor_EventScript_Morgen::
 	lockall
-	applymovement LOCALID_PLAYER, Ankerbrueck_Labor_Movement_WalkIn
-	waitmovement 0
+	call Ankerbrueck_Labor_EventScript_Reinlaufen
 	msgbox Ankerbrueck_Labor_Text_Nacht, MSGBOX_DEFAULT
 	closemessage
 	fadeoutbgm 1
@@ -133,6 +180,17 @@ Ankerbrueck_Labor_EventScript_Morgen::
 	delay 30
 	fadedefaultbgm
 	fadescreen FADE_FROM_BLACK
+	msgbox Ankerbrueck_Labor_Text_KarteKomm, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_LABOR_KLIPP, Ankerbrueck_Labor_Movement_KlippZumTisch
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Ankerbrueck_Labor_Movement_SpielerZumTisch
+	waitmovement 0
+	delay 10
+	playse SE_RG_BAG_POCKET
+	clearflag FLAG_SEEKARTE_WEG
+	addobject LOCALID_LABOR_SEEKARTE
+	waitse
 	msgbox Ankerbrueck_Labor_Text_Karte, MSGBOX_DEFAULT
 	closemessage
 	delay 20
@@ -144,7 +202,7 @@ Ankerbrueck_Labor_EventScript_Morgen::
 	msgbox Ankerbrueck_Labor_Text_EddaFunk, MSGBOX_DEFAULT
 	playse SE_POKENAV_HANG_UP
 	waitse
-	applymovement LOCALID_LABOR_KLIPP, Common_Movement_FaceDown
+	applymovement LOCALID_LABOR_KLIPP, Common_Movement_FaceRight
 	waitmovement 0
 	msgbox Ankerbrueck_Labor_Text_Auftrag, MSGBOX_DEFAULT
 	giveitem ITEM_SUPER_POTION, 3
@@ -380,10 +438,13 @@ Ankerbrueck_Labor_Text_Schlaf:
 	.string "Im Traum zählst du bis\n"
 	.string "dreiundvierzig. Immer wieder.$"
 
-Ankerbrueck_Labor_Text_Karte:
+Ankerbrueck_Labor_Text_KarteKomm:
 	.string "KLIPP: Morgen. Kaffee gibt es\n"
 	.string "keinen, aber das hier.\p"
-	.string "Er breitet eine alte Seekarte\n"
+	.string "Komm mit, rüber zum Tisch.$"
+
+Ankerbrueck_Labor_Text_Karte:
+	.string "KLIPP breitet eine alte Seekarte\n"
 	.string "auf dem Tisch aus.\p"
 	.string "Acht kleine Türme sind darauf\n"
 	.string "gezeichnet. Von Ankerbrück bis\l"

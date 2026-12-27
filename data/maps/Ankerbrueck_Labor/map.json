@@ -41,6 +41,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Zufall_EventScript_Nils",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_LABOR_SEEKARTE",
+      "graphics_id": "OBJ_EVENT_GFX_SEEKARTE",
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Ankerbrueck_Labor_EventScript_Map",
+      "flag": "FLAG_SEEKARTE_WEG"
     }
   ],
   "warp_events": [

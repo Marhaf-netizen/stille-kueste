@@ -1744,6 +1744,26 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_BirchsBag = {
     .images = sPicTable_BirchsBag,
 };
 
+// Stille Kueste v2.4: KLIPPs Seekarte auf dem Tisch im Labor (32x16)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Seekarte = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 32,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_32x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_Seekarte,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 // Stille Kueste v2.4: Funkgeraet auf dem Tresen im FUNKRAUM
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Funkgeraet = {
     .tileTag = TAG_NONE,

@@ -282,6 +282,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tischtennis
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GlumandaLiegt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UlfLiegt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Funkgeraet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Seekarte;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerF;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerMWater;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SwimmerFWater;
@@ -664,6 +665,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_GLUMANDA_LIEGT]           = &gObjectEventGraphicsInfo_GlumandaLiegt,   // Stille Kueste v2.4.1
     [OBJ_EVENT_GFX_ULF_LIEGT]                = &gObjectEventGraphicsInfo_UlfLiegt,   // Stille Kueste v2.4.1
     [OBJ_EVENT_GFX_FUNKGERAET]               = &gObjectEventGraphicsInfo_Funkgeraet,   // Stille Kueste v2.4
+    [OBJ_EVENT_GFX_SEEKARTE]                 = &gObjectEventGraphicsInfo_Seekarte,   // Stille Kueste v2.4
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,
