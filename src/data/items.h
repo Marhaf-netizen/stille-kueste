@@ -7210,6 +7210,38 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_LavaCookieAndLetter,
     },
 
+    // Stille Kueste v2.4.1
+    [ITEM_ZETTEL_ULF] =
+    {
+        .name = ITEM_NAME("Zettel von ULF"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Lag neben GLUMANDA am\n"
+            "KLIPPENPFAD.\n"
+            "Unterschrift: ULF."),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
+    [ITEM_BALL_MIT_GLUMANDA] =
+    {
+        .name = ITEM_NAME("Ball mit GLUMANDA"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "GLUMANDAs POKéBALL. Fiel\n"
+            "ULF aus der Kutte."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_PokeBall,
+        .iconPalette = gItemIconPalette_PokeBall,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

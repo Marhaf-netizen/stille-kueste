@@ -29,6 +29,7 @@ rect(0, 0, 3, 39, 'r', 4); rect(0, 0, 2, 38, 'r', 5); rect(0, 0, 1, 37, 'r', 6)
 rect(4, 31, 14, 39, 'g', 1); rect(15, 33, 15, 37, 'g', 1)
 # --- Absatz B (Hoehe 2) ---
 rect(4, 20, 12, 30, 'g', 2); rect(13, 22, 13, 28, 'g', 2)
+rect(2, 24, 3, 25, 'g', 2)                     # v2.4.1: Nische im Fels (GLUMANDA)
 # --- Absatz C (Hoehe 3): Versammlungsplatz ---
 rect(4, 8, 15, 19, 'g', 3); rect(16, 10, 16, 17, 'g', 3)
 # --- Noerdliches Massiv mit Grotte ---

@@ -2490,4 +2490,11 @@
 #define FLAG_LAPRAS_GELIEHEN      FLAG_UNUSED_0x27B   // v2.4: KLIPP hat das LAPRAS geliehen
 #define FLAG_KLIPP_LABOR_WEG      FLAG_UNUSED_0x27C   // v2.4: gesetzt = KLIPP im Labor versteckt (ab Stand 40)
 
+// v2.4.1: Easter Egg "Das zurueckgelassene GLUMANDA"
+#define FLAG_GLUMANDA_GEFUNDEN    FLAG_UNUSED_0x27D   // GLUMANDA am Klippenpfad untersucht, ZETTEL VON ULF genommen
+#define FLAG_GLUMANDA_BALL        FLAG_UNUSED_0x27E   // ULF besiegt und niedergeschlagen, BALL MIT GLUMANDA aufgehoben
+#define FLAG_GLUMANDA_WEG         FLAG_UNUSED_0x27F   // gesetzt = GLUMANDA am Klippenpfad versteckt (aufgenommen)
+#define FLAG_ULF_WEG              FLAG_UNUSED_0x280   // gesetzt = ULF in Ankerbrueck versteckt (nach der Szene)
+#define FLAG_GLUMANDA_SZENE       FLAG_UNUSED_0x281   // gesetzt = Szenenfiguren versteckt (POKeMON des Vaters, ULF am Boden); ON_TRANSITION setzt es
+
 #endif // GUARD_CONSTANTS_FLAGS_H

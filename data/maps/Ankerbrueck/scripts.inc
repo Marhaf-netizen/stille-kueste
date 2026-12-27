@@ -11,6 +11,7 @@ Ankerbrueck_MapScripts::
 	.byte 0
 
 Ankerbrueck_OnTransition:
+	setflag FLAG_GLUMANDA_SZENE   @ v2.4.1: Szenenfiguren (POKéMON des Vaters, ULF am Boden) versteckt
 	setflag FLAG_VISITED_SLATEPORT_CITY   @ v2.3.11: Flugziel
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime

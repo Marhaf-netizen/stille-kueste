@@ -1067,6 +1067,8 @@ enum __attribute__((packed)) Item
     ITEM_ZETTEL_FLOCKE = 885,
     ITEM_ZETTEL_BRUNO = 886,
     ITEM_ZETTEL_BENNO = 887,
+    ITEM_ZETTEL_ULF = 888,          // v2.4.1: Zettel neben GLUMANDA
+    ITEM_BALL_MIT_GLUMANDA = 889,   // v2.4.1: GLUMANDAs Ball aus ULFs Kutte
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

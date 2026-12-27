@@ -12,6 +12,7 @@ Klippenpfad_MapScripts::
 	.byte 0
 
 Klippenpfad_OnTransition:
+	setflag FLAG_GLUMANDA_SZENE   @ v2.4.1: Szenenfiguren (POKéMON des Vaters, ULF am Boden) versteckt
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1

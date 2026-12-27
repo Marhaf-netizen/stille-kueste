@@ -416,6 +416,8 @@ enum
     OBJ_EVENT_GFX_DUELLANT,   // Stille Kueste v2.3.16
     OBJ_EVENT_GFX_JULIAN,     // Stille Kueste v2.3.18: ASS-TRAINER JULIAN
     OBJ_EVENT_GFX_TISCHTENNIS,   // Stille Kueste v2.3.18: CHRISTIAN
+    OBJ_EVENT_GFX_GLUMANDA_LIEGT,   // Stille Kueste v2.4.1: zurueckgelassenes GLUMANDA
+    OBJ_EVENT_GFX_ULF_LIEGT,        // Stille Kueste v2.4.1: ULF am Boden
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -572,6 +574,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_METEORITE               0x1131
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
+#define OBJ_EVENT_PAL_TAG_GLUMANDA_LIEGT          0x1134   // Stille Kueste v2.4.1
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

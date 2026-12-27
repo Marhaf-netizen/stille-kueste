@@ -1,4 +1,4 @@
-# Verfügbare Pokémon (Stand v2.4)
+# Verfügbare Pokémon (Stand v2.4.1)
 
 Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenchecken mit dem Nutzer: Was fehlt, was soll weg?
 
@@ -10,6 +10,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
 | Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Uhlenwald) | 10 |
 | Bauz | ASS-TRAINER JULIAN im Uhlenwald nach dem Sieg (v2.3.18, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC) | 5 |
+| Glumanda (Easter Egg) | KLIPPENPFAD, Nische im Fels hinter dem hohen Gras: zurückgelassen von ULF; mit dem Ball aus ULFs Kutte (Kampf in Ankerbrück, nur mit dem POKéMON des Vaters im Team) aufnehmen (v2.4.1, freiwillig, einmalig; Originaltrainer ULF, versteckte Fähigkeit SOLARKRAFT, 1 KP, bei vollem Team in den PC) | 5 |
 | Lapras (geliehen) | KLIPP auf der Funkhöhe (v2.4, Story; Originaltrainer KLIPP, lässt sich nicht freilassen) | 30 |
 | zufällig aus dem Strandgut-Pool (siehe unten) | TOMKE im FUNKRAUM jedes Centers, 10.000 P je Spende, ab Orden 1 | 5 × Orden |
 

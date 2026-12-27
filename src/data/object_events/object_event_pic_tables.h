@@ -1390,6 +1390,31 @@ static const struct SpriteFrameImage sPicTable_Tischtennis[] = {
     overworld_ascending_frames(gObjectEventPic_Tischtennis, 2, 4),
 };
 
+// Stille Kueste v2.4.1
+static const struct SpriteFrameImage sPicTable_GlumandaLiegt[] = {
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
+};
+
+static const struct SpriteFrameImage sPicTable_UlfLiegt[] = {
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
+};
+
 #if IS_FRLG
 
 static const struct SpriteFrameImage sPicTable_RedNormal[] = {
