@@ -25,14 +25,18 @@ Ankerbrueck_OnResume:
 	call Grauwasser_EventScript_SetTime
 	end
 
-@ v1.4: Die Strasse nach Norden ist in der Karte offen; bis zum Morgen danach (15)
-@ setzt dieses Skript die Absperrung. So stimmt auch die Ansicht vom Deichweg aus.
+@ v1.4: Die Strasse nach Norden ist in der Karte offen. Seit v2.4 (Wunsch des Nutzers) gibt es
+@ keinen Zaun mehr: Am Nordende (x 8-12, y 7-8) steht Wasser, darin der alte Steg (x 9-11).
+@ Bis zum Morgen danach (15) liegt der Steg unter Wasser; dann ist das Wasser zurückgegangen.
 Ankerbrueck_OnLoad:
 	call Grauwasser_EventScript_SetTime
 	goto_if_ge VAR_UNUSED_0x404E, 15, Ankerbrueck_EventScript_End
-	setmetatile 9, 5, 0x149, TRUE
-	setmetatile 10, 5, 0x149, TRUE
-	setmetatile 11, 5, 0x149, TRUE
+	setmetatile 9, 7, 0x189, TRUE
+	setmetatile 10, 7, 0x189, TRUE
+	setmetatile 11, 7, 0x189, TRUE
+	setmetatile 9, 8, 0x170, TRUE
+	setmetatile 10, 8, 0x170, TRUE
+	setmetatile 11, 8, 0x170, TRUE
 	end
 
 @ ---------------------------------------------------------------
@@ -246,13 +250,14 @@ Ankerbrueck_Text_LabSign:
 
 Ankerbrueck_Text_NorthSign:
 	.string "Norden: MOORLAND\p"
-	.string "GESPERRT! Die Straße steht\n"
+	.string "GESPERRT! Der Steg steht\n"
 	.string "unter Wasser.$"
 
 Ankerbrueck_Text_NorthSignOffen:
 	.string "Norden: DEICHWEG, FENNHUSEN\p"
 	.string "Jemand hat “GESPERRT” mit\n"
-	.string "Kreide durchgestrichen.$"
+	.string "Kreide durchgestrichen. Der\l"
+	.string "Steg ist wieder trocken.$"
 
 Ankerbrueck_Text_LighthouseSign:
 	.string "LEUCHTTURM VON ANKERBRÜCK\n"

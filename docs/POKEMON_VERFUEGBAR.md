@@ -21,8 +21,8 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Grauwasser-Strand | Wingull, Schalellos, Krebscorps, Schligda, Raffel, Bamelin, Lithomith | 3–5 |
 | Klippenpfad | Meikro, Kleptifux, Wingull, Wuffels, Spoink | 5–8 |
 | Nebelgrotte | Zubat, Gruff, Bithora, Muschas, selten Quabbel | 7–10 |
-| Deichweg | Voltilamm, Wolly, Kleptifux, Wuffels, Wingull | 12–15 |
-| Uhlenwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 13–17 |
+| Deichweg | Voltilamm, Wolly, Kleptifux, Wuffels, Wingull | 9–12 (bis v2.4: 12–15) |
+| Uhlenwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 10–13 (bis v2.4: 13–17) |
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
 | Salzhöft (Salzwiese) | Geosali, Klonkett, Kiesling, Bithora | 19–23 |
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |

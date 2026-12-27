@@ -5073,20 +5073,20 @@ Double Battle: No
 AI: Check Bad Move
 
 Pineco
-Level: 17
+Level: 14
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Tackle
 - Bug Bite
 
 Dustox
-Level: 18
+Level: 15
 Ability: Shield Dust
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Gust
 - Tackle
 
 Nuzleaf
-Level: 19
+Level: 16
 Ability: Chlorophyll
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Razor Leaf
@@ -6012,11 +6012,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Nickit
-Level: 13
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rockruff
-Level: 14
+Level: 11
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_BILLY ===
@@ -6272,11 +6272,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Wingull
-Level: 13
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Rookidee
-Level: 13
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_TIMMY ===
@@ -6378,11 +6378,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Wiglett
-Level: 12
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Tentacool
-Level: 13
+Level: 10
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_CLAUDE ===
@@ -7415,7 +7415,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Seedot
-Level: 15
+Level: 12
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Harden
@@ -7423,7 +7423,7 @@ IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Astonish
 
 Illumise
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Quick Attack
@@ -7456,13 +7456,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Bellsprout
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Vine Whip
 - Wrap
 
 Kakuna
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Harden
 - Poison Sting
@@ -7644,11 +7644,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Rowlet (M)
-Level: 15
+Level: 12
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Dartrix (M)
-Level: 17
+Level: 14
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_TAKASHI ===
@@ -11147,11 +11147,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Wooloo
-Level: 12
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 Mareep
-Level: 12
+Level: 9
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Growl
@@ -11354,11 +11354,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Weedle
-Level: 14
+Level: 11
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Kakuna
-Level: 15
+Level: 12
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_LYLE ===
@@ -11371,15 +11371,15 @@ Double Battle: No
 AI: Check Bad Move
 
 Wurmple
-Level: 15
+Level: 12
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Silcoon
-Level: 15
+Level: 12
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Volbeat
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_JOSE ===
@@ -11409,11 +11409,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 Pinsir
-Level: 17
+Level: 14
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_GREG ===
@@ -12101,13 +12101,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Oddish
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Absorb
 - Acid
 
 Volbeat
-Level: 16
+Level: 13
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Quick Attack

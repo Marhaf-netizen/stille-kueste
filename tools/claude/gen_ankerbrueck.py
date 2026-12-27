@@ -22,6 +22,9 @@ rect(4, 10, 18, 11, 'p'); rect(4, 17, 11, 18, 'p'); rect(9, 18, 18, 20, 'p')
 rect(19, 7, 21, 24, 'q'); rect(3, 22, 21, 24, 'q')     # Kai
 rect(22, 12, 22, 16, 'q'); rect(23, 8, 29, 16, 'q')    # Landzunge mit Leuchtturm
 rect(9, 25, 12, 30, 'q')                               # die Ankerbruecke
+# v2.4: Statt des Zauns ist am Nordende (x 8-12, y 7-8, zwischen Center und Haus) Wasser; darin der
+# alte Steg (x 9-11, begehbar nur x 10). Bis Stand 15 setzt ON_LOAD den Steg unter Wasser.
+rect(8, 7, 12, 8, '~'); rect(9, 7, 11, 8, 'q')
 SOUTH = 31                                             # ab hier Klippen wie im Klippenpfad
 
 def at(x, y): return G[min(max(y, 0), H - 1)][min(max(x, 0), W - 1)]
@@ -96,14 +99,14 @@ stamp(13, 13, [[0x310, 0x311, 0x312, 0x2FB, 0x313, 0x314], [0x318, 0x319, 0x31A,
                [0x320, 0x321, 0x322, 0x322, 0x323, 0x324], [0x328, 0x329, 0x32A, 0x32A, 0x32B, 0x32C],
                [0x330, 0x331, 0x332, 0x332, 0x333, 0x334]], {0x32A, 0x332})                          # Institut
 for x in (15, 16): M[x, 17][2] = 3                     # Stufen vor dem Institut
-for x in (8, 12): put(x, 5, 0x148 if x == 8 else 0x14A)                                         # Pfosten der Absperrung; die Latten
+for x in (8, 12): put(x, 7, 0x189, 1, 1); put(x, 8, 0x170, 1, 1)      # v2.4: keine Absperrung; schmales Wasser neben dem Steg
 # dazwischen setzt Ankerbrueck_OnLoad bis Story 15 per setmetatile (seit v1.4 ist die Strasse offen)
 for y in range(7):                                     # Sandweg aus General: vom Deichweg aus sichtbar (Kartenuebergang)
     for i, x in enumerate((9, 10, 11)): put(x, y, 0x120 + i, 0, 3)
-for x, y in ((8, 7), (12, 16), (8, 20), (12, 13)): put(x, y, 0x003)                                 # Schilder: Norden, Institut, Stadt
+for x, y in ((8, 9), (12, 16), (8, 20), (12, 13)): put(x, y, 0x003)                                 # Schilder: Norden, Institut, Stadt
 put(12, 13, 0x243)
 for x, y in ((12, 14), (12, 12), (3, 13), (3, 14), (3, 15), (17, 8), (17, 7), (18, 8), (18, 7)): put(x, y, 0x243)
-for x, y in ((13, 12), (14, 12), (17, 12), (18, 12), (4, 20), (5, 20), (6, 20), (4, 12), (7, 12), (12, 7), (12, 8)): put(x, y, 0x004, 0)
+for x, y in ((13, 12), (14, 12), (17, 12), (18, 12), (4, 20), (5, 20), (6, 20), (4, 12), (7, 12)): put(x, y, 0x004, 0)
 for x, y, m in ((19, 8, 0x33E), (20, 8, 0x33F), (20, 9, 0x20C), (4, 23, 0x33F), (5, 23, 0x33E), (4, 22, 0x20C), (15, 23, 0x21B), (16, 23, 0x20C)):
     put(x, y, m)
 for x, y in ((21, 10), (21, 19), (14, 24), (18, 24), (24, 15), (28, 15)): put(x, y, 0x32D)          # Poller

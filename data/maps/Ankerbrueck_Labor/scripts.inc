@@ -492,8 +492,8 @@ Ankerbrueck_Labor_Text_Auftrag:
 Ankerbrueck_Labor_Text_KlippNorden:
 	.string "KLIPP: Das Wasser ist über\n"
 	.string "Nacht zurückgegangen.\p"
-	.string "Die Straße am Nordende der\n"
-	.string "Stadt ist wieder frei.\p"
+	.string "Am Nordende der Stadt ist der\n"
+	.string "alte Steg wieder aufgetaucht.\p"
 	.string "Sie führt über den DEICHWEG\n"
 	.string "nach FENNHUSEN ins Moor.\p"
 	.string "Frag dort nach HANNE. Sie\n"
