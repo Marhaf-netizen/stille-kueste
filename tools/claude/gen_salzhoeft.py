@@ -5,6 +5,8 @@
 # Lagerhaus, Kisten und Salzsaecke. Vorher muss gen_fennhusen.py gelaufen sein (es liest dessen Ausgabe).
 # usage: gen_salzhoeft.py ROOT
 import sys, struct, os, shutil, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import baeume
 from PIL import Image
 root = sys.argv[1]
 SRC = root + '/data/tilesets/secondary/fennhusen'
@@ -34,7 +36,7 @@ TT.......==...........TT
 TT====================TT
 TT,,,,,,,,,,,,.===,,,,TT
 TT,,,,,,,,,,,S.===,,,,TT
-TTT,,,,,,,,,,,.===,,,TTT
+TT,,,,,,,,,,,,.===,,,,TT
 TTTTTTTTTTTTTT.===.TTTTT
 TTTTTTTTTTTTTT.===.TTTTT
 ~~~~~~~~~~~~~~.===.~~~~~
@@ -57,10 +59,7 @@ for y in range(H):
     for x in range(W):
         k = KARTE[y][x]
         if k == 'T':
-            o, u = at(x, y - 1) == 'T' and y > 0, at(x, y + 1) == 'T'
-            l = (x % 2 == 0)
-            m = (0x26B if l else 0x26C) if o and u else (0x206 if l else 0x207) if u else (0x273 if l else 0x274)
-            if y == 0 and not u: m = 0x273 if l else 0x274
+            m = baeume.zweibreit(x, y, lambda a, b: 0 <= a < W and at(a, b) == 'T')   # v2.4.2: oben geht der Wald der Windheide weiter
             put(x, y, m, 1, 3)
         elif k == '~': put(x, y, 0x170, 1, 3)               # Moorwasser wie im Irrlichtmoor
         elif k == ',': put(x, y, 0x00D, 0)                  # hohes Gras (General)

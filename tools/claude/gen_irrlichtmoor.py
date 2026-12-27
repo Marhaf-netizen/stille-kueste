@@ -6,6 +6,8 @@
 # v2.3.12: unten rechts die alte Torfinsel (x 19-22, y 39-40) mit Bohlen (17-18,40); Gestruepp (ZERSCHNEIDER) auf (18,40) in map.json.
 # usage: gen_irrlichtmoor.py ROOT
 import sys, struct, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import baeume
 root = sys.argv[1]
 # ~ Moorwasser  . Moorboden  , hohes Gras  b Bulten  f Kraut  = Bohlenweg  T Wald  S Schild  H Huette
 OBEN = '''
@@ -27,9 +29,9 @@ UNTEN = '''
 ~~~~,,,,b..=..b.,,,,~~~~
 ~~~.,,,....=......,,.~~~
 TT..,,,=====.....,,,..TT
-TT.,,,.===....b..,,,.TTT
+TT.,,,.===....b..,,,..TT
 TT..,,.===..........TTTT
-TTT....===.....b..TTTTTT
+TTTT...===.....b..TTTTTT
 TTTTTTT===S.TTTTTTTTTTTT
 TTTTTTT===TTTTTTTTTTTTTT
 '''
@@ -60,9 +62,7 @@ for y in range(H):
         k = KARTE[y][x]
         if k == '~': put(x, y, 0x170, 1, 3)                       # Wasser, nicht begehbar; Hoehe 3, damit man die Lichter ansprechen kann
         elif k == 'T':
-            o, u = at(x, y - 1) == 'T', at(x, y + 1) == 'T' or y == H - 1
-            l = x % 2 == 0
-            put(x, y, (0x26B if l else 0x26C) if o and u else (0x206 if l else 0x207) if u else (0x273 if l else 0x274))
+            put(x, y, baeume.zweibreit(x, y, lambda a, b: 0 <= a < W and (b >= H or at(a, b) == 'T')))   # v2.4.2
         elif k == ',': put(x, y, 0x00D, 0)                        # hohes Gras (General)
         elif k == 'b': put(x, y, 0x29F, 0)
         elif k == 'f': put(x, y, 0x2A7, 0)

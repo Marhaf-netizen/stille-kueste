@@ -18,6 +18,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 11_christian.sav | Funkhöhe (19,6) unter CHRISTIAN, CHRISTIAN besiegt (v2.3.18, aus `julian_christian_test.py` C) | 36 |
 | 12_seeweg.sav | SEEWEG (18,4) vor der Hafeneinfahrt von WATTENHAVEN, surfend mit KLIPPs LAPRAS im Team, ONNO besiegt (v2.4, aus `seeweg_test.py`) | 40 |
 | 13_glumanda.sav | KLIPPENPFAD (3,24) vor der leeren Nische, GLUMANDA Lv 5 (1 KP, OT ULF) im Team, ULF besiegt (v2.4.1, aus `glumanda_test.py` A, Start 01) | 12 |
+| 14_strand.sav | GRAUWASSER-STRAND (10,6) unter der neuen Baumreihe, Abend (v2.4.2, aus `baum_test.py --sichern`, Start 13) | 12 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

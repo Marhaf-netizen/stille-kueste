@@ -76,7 +76,7 @@ for y in range(40, 46): put(0, y, 0x17A)
 for x in range(1, 4): put(x, 40, 0x242)
 for x in range(4, 6): put(x, 40, 0x239)
 for x in range(14, 20):
-    for y in range(42, 46): put(x, y, 0x243)
+    for y in range(42, 46): put(x, y, 0x2D6 if y == 42 else 0x243)   # v2.4.2: oben Krone auf Gras
 stairs(7, 39); stairs(10, 30); stairs(6, 19)
 tall(9, 33, 13, 37, {(13, 37), (9, 33)}); tall(5, 33, 6, 35)
 tall(5, 22, 8, 24); tall(10, 26, 11, 28); tall(5, 25, 6, 25)

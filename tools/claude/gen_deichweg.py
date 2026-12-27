@@ -6,6 +6,8 @@
 #          rechts mit MAP_UHLENWALD verbunden (Versatz 1).
 # usage: gen_deichweg.py ROOT
 import sys, struct, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import baeume
 root = sys.argv[1]
 # ~ Meer  . Gras  , hohes Gras  = Sandweg  T Baum  f Blumen  S Schild  P Weide (Zaun am Rand)
 KARTE = '''
@@ -47,11 +49,11 @@ KARTE = '''
 ~~~~~,,..===......TTTTTT
 ~~~~~,,,.===.......TTTTT
 ~~~~~,,,.===.......TTTTT
-~~~~~~..T===.TTTTTTTTTTT
+~~~~~~..T===.TTTTTT.....
 ~~~~~~TTT===.TTTTTT~~~~~
 ~TTTTTTT.===....TTT~~~~~
 ~TTTTTTT.===T...TTT~~~~~
-~TTTTTTT.===.TTTTTT~~~~~
+~TTTTTTT.===TTTTTTT~~~~~
 ~TTTTTTT.===.TTTTTT~~~~~
 '''.strip('\n').split('\n')
 H, W = len(KARTE), len(KARTE[0])
@@ -65,6 +67,8 @@ def at(x, y):
     if y < 0: return '=' if 7 <= x <= 9 else KARTE[0][min(x, W - 1)]
     return KARTE[y][min(x, W - 1)]
 wasser = lambda x, y: at(x, y) == '~'
+def baum(x, y):   # v2.4.2: Baum, der auch als Baum gezeichnet wird (nicht Deichkante)
+    return at(x, y) == 'T' and not any(wasser(x + a, y + b) for a, b in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, 1), (1, 1)))
 M = {}
 EW = (0x17A, 0x17C, 0x182, 0x079, 0x184, 0x172, 0x173, 0x174)   # Kante zum Wasser: L R UL U UR OL O OR
 for y in range(H):
@@ -77,7 +81,7 @@ for y in range(H):
             M[x, y] = [m, 1, 3]; continue
         if wasser(x - 1, y + 1): M[x, y] = [0x089, 1, 3]; continue
         if wasser(x + 1, y + 1): M[x, y] = [0x074, 1, 3]; continue
-        if k == 'T': M[x, y] = [0x0C6 if at(x, y + 1) == 'T' else 0x016, 1, 3]
+        if k == 'T': M[x, y] = [baeume.general(x, y, baum(x, y - 1), baum(x, y + 1)), 1, 3]   # v2.4.2
         elif k == ',': M[x, y] = [0x00D, 0, 3]
         elif k == 'f': M[x, y] = [0x004, 0, 3]
         elif k == 'S': M[x, y] = [0x003, 1, 3]

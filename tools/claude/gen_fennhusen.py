@@ -5,6 +5,8 @@
 # Die untersten 8 Zeilen bestehen nur aus Metatiles aus General (Kartenuebergang zum Deichweg).
 # usage: gen_fennhusen.py ROOT
 import sys, struct, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import baeume
 from PIL import Image
 root = sys.argv[1]
 SRC = root + '/data/tilesets/secondary/fallarbor'
@@ -34,7 +36,7 @@ TT...,.===.,..,...,..,TT
 TTTT...===...ff.,..,TTTT
 TTTTTTT===TTTTTTTTTTTTTT
 TTTTTTT===TTTTTTTTTTTTTT
-TTTTTTT===TTTTTTTTTTTTTT
+.......===..TTTTTTTTTTTT
 .......===..TTTTTTTTTTTT
 .......===..TTTTTTTTTTTT
 ~~~~~..===..TTTTTTTTTTTT
@@ -57,10 +59,7 @@ for y in range(GEN):
     for x in range(W):
         k = KARTE[y][x]
         if k == 'T':
-            o, u = at(x, y - 1) == 'T' and y > 0, at(x, y + 1) == 'T' or y + 1 >= GEN
-            l = (x % 2 == 0)
-            m = (0x26B if l else 0x26C) if o and u else (0x206 if l else 0x207) if u else (0x273 if l else 0x274)
-            if y == 0 and not u: m = 0x273 if l else 0x274
+            m = baeume.zweibreit(x, y, lambda a, b: 0 <= a < W and b < GEN and at(a, b) == 'T')   # v2.4.2
             put(x, y, m, 1, 3)
         elif k == ',': put(x, y, 0x29F, 0)
         elif k == 'f': put(x, y, 0x2A7, 0)
@@ -88,7 +87,7 @@ for y in range(GEN, H):
             put(x, y, m, 1, 3); continue
         if x > 0 and wasser(x - 1, y + 1): put(x, y, 0x089); continue
         if wasser(x + 1, y + 1): put(x, y, 0x074); continue
-        if k == 'T': put(x, y, 0x0C6 if at(x, y + 1) == 'T' else 0x016)
+        if k == 'T': put(x, y, baeume.general(x, y, y > GEN and at(x, y - 1) == 'T', at(x, y + 1) == 'T'))   # v2.4.2
         elif k == '=':
             L, R = at(x - 1, y) != '=', at(x + 1, y) != '='
             put(x, y, 0x120 if L else 0x122 if R else 0x121, 0)

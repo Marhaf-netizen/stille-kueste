@@ -5,6 +5,8 @@
 # v2.4: Weg links bis an die LANDESTELLE (x 3, y 14-15) verlaengert, dort geht es aufs Meer (SEEWEG).
 # usage: gen_funkhoehe.py ROOT
 import sys, struct, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import baeume
 root = sys.argv[1]
 # ~ Meer  . Gras  , hohes Gras  = Weg  T Baum  S Schild  F Zaun (Holz)  (Gebaeude werden aufgestempelt)
 KARTE = '''
@@ -44,6 +46,8 @@ def at(x, y):
     if y < 0: return 'T'
     return KARTE[y][x]
 wasser = lambda x, y: at(x, y) == '~'
+def baum(x, y):   # v2.4.2: Baum, der auch als Baum gezeichnet wird (nicht Uferkante)
+    return at(x, y) == 'T' and not any(wasser(x + a, y + b) for a, b in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, 1), (1, 1)))
 M = {}
 EW = (0x17A, 0x17C, 0x182, 0x079, 0x184, 0x172, 0x173, 0x174)
 for y in range(H):
@@ -56,7 +60,7 @@ for y in range(H):
             M[x, y] = [m, 1, 3]; continue
         if wasser(x - 1, y + 1): M[x, y] = [0x089, 1, 3]; continue
         if wasser(x + 1, y + 1): M[x, y] = [0x074, 1, 3]; continue
-        if k == 'T': M[x, y] = [0x0C6 if at(x, y + 1) == 'T' else 0x016, 1, 3]
+        if k == 'T': M[x, y] = [baeume.general(x, y, baum(x, y - 1), baum(x, y + 1)), 1, 3]   # v2.4.2
         elif k == ',': M[x, y] = [0x00D, 0, 3]
         elif k == 'S': M[x, y] = [0x003, 1, 3]
         elif k == '=':

@@ -8,6 +8,8 @@
 # hinter einem Findling (20,10, STAERKE: zweimal nach rechts schieben); Objekte in map.json.
 # usage: gen_windheide.py ROOT
 import sys, struct, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import baeume
 root = sys.argv[1]
 # ~ Meer  . Heide  , hohes Gras  = Weg  T Baum  S Schild
 KARTE = '''
@@ -26,10 +28,10 @@ KARTE = '''
 ~~~~~~~..,,,,===,,,,,TTT
 ~~~~~~~......===,,,,,TTT
 ~~~~~~~TT....===.....TTT
-~~~~~~TTTT...===....TTTT
+~~~~~~T.T....===....TTTT
 ~~~~~~T...=======...TTTT
 ~~~~~~TTTT===TTTTT..TTTT
-~~~~~~~...===TTTTT..TTTT
+~~~~~~~.TT===TTTTT..TTTT
 ~~~~~~~...===TTTT,,,TTTT
 ~~~~~~~,,,===TTTT,,,,TTT
 ~~~~~~~,,,===.....,,,TTT
@@ -41,14 +43,14 @@ KARTE = '''
 ~~~~~~~~...,,,,...===.TT
 ~~~~~~~~..........===.TT
 ~~~~~~~~TTTT......===.TT
-~~~~~~~TTTTTT.....===.TT
+~~~~~~~TTTTT......===.TT
 ~~~~~~~TT,,,,.....===.TT
 ~~~~~~~TT,,,,,....===.TT
 ~~~~~~~TT,,,,,....===.TT
 ~~~~~~~TT.........===.TT
 ~~~~~~~TTTT.......===.TT
 ~~~~~~TTTTTT.......====T
-~~~~~~TTTTTTTT.....TT==T
+~~~~~~TTTTTT.........==T
 TTTTTTTTTTTTTTTTTTTTT==T
 TTTTTTTTTTTTTTTTTTTTT==T
 TTTTTTTTTTTTTTTTTTTTT==T
@@ -67,6 +69,8 @@ def at(x, y):
     if y < 0: return '=' if 10 <= x <= 12 else 'T'
     return KARTE[y][x]
 wasser = lambda x, y: at(x, y) == '~'
+def baum(x, y):   # v2.4.2: Baum, der auch als Baum gezeichnet wird (nicht Uferkante)
+    return at(x, y) == 'T' and y < UNTEN and not any(wasser(x + a, y + b) for a, b in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, 1), (1, 1)))
 M = {}
 EW = (0x17A, 0x17C, 0x182, 0x079, 0x184, 0x172, 0x173, 0x174)   # Kante zum Wasser: L R UL U UR OL O OR
 for y in range(H):
@@ -74,9 +78,7 @@ for y in range(H):
         k = KARTE[y][x]
         if y >= UNTEN:                                # Salzhoeft-Stil (Wald, Bohlen-/Sandweg wie dort)
             if k == 'T':
-                o, u = at(x, y - 1) == 'T', at(x, y + 1) == 'T'
-                l = (x % 2 == 0)
-                m = (0x26B if l else 0x26C) if o and u else (0x206 if l else 0x207) if u else (0x273 if l else 0x274)
+                m = baeume.zweibreit(x, y, lambda a, b: 0 <= a < W and b >= UNTEN and at(a, b) == 'T')   # v2.4.2
                 M[x, y] = [m, 1, 3]
             else:
                 L, R = at(x - 1, y) != '=', at(x + 1, y) != '='
@@ -89,7 +91,7 @@ for y in range(H):
             M[x, y] = [m, 1, 3]; continue
         if wasser(x - 1, y + 1): M[x, y] = [0x089, 1, 3]; continue
         if wasser(x + 1, y + 1): M[x, y] = [0x074, 1, 3]; continue
-        if k == 'T': M[x, y] = [0x0C6 if at(x, y + 1) == 'T' else 0x016, 1, 3]
+        if k == 'T': M[x, y] = [baeume.general(x, y, baum(x, y - 1), baum(x, y + 1)), 1, 3]   # v2.4.2
         elif k == ',': M[x, y] = [0x00D, 0, 3]
         elif k == 'S': M[x, y] = [0x003, 1, 3]
         elif k == '=':
