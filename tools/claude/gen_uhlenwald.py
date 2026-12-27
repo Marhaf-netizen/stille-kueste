@@ -1,6 +1,6 @@
 # Erzeugt data/layouts/Uhlenwald/{map,border}.bin (v2.3.13): alter, nebliger Wald oestlich vom Deichweg.
 # Vorbild Bluetenburgwald (PetalburgWoods): grosse Baeume aus General (2x2 Metatiles), keine Pfade, hohes Gras.
-# Nur General-Metatiles, damit der Kartenuebergang zum Deichweg (General + Mauville) in beide Richtungen stimmt.
+# Nur General-Metatiles, damit der Kartenuebergang zum Deichweg (General + Dewford) in beide Richtungen stimmt.
 # Die Karte ist aus Bloecken zu 2x2 Feldern gebaut (BLOECKE): T = Baum, . = Wiese, , = hohes Gras.
 # Darueber liegen einzelne Felder (FELDER): f = Blumen, L = Felskante (nur nach Sueden springbar).
 # Links (x 0-1, y 26-27) Verbindung zum Deichweg (Versatz 1: Deichweg-Zeile = Zeile hier + 1),

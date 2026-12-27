@@ -75,6 +75,11 @@ Grauwasser_Zimmer_EventScript_Uhr::
 	msgbox Grauwasser_Zimmer_Text_Uhr, MSGBOX_SIGN
 	end
 
+@ v2.4.4: Zettel mit den Künstlern der Kacheln (Seite „Danke“, später auch im Abspann)
+Grauwasser_Zimmer_EventScript_Danke::
+	msgbox Grauwasser_Zimmer_Text_Danke, MSGBOX_SIGN
+	end
+
 Grauwasser_Zimmer_EventScript_Bett::
 	lockall
 	msgbox Grauwasser_Zimmer_Text_Bett, MSGBOX_YESNO
@@ -156,3 +161,21 @@ Grauwasser_Zimmer_Text_Geschlafen:
 	.string "Geschlafen hast du kaum.\n"
 	.string "Aber deine POKéMON sind\l"
 	.string "ausgeruht.$"
+
+Grauwasser_Zimmer_Text_Danke:
+	.string "An der Wand hängt ein Zettel:\n"
+	.string "DANKE!\p"
+	.string "Kacheln im Stil von OMEGA\n"
+	.string "RUBIN und ALPHA SAPHIR:\p"
+	.string "leob0505, nach Vorlagen\n"
+	.string "von TheDeadHeroAlistair.\p"
+	.string "Bäume, Tannen und Büsche:\n"
+	.string "FM und Zeikaro,\p"
+	.string "für Smaragd umgesetzt von\n"
+	.string "Rahtak.\p"
+	.string "Beerenbusch und Felsen:\n"
+	.string "Oomer.\p"
+	.string "Alles aus Team Aqua's\n"
+	.string "Asset Repo.\p"
+	.string "Unterbau: pokeemerald-\n"
+	.string "expansion (rh-hideout).$"

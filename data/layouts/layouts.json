@@ -9396,7 +9396,7 @@
       "width": 24,
       "height": 44,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "secondary_tileset": "gTileset_Dewford",
       "border_filepath": "data/layouts/Deichweg/border.bin",
       "blockdata_filepath": "data/layouts/Deichweg/map.bin",
       "layout_version": "emerald"
@@ -9506,7 +9506,7 @@
       "width": 40,
       "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Rustboro",
+      "secondary_tileset": "gTileset_Dewford",
       "border_filepath": "data/layouts/Uhlenwald/border.bin",
       "blockdata_filepath": "data/layouts/Uhlenwald/map.bin",
       "layout_version": "emerald"
