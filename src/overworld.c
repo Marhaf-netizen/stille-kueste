@@ -2119,6 +2119,7 @@ static void FieldCB_FadeTryShowMapPopup(void)
 }
 
 void VaterMon_Nachruesten(void);
+void Pokedex_EigeneEintragen(void);
 
 void CB2_ContinueSavedGame(void)
 {
@@ -2132,6 +2133,8 @@ void CB2_ContinueSavedGame(void)
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
     VaterMon_Nachruesten();          // Stille Kueste v2.3.17: Form mit Kerbe fuer alte Spielstaende
+    if (IsNationalPokedexEnabled())
+        Pokedex_EigeneEintragen();   // Stille Kueste v2.4.4: eigene POKeMON zaehlen im Pokedex
     trainerHillMapId = GetCurrentTrainerHillMapId();
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
         LoadBattlePyramidFloorObjectEventScripts();

@@ -10,6 +10,7 @@
 #include "palette.h"
 #include "pokedex.h"
 #include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "constants/species.h"
 #include "constants/rgb.h"
 #include "constants/flags.h"
@@ -180,8 +181,38 @@ void Geraet_Lichtstrahl(void)
     ToeneBild(RGB(24, 31, 31));
 }
 
-// v1.3: Der Pokedex stellt sich beim Fund auf den neuen Besitzer ein. Alles, was der
-// Spieler vorher gesehen hat, zaehlt nicht; nur das gerade erfasste Krabby wird eingetragen.
+static void TrageEin(enum Species species)
+{
+    u32 num = SpeciesToNationalPokedexNum(species);
+    if (species == SPECIES_NONE || species >= NUM_SPECIES || num == 0)
+        return;
+    GetSetPokedexFlag(num, FLAG_SET_SEEN);
+    GetSetPokedexFlag(num, FLAG_SET_CAUGHT);
+}
+
+// v2.4.4 (Wunsch des Nutzers, 27.12.2026): Jedes POKeMON, das der Spieler besitzt (Team und PC,
+// ohne Eier), steht als gefangen im Pokedex. Auch fuer alte Spielstaende (CB2_ContinueSavedGame).
+void Pokedex_EigeneEintragen(void)
+{
+    u32 i, j;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (!GetMonData(&gPlayerParty[i], MON_DATA_IS_EGG))
+            TrageEin(GetMonData(&gPlayerParty[i], MON_DATA_SPECIES));
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            struct BoxPokemon *mon = GetBoxedMonPtr(i, j);
+            if (!GetBoxMonData(mon, MON_DATA_IS_EGG))
+                TrageEin(GetBoxMonData(mon, MON_DATA_SPECIES));
+        }
+    }
+}
+
+// v1.3: Der Pokedex stellt sich beim Fund auf den neuen Besitzer ein. Gesehene POKeMON von vorher
+// zaehlen nicht; seit v2.4.4 werden alle POKeMON des Spielers (Team und PC) als gefangen eingetragen.
 void Geraet_PokedexNeu(void)
 {
     u32 i;
@@ -192,6 +223,7 @@ void Geraet_PokedexNeu(void)
     }
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KRABBY), FLAG_SET_SEEN);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(SPECIES_KRABBY), FLAG_SET_CAUGHT);
+    Pokedex_EigeneEintragen();
     EnableNationalPokedex();
 }
 
