@@ -14,6 +14,7 @@
 #include "secret_base.h"
 #include "trainer_hill.h"
 #include "tv.h"
+#include "tilesets.h"
 #include "constants/rgb.h"
 #include "constants/layouts.h"
 #include "constants/metatile_behaviors.h"
@@ -567,6 +568,27 @@ static void ClearSavedMapView(void)
     CpuFill16(0, gSaveBlock1Ptr->mapView, sizeof(gSaveBlock1Ptr->mapView));
 }
 
+// Die Stille Kueste (v2.4.4): Gruen aus tools/claude/gen_gruen.py (Palette 11 in der oberen Ebene,
+// nur in Dewford und Salzhoeft). Ein Spielstand von vor v2.4.4 wuerde dort sonst den alten Boden
+// aus dem gespeicherten Kartenausschnitt zuruecklegen (halbe Baeume, begehbare Felsen).
+#define GRUEN_PALETTE 11
+static bool32 IsGruenMetatile(u16 block)
+{
+    const struct Tileset *ts = gMapHeader.mapLayout->secondaryTileset;
+    u32 id = block & MAPGRID_METATILE_ID_MASK, k;
+    const u16 *mt;
+
+    if (id < NUM_METATILES_IN_PRIMARY || (ts != &gTileset_Dewford && ts != &gTileset_Salzhoeft))
+        return FALSE;
+    mt = &ts->metatiles[(id - NUM_METATILES_IN_PRIMARY) * NUM_TILES_PER_METATILE];
+    for (k = NUM_TILES_PER_METATILE / 2; k < NUM_TILES_PER_METATILE; k++)
+    {
+        if ((mt[k] >> 12) == GRUEN_PALETTE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void LoadSavedMapView(void)
 {
     u8 yMode;
@@ -592,7 +614,8 @@ static void LoadSavedMapView(void)
 
         for (j = x; j < x + MAP_OFFSET_W; j++)
         {
-            if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode))
+            if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode)
+             && !IsGruenMetatile(sBackupMapData[j + width * i]))
                 sBackupMapData[j + width * i] = *mapView;
             mapView++;
         }
