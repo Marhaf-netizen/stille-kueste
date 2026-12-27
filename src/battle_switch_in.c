@@ -9,6 +9,8 @@
 #include "config_changes.h"
 #include "constants/battle.h"
 #include "constants/moves.h"
+#include "battle_setup.h"
+#include "constants/opponents.h"
 
 static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues);
 static bool32 TryHazardsOnSwitchIn(enum BattlerId battler, enum Ability ability, enum HoldEffect holdEffect, enum Hazards hazardType);
@@ -273,6 +275,11 @@ static bool32 FirstEventBlockEvents(struct BattleCalcValues *calcValues)
         }
         break;
     case FIRST_EVENT_BLOCK_GENERAL_ABILITIES:
+        // Stille Kueste v2.5.1: CHEMIKER MAIK (TRAINER_TYRON) - seine HIGHES ENTON sind beim Einwechseln sofort verwirrt
+        if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && !IsOnPlayerSide(battler)
+         && TRAINER_BATTLE_PARAM.opponentA == TRAINER_TYRON
+         && gBattleMons[battler].volatiles.confusionTimer == 0)
+            gBattleMons[battler].volatiles.confusionTimer = 4;
         if (TryPrimalReversion(battler)
          || AbilityBattleEffects(ABILITYEFFECT_ON_SWITCHIN, battler, calcValues->abilities[battler], MOVE_NONE, gBattleStruct->battlerState[battler].switchIn)
          || TryClearIllusion(battler, calcValues->abilities[battler]))

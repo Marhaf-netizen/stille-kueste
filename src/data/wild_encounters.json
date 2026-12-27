@@ -36923,6 +36923,75 @@
           }
         },
         {
+          "map": "MAP_WANDERDUENEN",
+          "base_label": "gWanderduenen",
+          "land_mons": {
+            "encounter_rate": 10,
+            "mons": [
+              {
+                "min_level": 32,
+                "max_level": 34,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 32,
+                "max_level": 34,
+                "species": "SPECIES_TRAPINCH"
+              },
+              {
+                "min_level": 33,
+                "max_level": 35,
+                "species": "SPECIES_HIPPOPOTAS"
+              },
+              {
+                "min_level": 33,
+                "max_level": 35,
+                "species": "SPECIES_SILICOBRA"
+              },
+              {
+                "min_level": 34,
+                "max_level": 36,
+                "species": "SPECIES_SANDSHREW"
+              },
+              {
+                "min_level": 34,
+                "max_level": 36,
+                "species": "SPECIES_TRAPINCH"
+              },
+              {
+                "min_level": 35,
+                "max_level": 36,
+                "species": "SPECIES_HIPPOPOTAS"
+              },
+              {
+                "min_level": 35,
+                "max_level": 36,
+                "species": "SPECIES_SILICOBRA"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_KABUTO"
+              },
+              {
+                "min_level": 32,
+                "max_level": 35,
+                "species": "SPECIES_SHIELDON"
+              },
+              {
+                "min_level": 34,
+                "max_level": 36,
+                "species": "SPECIES_AERODACTYL"
+              },
+              {
+                "min_level": 34,
+                "max_level": 36,
+                "species": "SPECIES_KABUTO"
+              }
+            ]
+          }
+        },
+        {
           "map": "MAP_FUNKHOEHE",
           "base_label": "gFunkhoehe",
           "land_mons": {

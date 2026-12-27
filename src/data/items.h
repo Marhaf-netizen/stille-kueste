@@ -7242,6 +7242,39 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_PokeBall,
     },
 
+    // Stille Kueste v2.5.1
+    [ITEM_SCHRIFTLESER] =
+    {
+        .name = ITEM_NAME("Schriftleser"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "KLIPPs Zusatz für den\n"
+            "POKéDEX. Übersetzt die\n"
+            "SCHRIFT DER ALTEN."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_DevonScope,
+        .iconPalette = gItemIconPalette_DevonScope,
+    },
+
+    [ITEM_DUENENKRAUT] =
+    {
+        .name = ITEM_NAME("Dünenkraut"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Ein zähes Kraut aus den\n"
+            "WANDERDÜNEN. Riecht\n"
+            "seltsam süß."),
+        .importance = 1,
+        .pocket = POCKET_KEY_ITEMS,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_RevivalHerb,
+        .iconPalette = gItemIconPalette_RevivalHerb,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

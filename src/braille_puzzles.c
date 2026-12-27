@@ -166,6 +166,7 @@ static void Task_SealedChamberShakingEffect(u8 taskId)
 
 bool8 ShouldDoBrailleRegirockEffect(void)
 {
+    return FALSE;   // Stille Kueste v2.5.1: die Pforte bleibt bis v2.5.2 zu (eigenes Raetsel kommt dann)
     if (!FlagGet(FLAG_SYS_REGIROCK_PUZZLE_COMPLETED)
         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DESERT_RUINS)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DESERT_RUINS))

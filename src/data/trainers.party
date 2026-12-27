@@ -13120,17 +13120,61 @@ Level: 15
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_TYRON ===
-Name: TYRON
-Class: Camper
-Pic: Camper
+Name: MAIK
+Class: Super Nerd Frlg
+Pic: Super Nerd Frlg
 Gender: Male
-Music: Male
+Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Sandshrew
-Level: 19
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+HIGHES ENTON (Psyduck) (M)
+Level: 30
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Water Pulse
+- Screech
+- Fury Swipes
+
+HIGHES ENTON (Psyduck) (M)
+Level: 30
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Water Pulse
+- Screech
+- Fury Swipes
+
+HIGHES ENTON (Psyduck) (M)
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Water Pulse
+- Screech
+- Fury Swipes
+
+HIGHES ENTON (Psyduck) (M)
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Water Pulse
+- Screech
+- Fury Swipes
+
+HIGHES ENTON (Psyduck) (M)
+Level: 31
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Water Pulse
+- Screech
+- Fury Swipes
+
+HIGHES ENTON (Psyduck) (M)
+Level: 32
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Confusion
+- Water Pulse
+- Screech
+- Fury Swipes
 
 === TRAINER_CELINA ===
 Name: CELINA

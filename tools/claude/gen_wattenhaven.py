@@ -9,7 +9,7 @@ import sys, struct, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import baeume
 root = sys.argv[1]
-W, H = 40, 40
+W, H = 48, 40   # v2.5.1: 8 Spalten rechts dazu (Weg in die WANDERDUENEN, nur General-Metatiles)
 # ~ Meer (immer Wasser)  w Watt  q Kai  L Anleger (Kai, begehbar bis ans Wasser)  g Gras  p Pflasterweg  T Wald
 KARTE = '''
 wwwwwwwwwwwwwwwwwwqTTTTTTTTTTTTTTTTTTTTT
@@ -53,8 +53,16 @@ www~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~CCCCCC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~CCCCCC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~CCCCCC
 '''.strip('\n').split('\n')
-assert len(KARTE) == H and all(len(r) == W for r in KARTE), [(i, len(r)) for i, r in enumerate(KARTE) if len(r) != W]
-G = [list(r) for r in KARTE]
+assert len(KARTE) == H and all(len(r) == 40 for r in KARTE), [(i, len(r)) for i, r in enumerate(KARTE) if len(r) != 40]
+G = [list(r + ('T' if y < 26 else 'C') * (W - 40)) for y, r in enumerate(KARTE)]
+# v2.5.1: Weg nach Osten in die WANDERDUENEN (Zeilen 16-17): Pflaster bis x 34, ab x 35 Sandweg aus General
+# (s, bis an den Rand; die WANDERDUENEN sind rechts mit Versatz 0 angeschlossen). Lichtung (38-39, 14-15) fuer MAIK.
+for x in range(31, 35): G[17][x] = 'p'
+for x in (33, 34): G[16][x] = 'p'
+for y in (16, 17):
+    for x in range(35, W): G[y][x] = 's'
+for y in (14, 15):
+    for x in (38, 39): G[y][x] = 'g'
 # Priele im Watt (bleiben bei Ebbe Wasser): ein Priel vom Hafenbecken nach Norden und ein Tuempel
 for y in range(14, 27):
     x0 = 8 if y > 20 else 9 if y > 17 else 10
@@ -84,6 +92,10 @@ for y in range(H):
         elif k == 'T':
             baum = lambda xx, yy: at(xx, yy) == 'T' or (yy < 0 and xx >= 19)
             M[x, y] = [baeume.general(x, y, baum(x, y - 1), baum(x, y + 1)), 1, 3]
+        elif k == 's':                                  # Sandweg aus General (0x118-0x12A), am rechten Rand offen
+            f = lambda xx, yy: at(xx, yy) not in 'sp' and xx < W
+            N, S = f(x, y - 1), f(x, y + 1)
+            M[x, y] = [0x119 if N else 0x129 if S else 0x121, 0, 3]
         elif k == 'p':
             f = lambda c: c in 'gT'
             N, S, L, R = f(n), f(s), f(w), f(e)
@@ -120,7 +132,7 @@ stamp(*LADEN, [[0x028, 0x029, 0x029, 0x02B], r4(0x030), r4(0x038), [0x060, 0x041
 stamp(*TAUCHER, HAUS, {0x2DC})                                                                         # Taucherhaus
 stamp(*FISCHER, HAUS, {0x2DC})                                                                         # Fischerhaus
 for x, y in ((24, 6), (33, 9), (21, 18), (28, 16)): put(x, y, 0x003)                                   # Schilder
-for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (32, 15), (33, 15), (33, 16), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen
+for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (32, 15), (33, 15), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen
 for x, y, m in ((32, 19, 0x33E), (33, 19, 0x33F), (33, 20, 0x20C), (19, 23, 0x33F), (20, 23, 0x33E), (19, 22, 0x20C)):
     put(x, y, m)                                                                                       # Kisten
 for x, y in ((22, 24), (27, 24), (31, 24), (19, 20)): put(x, y, 0x32D)                                 # Poller
@@ -155,7 +167,8 @@ for x, y in ((3, 3), (14, 9), (6, 17), (13, 19), (2, 13)):                      
     assert sand(x, y); E[x, y] = [0x12E, 1, 3]
 
 # ---------------------------------------------------------------- Dateien schreiben
-assert all(M[x, y][0] < 0x200 for y in range(H - 8, H) for x in range(W)), 'Kartenuebergang nur General'
+assert all(M[x, y][0] < 0x200 for y in range(H - 8, H) for x in range(W)), 'Kartenuebergang unten nur General'
+assert all(M[x, y][0] < 0x200 for y in range(H) for x in range(W - 8, W)), 'Kartenuebergang rechts nur General'
 def schreibe(name, K):
     d = root + '/data/layouts/' + name; os.makedirs(d, exist_ok=True)
     open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', K[x, y][0] | K[x, y][1] << 10 | K[x, y][2] << 12) for y in range(H) for x in range(W)))

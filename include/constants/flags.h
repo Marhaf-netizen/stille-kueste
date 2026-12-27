@@ -2502,5 +2502,7 @@
 #define FLAG_SMILLA_KAI_WEG       FLAG_UNUSED_0x283   // gesetzt = SMILLA am Kai versteckt (ab Stand 41)
 #define FLAG_SMILLA_HAUS_WEG      FLAG_UNUSED_0x284   // gesetzt = SMILLA im TAUCHERHAUS versteckt (vor Stand 41)
 #define FLAG_EBBE                 FLAG_UNUSED_0x285   // gesetzt = Ebbe in WATTENHAVEN (Karte LAYOUT_WATTENHAVEN_EBBE, Watt trocken)
+#define FLAG_MAIK_KRAUT           FLAG_UNUSED_0x286   // v2.5.1: DUENENKRAUT an MAIK gegeben (Lohn TM PSYCHOKINESE)
+#define FLAG_SCHRIFTLESER         FLAG_UNUSED_0x287   // v2.5.1: KLIPP hat ueber SMILLAs Funk den SCHRIFTLESER geschickt
 
 #endif // GUARD_CONSTANTS_FLAGS_H

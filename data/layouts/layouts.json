@@ -9536,7 +9536,7 @@
     {
       "id": "LAYOUT_WATTENHAVEN",
       "name": "Wattenhaven_Layout",
-      "width": 40,
+      "width": 48,
       "height": 40,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Slateport",
@@ -9547,12 +9547,23 @@
     {
       "id": "LAYOUT_WATTENHAVEN_EBBE",
       "name": "Wattenhaven_Ebbe_Layout",
-      "width": 40,
+      "width": 48,
       "height": 40,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_Slateport",
       "border_filepath": "data/layouts/Wattenhaven_Ebbe/border.bin",
       "blockdata_filepath": "data/layouts/Wattenhaven_Ebbe/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WANDERDUENEN",
+      "name": "Wanderduenen_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Mauville",
+      "border_filepath": "data/layouts/Wanderduenen/border.bin",
+      "blockdata_filepath": "data/layouts/Wanderduenen/map.bin",
       "layout_version": "emerald"
     }
   ]

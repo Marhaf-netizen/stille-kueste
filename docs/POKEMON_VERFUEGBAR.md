@@ -29,6 +29,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Funkhöhe | Pampuli, Pachirisu, Waaty, Panzaeron, Zapplardin, selten Rotom | 26–28 |
 | Seeweg (v2.4, beim Surfen mit KLIPPs LAPRAS) | Tentacha, Wailmer, Normifin, Pelipper, selten Tentoxa | 28–32 |
 | Wattenhaven (v2.5, beim Surfen im Hafen und bei Flut über dem Watt) | Tentacha, Wailmer, Normifin, Pelipper, selten Tentoxa | 28–32 |
+| Wanderdünen (v2.5.1, im Sand) | Sandan, Knacklion, Hippopotas, Sankabuh, selten Kabuto und Schilterus, sehr selten Aerodactyl | 32–36 |
 
 Zusammen 57 Arten (49 wild, dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe.
 

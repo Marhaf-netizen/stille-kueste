@@ -7,6 +7,8 @@
 @ vom LAPRAS keinen Schritt-Trigger ausloest. Treppe ins Watt: (18, 13-14). Am Westrand (x 1) geht es noch nicht nach RUNGHOLT (bis v2.6).
 @ VAR_UNUSED_0x404E: 41 = in Wattenhaven angekommen, SMILLA am Kai getroffen.
 @ FLAG_SMILLA_KAI_WEG / FLAG_SMILLA_HAUS_WEG: SMILLA am Kai (vor 41) bzw. im TAUCHERHAUS (ab 41).
+@ v2.5.1: Rechts (Versatz 0) die WANDERDUENEN; auf dem Weg (38, 16-17) sperren CHEMIKER MAIK (TRAINER_TYRON)
+@ und sein ENTON, bis MAIK besiegt ist (Trigger x 36). Nebenquest DUENENKRAUT (FLAG_MAIK_KRAUT, Lohn TM PSYCHOKINESE).
 @ Innenraeume aus Moosbach: Center = MossdeepCity_PokemonCenter_1F, Laden = MossdeepCity_Mart,
 @ TAUCHERHAUS = MossdeepCity_House2, Fischerhaus = MossdeepCity_House1. Heilort HEAL_LOCATION_MOSSDEEP_CITY.
 
@@ -21,7 +23,16 @@ Wattenhaven_OnTransition:
 	call_if_set FLAG_EBBE, Wattenhaven_EventScript_KarteEbbe
 	clearflag FLAG_SMILLA_KAI_WEG
 	call_if_ge VAR_UNUSED_0x404E, 41, Wattenhaven_EventScript_SmillaWeg
+	call Wattenhaven_EventScript_MaikPlatz
 	end
+
+@ v2.5.1: nach dem Kampf stehen MAIK und sein ENTON auf der Lichtung neben dem Weg
+Wattenhaven_EventScript_MaikPlatz::
+	goto_if_not_defeated TRAINER_TYRON, Common_EventScript_NopReturn
+	setobjectxyperm LOCALID_WATT_MAIK, 38, 15
+	setobjectmovementtype LOCALID_WATT_MAIK, MOVEMENT_TYPE_FACE_DOWN
+	setobjectxyperm LOCALID_WATT_ENTON, 39, 15
+	return
 
 Wattenhaven_OnResume:
 	call Grauwasser_EventScript_SetTime
@@ -285,3 +296,146 @@ Wattenhaven_Text_Hafenschild:
 Wattenhaven_Text_FischerSchild:
 	.string "Haus der Fischerfamilie\n"
 	.string "BROERSEN$"
+
+@ ---------------------------------------------------------------
+@ v2.5.1: CHEMIKER MAIK sperrt den Weg in die WANDERDUENEN
+Wattenhaven_EventScript_MaikSperre::
+	goto_if_defeated TRAINER_TYRON, Wattenhaven_EventScript_MaikNichts
+	lockall
+	playse SE_PIN
+	applymovement LOCALID_WATT_MAIK, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	goto Wattenhaven_EventScript_MaikKampf
+
+Wattenhaven_EventScript_MaikNichts:
+	end
+
+Wattenhaven_EventScript_Maik::
+	lock
+	faceplayer
+	goto_if_not_defeated TRAINER_TYRON, Wattenhaven_EventScript_MaikKampf
+	goto_if_set FLAG_MAIK_KRAUT, Wattenhaven_EventScript_MaikFertig
+	checkitem ITEM_DUENENKRAUT
+	goto_if_eq VAR_RESULT, TRUE, Wattenhaven_EventScript_MaikKraut
+	msgbox Wattenhaven_Text_MaikAuftrag, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_EventScript_MaikKampf:
+	msgbox Wattenhaven_Text_MaikIntro, MSGBOX_DEFAULT
+	closemessage
+	trainerbattle_no_intro TRAINER_TYRON, Wattenhaven_Text_MaikNiederlage
+	msgbox Wattenhaven_Text_MaikDanach, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_WATT_MAIK, Common_Movement_WalkUp
+	applymovement LOCALID_WATT_ENTON, Wattenhaven_Movement_EntonWeg
+	waitmovement 0
+	call Wattenhaven_EventScript_MaikPlatz
+	releaseall
+	end
+
+Wattenhaven_Movement_EntonWeg:
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+Wattenhaven_EventScript_MaikKraut:
+	msgbox Wattenhaven_Text_MaikKraut1, MSGBOX_DEFAULT
+	removeitem ITEM_DUENENKRAUT
+	playmoncry SPECIES_PSYDUCK, CRY_MODE_NORMAL
+	applymovement LOCALID_WATT_ENTON, Common_Movement_ExclamationMark
+	waitmovement 0
+	waitmoncry
+	msgbox Wattenhaven_Text_MaikKraut2, MSGBOX_DEFAULT
+	giveitem ITEM_TM_PSYCHIC
+	setflag FLAG_MAIK_KRAUT
+	msgbox Wattenhaven_Text_MaikKraut3, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_EventScript_MaikFertig:
+	msgbox Wattenhaven_Text_MaikFertig, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_EventScript_Enton::
+	lock
+	playmoncry SPECIES_PSYDUCK, CRY_MODE_NORMAL
+	msgbox Wattenhaven_Text_Enton, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+
+Wattenhaven_Text_MaikIntro:
+	.string "MAIK: Ey! Wo willst du hin?\p"
+	.string "In die DÜNEN? Vergiss es,\n"
+	.string "Alter. Hier kommt keiner\l"
+	.string "durch, der nicht an mir\l"
+	.string "vorbei ist.\p"
+	.string "Was glotzt du so? Noch nie\n"
+	.string "sechs ENTON gesehen?\p"
+	.string "Ich bin CHEMIKER. Ich hab\n"
+	.string "mir die ENTON geholt, um\l"
+	.string "meine Kopfschmerzen besser\l"
+	.string "zu verstehen.\p"
+	.string "Die haben ja auch immer\n"
+	.string "Kopfweh. Genau wie ich.\p"
+	.string "Inzwischen weiß ich, was\n"
+	.string "hilft: CANNABIS und saure\l"
+	.string "SKITTLES. Mir und den ENTON.\l"
+	.string "Wissenschaft, Mann!\p"
+	.string "Und jetzt verpiss dich…\p"
+	.string "Nee, warte. Erst kriegst du\n"
+	.string "eins auf die Fresse.\l"
+	.string "HIGHES ENTON, los!$"
+
+Wattenhaven_Text_MaikNiederlage:
+	.string "Scheiße… mein Kopf…\n"
+	.string "Das ging zu schnell, Mann.$"
+
+Wattenhaven_Text_MaikDanach:
+	.string "MAIK: Okay, okay. Geh halt\n"
+	.string "durch, du Streber.\p"
+	.string "Aber wenn du eh in den\n"
+	.string "DÜNEN rumläufst…\p"
+	.string "Ganz hinten oben in den\n"
+	.string "DÜNEN wächst DÜNENKRAUT.\l"
+	.string "Riecht süß. Echt guter Stoff.\p"
+	.string "Bring's mir, dann kriegst du\n"
+	.string "was Schönes. Ehrenwort.$"
+
+Wattenhaven_Text_MaikAuftrag:
+	.string "MAIK: Und? Hast du mein\n"
+	.string "DÜNENKRAUT? Nein?\p"
+	.string "Ganz hinten oben in den\n"
+	.string "DÜNEN, Mann. Wo der Wald\l"
+	.string "eine Ecke macht.$"
+
+Wattenhaven_Text_MaikKraut1:
+	.string "MAIK: Riechst du das?\n"
+	.string "Ist das… DÜNENKRAUT?\p"
+	.string "Du gibst MAIK das\n"
+	.string "DÜNENKRAUT.$"
+
+Wattenhaven_Text_MaikKraut2:
+	.string "MAIK: Alter. ALTER!\n"
+	.string "Du bist ja doch kein Spießer.\p"
+	.string "Hier, nimm. Ehrlich verdient.$"
+
+Wattenhaven_Text_MaikKraut3:
+	.string "MAIK: Das ist PSYCHOKINESE.\n"
+	.string "Meine ENTON kriegen das eh\l"
+	.string "nie hin. Viel zu verpeilt.$"
+
+Wattenhaven_Text_MaikFertig:
+	.string "MAIK: Die ENTON und ich\n"
+	.string "machen jetzt Pause.\l"
+	.string "Eine lange Pause.$"
+
+Wattenhaven_Text_Enton:
+	.string "ENTON schwankt und hält sich\n"
+	.string "mit beiden Flossen den Kopf.\p"
+	.string "Psy… aaay…$"

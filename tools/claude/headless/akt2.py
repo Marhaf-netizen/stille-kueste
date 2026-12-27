@@ -198,6 +198,17 @@ def wattenhaven(g):                                # v2.5: bei Flut in den Hafen
     g.step(UP); g.run(30); g.mash(shots=('smilla', 4))  # Trigger (24,24): SMILLA
     assert g.var(STORY) >= 41, g.var(STORY)
     g.cmd('F /tmp/wattenhaven.state'); status('v2.5 fertig (WATTENHAVEN, SMILLA getroffen)')
+    duenen(g)
+
+
+def duenen(g):                                     # v2.5.1: SCHRIFTLESER von KLIPP (TAUCHERHAUS), MAIK, WANDERDUENEN
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    g.goto(31, 7); cross(g, UP, 'MossdeepCity_House2'); g.run(60)
+    g.goto(4, 5); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 40); g.mash()
+    g.goto(3, 8); cross(g, DOWN, 'Wattenhaven'); g.run(60)
+    g.goto(35, 16); g.step(RIGHT); g.run(30); g.mash(limit=8000)   # MAIK (Trigger x 36), sechs ENTON
+    g.goto(47, 16); cross(g, RIGHT, 'Wanderduenen'); g.run(60)
+    g.cmd('F /tmp/wanderduenen.state'); status('v2.5.1 fertig (WANDERDUENEN, MAIK besiegt)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

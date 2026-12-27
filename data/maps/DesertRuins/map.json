@@ -34,8 +34,8 @@
       "x": 8,
       "y": 29,
       "elevation": 3,
-      "dest_map": "MAP_ROUTE111",
-      "dest_warp_id": "1"
+      "dest_map": "MAP_WANDERDUENEN",
+      "dest_warp_id": "0"
     },
     {
       "x": 8,
@@ -60,7 +60,7 @@
       "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "DesertRuins_EventScript_CaveEntranceMiddle"
+      "script": "DesertRuins_EventScript_Pforte"
     },
     {
       "type": "sign",
@@ -68,7 +68,7 @@
       "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "DesertRuins_EventScript_CaveEntranceSide"
+      "script": "DesertRuins_EventScript_Pforte"
     },
     {
       "type": "sign",
@@ -76,7 +76,23 @@
       "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
-      "script": "DesertRuins_EventScript_CaveEntranceSide"
+      "script": "DesertRuins_EventScript_Pforte"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DesertRuins_EventScript_Tafel1"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 20,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "DesertRuins_EventScript_Tafel2"
     }
   ]
 }
