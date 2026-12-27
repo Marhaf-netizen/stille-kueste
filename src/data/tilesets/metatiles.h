@@ -78,6 +78,9 @@ const u16 gMetatileAttributes_Salzhoeft[] = INCBIN_U16("data/tilesets/secondary/
 const u16 gMetatiles_Leuchtturm[] = INCBIN_U16("data/tilesets/secondary/leuchtturm/metatiles.bin");
 const u16 gMetatileAttributes_Leuchtturm[] = INCBIN_U16("data/tilesets/secondary/leuchtturm/metatile_attributes.bin");
 
+const u16 gMetatiles_Turmspitze[] = INCBIN_U16("data/tilesets/secondary/turmspitze/metatiles.bin");
+const u16 gMetatileAttributes_Turmspitze[] = INCBIN_U16("data/tilesets/secondary/turmspitze/metatile_attributes.bin");
+
 const u16 gMetatiles_PokemonSchool[] = INCBIN_U16("data/tilesets/secondary/pokemon_school/metatiles.bin");
 const u16 gMetatileAttributes_PokemonSchool[] = INCBIN_U16("data/tilesets/secondary/pokemon_school/metatile_attributes.bin");
 

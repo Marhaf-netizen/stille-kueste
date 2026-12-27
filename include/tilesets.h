@@ -22,6 +22,7 @@ extern const struct Tileset gTileset_Fennhusen;
 extern const struct Tileset gTileset_Salzhoeft;
 extern const struct Tileset gTileset_Basis;
 extern const struct Tileset gTileset_Leuchtturm;
+extern const struct Tileset gTileset_Turmspitze;
 extern const struct Tileset gTileset_Dewford;
 extern const struct Tileset gTileset_Lilycove;
 extern const struct Tileset gTileset_Mossdeep;

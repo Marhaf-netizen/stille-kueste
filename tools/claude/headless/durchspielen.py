@@ -134,15 +134,18 @@ def tower():                                   # von Ankerbrueck (auch nach Nied
         if g.map() != 'Ankerbrueck': out(7, 8)
         g.goto(26, 13); g.step(UP); g.run(60); g.mash(shots=('turm_ankunft', 8))
 def mirror(x, y, k, name=None):              # Spiegel von (x,y) aus in Richtung k anstossen
-    g.goto(x, y); g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+    g.goto(x, y); g.step(k); g.run(10); g.key(A, 3, 60)
     if name: g.shot(name)
     g.mash()
 tower(); status('Leuchtturm'); g.shot('turm_start')
 g.goto(8, 16); talk(8, 16, DOWN, 'jost')
-mirror(8, 13, RIGHT, 'spiegel_falsch'); mirror(8, 13, RIGHT)         # Spiegel 3 hin und zurueck
-mirror(5, 16, UP, 'spiegel_1'); mirror(9, 12, DOWN, 'spiegel_geloest')
+# v2.4.3: elf Spiegel, sieben davon umstellen (Loesung siehe leuchtturm_test.py / gen_leuchtturm.py)
+mirror(9, 16, DOWN, 'spiegel_falsch'); mirror(9, 16, DOWN)              # Irrweg-Spiegel hin und zurueck
+for n, (x, y, k) in enumerate(((3, 10, UP), (8, 9, RIGHT), (10, 11, LEFT), (4, 11, RIGHT), (5, 16, UP), (3, 16, UP))):
+    mirror(x, y, k, 'spiegel_1' if n == 0 else None)
+mirror(7, 13, LEFT, 'spiegel_geloest')
 print('Gitter offen', g.flag(0x30), 'Spiegel', g.var(0x4083))
-mirror(9, 12, DOWN, 'spiegel_fest')
+mirror(7, 13, LEFT, 'spiegel_fest')
 g.cmd('F /tmp/vor_edda.state')                # fuer edda_test.py
 import edda_hilfe
 n = 0

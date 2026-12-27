@@ -1,4 +1,5 @@
 @ Turmspitze des Leuchtturms (v1.0), Szene 9: Cliffhanger und Ende der Demo.
+@ Seit v2.4.3 runde Galerie mit eigenem Tileset (tools/claude/gen_turmspitze.py), Tuer (13,9).
 @ VAR_UNUSED_0x404E: 13 = Edda besiegt (Szene startet beim Betreten), 14 = Boot gesehen, Demo zu Ende
 @ FLAG_UNUSED_0x031: gesetzt = Boot und MARIN versteckt
 @ FLAG_UNUSED_0x032: gesetzt = EDDA oben versteckt (sie kommt nur in der Szene herauf)
@@ -142,6 +143,14 @@ Leuchtturmspitze_EventScript_Laterne::
 	msgbox Leuchtturmspitze_Text_Laterne, MSGBOX_SIGN
 	end
 
+Leuchtturmspitze_EventScript_GelaenderSued::
+	msgbox Leuchtturmspitze_Text_GelaenderSued, MSGBOX_SIGN
+	end
+
+Leuchtturmspitze_EventScript_GelaenderOst::
+	msgbox Leuchtturmspitze_Text_GelaenderOst, MSGBOX_SIGN
+	end
+
 Leuchtturmspitze_EventScript_Edda::
 	msgbox Leuchtturm_Text_EddaNachSpitze, MSGBOX_NPC
 	end
@@ -149,12 +158,9 @@ Leuchtturmspitze_EventScript_Edda::
 @ ---------------------------------------------------------------- Bewegungen
 Leuchtturmspitze_Movement_Heraus:
 	walk_down
-	walk_down
-	walk_down
 	step_end
 
 Leuchtturmspitze_Movement_ZumRand:
-	walk_down
 	walk_right
 	walk_right
 	walk_right
@@ -189,9 +195,6 @@ Leuchtturmspitze_Movement_Hinaus:
 
 Leuchtturmspitze_Movement_EddaKommt:
 	walk_down
-	walk_down
-	walk_down
-	walk_down
 	walk_right
 	walk_right
 	face_right
@@ -200,9 +203,6 @@ Leuchtturmspitze_Movement_EddaKommt:
 Leuchtturmspitze_Movement_EddaGeht:
 	walk_left
 	walk_left
-	walk_up
-	walk_up
-	walk_up
 	walk_up
 	step_end
 
@@ -270,6 +270,18 @@ Leuchtturmspitze_Text_DemoEnde:
 	.string "wir gesehen haben.\p"
 	.string "Und dann schlaf. Morgen wird\n"
 	.string "ein langer Tag.$"
+
+Leuchtturmspitze_Text_GelaenderSued:
+	.string "Tief unten schlagen die\n"
+	.string "Wellen gegen den Turm.\p"
+	.string "Der Wind zerrt an deiner\n"
+	.string "Jacke.$"
+
+Leuchtturmspitze_Text_GelaenderOst:
+	.string "Das Geländer ist kalt und\n"
+	.string "nass vom Salz.\p"
+	.string "Ringsum nur Meer, so weit\n"
+	.string "das Licht reicht.$"
 
 Leuchtturmspitze_Text_Laterne:
 	.string "Die große Laterne. Hinter dem\n"

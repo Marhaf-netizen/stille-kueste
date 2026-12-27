@@ -9437,10 +9437,10 @@
     {
       "id": "LAYOUT_LEUCHTTURMSPITZE",
       "name": "Leuchtturmspitze_Layout",
-      "width": 26,
-      "height": 14,
+      "width": 30,
+      "height": 20,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Ankerbrueck",
+      "secondary_tileset": "gTileset_Turmspitze",
       "border_filepath": "data/layouts/Leuchtturmspitze/border.bin",
       "blockdata_filepath": "data/layouts/Leuchtturmspitze/map.bin",
       "layout_version": "emerald"

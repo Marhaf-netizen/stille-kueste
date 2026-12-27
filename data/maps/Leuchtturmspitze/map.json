@@ -18,8 +18,8 @@
     {
       "local_id": "LOCALID_SPITZE_MARIN",
       "graphics_id": "OBJ_EVENT_GFX_WALLY",
-      "x": 16,
-      "y": 7,
+      "x": 19,
+      "y": 11,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -32,8 +32,8 @@
     {
       "local_id": "LOCALID_SPITZE_BOOT",
       "graphics_id": "OBJ_EVENT_GFX_MR_BRINEYS_BOAT",
-      "x": 16,
-      "y": 7,
+      "x": 19,
+      "y": 11,
       "elevation": 1,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 0,
@@ -46,8 +46,8 @@
     {
       "local_id": "LOCALID_SPITZE_EDDA",
       "graphics_id": "OBJ_EVENT_GFX_WINONA",
-      "x": 10,
-      "y": 2,
+      "x": 13,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -60,8 +60,8 @@
   ],
   "warp_events": [
     {
-      "x": 10,
-      "y": 2,
+      "x": 13,
+      "y": 9,
       "elevation": 0,
       "dest_map": "MAP_LEUCHTTURM",
       "dest_warp_id": "2"
@@ -70,8 +70,8 @@
   "coord_events": [
     {
       "type": "trigger",
-      "x": 10,
-      "y": 2,
+      "x": 13,
+      "y": 9,
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
@@ -81,11 +81,35 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 10,
-      "y": 1,
+      "x": 13,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Leuchtturmspitze_EventScript_Laterne"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturmspitze_EventScript_GelaenderSued"
+    },
+    {
+      "type": "sign",
+      "x": 18,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturmspitze_EventScript_GelaenderOst"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturmspitze_EventScript_GelaenderOst"
     }
   ]
 }

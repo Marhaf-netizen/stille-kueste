@@ -60,6 +60,36 @@ Leuchtturm_EventScript_Spiegel4::
 	goto Leuchtturm_EventScript_Spiegel
 	end
 
+Leuchtturm_EventScript_Spiegel5::
+	setvar VAR_0x8004, 5
+	goto Leuchtturm_EventScript_Spiegel
+	end
+
+Leuchtturm_EventScript_Spiegel6::
+	setvar VAR_0x8004, 6
+	goto Leuchtturm_EventScript_Spiegel
+	end
+
+Leuchtturm_EventScript_Spiegel7::
+	setvar VAR_0x8004, 7
+	goto Leuchtturm_EventScript_Spiegel
+	end
+
+Leuchtturm_EventScript_Spiegel8::
+	setvar VAR_0x8004, 8
+	goto Leuchtturm_EventScript_Spiegel
+	end
+
+Leuchtturm_EventScript_Spiegel9::
+	setvar VAR_0x8004, 9
+	goto Leuchtturm_EventScript_Spiegel
+	end
+
+Leuchtturm_EventScript_Spiegel10::
+	setvar VAR_0x8004, 10
+	goto Leuchtturm_EventScript_Spiegel
+	end
+
 Leuchtturm_EventScript_Spiegel::
 	lockall
 	goto_if_set FLAG_UNUSED_0x030, Leuchtturm_EventScript_SpiegelFest
@@ -226,6 +256,8 @@ Leuchtturm_Text_JostTipp:
 	.string "Das Licht knickt an jedem\n"
 	.string "Spiegel ab. In den Fässern\l"
 	.string "bleibt es stecken.\p"
+	.string "Manchen Spiegel trifft das\n"
+	.string "Licht sogar zweimal.\p"
 	.string "Und zuletzt muss es von unten\n"
 	.string "in die Linse fallen.$"
 

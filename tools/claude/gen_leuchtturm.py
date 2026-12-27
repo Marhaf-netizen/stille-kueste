@@ -14,9 +14,30 @@ W, H = 13, 19
 
 # ---------------------------------------------------------------- Raetsel (gleich wie in src/leuchtturm.c)
 LAMP, GATE = (0, 13), (6, 6)
-MIRRORS = [(9, 15), (5, 15), (6, 10), (9, 13), (5, 10)]
-BARRELS = [(4, 14), (9, 11)]
+# v2.4.3: elf Spiegel, fuenf Faesser; Spiegel 0 wird zweimal getroffen, 8-10 sind Irrwege
+MIRRORS = [(5, 13), (3, 9), (9, 9), (9, 11), (5, 11), (5, 15), (3, 15), (6, 13), (6, 15), (5, 17), (9, 17)]
+BARRELS = [(11, 17), (7, 14), (2, 12), (10, 7), (2, 7)]
 STATUES = [2, 10]
+START, LOESUNG = 0x6BB, 0x044                          # wie SPIEGEL_START / SPIEGEL_LOESUNG
+
+def strahl(zustand):                                   # wie VerfolgeStrahl in src/leuchtturm.c
+    blk = set(BARRELS) | {(x, y) for x in STATUES for y in (16, 17)}
+    x, y = LAMP; dx, dy = 1, 0; weg = []
+    for _ in range(200):
+        x += dx; y += dy
+        if (x, y) == GATE: return True, weg
+        if not (1 <= x <= 11 and 7 <= y <= 17) or (x, y) in blk: return False, weg
+        if (x, y) in MIRRORS:
+            i = MIRRORS.index((x, y)); weg.append(i)
+            dx, dy = (dy, dx) if zustand >> i & 1 else (-dy, -dx)
+    return False, weg
+loesungen = [z for z in range(1 << len(MIRRORS)) if strahl(z)[0]]
+benutzt = sorted(set(strahl(LOESUNG)[1]))
+assert {z & sum(1 << i for i in benutzt) for z in loesungen} == {LOESUNG, LOESUNG | 1}, loesungen
+assert not strahl(START)[0]
+print('Raetsel: Loesungen', len(loesungen), 'von', 1 << len(MIRRORS), 'Weg', strahl(LOESUNG)[1],
+      'Umstellungen ab Start', bin((START ^ LOESUNG) & sum(1 << i for i in benutzt)).count('1'))
+if '--pruefen' in sys.argv: sys.exit()
 
 # ---------------------------------------------------------------- Karte
 M = {}

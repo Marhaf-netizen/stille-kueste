@@ -272,6 +272,17 @@ const struct Tileset gTileset_Leuchtturm =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Turmspitze =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Turmspitze,
+    .palettes = gTilesetPalettes_Turmspitze,
+    .metatiles = gMetatiles_Turmspitze,
+    .metatileAttributes = gMetatileAttributes_Turmspitze,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Ankerbrueck =
 {
     .isCompressed = TRUE,

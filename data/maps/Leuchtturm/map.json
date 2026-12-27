@@ -70,24 +70,24 @@
   "bg_events": [
     {
       "type": "sign",
-      "x": 9,
-      "y": 15,
+      "x": 5,
+      "y": 13,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Leuchtturm_EventScript_Spiegel0"
     },
     {
       "type": "sign",
-      "x": 5,
-      "y": 15,
+      "x": 3,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Leuchtturm_EventScript_Spiegel1"
     },
     {
       "type": "sign",
-      "x": 6,
-      "y": 10,
+      "x": 9,
+      "y": 9,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Leuchtturm_EventScript_Spiegel2"
@@ -95,7 +95,7 @@
     {
       "type": "sign",
       "x": 9,
-      "y": 13,
+      "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Leuchtturm_EventScript_Spiegel3"
@@ -103,10 +103,58 @@
     {
       "type": "sign",
       "x": 5,
-      "y": 10,
+      "y": 11,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Leuchtturm_EventScript_Spiegel4"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Spiegel5"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Spiegel6"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Spiegel7"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Spiegel8"
+    },
+    {
+      "type": "sign",
+      "x": 5,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Spiegel9"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Spiegel10"
     },
     {
       "type": "sign",
@@ -142,7 +190,15 @@
     },
     {
       "type": "sign",
-      "x": 4,
+      "x": 11,
+      "y": 17,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Fass"
+    },
+    {
+      "type": "sign",
+      "x": 7,
       "y": 14,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
@@ -150,8 +206,24 @@
     },
     {
       "type": "sign",
-      "x": 9,
-      "y": 11,
+      "x": 2,
+      "y": 12,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Fass"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 7,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Leuchtturm_EventScript_Fass"
+    },
+    {
+      "type": "sign",
+      "x": 2,
+      "y": 7,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Leuchtturm_EventScript_Fass"

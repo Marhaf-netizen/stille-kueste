@@ -1,6 +1,7 @@
 // Die Stille Kueste: Lichtstrahl-Raetsel in der Leuchtturm-Arena (v0.9).
-// Die Lampe an der Westwand schickt einen Strahl nach Osten. Fuenf Spiegel lassen sich
-// zwischen "/" und "\" drehen (ein Bit je Spiegel in VAR_LEUCHTTURM_SPIEGEL). Trifft der
+// Die Lampe an der Westwand schickt einen Strahl nach Osten. Elf Spiegel (seit v2.4.3, vorher fuenf)
+// lassen sich zwischen "/" und "\" drehen (ein Bit je Spiegel in VAR_LEUCHTTURM_SPIEGEL, gespeichert
+// als Abweichung von der Startstellung SPIEGEL_START, damit 0 die Anfangsstellung ist). Trifft der
 // Strahl die Linse im Gitter, ist das Raetsel geloest. Karte und Metatiles erzeugt
 // tools/claude/gen_leuchtturm.py; Positionen und Nummern muessen mit dem Skript uebereinstimmen.
 #include "global.h"
@@ -34,8 +35,16 @@ enum { N = 1, O = 2, S = 4, W = 8 };
 
 static const u8 sLampe[2] = {0, 13};
 static const u8 sGitter[2] = {6, 6};
-static const u8 sSpiegel[][2] = {{9, 15}, {5, 15}, {6, 10}, {9, 13}, {5, 10}};
-static const u8 sFaesser[][2] = {{4, 14}, {9, 11}};
+// v2.4.3: Der Strahl muss Spiegel 0 zweimal passieren (erst nach Norden, dann von unten nach Osten);
+// drei Spiegel (8-10) sind Irrwege. Loesungen (Stellung, Bit = "\"): 0x044 und 0x045, nur die
+// Spiegel 2 (9,9) und 6 (3,15) stehen auf "\", Spiegel 0 ist gleich (die Schleife laeuft andersherum).
+// Pruefung: tools/claude/gen_leuchtturm.py --pruefen
+#define SPIEGEL_START   0x6BB
+#define SPIEGEL_LOESUNG 0x044
+static const u8 sSpiegel[][2] = {{5, 13}, {3, 9}, {9, 9}, {9, 11}, {5, 11}, {5, 15}, {3, 15}, {6, 13},
+                                 {6, 15}, {5, 17}, {9, 17}};
+static const u8 sFaesser[][2] = {{11, 17}, {7, 14}, {2, 12}, {10, 7}, {2, 7},
+                                 {2, 16}, {2, 17}, {10, 16}, {10, 17}};     // Faesser, dann Statuen
 
 static s32 FindeSpiegel(s32 x, s32 y)
 {
@@ -93,8 +102,17 @@ static bool32 VerfolgeStrahl(u8 masken[][BREITE], u16 zustand)
 void Leuchtturm_ZeichneStrahl(void)
 {
     u8 masken[Y_MAX + 1][BREITE] = {0};
-    u16 zustand = VarGet(VAR_LEUCHTTURM_SPIEGEL);
+    u16 zustand = VarGet(VAR_LEUCHTTURM_SPIEGEL) ^ SPIEGEL_START;
     bool32 treffer = VerfolgeStrahl(masken, zustand);
+    // Alte Spielstaende (Raetsel aus v0.9 schon geloest): Spiegel in die neue Loesung stellen
+    if (FlagGet(FLAG_LEUCHTTURM_OFFEN) && !treffer)
+    {
+        u8 leer[Y_MAX + 1][BREITE] = {0};
+        memcpy(masken, leer, sizeof(leer));
+        zustand = SPIEGEL_LOESUNG;
+        VarSet(VAR_LEUCHTTURM_SPIEGEL, zustand ^ SPIEGEL_START);
+        treffer = VerfolgeStrahl(masken, zustand);
+    }
     s32 x, y;
 
     for (y = Y_MIN; y <= Y_MAX; y++)
@@ -103,9 +121,9 @@ void Leuchtturm_ZeichneStrahl(void)
         {
             s32 i = FindeSpiegel(x, y);
             u16 mt;
-            if (IstFass(x, y))
-                continue;
-            if (i >= 0)
+            if (IstFass(x, y))          // Faesser und Statuen aus der Karte (auch nach dem Laden eines Spielstands)
+                mt = gMapHeader.mapLayout->map[x + y * gMapHeader.mapLayout->width];
+            else if (i >= 0)
                 mt = ((zustand & (1 << i)) ? MT_SPIEGEL_B : MT_SPIEGEL_A) + masken[y][x] + MAPGRID_IMPASSABLE;
             else if (masken[y][x])
                 mt = MT_STRAHL + masken[y][x];
