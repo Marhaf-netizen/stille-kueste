@@ -6,6 +6,9 @@
 @ VAR_RESULT zu ändern (ON_RESUME läuft auch nach dem Attacken-Erinnerer).
 @ Links die Funkerin am Funkgerät, Mitte der ATTACKEN-ERINNERER (5.000 P je Attacke),
 @ rechts TOMKE mit der Pflegestation (v2.3.6, ganz unten). Davor das VERMISSTENBRETT.
+@ v2.4: Das Schild ist weg; das VERMISSTENBRETT sind jetzt die zwei alten Geräte auf den Tresen
+@ (8,4) und (12,4), rundherum kleben die Zettel. Auf dem Tresen neben der Funkerin liegt ein
+@ Funkgerät (Figur OBJ_EVENT_GFX_FUNKGERAET bei (1,2), über den Tresen ansprechbar, gleiches Skript wie der Empfänger bei (3,3)).
 
 Funkraum_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Funkraum_OnTransition
@@ -322,7 +325,10 @@ Funkraum_Text_ErinnererTschuess:
 	.string "POKéMON etwas vergessen hat.$"
 
 Funkraum_Text_Brett:
-	.string "Das VERMISSTENBRETT.\n"
+	.string "Ein altes Gerät, das keiner\n"
+	.string "mehr braucht. Jetzt ist es\l"
+	.string "das VERMISSTENBRETT.\p"
+	.string "Rundherum kleben Zettel,\n"
 	.string "Zettel neben Zettel.$"
 
 Funkraum_Text_GrauMutter:

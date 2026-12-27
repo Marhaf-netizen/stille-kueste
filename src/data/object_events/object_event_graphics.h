@@ -230,6 +230,7 @@ const u32 gObjectEventPic_Truck[] = INCGFX_U32("graphics/object_events/pics/misc
 const u16 gObjectEventPal_Truck[] = INCGFX_U16("graphics/object_events/palettes/truck.pal", ".gbapal");
 const u16 gObjectEventPal_Vigoroth[] = INCGFX_U16("graphics/object_events/palettes/vigoroth.pal", ".gbapal");
 const u32 gObjectEventPic_BirchsBag[] = INCGFX_U32("graphics/object_events/pics/misc/birchs_bag.png", ".4bpp");
+const u32 gObjectEventPic_Funkgeraet[] = INCGFX_U32("graphics/object_events/pics/misc/funkgeraet.png", ".4bpp");   // Stille Kueste v2.4
 const u32 gObjectEventPic_EnemyZigzagoon[] = INCGFX_U32("graphics/object_events/pics/pokemon_old/enemy_zigzagoon.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u16 gObjectEventPal_EnemyZigzagoon[] = INCGFX_U16("graphics/object_events/palettes/enemy_zigzagoon.pal", ".gbapal");
 const u16 gObjectEventPal_Poochyena[] = INCGFX_U16("graphics/object_events/palettes/poochyena.pal", ".gbapal");

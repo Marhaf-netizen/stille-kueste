@@ -418,6 +418,7 @@ enum
     OBJ_EVENT_GFX_TISCHTENNIS,   // Stille Kueste v2.3.18: CHRISTIAN
     OBJ_EVENT_GFX_GLUMANDA_LIEGT,   // Stille Kueste v2.4.1: zurueckgelassenes GLUMANDA
     OBJ_EVENT_GFX_ULF_LIEGT,        // Stille Kueste v2.4.1: ULF am Boden
+    OBJ_EVENT_GFX_FUNKGERAET,    // Stille Kueste v2.4: Funkgeraet auf dem Tresen im FUNKRAUM
     NUM_OBJ_EVENT_GFX,
 };
 

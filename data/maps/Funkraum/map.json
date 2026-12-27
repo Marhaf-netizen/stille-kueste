@@ -44,20 +44,6 @@
       "flag": "0"
     },
     {
-      "local_id": "LOCALID_FUNKRAUM_BRETT",
-      "graphics_id": "OBJ_EVENT_GFX_TRAINER_TIPS",
-      "x": 4,
-      "y": 6,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "Funkraum_EventScript_Brett",
-      "flag": "0"
-    },
-    {
       "local_id": "LOCALID_FUNKRAUM_PFLEGERIN",
       "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
       "x": 10,
@@ -69,6 +55,20 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Funkraum_EventScript_Pflegerin",
+      "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_FUNKRAUM_FUNKGERAET",
+      "graphics_id": "OBJ_EVENT_GFX_FUNKGERAET",
+      "x": 1,
+      "y": 2,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Funkraum_EventScript_Funkgeraet",
       "flag": "0"
     }
   ],
@@ -90,6 +90,22 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "Funkraum_EventScript_Funkgeraet"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Funkraum_EventScript_Brett"
+    },
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 4,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Funkraum_EventScript_Brett"
     }
   ]
 }

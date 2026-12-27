@@ -402,6 +402,10 @@ static const struct SpriteFrameImage sPicTable_BirchsBag[] = {
     obj_frame_tiles(gObjectEventPic_BirchsBag),
 };
 
+static const struct SpriteFrameImage sPicTable_Funkgeraet[] = {
+    obj_frame_tiles(gObjectEventPic_Funkgeraet),
+};
+
 static const struct SpriteFrameImage sPicTable_EnemyZigzagoon[] = {
     overworld_ascending_frames(gObjectEventPic_EnemyZigzagoon, 4, 4),
 };
