@@ -23,6 +23,10 @@ Balancing in `docs/SPIELBIBEL_VOLL.md`; diese Datei vor jedem Paket mitlesen.
 8. Die gebaute ROM als `Stille_Kueste_vX.Y.gba` an den Nutzer schicken
    und in 3–5 Sätzen sagen, was neu ist und was offen blieb.
 
+Neue Wünsche des Nutzers „für später“ als eigenes Paket (`- [ ]`, mit Datum und
+„Wunsch des Nutzers“) an der Stelle der Roadmap eintragen, wo es inhaltlich passt,
+nicht einfach ans Ende, und gleich committen und pushen (Wunsch vom 27.12.2026).
+
 Entscheidungen, die die Story oder die Bibel ändern würden, nicht selbst
 treffen: als offene Frage in die Tabelle „Offene Entscheidungen“ eintragen
 und mit dem Vorschlag weiterbauen.
