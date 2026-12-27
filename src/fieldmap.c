@@ -614,8 +614,11 @@ static void LoadSavedMapView(void)
 
         for (j = x; j < x + MAP_OFFSET_W; j++)
         {
+            // v2.5: ein alter Spielstand kennt eine neue Kartenverbindung noch nicht (dort MAPGRID_UNDEFINED);
+            // dann bleibt der Block der verbundenen Karte stehen (z. B. WATTENHAVEN oberhalb des SEEWEGS)
             if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode)
-             && !IsGruenMetatile(sBackupMapData[j + width * i]))
+             && !IsGruenMetatile(sBackupMapData[j + width * i])
+             && !((*mapView & MAPGRID_METATILE_ID_MASK) == MAPGRID_UNDEFINED && sBackupMapData[j + width * i] != MAPGRID_UNDEFINED))
                 sBackupMapData[j + width * i] = *mapView;
             mapView++;
         }

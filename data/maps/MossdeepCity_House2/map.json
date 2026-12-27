@@ -16,6 +16,20 @@
   "connections": null,
   "object_events": [
     {
+      "local_id": "LOCALID_TAUCHER_SMILLA",
+      "graphics_id": "OBJ_EVENT_GFX_LIZA",
+      "x": 4,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "MossdeepCity_House2_EventScript_Smilla",
+      "flag": "FLAG_SMILLA_HAUS_WEG"
+    },
+    {
       "graphics_id": "OBJ_EVENT_GFX_MAN_4",
       "x": 6,
       "y": 6,
@@ -25,35 +39,8 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_House2_EventScript_Man",
+      "script": "MossdeepCity_House2_EventScript_Ole",
       "flag": "0"
-    },
-    {
-      "graphics_id": "OBJ_EVENT_GFX_TWIN",
-      "x": 4,
-      "y": 4,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_House2_EventScript_Twin",
-      "flag": "0"
-    },
-    {
-      "local_id": "LOCALID_MOSSDEEP_HOUSE_WINGULL",
-      "graphics_id": "OBJ_EVENT_GFX_WINGULL",
-      "x": 4,
-      "y": 5,
-      "elevation": 3,
-      "movement_type": "MOVEMENT_TYPE_FACE_UP",
-      "movement_range_x": 0,
-      "movement_range_y": 0,
-      "trainer_type": "TRAINER_TYPE_NONE",
-      "trainer_sight_or_berry_tree_id": "0",
-      "script": "MossdeepCity_House2_EventScript_Wingull",
-      "flag": "FLAG_HIDE_MOSSDEEP_CITY_HOUSE_2_WINGULL"
     }
   ],
   "warp_events": [
@@ -61,15 +48,15 @@
       "x": 3,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_MOSSDEEP_CITY",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_WATTENHAVEN",
+      "dest_warp_id": "2"
     },
     {
       "x": 4,
       "y": 8,
       "elevation": 0,
-      "dest_map": "MAP_MOSSDEEP_CITY",
-      "dest_warp_id": "3"
+      "dest_map": "MAP_WATTENHAVEN",
+      "dest_warp_id": "2"
     }
   ],
   "coord_events": [],

@@ -47,7 +47,7 @@ ORTE = [
     ('FENNHUSEN', (13, 8), 'arena', 'MAPSEC_FALLARBOR_TOWN'),
     ('SALZHÖFT', (16, 6), 'arena', 'MAPSEC_VERDANTURF_TOWN'),
     ('FUNKHÖHE', (16, 3), 'arena', 'MAPSEC_FORTREE_CITY'),
-    ('WATTENHAVEN', (13, 2), 'ort', None),
+    ('WATTENHAVEN', (13, 2), 'ort', 'MAPSEC_MOSSDEEP_CITY'),   # v2.5, Hafen am Watt
     ('RUNGHOLT', (7, 4), 'arena', None),
     ('KLOSTER STILLWASSER', (22, 3), 'arena', None),
     ('KRÄHENKAI', (12, 1), 'arena', None),

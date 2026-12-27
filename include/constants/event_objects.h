@@ -420,6 +420,7 @@ enum
     OBJ_EVENT_GFX_ULF_LIEGT,        // Stille Kueste v2.4.1: ULF am Boden
     OBJ_EVENT_GFX_FUNKGERAET,    // Stille Kueste v2.4: Funkgeraet auf dem Tresen im FUNKRAUM
     OBJ_EVENT_GFX_SEEKARTE,      // Stille Kueste v2.4: KLIPPs Seekarte auf dem Tisch im Labor
+    OBJ_EVENT_GFX_GEZEITENUHR,   // Stille Kueste v2.5: Gezeitenuhr in WATTENHAVEN
     NUM_OBJ_EVENT_GFX,
 };
 

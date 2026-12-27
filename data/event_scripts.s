@@ -220,6 +220,7 @@ gStdScripts_End::
 	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/maps/Uhlenwald/scripts.inc"
 	.include "data/maps/Seeweg/scripts.inc"
+	.include "data/maps/Wattenhaven/scripts.inc"
 	.include "data/scripts/leuchtfeuer.inc"
 	.include "data/scripts/funkraum.inc"
 	.include "data/scripts/vermisst.inc"

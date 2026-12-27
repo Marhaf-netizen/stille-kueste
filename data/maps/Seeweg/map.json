@@ -18,6 +18,11 @@
       "map": "MAP_FUNKHOEHE",
       "offset": 58,
       "direction": "right"
+    },
+    {
+      "map": "MAP_WATTENHAVEN",
+      "offset": 0,
+      "direction": "up"
     }
   ],
   "object_events": [

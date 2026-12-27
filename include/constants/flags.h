@@ -2498,4 +2498,9 @@
 #define FLAG_SEEKARTE_WEG         FLAG_UNUSED_0x282   // v2.4: gesetzt = Seekarte auf dem Labortisch versteckt (vor Stand 15)
 #define FLAG_GLUMANDA_SZENE       FLAG_UNUSED_0x281   // gesetzt = Szenenfiguren versteckt (POKeMON des Vaters, ULF am Boden); ON_TRANSITION setzt es
 
+// v2.5: Wattenhaven
+#define FLAG_SMILLA_KAI_WEG       FLAG_UNUSED_0x283   // gesetzt = SMILLA am Kai versteckt (ab Stand 41)
+#define FLAG_SMILLA_HAUS_WEG      FLAG_UNUSED_0x284   // gesetzt = SMILLA im TAUCHERHAUS versteckt (vor Stand 41)
+#define FLAG_EBBE                 FLAG_UNUSED_0x285   // gesetzt = Ebbe in WATTENHAVEN (Karte LAYOUT_WATTENHAVEN_EBBE, Watt trocken)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

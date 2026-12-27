@@ -9532,6 +9532,28 @@
       "border_filepath": "data/layouts/Lindenhag/border.bin",
       "blockdata_filepath": "data/layouts/Lindenhag/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WATTENHAVEN",
+      "name": "Wattenhaven_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Slateport",
+      "border_filepath": "data/layouts/Wattenhaven/border.bin",
+      "blockdata_filepath": "data/layouts/Wattenhaven/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_WATTENHAVEN_EBBE",
+      "name": "Wattenhaven_Ebbe_Layout",
+      "width": 40,
+      "height": 40,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Slateport",
+      "border_filepath": "data/layouts/Wattenhaven_Ebbe/border.bin",
+      "blockdata_filepath": "data/layouts/Wattenhaven_Ebbe/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

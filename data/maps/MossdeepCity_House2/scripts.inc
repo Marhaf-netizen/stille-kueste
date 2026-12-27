@@ -1,68 +1,45 @@
+@ TAUCHERHAUS in WATTENHAVEN (v2.5): SMILLA (ab Stand 41, FLAG_SMILLA_HAUS_WEG) und der alte Taucher OLE.
 MossdeepCity_House2_MapScripts::
 	.byte 0
 
-MossdeepCity_House2_EventScript_Man::
-	msgbox MossdeepCity_House2_Text_SisterMailsBoyfriendInFortree, MSGBOX_NPC
-	end
-
-MossdeepCity_House2_EventScript_Twin::
-	msgbox MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth, MSGBOX_NPC
-	end
-
-MossdeepCity_House2_EventScript_Wingull::
+MossdeepCity_House2_EventScript_Smilla::
 	lock
 	faceplayer
-	waitse
-	playmoncry SPECIES_WINGULL, CRY_MODE_NORMAL
-	msgbox MossdeepCity_House2_Text_Wingull, MSGBOX_DEFAULT
-	waitmoncry
-	closemessage
-	setflag FLAG_WINGULL_DELIVERED_MAIL
-	clearflag FLAG_HIDE_FORTREE_CITY_HOUSE_4_WINGULL
-	call_if_eq VAR_FACING, DIR_NORTH, MossdeepCity_House2_EventScript_WingullExitNorth
-	call_if_eq VAR_FACING, DIR_WEST, MossdeepCity_House2_EventScript_WingullExitWest
-	removeobject LOCALID_MOSSDEEP_HOUSE_WINGULL
+	goto_if_set FLAG_EBBE, MossdeepCity_House2_EventScript_SmillaEbbe
+	msgbox MossdeepCity_House2_Text_Smilla, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_House2_EventScript_WingullExitNorth::
-	applymovement LOCALID_MOSSDEEP_HOUSE_WINGULL, MossdeepCity_House2_Movement_WingullExitNorth
-	waitmovement 0
-	return
+MossdeepCity_House2_EventScript_SmillaEbbe:
+	msgbox MossdeepCity_House2_Text_SmillaEbbe, MSGBOX_DEFAULT
+	release
+	end
 
-MossdeepCity_House2_EventScript_WingullExitWest::
-	applymovement LOCALID_MOSSDEEP_HOUSE_WINGULL, MossdeepCity_House2_Movement_WingullExitEast
-	waitmovement 0
-	return
+MossdeepCity_House2_EventScript_Ole::
+	msgbox MossdeepCity_House2_Text_Ole, MSGBOX_NPC
+	end
 
-MossdeepCity_House2_Movement_WingullExitNorth:
-	walk_fast_right
-	walk_fast_down
-	walk_fast_down
-	walk_fast_left
-	walk_fast_down
-	delay_8
-	step_end
+MossdeepCity_House2_Text_Smilla:
+	.string "SMILLA: Da bist du ja.\p"
+	.string "Hier hingen einmal vier\n"
+	.string "Taucherhelme. Jetzt ist nur\l"
+	.string "noch meiner da.\p"
+	.string "Die anderen sind mit ihren\n"
+	.string "Tauchern verschwunden.\p"
+	.string "Wer nimmt seinen Helm mit,\n"
+	.string "wenn er einfach ertrinkt?$"
 
-MossdeepCity_House2_Movement_WingullExitEast:
-	walk_fast_down
-	walk_fast_down
-	walk_fast_down
-	delay_8
-	step_end
+MossdeepCity_House2_Text_SmillaEbbe:
+	.string "SMILLA: Das Watt ist trocken.\p"
+	.string "Lauf nicht zu weit raus.\n"
+	.string "Die Flut kommt schneller,\l"
+	.string "als man denkt.$"
 
-MossdeepCity_House2_Text_SisterMailsBoyfriendInFortree:
-	.string "My little sister exchanges MAIL with\n"
-	.string "her boyfriend in FORTREE.\p"
-	.string "I don't envy her one bit at all.$"
-
-MossdeepCity_House2_Text_PokemonCarriesMailBackAndForth:
-	.string "Even though I can't see my friend in\n"
-	.string "FORTREE, my POKéMON carries MAIL\l"
-	.string "back and forth for us.\p"
-	.string "I'm not lonesome, even though we're\n"
-	.string "apart.$"
-
-MossdeepCity_House2_Text_Wingull:
-	.string "WINGULL: Pihyoh!$"
-
+MossdeepCity_House2_Text_Ole:
+	.string "OLE: Ich hab vierzig Jahre\n"
+	.string "im Watt getaucht.\p"
+	.string "Bei ganz stiller See hörst du\n"
+	.string "unten die Glocken von\l"
+	.string "RUNGHOLT.\p"
+	.string "Früher hab ich das für\n"
+	.string "Seemannsgarn gehalten.$"

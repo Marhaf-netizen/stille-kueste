@@ -410,6 +410,10 @@ static const struct SpriteFrameImage sPicTable_Seekarte[] = {
     obj_frame_tiles(gObjectEventPic_Seekarte),
 };
 
+static const struct SpriteFrameImage sPicTable_Gezeitenuhr[] = {
+    obj_frame_tiles(gObjectEventPic_Gezeitenuhr),
+};
+
 static const struct SpriteFrameImage sPicTable_EnemyZigzagoon[] = {
     overworld_ascending_frames(gObjectEventPic_EnemyZigzagoon, 4, 4),
 };

@@ -1764,6 +1764,26 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Seekarte = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+// Stille Kueste v2.5: Gezeitenuhr auf dem Platz in WATTENHAVEN (16x32)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gezeitenuhr = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_1,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_Gezeitenuhr,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 // Stille Kueste v2.4: Funkgeraet auf dem Tresen im FUNKRAUM
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Funkgeraet = {
     .tileTag = TAG_NONE,

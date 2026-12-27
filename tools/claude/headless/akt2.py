@@ -184,6 +184,20 @@ def seeweg(g):                                     # v2.4: KLIPPs LAPRAS (schon 
         if not g.free(): g.mash()
     g.goto(18, 5); g.step(UP); g.run(20); g.mash(shots=('einfahrt', 3))
     g.cmd('F /tmp/seeweg.state'); status('v2.4 fertig (SEEWEG vor WATTENHAVEN)')
+    wattenhaven(g)
+
+
+def wattenhaven(g):                                # v2.5: bei Flut in den Hafen, am Anleger SMILLA (Stand 41)
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    for _ in range(12):
+        if g.map() == 'Wattenhaven': break
+        g.step(UP); g.run(5)
+        if not g.free(): g.mash()
+    g.run(40)
+    g.goto(24, 26); g.step(UP); g.run(30); g.mash()   # anlegen (24,25)
+    g.step(UP); g.run(30); g.mash(shots=('smilla', 4))  # Trigger (24,24): SMILLA
+    assert g.var(STORY) >= 41, g.var(STORY)
+    g.cmd('F /tmp/wattenhaven.state'); status('v2.5 fertig (WATTENHAVEN, SMILLA getroffen)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

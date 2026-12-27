@@ -1,7 +1,8 @@
 @ Seeweg – Wasserroute von der Funkhöhe nach Norden Richtung WATTENHAVEN (v2.4), Akt 2 Szene 2
 @ Nur mit KLIPPs Leih-LAPRAS befahrbar (SURFER vor dem fünften Orden, src/leih_lapras.c).
 @ Karte aus tools/claude/gen_seeweg.py (Grundlage Route 105). Rechts unten (y 58-79) die Funkhöhe.
-@ Oben (y 3) bremsen Trigger den Spieler vor der Hafeneinfahrt von WATTENHAVEN (bis v2.5).
+@ Oben (y 3) bremsen Trigger den Spieler vor der Hafeneinfahrt von WATTENHAVEN, wenn dort Ebbe ist (v2.5).
+@ Oben (Versatz 0) ist seit v2.5 WATTENHAVEN angeschlossen.
 @ Trainer: ONNO = TRAINER_LUIS, TEDJE = TRAINER_DOMINIK, INKEN = TRAINER_BEVERLY, MAREN = TRAINER_IMANI.
 @ Items aus Route 105: Netzball (FLAG_ITEM_ROUTE_105_IRON), versteckt Herzschuppe und Riesenperle.
 
@@ -14,14 +15,21 @@ Seeweg_OnTransition:
 	end
 
 @ ---------------------------------------------------------------
-@ Vor der Hafeneinfahrt (bis v2.5): Sandbank bei Ebbe
+@ Vor der Hafeneinfahrt: Sandbank bei Ebbe (seit v2.5 nur, wenn in WATTENHAVEN Ebbe ist, FLAG_EBBE,
+@ und nur auf dem Weg nach Norden; bei Flut geht es durch)
 Seeweg_EventScript_Einfahrt::
+	goto_if_unset FLAG_EBBE, Seeweg_EventScript_EinfahrtFrei
+	specialvar VAR_RESULT, GetPlayerFacingDirection
+	goto_if_ne VAR_RESULT, DIR_NORTH, Seeweg_EventScript_EinfahrtFrei
 	lockall
 	msgbox Seeweg_Text_Einfahrt, MSGBOX_DEFAULT
 	closemessage
 	applymovement LOCALID_PLAYER, Seeweg_Movement_Zurueck
 	waitmovement 0
 	releaseall
+	end
+
+Seeweg_EventScript_EinfahrtFrei:
 	end
 
 Seeweg_Movement_Zurueck:
@@ -57,8 +65,8 @@ Seeweg_Text_Einfahrt:
 	.string "Aber das Wasser ist zu flach.\n"
 	.string "Eine Sandbank, bei Ebbe.\p"
 	.string "LAPRAS schüttelt den Kopf und\n"
-	.string "dreht um. Hier kommt es noch\l"
-	.string "nicht durch.$"
+	.string "dreht um. Erst bei Flut kommt\l"
+	.string "es hier durch.$"
 
 Seeweg_Text_OnnoIntro:
 	.string "Ein LAPRAS! Hier draußen!\n"
