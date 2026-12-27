@@ -99,6 +99,7 @@ def run(g):
     g.cmd('F /tmp/funkhoehe.state')
     status('v2.2 fertig')
     station(g)
+    seeweg(g)
 
 
 SCHALTER = [(0, 15), (4, 12), (3, 9), (8, 9)]       # Bodenschalter der Funkstation (Layout Malvenfroh)
@@ -165,6 +166,24 @@ def station(g):
     print('Kaempfe in der Station', g.battles[-8:])
     g.cmd('F /tmp/station.state')
     status('v2.3 fertig')
+
+
+def seeweg(g):                                     # v2.4: KLIPPs LAPRAS (schon beim Gespraech mit ILKA), SEEWEG bis vor WATTENHAVEN
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    if g.map() != 'Funkhoehe': g.goto(4, 19); cross(g, DOWN, 'Funkhoehe'); g.run(60)
+    if g.var(STORY) == 39:                         # EDDA und KLIPP noch nicht gehoert
+        g.goto(13, 10); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60); g.mash()
+    assert g.var(STORY) >= 40, g.var(STORY)
+    g.goto(4, 14); g.cmd(f'k {LEFT} 3'); g.run(20)
+    for _ in range(40):
+        if g.u(g.sym['gPlayerAvatar'], 1) & 8 and g.free(): break
+        g.key(A, 3, 30)
+    for _ in range(6):
+        if g.map() == 'Seeweg': break
+        g.step(LEFT); g.run(10)
+        if not g.free(): g.mash()
+    g.goto(18, 5); g.step(UP); g.run(20); g.mash(shots=('einfahrt', 3))
+    g.cmd('F /tmp/seeweg.state'); status('v2.4 fertig (SEEWEG vor WATTENHAVEN)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

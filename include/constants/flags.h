@@ -2485,5 +2485,9 @@
 #define FLAG_FLUGSPERRE           FLAG_UNUSED_0x276   // gesetzt = FLIEGEN und TELEPORT gehen nicht (fuer Story-Szenen, die den Spieler halten)
 #define FLAG_DUELLANT_DRACHE      FLAG_UNUSED_0x277   // v2.3.16: TORBEN hat vom weissen Drachen erzaehlt (Teaser fuer das Nachspiel)
 #define FLAG_JULIAN_BAUZ          FLAG_UNUSED_0x278   // v2.3.18: JULIAN hat dem Spieler ein BAUZ geschenkt
+#define FLAG_KLIPP_FUNKHOEHE_WEG  FLAG_UNUSED_0x279   // v2.4: gesetzt = KLIPP auf der Funkhoehe versteckt (vor Stand 40)
+#define FLAG_LAPRAS_FIGUR_WEG     FLAG_UNUSED_0x27A   // v2.4: gesetzt = LAPRAS-Figur in der Bucht versteckt (nur in der Szene sichtbar)
+#define FLAG_LAPRAS_GELIEHEN      FLAG_UNUSED_0x27B   // v2.4: KLIPP hat das LAPRAS geliehen
+#define FLAG_KLIPP_LABOR_WEG      FLAG_UNUSED_0x27C   // v2.4: gesetzt = KLIPP im Labor versteckt (ab Stand 40)
 
 #endif // GUARD_CONSTANTS_FLAGS_H

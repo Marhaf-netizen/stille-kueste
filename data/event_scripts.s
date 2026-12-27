@@ -219,6 +219,7 @@ gStdScripts_End::
 	.include "data/maps/Windheide/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/maps/Uhlenwald/scripts.inc"
+	.include "data/maps/Seeweg/scripts.inc"
 	.include "data/scripts/leuchtfeuer.inc"
 	.include "data/scripts/funkraum.inc"
 	.include "data/scripts/vermisst.inc"
@@ -1418,12 +1419,12 @@ gText_WhichFloorWouldYouLike::
 	.string "Which floor would you like?$"
 
 gText_SandstormIsVicious::
-	.string "The sandstorm is vicious.\n"
-	.string "It's impossible to keep going.$"
+	.string "Der Sandsturm ist zu heftig.\n"
+	.string "Hier geht es nicht weiter.$"
 
 gText_SelectWithoutRegisteredItem::
-	.string "An item in the BAG can be\n"
-	.string "registered to SELECT for easy use.$"
+	.string "Ein Item im BEUTEL lässt sich\n"
+	.string "auf SELECT legen.$"
 
 gText_PokemonTrainerSchoolEmail::
 	.string "There's an e-mail from POKéMON TRAINER\n"

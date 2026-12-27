@@ -127,11 +127,15 @@ Grauwasser_EventScript_Geraet::
 	playse SE_PIN
 	waitse
 	delay 20
-	playse SE_BALL_OPEN
-	addobject LOCALID_GRAUWASSER_KRABBY
-	waitse
-	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
-	waitmovement 0
+	@ Seit v2.4: KRABBY laeuft als Begleiter mit; der Spieler dreht sich zu ihm um (kein Ball mehr).
+	@ Ohne sichtbaren Begleiter kommt das KRABBY am Steg (11,9) wie bisher hinzu.
+	setvar VAR_0x8007, 0
+	getdirectiontoface VAR_0x8005, OBJ_EVENT_ID_PLAYER, OBJ_EVENT_ID_FOLLOWER
+	call_if_eq VAR_0x8005, DIR_NONE, Grauwasser_EventScript_GeraetKrabbyObjekt
+	call_if_eq VAR_0x8005, DIR_NORTH, Grauwasser_EventScript_GeraetBlickHoch
+	call_if_eq VAR_0x8005, DIR_SOUTH, Grauwasser_EventScript_GeraetBlickRunter
+	call_if_eq VAR_0x8005, DIR_WEST, Grauwasser_EventScript_GeraetBlickLinks
+	call_if_eq VAR_0x8005, DIR_EAST, Grauwasser_EventScript_GeraetBlickRechts
 	playmoncry SPECIES_KRABBY, CRY_MODE_NORMAL
 	msgbox Grauwasser_Text_Geraet2, MSGBOX_DEFAULT
 	waitmoncry
@@ -164,13 +168,42 @@ Grauwasser_EventScript_Geraet::
 	playse SE_PIN
 	msgbox Grauwasser_Text_Geraet4, MSGBOX_DEFAULT
 	closemessage
-	playse SE_BALL
-	removeobject LOCALID_GRAUWASSER_KRABBY
-	waitse
+	call_if_eq VAR_0x8007, 1, Grauwasser_EventScript_GeraetKrabbyWeg
 	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
 	giveitem ITEM_DEVON_SCOPE
 	msgbox Grauwasser_Text_Geraet5, MSGBOX_DEFAULT
+	return
+
+Grauwasser_EventScript_GeraetKrabbyObjekt:
+	setvar VAR_0x8007, 1
+	addobject LOCALID_GRAUWASSER_KRABBY
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	return
+
+Grauwasser_EventScript_GeraetKrabbyWeg:
+	removeobject LOCALID_GRAUWASSER_KRABBY
+	return
+
+Grauwasser_EventScript_GeraetBlickHoch:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	return
+
+Grauwasser_EventScript_GeraetBlickRunter:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	return
+
+Grauwasser_EventScript_GeraetBlickLinks:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	return
+
+Grauwasser_EventScript_GeraetBlickRechts:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
 	return
 
 Grauwasser_EventScript_BoatTooEarly::
@@ -335,8 +368,9 @@ Grauwasser_Text_Geraet1:
 	.string "es auf…$"
 
 Grauwasser_Text_Geraet2:
-	.string "KRABBY springt von selbst\n"
-	.string "aus seinem Ball!$"
+	.string "KRABBY schaut neugierig auf.\n"
+	.string "Das Gerät richtet sich von\l"
+	.string "selbst auf KRABBY!$"
 
 Grauwasser_Text_Geraet3:
 	.string "Ein Lichtstrahl tastet KRABBY\n"

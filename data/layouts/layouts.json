@@ -9512,6 +9512,17 @@
       "layout_version": "emerald"
     },
     {
+      "id": "LAYOUT_SEEWEG",
+      "name": "Seeweg_Layout",
+      "width": 40,
+      "height": 80,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Dewford",
+      "border_filepath": "data/layouts/Seeweg/border.bin",
+      "blockdata_filepath": "data/layouts/Seeweg/map.bin",
+      "layout_version": "emerald"
+    },
+    {
       "id": "LAYOUT_LINDENHAG",
       "name": "Lindenhag_Layout",
       "width": 40,

@@ -73,6 +73,8 @@ VM_EventScript_Edda::
 	closemessage
 	playse SE_SELECT
 	msgbox VM_Text_Funk2, MSGBOX_DEFAULT
+	closemessage
+	goto_if_eq VAR_UNUSED_0x404E, 39, Funkhoehe_EventScript_KlippFunk   @ v2.4: gleich danach KLIPP
 	release
 	end
 

@@ -64,8 +64,8 @@ ROUTEN = [
     ('IRRLICHTMOOR', [(14, 8), (15, 8), (16, 8), (16, 7)], 'MAPSEC_ROUTE_113', 'weg'),
     ('WINDHEIDE', [(16, 5), (16, 4)], 'MAPSEC_ROUTE_119', 'weg'),
     ('UHLENWALD', [(c, 11) for c in range(14, 20)], 'MAPSEC_PETALBURG_WOODS', 'weg'),   # v2.3.13
+    ('SEEWEG', [(15, 3), (14, 3), (13, 3)], 'MAPSEC_ROUTE_105', 'wasser'),   # v2.4, mit KLIPPs LAPRAS
     # geplant
-    ('Seeweg (Lapras)', [(16, 3), (15, 3), (14, 3), (13, 3), (13, 2)], None, 'wasser'),
     ('Watt bei Ebbe', [(13, 3), (12, 3), (11, 3), (10, 3), (9, 3), (8, 3), (8, 4), (7, 4)], None, 'wasser'),
     ('Weg nach Norden', [(16, 3), (16, 2), (16, 1), (15, 1), (14, 1), (13, 1), (12, 1)], None, 'weg'),
     ('Kapweg', [(16, 1), (17, 1), (17, 0)], None, 'weg'),

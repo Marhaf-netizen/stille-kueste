@@ -1,4 +1,4 @@
-# Verfügbare Pokémon (Stand v2.3.18)
+# Verfügbare Pokémon (Stand v2.4)
 
 Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenchecken mit dem Nutzer: Was fehlt, was soll weg?
 
@@ -10,9 +10,10 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
 | Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Uhlenwald) | 10 |
 | Bauz | ASS-TRAINER JULIAN im Uhlenwald nach dem Sieg (v2.3.18, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC) | 5 |
+| Lapras (geliehen) | KLIPP auf der Funkhöhe (v2.4, Story; Originaltrainer KLIPP, lässt sich nicht freilassen) | 30 |
 | zufällig aus dem Strandgut-Pool (siehe unten) | TOMKE im FUNKRAUM jedes Centers, 10.000 P je Spende, ab Orden 1 | 5 × Orden |
 
-## Wilde Pokémon (nur im hohen Gras bzw. Höhlenboden; Wasser, Angeln und Zertrümmerer gibt es noch nicht)
+## Wilde Pokémon (im hohen Gras, auf dem Höhlenboden und seit v2.4 beim Surfen auf dem SEEWEG; Angeln und Zertrümmerer gibt es noch nicht)
 
 | Gebiet | Pokémon | Level |
 | --- | --- | --- |
@@ -25,8 +26,9 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Salzhöft (Salzwiese) | Geosali, Klonkett, Kiesling, Bithora | 19–23 |
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
 | Funkhöhe | Pampuli, Pachirisu, Waaty, Panzaeron, Zapplardin, selten Rotom | 26–28 |
+| Seeweg (v2.4, beim Surfen mit KLIPPs LAPRAS) | Tentacha, Wailmer, Normifin, Pelipper, selten Tentoxa | 28–32 |
 
-Zusammen 52 Arten (45 wild, dazu Krabby, Abra, Bauz von JULIAN und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe.
+Zusammen 57 Arten (49 wild, dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe.
 
 ## Strandgut-Pool (v2.3.6)
 

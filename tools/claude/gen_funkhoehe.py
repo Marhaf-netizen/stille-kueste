@@ -2,6 +2,7 @@
 # Die Funkstation ist das Wetterinstitut von Route 119 (aus deren map.bin aufgestempelt, Hoehe 4 -> 3),
 # Center und Laden sind General-Metatiles wie in Baumhausen. Meer im Westen, Land eine Stufe hoeher.
 # Die untersten 8 Zeilen bestehen nur aus General-Metatiles (Kartenuebergang zur Windheide, Weg x 10-12, Versatz 0).
+# v2.4: Weg links bis an die LANDESTELLE (x 3, y 14-15) verlaengert, dort geht es aufs Meer (SEEWEG).
 # usage: gen_funkhoehe.py ROOT
 import sys, struct, os
 root = sys.argv[1]
@@ -21,7 +22,7 @@ KARTE = '''
 ~~~.......===.........TT
 ~~~.......===.........TT
 ~~~.......===.........TT
-~~~..===============..TT
+~~~.================..TT
 ~~~.......===.S.......TT
 ~~~.,,,,..===...,,,,..TT
 ~~~.,,,,..===...,,,,..TT
@@ -65,6 +66,11 @@ for y in range(H):
                 else 0x120 if L else 0x122 if R else 0x121
             M[x, y] = [m, 0, 3]
         else: M[x, y] = [0x001, 0, 3]
+
+# v2.4: LANDESTELLE links am Weg (x 3, y 14-15): statt der Klippenkante offenes Wasser (Hoehe 1),
+# damit man mit KLIPPs LAPRAS von (4, 14) aus aufs Meer surfen und wieder anlegen kann.
+for ly in (14, 15):
+    M[3, ly] = [0x170, 0, 1]
 
 # Wetterinstitut von Route 119 (x 1-11, y 26-33) als Funkstation; Baeume und Kanten dort werden zu Gras
 src = open(root + '/data/layouts/Route119/map.bin', 'rb').read()

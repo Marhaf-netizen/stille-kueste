@@ -1,4 +1,5 @@
 #include "global.h"
+#include "leih_lapras.h"
 #include "event_data.h"
 #include "field_move.h"
 #include "fldeff.h"
@@ -21,6 +22,9 @@ static bool32 IsAlwaysTrue(enum FieldMove fieldMove)
 
 static bool32 HasBadgeForFieldMove(enum FieldMove fieldMove)
 {
+    // Stille Kueste v2.4: mit KLIPPs Leih-LAPRAS im Team geht SURFER schon vor dem fuenften Orden
+    if (fieldMove == FIELD_MOVE_SURF && LeihLapras_ImTeam())
+        return TRUE;
     return FlagGet(gFieldMoveInfo[fieldMove].arg + FLAG_BADGE01_GET);
 }
 

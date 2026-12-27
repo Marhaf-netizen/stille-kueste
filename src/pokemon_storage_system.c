@@ -1,4 +1,5 @@
 #include "global.h"
+#include "leih_lapras.h"
 #include "malloc.h"
 #include "bg.h"
 #include "data.h"
@@ -6669,6 +6670,14 @@ static void InitCanReleaseMonVars(void)
             sStorage->releaseBoxId = StorageGetCurrentBox();
         }
         sStorage->releaseBoxPos = sCursorPosition;
+    }
+
+    if (LeihLapras_IstEs(&sStorage->tempMon))
+    {
+        // Stille Kueste v2.4: KLIPPs LAPRAS ist nur geliehen und kommt immer zurueck
+        sStorage->releaseStatusResolved = TRUE;
+        sStorage->canReleaseMon = FALSE;
+        return;
     }
 
     GetRestrictedReleaseMoves(sStorage->restrictedMoveList);

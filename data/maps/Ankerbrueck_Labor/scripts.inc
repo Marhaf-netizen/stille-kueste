@@ -3,7 +3,18 @@
 
 Ankerbrueck_Labor_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Ankerbrueck_Labor_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, Ankerbrueck_Labor_OnTransition
 	.byte 0
+
+@ v2.4: Ab Stand 40 ist KLIPP mit seinem LAPRAS auf der Funkhöhe
+Ankerbrueck_Labor_OnTransition:
+	clearflag FLAG_KLIPP_LABOR_WEG
+	call_if_ge VAR_UNUSED_0x404E, 40, Ankerbrueck_Labor_EventScript_KlippWeg
+	end
+
+Ankerbrueck_Labor_EventScript_KlippWeg:
+	setflag FLAG_KLIPP_LABOR_WEG
+	return
 
 Ankerbrueck_Labor_OnFrame:
 	map_script_2 VAR_UNUSED_0x404E, 10, Ankerbrueck_Labor_EventScript_Scene

@@ -7,6 +7,11 @@
 @ v2.3: Die Tür (11,7) ist Warp 2 in die Funkstation (MAP_MAUVILLE_CITY_GYM); Kollision nur vor Stand 36.
 @ 38 = ILKA in der Station besiegt (Orden 4); dann 20 Uhr und ON_FRAME: Szene „Funkfeuer brennt“ mit
 @ dem grünen Licht und dem LANTURN-Hinweis (39). ILKA steht ab 39 draußen auf (13,9).
+@ v2.4: Nach EDDAs Funkspruch (FLIEGEN) meldet sich KLIPP über ILKAs Empfänger und kommt mit seinem
+@ LAPRAS (Stand 40). Er leiht es dem Spieler (FLAG_LAPRAS_GELIEHEN, special LeihLapras_Geben) und gibt
+@ eine VERBINDUNGSSCHNUR; danach steht er an der LANDESTELLE (5,15). Links (x 3, y 14-15) geht es mit
+@ LAPRAS aufs Meer: Karte SEEWEG (Verbindung links, Versatz -58). FLAG_KLIPP_FUNKHOEHE_WEG und
+@ FLAG_LAPRAS_FIGUR_WEG verstecken KLIPP (vor 40) und die LAPRAS-Figur (außer in der Szene).
 @ v2.3.18: TISCHTENNISSPIELER CHRISTIAN = TRAINER_TAKASHI (19,2, Wiese rechts neben der Station,
 @ abseits des Wegs), RELAXO Lv 29.
 
@@ -28,6 +33,9 @@ Funkhoehe_OnTransition:
 	clearflag FLAG_UNUSED_0x043
 	call_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_IlkaDrinnen
 	call_if_eq VAR_UNUSED_0x404E, 38, Funkhoehe_EventScript_Abend
+	setflag FLAG_LAPRAS_FIGUR_WEG
+	setflag FLAG_KLIPP_FUNKHOEHE_WEG
+	call_if_ge VAR_UNUSED_0x404E, 40, Funkhoehe_EventScript_KlippDa
 	goto_if_lt VAR_UNUSED_0x404E, 39, Funkhoehe_OnTransition_Ende
 	clearflag FLAG_UNUSED_0x043
 	setobjectxyperm LOCALID_FUNK_ILKA, 13, 9
@@ -112,7 +120,14 @@ Funkhoehe_EventScript_IlkaDanach::
 Funkhoehe_EventScript_IlkaZuletzt::
 	goto VM_EventScript_Ilka                                     @ v2.3.12: FLIEGEN per Funk (BLITZ seit v2.3.14 gestrichen)
 Funkhoehe_EventScript_IlkaZuletztText::
+	goto_if_eq VAR_UNUSED_0x404E, 39, Funkhoehe_EventScript_KlippFunk   @ v2.4: KLIPP meldet sich
+	goto_if_ge VAR_UNUSED_0x404E, 40, Funkhoehe_EventScript_IlkaSeeweg
 	msgbox Funkhoehe_Text_IlkaZuletzt, MSGBOX_DEFAULT
+	release
+	end
+
+Funkhoehe_EventScript_IlkaSeeweg::
+	msgbox Funkhoehe_Text_IlkaSeeweg, MSGBOX_DEFAULT
 	release
 	end
 
@@ -371,3 +386,235 @@ Funkhoehe_Text_ChristianIntro:
 Funkhoehe_Text_ChristianDefeat:
 	.string "Netz! Das war ein Netzball!\n"
 	.string "Ich will eine Wiederholung!$"
+
+@ ---------------------------------------------------------------
+@ v2.4: KLIPP und das Leih-LAPRAS
+Funkhoehe_EventScript_KlippDa::
+	clearflag FLAG_KLIPP_FUNKHOEHE_WEG
+	return
+
+Funkhoehe_EventScript_KlippFunk::
+	delay 20
+	playse SE_POKENAV_CALL
+	waitse
+	msgbox Funkhoehe_Text_KlippFunk1, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SELECT
+	msgbox Funkhoehe_Text_KlippFunk2, MSGBOX_DEFAULT
+	closemessage
+	playse SE_SELECT
+	msgbox Funkhoehe_Text_KlippFunk3, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	clearflag FLAG_LAPRAS_FIGUR_WEG
+	addobject LOCALID_FUNK_LAPRAS
+	clearflag FLAG_KLIPP_FUNKHOEHE_WEG
+	addobject LOCALID_FUNK_KLIPP
+	setobjectxy LOCALID_FUNK_KLIPP, 12, 13
+	setvar VAR_UNUSED_0x404E, 40
+	delay 30
+	msgbox Funkhoehe_Text_KlippWenigSpaeter, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_FROM_BLACK
+	playmoncry SPECIES_LAPRAS, CRY_MODE_NORMAL
+	waitmoncry
+	applymovement LOCALID_FUNK_KLIPP, Funkhoehe_Movement_KlippKommt
+	waitmovement 0
+	getdirectiontoface VAR_0x8005, OBJ_EVENT_ID_PLAYER, LOCALID_FUNK_KLIPP
+	call_if_eq VAR_0x8005, DIR_SOUTH, Funkhoehe_EventScript_BlickRunter
+	call_if_eq VAR_0x8005, DIR_WEST, Funkhoehe_EventScript_BlickLinks
+	call_if_eq VAR_0x8005, DIR_EAST, Funkhoehe_EventScript_BlickRechts
+	call_if_eq VAR_0x8005, DIR_NORTH, Funkhoehe_EventScript_BlickHoch
+	msgbox Funkhoehe_Text_Klipp1, MSGBOX_DEFAULT
+	call Funkhoehe_EventScript_LaprasGeben
+	goto_if_unset FLAG_LAPRAS_GELIEHEN, Funkhoehe_EventScript_KlippEnde
+	call Funkhoehe_EventScript_Schnur
+Funkhoehe_EventScript_KlippEnde:
+	setobjectxyperm LOCALID_FUNK_KLIPP, 5, 15
+	setobjectmovementtype LOCALID_FUNK_KLIPP, MOVEMENT_TYPE_FACE_LEFT
+	release
+	end
+
+@ LAPRAS ins Team (oder in den PC); Team und PC voll: KLIPP wartet
+Funkhoehe_EventScript_LaprasGeben:
+	special LeihLapras_Geben
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Funkhoehe_EventScript_KeinPlatz
+	copyvar VAR_0x8007, VAR_RESULT
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_LAPRAS
+	setflag FLAG_LAPRAS_GELIEHEN
+	removeobject LOCALID_FUNK_LAPRAS
+	setflag FLAG_LAPRAS_FIGUR_WEG
+	playfanfare MUS_OBTAIN_ITEM
+	message Funkhoehe_Text_LaprasErhalten
+	waitmessage
+	waitfanfare
+	call_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	call_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Funkhoehe_EventScript_LaprasImPC
+	msgbox Funkhoehe_Text_Klipp2, MSGBOX_DEFAULT
+	return
+
+Funkhoehe_EventScript_LaprasImPC:
+	msgbox Funkhoehe_Text_LaprasImPC, MSGBOX_DEFAULT
+	return
+
+Funkhoehe_EventScript_KeinPlatz:
+	msgbox Funkhoehe_Text_KeinPlatz, MSGBOX_DEFAULT
+	return
+
+Funkhoehe_EventScript_Schnur:
+	giveitem ITEM_LINKING_CORD
+	msgbox Funkhoehe_Text_Schnur, MSGBOX_DEFAULT
+	return
+
+Funkhoehe_EventScript_Klipp::
+	lock
+	faceplayer
+	goto_if_set FLAG_LAPRAS_GELIEHEN, Funkhoehe_EventScript_KlippDanach
+	msgbox Funkhoehe_Text_KlippNochmal, MSGBOX_DEFAULT
+	call Funkhoehe_EventScript_LaprasGeben
+	call_if_set FLAG_LAPRAS_GELIEHEN, Funkhoehe_EventScript_Schnur
+	release
+	end
+
+Funkhoehe_EventScript_KlippDanach:
+	special LeihLapras_PruefeTeam
+	goto_if_eq VAR_RESULT, FALSE, Funkhoehe_EventScript_KlippOhneLapras
+	msgbox Funkhoehe_Text_KlippDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Funkhoehe_EventScript_KlippOhneLapras:
+	msgbox Funkhoehe_Text_KlippOhneLapras, MSGBOX_DEFAULT
+	release
+	end
+
+Funkhoehe_EventScript_Landestelle::
+	msgbox Funkhoehe_Text_Landestelle, MSGBOX_SIGN
+	end
+
+Funkhoehe_EventScript_BlickRunter:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceDown
+	waitmovement 0
+	return
+
+Funkhoehe_EventScript_BlickHoch:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceUp
+	waitmovement 0
+	return
+
+Funkhoehe_EventScript_BlickLinks:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	return
+
+Funkhoehe_EventScript_BlickRechts:
+	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
+	waitmovement 0
+	return
+
+Funkhoehe_Movement_KlippKommt:
+	walk_up
+	walk_up
+	step_end
+
+Funkhoehe_Text_KlippFunk1:
+	.string "Der Empfänger piept schon\n"
+	.string "wieder.\p"
+	.string "ILKA: Das ist KLIPP! Ich stell\n"
+	.string "ihn laut.$"
+
+Funkhoehe_Text_KlippFunk2:
+	.string "KLIPP: …hört ihr mich?\n"
+	.string "Hier KLIPP aus ANKERBRÜCK.\p"
+	.string "ILKA hat mir alles erzählt.\n"
+	.string "Das grüne Licht, das LANTURN.\p"
+	.string "Ein LANTURN leuchtet nicht\n"
+	.string "von allein im Takt. Jemand\l"
+	.string "hält es. Auf einem Boot.$"
+
+Funkhoehe_Text_KlippFunk3:
+	.string "KLIPP: Und wer ein Boot\n"
+	.string "sucht, muss aufs Wasser.\p"
+	.string "Bleib, wo du bist. Ich komme\n"
+	.string "rauf. Auf dem Seeweg.$"
+
+Funkhoehe_Text_KlippWenigSpaeter:
+	.string "Wenig später legt unten in\n"
+	.string "der Bucht ein LAPRAS an.$"
+
+Funkhoehe_Text_Klipp1:
+	.string "KLIPP: Da bist du ja!\n"
+	.string "Und schon vier ORDEN.\p"
+	.string "Dein Vater wäre stolz auf\n"
+	.string "dich. Ganz bestimmt.\p"
+	.string "Hör zu. Unten in der Bucht\n"
+	.string "wartet mein LAPRAS.\p"
+	.string "Es trägt mich seit vielen\n"
+	.string "Jahren übers Wasser. Es\l"
+	.string "kennt jede Strömung hier.\p"
+	.string "Ich leih es dir. Nur dir.$"
+
+Funkhoehe_Text_LaprasErhalten:
+	.string "{PLAYER} leiht sich KLIPPs\n"
+	.string "LAPRAS!$"
+
+Funkhoehe_Text_LaprasImPC:
+	.string "KLIPP: Dein Team ist voll?\n"
+	.string "Dann hol es dir im CENTER\l"
+	.string "aus dem PC. Ohne LAPRAS im\l"
+	.string "Team kommst du nicht weit.$"
+
+Funkhoehe_Text_KeinPlatz:
+	.string "KLIPP: Kein Platz im Team und\n"
+	.string "keiner im PC? Na so was.\p"
+	.string "Mach Platz und sprich mich\n"
+	.string "an. Ich warte unten an der\l"
+	.string "LANDESTELLE.$"
+
+Funkhoehe_Text_Klipp2:
+	.string "KLIPP: Solange es bei dir im\n"
+	.string "Team ist, trägt es dich. Mit\l"
+	.string "SURFER, wie früher mich.\p"
+	.string "Unten links am Weg, neben dem\n"
+	.string "CENTER, ist die LANDESTELLE.\p"
+	.string "Von da aus nach Norden, immer\n"
+	.string "an der Steilküste entlang.\l"
+	.string "Dann kommt WATTENHAVEN.$"
+
+Funkhoehe_Text_Schnur:
+	.string "KLIPP: Und das hier. Lag bei\n"
+	.string "mir im Labor herum.\p"
+	.string "Manche POKéMON entwickeln sich\n"
+	.string "nur damit. Früher hat man\l"
+	.string "sie dafür getauscht.\p"
+	.string "Und bring mir mein LAPRAS\n"
+	.string "heil zurück, ja?$"
+
+Funkhoehe_Text_KlippNochmal:
+	.string "KLIPP: Hast du jetzt Platz?\n"
+	.string "Dann nimm mein LAPRAS.$"
+
+Funkhoehe_Text_KlippDanach:
+	.string "KLIPP: Nach Norden, an der\n"
+	.string "Steilküste entlang.\p"
+	.string "Halt dich von den Strudeln\n"
+	.string "fern. Und von Booten mit\l"
+	.string "grünem Licht.$"
+
+Funkhoehe_Text_KlippOhneLapras:
+	.string "KLIPP: Wo ist mein LAPRAS?\n"
+	.string "Im PC? Hol es lieber raus.\p"
+	.string "Ohne LAPRAS im Team trägt\n"
+	.string "dich hier keiner übers Meer.$"
+
+Funkhoehe_Text_Landestelle:
+	.string "LANDESTELLE\n"
+	.string "Norden: Seeweg, WATTENHAVEN$"
+
+Funkhoehe_Text_IlkaSeeweg:
+	.string "ILKA: KLIPP und sein LAPRAS.\n"
+	.string "Die zwei sind älter als mein\l"
+	.string "Funkmast.\p"
+	.string "Ich bleib am Empfänger. Wenn\n"
+	.string "das LANTURN wieder leuchtet,\l"
+	.string "funk ich dich an.$"
