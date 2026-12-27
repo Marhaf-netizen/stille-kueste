@@ -18,6 +18,11 @@
       "map": "MAP_SEEWEG",
       "offset": 0,
       "direction": "down"
+    },
+    {
+      "map": "MAP_WANDERDUENEN",
+      "offset": 8,
+      "direction": "right"
     }
   ],
   "object_events": [
@@ -90,6 +95,34 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Wattenhaven_EventScript_Kind",
       "flag": "0"
+    },
+    {
+      "local_id": "LOCALID_WATT_MAIK",
+      "graphics_id": "OBJ_EVENT_GFX_SCIENTIST_1",
+      "x": 37,
+      "y": 16,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Duenen_EventScript_MaikWatt",
+      "flag": "FLAG_MAIK_WATT_WEG"
+    },
+    {
+      "local_id": "LOCALID_WATT_ENTON",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PSYDUCK)",
+      "x": 37,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Duenen_EventScript_Enton",
+      "flag": "FLAG_MAIK_WATT_WEG"
     }
   ],
   "warp_events": [
@@ -392,6 +425,24 @@
       "var": "VAR_TEMP_0",
       "var_value": "0",
       "script": "Wattenhaven_EventScript_Rungholt"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 16,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Duenen_EventScript_MaikSperre"
+    },
+    {
+      "type": "trigger",
+      "x": 35,
+      "y": 17,
+      "elevation": 0,
+      "var": "VAR_TEMP_0",
+      "var_value": "0",
+      "script": "Duenen_EventScript_MaikSperre"
     }
   ],
   "bg_events": [
@@ -426,6 +477,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Wattenhaven_EventScript_FischerSchild"
+    },
+    {
+      "type": "sign",
+      "x": 34,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Wattenhaven_EventScript_DuenenSchild"
     },
     {
       "type": "hidden_item",

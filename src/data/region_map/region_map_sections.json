@@ -210,11 +210,11 @@
     },
     {
       "id": "MAPSEC_ROUTE_111",
-      "name": "ROUTE 111",
-      "x": 8,
-      "y": 0,
-      "width": 1,
-      "height": 6
+      "name": "WANDERDÜNEN",
+      "x": 14,
+      "y": 2,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_112",
@@ -658,7 +658,7 @@
     },
     {
       "id": "MAPSEC_DESERT_RUINS",
-      "name": "DESERT RUINS",
+      "name": "DÜNENRUINE",
       "x": 8,
       "y": 3,
       "width": 1,

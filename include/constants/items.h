@@ -1069,6 +1069,8 @@ enum __attribute__((packed)) Item
     ITEM_ZETTEL_BENNO = 887,
     ITEM_ZETTEL_ULF = 888,          // v2.4.1: Zettel neben GLUMANDA
     ITEM_BALL_MIT_GLUMANDA = 889,   // v2.4.1: GLUMANDAs Ball aus ULFs Kutte
+    ITEM_SCHRIFTLESER = 890,        // v2.5.1: KLIPPs Zusatz fuer den Pokedex, uebersetzt die SCHRIFT DER ALTEN
+    ITEM_DUENENKRAUT = 891,         // v2.5.1: fuer CHEMIKER MAIK, versteckt in den WANDERDUENEN
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

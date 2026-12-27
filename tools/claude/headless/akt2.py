@@ -198,6 +198,23 @@ def wattenhaven(g):                                # v2.5: bei Flut in den Hafen
     g.step(UP); g.run(30); g.mash(shots=('smilla', 4))  # Trigger (24,24): SMILLA
     assert g.var(STORY) >= 41, g.var(STORY)
     g.cmd('F /tmp/wattenhaven.state'); status('v2.5 fertig (WATTENHAVEN, SMILLA getroffen)')
+    duenen(g)
+
+
+def duenen(g):                                     # v2.5.1: SCHRIFTLESER von SMILLA, CHEMIKER MAIK sperrt den Weg nach Osten
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    g.goto(31, 7); g.step(UP); g.run(60)           # TAUCHERHAUS
+    g.goto(4, 5); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 40); g.mash()   # SMILLA: KLIPPs Paket
+    g.goto(3, 8); g.step(DOWN); g.run(60)
+    g.goto(34, 16); g.step(RIGHT); g.run(30)
+    if g.pos() == (34, 16): g.run(60); g.step(RIGHT); g.run(30)   # Karte neu geladen (alter Stand)
+    g.mash(shots=('maik', 20))                     # Szene und Kampf gegen sechs HIGHES ENTON (verwirrt)
+    for _ in range(12):
+        if g.map() == 'Wanderduenen': break
+        g.step(RIGHT); g.run(5)
+        if not g.free(): g.mash()
+    g.goto(12, 24); g.step(UP); g.run(60)          # DUENENRUINE
+    g.cmd('F /tmp/duenen.state'); status('v2.5.1 fertig (WANDERDUENEN, MAIK besiegt, in der DUENENRUINE)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

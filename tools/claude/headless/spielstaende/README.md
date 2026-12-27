@@ -22,6 +22,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 15_turmspitze.sav | TURMSPITZE (14,10) auf der neuen Galerie nach der Szene, EDDA besiegt (v2.4.3, aus `leuchtturm_test.py --sichern`, Start 01) | 14 |
 | 16_zimmer_danke.sav | Zimmer im Elternhaus (6,2) unter dem Zettel „DANKE“, nach dem Lesen (v2.4.4, aus `kacheln_test.py --sichern`, Start 14) | 12 |
 | 17_wattenhaven.sav | WATTENHAVEN (20,13) vor der GEZEITENUHR, Flut, SMILLA getroffen, STERNENSTÜCK im Watt gefunden, KLIPPs LAPRAS im Team (v2.5, aus `wattenhaven_test.py`, Start 12) | 41 |
+| 18_wanderduenen.sav | DÜNENRUINE (8,28) am Eingang, SCHRIFTLESER von SMILLA, CHEMIKER MAIK besiegt, DÜNENKRAUT abgegeben (TM29), alle drei Tafeln gelesen (v2.5.1, aus `duenen_test.py`, Start 17) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

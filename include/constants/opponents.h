@@ -749,6 +749,7 @@
 #define TRAINER_ELIJAH                      742
 #define TRAINER_CELIA                       743
 #define TRAINER_BRYAN                       744
+#define TRAINER_MAIK                        TRAINER_BRYAN   // Stille Kueste v2.5.1: CHEMIKER MAIK
 #define TRAINER_BRANDEN                     745
 #define TRAINER_BRYANT                      746
 #define TRAINER_SHAYLA                      747

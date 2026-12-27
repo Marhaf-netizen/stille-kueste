@@ -11552,3 +11552,14 @@ bool32 IsBattlerJawLocked(enum BattlerId battler)
 
     return FALSE;
 }
+
+// Stille Kueste v2.5.1: Die ENTON von CHEMIKER MAIK sind beim Einwechseln sofort verwirrt.
+void MaikEnton_Verwirren(enum BattlerId battler)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || TRAINER_BATTLE_PARAM.opponentA != TRAINER_MAIK)
+        return;
+    if (GetBattlerSide(battler) != B_SIDE_OPPONENT || !IsBattlerAlive(battler))
+        return;
+    if (gBattleMons[battler].volatiles.confusionTimer == 0)
+        gBattleMons[battler].volatiles.confusionTimer = RandomUniform(RNG_CONFUSION_TURNS, 2, B_CONFUSION_TURNS);
+}

@@ -377,7 +377,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_HIKER_FRLG] =           { _("HIKER"), 9 },
     [TRAINER_CLASS_BIKER_FRLG] =           { _("BIKER"), 5 },
     [TRAINER_CLASS_BURGLAR_FRLG] =         { _("BURGLAR"), 22 },
-    [TRAINER_CLASS_ENGINEER_FRLG] =        { _("ENGINEER"), 12 },
+    [TRAINER_CLASS_ENGINEER_FRLG] =        { _("CHEMIKER"), 12 },
     [TRAINER_CLASS_FISHERMAN_FRLG] =       { _("FISHERMAN"), 9, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
     [TRAINER_CLASS_SWIMMER_M_FRLG] =       { _("SWIMMER♂"), 1 },
     [TRAINER_CLASS_CUE_BALL_FRLG] =        { _("CUE BALL"), 6 },
@@ -3463,6 +3463,8 @@ static void TryDoEventsBeforeFirstTurn(void)
                 }
             }
         }
+        for (enum BattlerId battler = 0; battler < gBattlersCount; battler++)
+            MaikEnton_Verwirren(battler); // Stille Kueste v2.5.1
 
         // Allow for illegal abilities within tests.
         #if TESTING

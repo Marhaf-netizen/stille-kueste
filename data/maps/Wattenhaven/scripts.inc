@@ -21,6 +21,7 @@ Wattenhaven_OnTransition:
 	call_if_set FLAG_EBBE, Wattenhaven_EventScript_KarteEbbe
 	clearflag FLAG_SMILLA_KAI_WEG
 	call_if_ge VAR_UNUSED_0x404E, 41, Wattenhaven_EventScript_SmillaWeg
+	call Duenen_EventScript_MaikFlags
 	end
 
 Wattenhaven_OnResume:
@@ -285,3 +286,12 @@ Wattenhaven_Text_Hafenschild:
 Wattenhaven_Text_FischerSchild:
 	.string "Haus der Fischerfamilie\n"
 	.string "BROERSEN$"
+
+@ v2.5.1: Schild am Weg nach Osten in die WANDERDÜNEN
+Wattenhaven_EventScript_DuenenSchild::
+	msgbox Wattenhaven_Text_DuenenSchild, MSGBOX_SIGN
+	end
+
+Wattenhaven_Text_DuenenSchild:
+	.string "OSTEN: WANDERDÜNEN\n"
+	.string "Bei Sturm nicht betreten!$"

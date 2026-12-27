@@ -3,7 +3,7 @@
 # Osten: die Stadt auf einem gepflasterten Kai (Center, Laden, TAUCHERHAUS, Fischerhaus, Platz mit der
 # GEZEITENUHR). Westen: das WATT (bei Flut Wasser, bei Ebbe Sand mit Prielen; am Kai bleibt eine Rinne).
 # Sueden: das Hafenbecken, unten (Versatz 0) mit dem SEEWEG verbunden; x >= 34 Steilkueste und grosse
-# Baeume wie am oberen Ende des Seewegs. Anleger (L): Hafen (24-25, 25) und Treppe ins Watt (18, 13-14).
+# Baeume wie am oberen Ende des Seewegs. Seit v2.5.1 fuehrt ein Weg (y 16-17) nach Osten in die WANDERDUENEN. Anleger (L): Hafen (24-25, 25) und Treppe ins Watt (18, 13-14).
 # usage: gen_wattenhaven.py ROOT
 import sys, struct, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,16 +28,16 @@ wwwwwwwwwwwwwwwwwwqqqqqppppggggggggTTTTT
 wwwwwwwwwwwwwwwwwwLqqqqppppggggggggTTTTT
 wwwwwwwwwwwwwwwwwwLqqqqggppggggggggTTTTT
 wwwwwwwwwwwwwwwwwwqqqqqggppggggggggTTTTT
-wwwwwwwwwwwwwwwwwwqggggggppgggpppppTTTTT
-wwwwwwwwwwwwwwwwwwqggggggppppppggggTTTTT
-wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwwwwwwww~~qqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwwwwww~~~~qqqqqqqqqqqqqqqqTTTTTT
-wwwwwwwwwww~~~~~~~qqqqqqLLqqqqqqqqTTTTTT
+wwwwwwwwwwwwwwwwwwqggggggppgggpppppppppp
+wwwwwwwwwwwwwwwwwwqggggggppppppppppppppp
+wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwwwwwwwwwwqqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwwwwwwww~~qqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwwwwww~~~~qqqqqqqqqqqqqqqTTTTTTT
+wwwwwwwwwww~~~~~~~qqqqqqLLqqqqqqqTTTTTTT
 wwwwwww~~~~~~~~~~~~~~~~~~~~~~~~~~~CCCCCC
 www~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~CCCCCC
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~CCCCCC
@@ -119,9 +119,9 @@ stamp(*CENTER, [r4(0x048), r4(0x050), r4(0x058), r4(0x060)], {0x061})           
 stamp(*LADEN, [[0x028, 0x029, 0x029, 0x02B], r4(0x030), r4(0x038), [0x060, 0x041, 0x042, 0x043]], {0x041})  # Laden
 stamp(*TAUCHER, HAUS, {0x2DC})                                                                         # Taucherhaus
 stamp(*FISCHER, HAUS, {0x2DC})                                                                         # Fischerhaus
-for x, y in ((24, 6), (33, 9), (21, 18), (28, 16)): put(x, y, 0x003)                                   # Schilder
-for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (32, 15), (33, 15), (33, 16), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen
-for x, y, m in ((32, 19, 0x33E), (33, 19, 0x33F), (33, 20, 0x20C), (19, 23, 0x33F), (20, 23, 0x33E), (19, 22, 0x20C)):
+for x, y in ((24, 6), (33, 9), (21, 18), (28, 16), (34, 15)): put(x, y, 0x003)                                 # Schilder
+for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (32, 15), (33, 15), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen
+for x, y, m in ((31, 19, 0x33E), (32, 19, 0x33F), (32, 20, 0x20C), (19, 23, 0x33F), (20, 23, 0x33E), (19, 22, 0x20C)):
     put(x, y, m)                                                                                       # Kisten
 for x, y in ((22, 24), (27, 24), (31, 24), (19, 20)): put(x, y, 0x32D)                                 # Poller
 def schiff(x, y): stamp(x, y, [[0x338, 0x339, 0x33A], [0x340, 0x341, 0x342], [0x348, 0x349, 0x34A]])
@@ -129,6 +129,12 @@ schiff(29, 27); schiff(14, 28)
 for i, j in ((2, 31), (13, 34), (30, 33), (6, 37)):                                                             # Felsen im Hafen
     put(i, j, 0x150, 1, 1); put(i + 1, j, 0x151, 1, 1); put(i, j + 1, 0x158, 1, 1); put(i + 1, j + 1, 0x159, 1, 1)
 
+# v2.5.1: Rechts (x >= 33) nur General-Kacheln, weil die WANDERDUENEN (Mauville) dort angrenzen und die
+# Nachbarkarte mit den Tilesets der aktuellen Karte gezeichnet wird; der Weg wird zur Sandspur.
+for y in range(H):
+    for x in range(33, W):
+        if G[y][x] == 'p': M[x, y] = [0x121, 0, 3]
+assert all(M[x, y][0] < 0x200 for y in range(7, H) for x in range(33, W)), 'Uebergang zu den Duenen nur General'   # darueber das TAUCHERHAUS, von den Duenen aus nicht zu sehen
 FLUT = {k: list(v) for k, v in M.items()}
 
 # ---------------------------------------------------------------- Ebbe: das Watt faellt trocken

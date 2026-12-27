@@ -166,6 +166,9 @@ static void Task_SealedChamberShakingEffect(u8 taskId)
 
 bool8 ShouldDoBrailleRegirockEffect(void)
 {
+    // Stille Kueste v2.5.1: Die Pforte der DUENENRUINE bleibt bis v2.5.2 zu (eigenes Raetsel).
+    if (TRUE)
+        return FALSE;
     if (!FlagGet(FLAG_SYS_REGIROCK_PUZZLE_COMPLETED)
         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DESERT_RUINS)
         && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DESERT_RUINS))

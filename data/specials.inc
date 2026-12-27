@@ -654,6 +654,7 @@ gSpecials::
 	def_special LeihLapras_Geben
 	def_special Glumanda_Geben
 	def_special LeihLapras_PruefeTeam
+	def_special Duenen_FigurDa
 	def_special Trittbrett_HatKrabby
 	def_special VaterMon_Markiere
 	def_special VaterMon_ImTeam

@@ -2503,4 +2503,10 @@
 #define FLAG_SMILLA_HAUS_WEG      FLAG_UNUSED_0x284   // gesetzt = SMILLA im TAUCHERHAUS versteckt (vor Stand 41)
 #define FLAG_EBBE                 FLAG_UNUSED_0x285   // gesetzt = Ebbe in WATTENHAVEN (Karte LAYOUT_WATTENHAVEN_EBBE, Watt trocken)
 
+// v2.5.1: Wanderduenen, CHEMIKER MAIK
+#define FLAG_MAIK_KRAUT           FLAG_UNUSED_0x286   // MAIK hat das DUENENKRAUT bekommen, TM29 gegeben
+#define FLAG_SCHRIFTLESER         FLAG_UNUSED_0x287   // SMILLA hat KLIPPs Paket (SCHRIFTLESER) uebergeben
+#define FLAG_MAIK_WATT_WEG        FLAG_UNUSED_0x288   // gesetzt = MAIK und sein ENTON am Weg in WATTENHAVEN versteckt (nach dem Sieg)
+#define FLAG_MAIK_DUENE_WEG       FLAG_UNUSED_0x289   // gesetzt = MAIK und sein ENTON in den WANDERDUENEN versteckt (vor dem Sieg)
+
 #endif // GUARD_CONSTANTS_FLAGS_H
