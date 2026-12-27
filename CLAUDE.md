@@ -6,6 +6,27 @@ Story, Orte, Figuren, Balancing und die Roadmap mit den Aufgabenpaketen.
 Ab Paket v1.4 (Akt 1 des vollen Spiels) stehen Story, Orte, Figuren und
 Balancing in `docs/SPIELBIBEL_VOLL.md`; diese Datei vor jedem Paket mitlesen.
 
+## Nur ein Lauf gleichzeitig (Wunsch des Nutzers, 27.12.2026)
+
+Geplante und von Hand gestartete Läufe dürfen nie parallel arbeiten. Die Sperre ist der
+Branch `lauf-sperre` auf GitHub (Commit-Zeit = Start des Laufs, Nachricht = Paket).
+
+0. **Vor allem anderen** (gleich nach dem Klonen, vor Umgebung und Build) prüfen:
+   `git fetch origin && git log -1 --format=%ct origin/lauf-sperre`.
+   - Gibt es den Branch und ist sein Commit jünger als 4 Stunden: **sofort aufhören**,
+     nichts bauen, nichts committen. Dem Nutzer nur kurz melden: „Ein anderer Lauf
+     arbeitet gerade (seit HH:MM, Paket …), dieser Lauf wurde nicht gestartet.“
+   - Sonst (kein Branch oder älter als 4 Stunden, also ein abgebrochener Lauf) die Sperre
+     setzen: `git checkout --orphan lauf-sperre-neu && git rm -rfq --cached . &&
+     git commit -q --allow-empty -m "Lauf: <Paket>, <Datum Uhrzeit>" &&
+     git push -f origin lauf-sperre-neu:lauf-sperre`, dann zurück auf `main`
+     (`git checkout -f main`, `git branch -D lauf-sperre-neu`).
+   - **Vor jedem Push auf `main`** erneut `git fetch origin` und prüfen, dass
+     `origin/main` das eigene Paket nicht schon abgehakt hat; sonst nicht pushen,
+     sondern melden.
+   - **Am Ende des Laufs** (auch bei Abbruch oder Zwischenstand) die Sperre löschen:
+   `git push origin --delete lauf-sperre`.
+
 ## Arbeitsweise pro Sitzung
 
 1. `docs/SPIELBIBEL.md` lesen und das erste offene Paket (`- [ ]`) unter
