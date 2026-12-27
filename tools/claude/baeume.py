@@ -1,7 +1,8 @@
 # v2.4.2: gemeinsame Baumkacheln fuer die Kartengeneratoren (Baum oben/unten immer paarweise).
 # General (einbreite Baeume): Krone 0x00E/0x00F, Waldmitte 0x0C6/0x0C7, Fuss 0x016/0x017.
 # Fallarbor/Salzhoeft (zweibreite Baeume, linke Haelfte auf gerader Spalte):
-#   Krone 0x206/0x207, Waldmitte 0x26B/0x26C, Fuss 0x273/0x274.
+#   Krone 0x206/0x207, Waldmitte 0x26B/0x26C, Fuss 0x20E/0x20F (seit v2.5.1: Stamm mit Schatten auf dem
+#   Boden wie auf Route 114 im ORAS-Satz; 0x273/0x274 ist dort nur noch Waldmitte und sah abgeschnitten aus).
 # oben/unten: steht darueber/darunter ebenfalls Baum (am Kartenrand entscheidet der Generator).
 # Pruefen mit tools/claude/baumcheck.py.
 
@@ -13,7 +14,7 @@ def general(x, y, oben, unten):
 
 def fallarbor(x, y, oben, unten):
     l = x % 2 == 0
-    if not unten: return 0x273 if l else 0x274
+    if not unten: return 0x20E if l else 0x20F
     if oben: return 0x26B if l else 0x26C
     return 0x206 if l else 0x207
 

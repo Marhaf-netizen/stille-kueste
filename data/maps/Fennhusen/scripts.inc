@@ -342,9 +342,11 @@ Fennhusen_Text_Okke:
 	.string "OKKE: Halt! Da geht's ins Moor.\p"
 	.string "Die neuen Bohlen liegen. Aber\n"
 	.string "allein lass ich da keinen rein.\p"
-	.string "Sprich erst mit HANNE an der\n"
-	.string "Kapelle. Keiner kennt das\l"
-	.string "Moor so wie sie.$"
+	.string "Sprich erst mit HANNE. Sie\n"
+	.string "steht vorn an der Kapelle,\l"
+	.string "direkt vor der Tür.\p"
+	.string "Keiner kennt das Moor so wie\n"
+	.string "sie.$"
 
 Fennhusen_Text_OkkeHinweis:
 	.string "OKKE: Ins Moor willst du?\n"
