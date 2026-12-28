@@ -2504,5 +2504,6 @@
 #define FLAG_EBBE                 FLAG_UNUSED_0x285   // gesetzt = Ebbe in WATTENHAVEN (Karte LAYOUT_WATTENHAVEN_EBBE, Watt trocken)
 #define FLAG_MAIK_KRAUT           FLAG_UNUSED_0x286   // v2.5.1: DUENENKRAUT an MAIK gegeben (Lohn TM PSYCHOKINESE)
 #define FLAG_SCHRIFTLESER         FLAG_UNUSED_0x287   // v2.5.1: KLIPP hat ueber SMILLAs Funk den SCHRIFTLESER geschickt
+#define FLAG_NOVIZE_WEG           FLAG_UNUSED_0x288   // 28.12.2026: gesetzt = NOVIZE am Klippenpfad versteckt (ab Stand 9, nach der Nebelgrotte)
 
 #endif // GUARD_CONSTANTS_FLAGS_H

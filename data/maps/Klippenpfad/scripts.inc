@@ -17,11 +17,17 @@ Klippenpfad_OnTransition:
 	call Grauwasser_EventScript_SetTime
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_lt VAR_TEMP_1, 35, Klippenpfad_EventScript_SetFog
+	clearflag FLAG_NOVIZE_WEG
+	call_if_ge VAR_UNUSED_0x404E, 9, Klippenpfad_EventScript_NovizeWeg   @ 28.12.2026: nach der Nebelgrotte ist der NOVIZE fort
 	clearflag FLAG_UNUSED_0x023
 	goto_if_lt VAR_UNUSED_0x404E, 6, Klippenpfad_EventScript_End
 	setflag FLAG_UNUSED_0x023
 Klippenpfad_EventScript_End:
 	end
+
+Klippenpfad_EventScript_NovizeWeg:
+	setflag FLAG_NOVIZE_WEG
+	return
 
 Klippenpfad_EventScript_SetFog:
 	setweather WEATHER_FOG_HORIZONTAL

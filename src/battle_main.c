@@ -381,7 +381,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_FISHERMAN_FRLG] =       { _("FISHERMAN"), 9, B_TRAINER_CLASS_POKE_BALLS >= GEN_8 ? BALL_DIVE : BALL_LURE },
     [TRAINER_CLASS_SWIMMER_M_FRLG] =       { _("SWIMMER♂"), 1 },
     [TRAINER_CLASS_CUE_BALL_FRLG] =        { _("CUE BALL"), 6 },
-    [TRAINER_CLASS_GAMER_FRLG] =           { _("GAMER"), 18 },
+    [TRAINER_CLASS_GAMER_FRLG] =           { _("ÄLTESTE"), 18 },
     [TRAINER_CLASS_BEAUTY_FRLG] =          { _("BEAUTY"), 18 },
     [TRAINER_CLASS_SWIMMER_F_FRLG] =       { _("SWIMMER♀"), 1, BALL_DIVE },
     [TRAINER_CLASS_PSYCHIC_FRLG] =         { _("PSYCHIC"), 5 },

@@ -709,6 +709,9 @@
 #define TRAINER_MARCOS                      702
 #define TRAINER_RHETT                       703
 #define TRAINER_TYRON                       704
+#define TRAINER_ALMUT                       TRAINER_DAISUKE // Stille Kueste: Halle der Harmonie, Station STILLE
+#define TRAINER_BODO                        TRAINER_HEIDI   // Station EINKLANG
+#define TRAINER_WILMA                       TRAINER_BEAU    // Station GABE
 #define TRAINER_CELINA                      705
 #define TRAINER_BIANCA                      706
 #define TRAINER_HAYDEN                      707

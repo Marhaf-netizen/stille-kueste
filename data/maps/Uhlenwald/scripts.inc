@@ -206,3 +206,43 @@ Uhlenwald_Text_MattisDefeat:
 	.string "Na gut. Geh schon.\n"
 	.string "Aber sei still da oben.$"
 
+
+@ Stille Kueste (28.12.2026, Wunsch des Nutzers): Kraeuterfrau GESA (14,22) heilt das Team, ohne Center
+Uhlenwald_EventScript_Gesa::
+	lock
+	faceplayer
+	msgbox Uhlenwald_Text_GesaFrage, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Uhlenwald_EventScript_GesaNein
+	msgbox Uhlenwald_Text_GesaHeilt, MSGBOX_DEFAULT
+	closemessage
+	call Common_EventScript_OutOfCenterPartyHeal
+	msgbox Uhlenwald_Text_GesaFertig, MSGBOX_DEFAULT
+	release
+	end
+
+Uhlenwald_EventScript_GesaNein:
+	msgbox Uhlenwald_Text_GesaNein, MSGBOX_DEFAULT
+	release
+	end
+
+Uhlenwald_Text_GesaFrage:
+	.string "GESA: Ich sammle hier Kräuter.\n"
+	.string "Bis ins nächste CENTER ist es\l"
+	.string "ein weiter Weg.\p"
+	.string "Soll ich mir deine POKéMON\n"
+	.string "ansehen?$"
+
+Uhlenwald_Text_GesaHeilt:
+	.string "GESA reibt Moos und Kräuter\n"
+	.string "zwischen den Händen und legt\l"
+	.string "sie deinen POKéMON auf.$"
+
+Uhlenwald_Text_GesaFertig:
+	.string "GESA: So. Die sind wieder auf\n"
+	.string "den Beinen.\p"
+	.string "Komm ruhig wieder. Der Wald\n"
+	.string "hat genug für alle.$"
+
+Uhlenwald_Text_GesaNein:
+	.string "GESA: Wie du willst. Ich bin\n"
+	.string "noch eine Weile hier.$"

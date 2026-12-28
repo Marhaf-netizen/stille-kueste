@@ -77,6 +77,10 @@ FortreeCity_Gym_EventScript_Stille::
 
 FortreeCity_Gym_EventScript_StilleMeer:
 	msgbox FortreeCity_Gym_Text_StilleMeer, MSGBOX_DEFAULT
+	closemessage
+	cleartrainerflag TRAINER_ALMUT
+	trainerbattle_no_intro TRAINER_ALMUT, FortreeCity_Gym_Text_AlmutNiederlage
+	msgbox FortreeCity_Gym_Text_StilleNachKampf, MSGBOX_DEFAULT
 	release
 	end
 
@@ -129,11 +133,15 @@ FortreeCity_Gym_EventScript_EinklangFrage:
 
 FortreeCity_Gym_EventScript_EinklangFangen:
 	msgbox FortreeCity_Gym_Text_EinklangFangen, MSGBOX_DEFAULT
-	release
-	end
+	goto FortreeCity_Gym_EventScript_EinklangKampf
 
 FortreeCity_Gym_EventScript_EinklangLiegen:
 	msgbox FortreeCity_Gym_Text_EinklangLiegen, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_EinklangKampf:
+	closemessage
+	cleartrainerflag TRAINER_BODO
+	trainerbattle_no_intro TRAINER_BODO, FortreeCity_Gym_Text_BodoNiederlage
+	msgbox FortreeCity_Gym_Text_EinklangNachKampf, MSGBOX_DEFAULT
 	release
 	end
 
@@ -168,11 +176,15 @@ FortreeCity_Gym_EventScript_GabeFrage:
 
 FortreeCity_Gym_EventScript_GabeSalz:
 	msgbox FortreeCity_Gym_Text_GabeSalz, MSGBOX_DEFAULT
-	release
-	end
+	goto FortreeCity_Gym_EventScript_GabeKampf
 
 FortreeCity_Gym_EventScript_GabePokemon:
 	msgbox FortreeCity_Gym_Text_GabePokemon, MSGBOX_DEFAULT
+FortreeCity_Gym_EventScript_GabeKampf:
+	closemessage
+	cleartrainerflag TRAINER_WILMA
+	trainerbattle_no_intro TRAINER_WILMA, FortreeCity_Gym_Text_WilmaNiederlage
+	msgbox FortreeCity_Gym_Text_GabeNachKampf, MSGBOX_DEFAULT
 	release
 	end
 
@@ -412,8 +424,7 @@ FortreeCity_Gym_Text_StilleFrage:
 FortreeCity_Gym_Text_StilleMeer:
 	.string "ALTE: Das Meer? Hier oben?\p"
 	.string "…Dann trägst du es in dir.\n"
-	.string "Komm wieder, wenn es leiser\l"
-	.string "geworden ist.$"
+	.string "Lass hören, wie laut es ist!$"
 
 FortreeCity_Gym_Text_StilleWald:
 	.string "ALTE: Den Wald. Ja.\p"
@@ -456,13 +467,13 @@ FortreeCity_Gym_Text_EinklangFrage:
 FortreeCity_Gym_Text_EinklangFangen:
 	.string "ALTER: Fangen. Weil es sich\n"
 	.string "nicht wehren kann?\p"
-	.string "…Nein. Komm wieder.$"
+	.string "…Nein. Dann wehr du dich mal!$"
 
 FortreeCity_Gym_Text_EinklangLiegen:
 	.string "ALTER: Der Wald sorgt für die\n"
 	.string "Seinen, das stimmt.\p"
 	.string "Aber jetzt bist du im Wald.\n"
-	.string "Denk noch einmal nach.$"
+	.string "Mal sehen, wie du dich hältst!$"
 
 FortreeCity_Gym_Text_EinklangHeilen:
 	.string "ALTER: Ja. Und dann geht ihr\n"
@@ -486,14 +497,15 @@ FortreeCity_Gym_Text_GabeFrage:
 FortreeCity_Gym_Text_GabeSalz:
 	.string "ALTE: Salz! Nimm das weg.\p"
 	.string "Wo Salz liegt, wächst nichts\n"
-	.string "mehr. Nie wieder.$"
+	.string "mehr. Nie wieder.\p"
+	.string "Das treib ich dir aus!$"
 
 FortreeCity_Gym_Text_GabePokemon:
 	.string "ALTE: Ein Leben?\p"
 	.string "…So reden die am Meer. Die in\n"
 	.string "den grauen Kutten.\p"
 	.string "Der Wald nimmt kein Leben.\n"
-	.string "Geh, und denk darüber nach.$"
+	.string "Aber er wehrt sich!$"
 
 FortreeCity_Gym_Text_GabeKeinTrank:
 	.string "Du hast keinen TRANK dabei.\p"
@@ -628,3 +640,34 @@ FortreeCity_Gym_Text_EikDanach:
 	.string "nichts. Nur wir vergessen.\p"
 	.string "Pass auf dein Kind des Waldes\n"
 	.string "auf. Und auf dich.$"
+
+@ Stille Kueste (28.12.2026, Wunsch des Nutzers): falsche Antwort -> Kampf gegen die ALTE / den ALTEN
+@ (ALMUT = TRAINER_DAISUKE, BODO = TRAINER_HEIDI, WILMA = TRAINER_BEAU, Klasse ÄLTESTE; bei jeder
+@ falschen Antwort neu, die Station bleibt offen)
+FortreeCity_Gym_Text_AlmutNiederlage:
+	.string "Still. Jetzt ist es still.$"
+
+FortreeCity_Gym_Text_StilleNachKampf:
+	.string "ALTE: Hörst du? Jetzt ist es\n"
+	.string "leiser in dir.\p"
+	.string "Setz dich wieder zu mir und\n"
+	.string "hör noch einmal hin.$"
+
+FortreeCity_Gym_Text_BodoNiederlage:
+	.string "Gut. Ihr zwei haltet\n"
+	.string "zusammen.$"
+
+FortreeCity_Gym_Text_EinklangNachKampf:
+	.string "ALTER: Kämpfen kannst du.\n"
+	.string "Das war nicht die Frage.\p"
+	.string "Denk noch einmal nach. Dann\n"
+	.string "frag ich dich wieder.$"
+
+FortreeCity_Gym_Text_WilmaNiederlage:
+	.string "Na schön. Du gibst nicht auf.\n"
+	.string "Das ist auch eine Gabe.$"
+
+FortreeCity_Gym_Text_GabeNachKampf:
+	.string "ALTE: Geh, und denk darüber\n"
+	.string "nach. Dann frag mich noch\l"
+	.string "einmal.$"
