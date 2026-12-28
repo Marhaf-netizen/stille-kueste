@@ -281,6 +281,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Julian;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tischtennis;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GlumandaLiegt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UlfLiegt;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HinnerkLiegt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Funkgeraet;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Seekarte;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gezeitenuhr;
@@ -665,6 +666,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_TISCHTENNIS]              = &gObjectEventGraphicsInfo_Tischtennis,   // Stille Kueste v2.3.18
     [OBJ_EVENT_GFX_GLUMANDA_LIEGT]           = &gObjectEventGraphicsInfo_GlumandaLiegt,   // Stille Kueste v2.4.1
     [OBJ_EVENT_GFX_ULF_LIEGT]                = &gObjectEventGraphicsInfo_UlfLiegt,   // Stille Kueste v2.4.1
+    [OBJ_EVENT_GFX_HINNERK_LIEGT]            = &gObjectEventGraphicsInfo_HinnerkLiegt,   // Stille Kueste v2.5.5
     [OBJ_EVENT_GFX_FUNKGERAET]               = &gObjectEventGraphicsInfo_Funkgeraet,   // Stille Kueste v2.4
     [OBJ_EVENT_GFX_SEEKARTE]                 = &gObjectEventGraphicsInfo_Seekarte,   // Stille Kueste v2.4
     [OBJ_EVENT_GFX_GEZEITENUHR]              = &gObjectEventGraphicsInfo_Gezeitenuhr,   // Stille Kueste v2.5

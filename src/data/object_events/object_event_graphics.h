@@ -492,6 +492,7 @@ const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palett
 const u16 gObjectEventPic_GlumandaLiegt[] = INCGFX_U16("graphics/object_events/pics/pokemon/glumanda_liegt.png", ".4bpp");   // Stille Kueste v2.4.1
 const u16 gObjectEventPal_GlumandaLiegt[] = INCGFX_U16("graphics/object_events/palettes/glumanda_liegt.pal", ".gbapal");   // Stille Kueste v2.4.1
 const u16 gObjectEventPic_UlfLiegt[] = INCGFX_U16("graphics/object_events/pics/people/ulf_liegt.png", ".4bpp");   // Stille Kueste v2.4.1
+const u16 gObjectEventPic_HinnerkLiegt[] = INCGFX_U16("graphics/object_events/pics/people/hinnerk_liegt.png", ".4bpp");   // Stille Kueste v2.5.5
 #if IS_FRLG
 
 const u16 gObjectEventPic_RedNormal[] = INCGFX_U16("graphics/object_events/pics/people/red/red_normal.png", ".4bpp", "-mwidth 2 -mheight 4");

@@ -2449,6 +2449,7 @@
 #endif // TESTING
 
 // Stille Kueste (v2.3.7): Figuren der Vermisstenauftraege, gesetzt = versteckt (special Vermisst_Figuren)
+#define FLAG_ITEM_EP_TEILER         FLAG_UNUSED_0x296   // Stille Kueste v2.5.5: EP-TEILER im Keller der APOTHEKE
 #define FLAG_VERMISST_TJADE         FLAG_UNUSED_0x047   // TJADE in Grauwasser
 #define FLAG_VERMISST_PIEPS_HEIM    FLAG_UNUSED_0x048   // PIEPS neben TJADE
 #define FLAG_VERMISST_PIEPS         FLAG_UNUSED_0x049   // verletztes WINGULL am Klippenpfad

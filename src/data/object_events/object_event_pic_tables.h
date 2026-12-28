@@ -1415,6 +1415,18 @@ static const struct SpriteFrameImage sPicTable_GlumandaLiegt[] = {
     overworld_frame(gObjectEventPic_GlumandaLiegt, 4, 4, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_HinnerkLiegt[] = {   // Stille Kueste v2.5.5
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+    overworld_frame(gObjectEventPic_HinnerkLiegt, 4, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_UlfLiegt[] = {
     overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
     overworld_frame(gObjectEventPic_UlfLiegt, 4, 4, 0),
