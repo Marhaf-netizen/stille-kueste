@@ -23,6 +23,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 16_zimmer_danke.sav | Zimmer im Elternhaus (6,2) unter dem Zettel „DANKE“, nach dem Lesen (v2.4.4, aus `kacheln_test.py --sichern`, Start 14) | 12 |
 | 17_wattenhaven.sav | WATTENHAVEN (20,13) vor der GEZEITENUHR, Flut, SMILLA getroffen, STERNENSTÜCK im Watt gefunden, KLIPPs LAPRAS im Team (v2.5, aus `wattenhaven_test.py`, Start 12) | 41 |
 | 18_wanderduenen.sav | WATTENHAVEN (38,16) unter MAIK auf der Lichtung, MAIK besiegt, DÜNENKRAUT abgegeben (TM PSYCHOKINESE), SCHRIFTLESER im Beutel, DÜNENRUINE besucht (v2.5.1, aus `wanderduenen_test.py`, Start 17) | 41 |
+| 19_regirock.sav | DÜNENRUINE (8,23) vor der offenen Pforte, REGIROCK von HARK und FENNA geraubt; KINGLER kann ZERTRÜMMERER (Attacke 1, von der Test-ROM gelehrt) (v2.5.2, aus `regirock_test.py`, Start 18) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

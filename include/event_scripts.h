@@ -807,4 +807,8 @@ extern const u8 CableClub_EventScript_ShowBattleRecords_Frlg[];
 extern const u8 EventScript_Indigo_UltimateGoal[];
 extern const u8 EventScript_Indigo_HighestAuthority[];
 
+// Stille Kueste v2.5.2: Pforte von REGIROCK
+extern const u8 DesertRuins_EventScript_KeinStein[];
+extern const u8 DesertRuins_EventScript_PforteOffen[];
+
 #endif // GUARD_EVENT_SCRIPTS_H

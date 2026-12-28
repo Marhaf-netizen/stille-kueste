@@ -12,6 +12,9 @@
 #include "fieldmap.h"
 #include "party_menu.h"
 #include "fldeff.h"
+#include "event_scripts.h"
+#include "pokemon.h"
+#include "constants/species.h"
 
 EWRAM_DATA static bool8 sIsRegisteelPuzzle = 0;
 
@@ -164,31 +167,31 @@ static void Task_SealedChamberShakingEffect(u8 taskId)
 #undef tDelay
 #undef tNumShakes
 
+// Stille Kueste v2.5.2: Pforte von REGIROCK. Die Tafeln sagen: vom Tor (8,21) drei Schritte zum Ausgang,
+// zwei dem Morgen zu (also (10,24)), dort ZERTRUEMMERER einsetzen, mit einem GESTEIN-POKeMON an erster Stelle.
+#define REGIROCK_RAETSEL_X 10
+#define REGIROCK_RAETSEL_Y 24
 bool8 ShouldDoBrailleRegirockEffect(void)
 {
-    return FALSE;   // Stille Kueste v2.5.1: die Pforte bleibt bis v2.5.2 zu (eigenes Raetsel kommt dann)
     if (!FlagGet(FLAG_SYS_REGIROCK_PUZZLE_COMPLETED)
         && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_DESERT_RUINS)
-        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DESERT_RUINS))
+        && gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_DESERT_RUINS)
+        && gSaveBlock1Ptr->pos.x == REGIROCK_RAETSEL_X && gSaveBlock1Ptr->pos.y == REGIROCK_RAETSEL_Y)
     {
-        if (gSaveBlock1Ptr->pos.x == 6 && gSaveBlock1Ptr->pos.y == 23)
-        {
-            sIsRegisteelPuzzle = FALSE;
-            return TRUE;
-        }
-        else if (gSaveBlock1Ptr->pos.x == 5 && gSaveBlock1Ptr->pos.y == 23)
-        {
-            sIsRegisteelPuzzle = FALSE;
-            return TRUE;
-        }
-        else if (gSaveBlock1Ptr->pos.x == 7 && gSaveBlock1Ptr->pos.y == 23)
-        {
-            sIsRegisteelPuzzle = FALSE;
-            return TRUE;
-        }
+        sIsRegisteelPuzzle = FALSE;
+        return TRUE;
     }
 
     return FALSE;
+}
+
+// GESTEIN-POKeMON an erster Stelle im Team (kein Ei)
+static bool8 RegirockSteinVoran(void)
+{
+    u16 species = GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES_OR_EGG);
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FALSE;
+    return gSpeciesInfo[species].types[0] == TYPE_ROCK || gSpeciesInfo[species].types[1] == TYPE_ROCK;
 }
 
 void SetUpPuzzleEffectRegirock(void)
@@ -205,6 +208,12 @@ void UseRegirockHm_Callback(void)
 
 static void DoBrailleRegirockEffect(void)
 {
+    if (!RegirockSteinVoran())
+    {
+        // Richtige Stelle, aber kein Stein voran: der Boden knirscht nur
+        ScriptContext_SetupScript(DesertRuins_EventScript_KeinStein);
+        return;
+    }
     MapGridSetMetatileIdAt(7 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopLeft);
     MapGridSetMetatileIdAt(8 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopMid);
     MapGridSetMetatileIdAt(9 + MAP_OFFSET, 19 + MAP_OFFSET, METATILE_Cave_SealedChamberEntrance_TopRight);
@@ -214,8 +223,7 @@ static void DoBrailleRegirockEffect(void)
     DrawWholeMapView();
     PlaySE(SE_BANG);
     FlagSet(FLAG_SYS_REGIROCK_PUZZLE_COMPLETED);
-    UnlockPlayerFieldControls();
-    UnfreezeObjectEvents();
+    ScriptContext_SetupScript(DesertRuins_EventScript_PforteOffen);
 }
 
 bool8 ShouldDoBrailleRegisteelEffect(void)

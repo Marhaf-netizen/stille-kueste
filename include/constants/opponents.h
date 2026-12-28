@@ -712,6 +712,8 @@
 #define TRAINER_ALMUT                       TRAINER_DAISUKE // Stille Kueste: Halle der Harmonie, Station STILLE
 #define TRAINER_BODO                        TRAINER_HEIDI   // Station EINKLANG
 #define TRAINER_WILMA                       TRAINER_BEAU    // Station GABE
+#define TRAINER_HARK                        TRAINER_GRUNT_SEAFLOOR_CAVERN_2 // v2.5.2: Kutte in der DUENENRUINE
+#define TRAINER_FENNA                       TRAINER_GRUNT_SEAFLOOR_CAVERN_3 // v2.5.2: Kutte in der DUENENRUINE
 #define TRAINER_CELINA                      705
 #define TRAINER_BIANCA                      706
 #define TRAINER_HAYDEN                      707
