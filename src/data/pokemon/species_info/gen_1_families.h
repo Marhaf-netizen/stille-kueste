@@ -13290,7 +13290,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Krabby,
             gShinyOverworldPalette_Krabby
         )
-        .levelUpLearnset = sKrabbyLevelUpLearnset,
+        .levelUpLearnset = sKrabbyKerbeLevelUpLearnset,
         .teachableLearnset = sKrabbyTeachableLearnset,
         .eggMoveLearnset = sKrabbyEggMoveLearnset,
         .formSpeciesIdTable = sKrabbyFormSpeciesIdTable,
@@ -13363,7 +13363,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
             gOverworldPalette_Kingler,
             gShinyOverworldPalette_Kingler
         )
-        .levelUpLearnset = sKinglerLevelUpLearnset,
+        .levelUpLearnset = sKinglerKerbeLevelUpLearnset,
         .teachableLearnset = sKinglerTeachableLearnset,
         .formSpeciesIdTable = sKinglerFormSpeciesIdTable,
     },
