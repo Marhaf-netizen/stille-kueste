@@ -2740,7 +2740,8 @@ static const struct LevelUpMove sKinglerLevelUpLearnset[] = {
 };
 
 // Stille Kueste v2.5.9 (Wunsch des Nutzers): KRABBY/KINGLER des Vaters (Formen mit Kerbe) lernen
-// zusaetzlich AQUADURCHSTOSS mit Lv 18; wilde KRABBY behalten die offizielle Liste.
+// zusaetzlich WASSERDUESE mit Lv 18, KINGLER dazu AQUADURCHSTOSS bei der Entwicklung;
+// wilde KRABBY behalten die offizielle Liste.
 static const struct LevelUpMove sKrabbyKerbeLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
     LEVEL_UP_MOVE( 1, MOVE_LEER),
@@ -2748,7 +2749,7 @@ static const struct LevelUpMove sKrabbyKerbeLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 8, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(12, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(16, MOVE_PROTECT),
-    LEVEL_UP_MOVE(18, MOVE_LIQUIDATION),   // Stille Kueste v2.5.9: physische Wasserattacke fuer den Starter
+    LEVEL_UP_MOVE(18, MOVE_AQUA_JET),      // Stille Kueste v2.5.9: physische Wasserattacke fuer den Starter (Wunsch: nicht zu stark)
     LEVEL_UP_MOVE(20, MOVE_BUBBLE_BEAM),
     LEVEL_UP_MOVE(24, MOVE_STOMP),
     LEVEL_UP_MOVE(29, MOVE_FLAIL),
@@ -2761,6 +2762,7 @@ static const struct LevelUpMove sKrabbyKerbeLevelUpLearnset[] = {
 };
 
 static const struct LevelUpMove sKinglerKerbeLevelUpLearnset[] = {
+    LEVEL_UP_MOVE( 0, MOVE_LIQUIDATION),   // Stille Kueste v2.5.9: AQUADURCHSTOSS bei der Entwicklung (Lv 28)
     LEVEL_UP_MOVE( 1, MOVE_WIDE_GUARD),
     LEVEL_UP_MOVE( 1, MOVE_HAMMER_ARM),
     LEVEL_UP_MOVE( 1, MOVE_WATER_GUN),
@@ -2769,7 +2771,7 @@ static const struct LevelUpMove sKinglerKerbeLevelUpLearnset[] = {
     LEVEL_UP_MOVE( 1, MOVE_METAL_CLAW),
     LEVEL_UP_MOVE(12, MOVE_MUD_SHOT),
     LEVEL_UP_MOVE(16, MOVE_PROTECT),
-    LEVEL_UP_MOVE(18, MOVE_LIQUIDATION),   // Stille Kueste v2.5.9
+    LEVEL_UP_MOVE(18, MOVE_AQUA_JET),      // Stille Kueste v2.5.9
     LEVEL_UP_MOVE(20, MOVE_BUBBLE_BEAM),
     LEVEL_UP_MOVE(24, MOVE_STOMP),
     LEVEL_UP_MOVE(31, MOVE_FLAIL),
