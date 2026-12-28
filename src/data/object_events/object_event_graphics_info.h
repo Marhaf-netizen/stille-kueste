@@ -1803,6 +1803,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Funkgeraet = {
     .images = sPicTable_Funkgeraet,
 };
 
+// Stille Kueste v2.5.6: offene Kiste mit Taucherhelm und Kette im LAGERHAUS
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OffeneKiste = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_4,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 128,
+    .width = 16,
+    .height = 16,
+    .paletteSlot = PALSLOT_NPC_4,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .tracks = TRACKS_NONE,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x16,
+    .subspriteTables = sOamTables_16x16,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_OffeneKiste,
+};
+
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_EnemyZigzagoon = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_ZIGZAGOON,

@@ -283,6 +283,7 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_GlumandaLie
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UlfLiegt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HinnerkLiegt;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Funkgeraet;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_OffeneKiste;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Seekarte;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Gezeitenuhr;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_CooltrainerF;
@@ -668,6 +669,7 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_ULF_LIEGT]                = &gObjectEventGraphicsInfo_UlfLiegt,   // Stille Kueste v2.4.1
     [OBJ_EVENT_GFX_HINNERK_LIEGT]            = &gObjectEventGraphicsInfo_HinnerkLiegt,   // Stille Kueste v2.5.5
     [OBJ_EVENT_GFX_FUNKGERAET]               = &gObjectEventGraphicsInfo_Funkgeraet,   // Stille Kueste v2.4
+    [OBJ_EVENT_GFX_OFFENE_KISTE]             = &gObjectEventGraphicsInfo_OffeneKiste,   // Stille Kueste v2.5.6
     [OBJ_EVENT_GFX_SEEKARTE]                 = &gObjectEventGraphicsInfo_Seekarte,   // Stille Kueste v2.4
     [OBJ_EVENT_GFX_GEZEITENUHR]              = &gObjectEventGraphicsInfo_Gezeitenuhr,   // Stille Kueste v2.5
 #if IS_FRLG

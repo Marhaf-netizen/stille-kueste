@@ -402,6 +402,10 @@ static const struct SpriteFrameImage sPicTable_BirchsBag[] = {
     obj_frame_tiles(gObjectEventPic_BirchsBag),
 };
 
+static const struct SpriteFrameImage sPicTable_OffeneKiste[] = {   // Stille Kueste v2.5.6
+    obj_frame_tiles(gObjectEventPic_OffeneKiste),
+};
+
 static const struct SpriteFrameImage sPicTable_Funkgeraet[] = {
     obj_frame_tiles(gObjectEventPic_Funkgeraet),
 };

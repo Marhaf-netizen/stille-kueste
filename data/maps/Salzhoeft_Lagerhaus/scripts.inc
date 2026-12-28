@@ -1,6 +1,6 @@
 @ Lagerhaus der TIEFE in Salzhöft (v1.8): Layout des Unterdecks der M.S. Tidal (Kisten im Laderaum).
-@ SÜNJE (TRAINER_GRUNT_AQUA_HIDEOUT_4) bewacht die offene Kiste mit Taucherhelmen und Ketten (1,6).
-@ Ansehen setzt VAR_UNUSED_0x404E auf 27.
+@ SÜNJE (TRAINER_GRUNT_AQUA_HIDEOUT_4) bewacht die offene Kiste mit Taucherhelmen und Ketten (1,6), seit v2.5.6 als
+@ sichtbare Figur OFFENE_KISTE auf (1,4) im Gang. Ansehen setzt VAR_UNUSED_0x404E auf 27.
 
 Salzhoeft_Lagerhaus_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Salzhoeft_Lagerhaus_OnTransition
@@ -13,8 +13,15 @@ Salzhoeft_Lagerhaus_OnTransition:
 
 Salzhoeft_Lagerhaus_EventScript_Suenje::
 	trainerbattle_single TRAINER_GRUNT_AQUA_HIDEOUT_4, Salzhoeft_Lagerhaus_Text_SuenjeIntro, Salzhoeft_Lagerhaus_Text_SuenjeDefeat
-	msgbox Salzhoeft_Lagerhaus_Text_SuenjeDanach, MSGBOX_AUTOCLOSE
+	msgbox Salzhoeft_Lagerhaus_Text_SuenjeDanach, MSGBOX_DEFAULT
+	call_if_lt VAR_UNUSED_0x404E, 27, Salzhoeft_Lagerhaus_EventScript_SuenjeKiste   @ v2.5.6: Hinweis auf die offene Kiste
+	closemessage
+	release
 	end
+
+Salzhoeft_Lagerhaus_EventScript_SuenjeKiste::
+	msgbox Salzhoeft_Lagerhaus_Text_SuenjeKiste, MSGBOX_DEFAULT
+	return
 
 @ Die offene Kiste: Taucherhelme, Ketten, Zettel
 Salzhoeft_Lagerhaus_EventScript_Helme::
@@ -48,7 +55,15 @@ Salzhoeft_Lagerhaus_EventScript_HelmeDanach::
 	end
 
 Salzhoeft_Lagerhaus_EventScript_Kisten::
+	goto_if_ge VAR_UNUSED_0x404E, 27, Salzhoeft_Lagerhaus_EventScript_KistenZu
+	goto_if_defeated TRAINER_GRUNT_AQUA_HIDEOUT_4, Salzhoeft_Lagerhaus_EventScript_KistenHinweis
+Salzhoeft_Lagerhaus_EventScript_KistenZu:
 	msgbox Salzhoeft_Lagerhaus_Text_Kisten, MSGBOX_SIGN
+	end
+
+@ v2.5.6: solange die offene Kiste nicht angesehen ist, zeigen die anderen Kisten auf sie
+Salzhoeft_Lagerhaus_EventScript_KistenHinweis::
+	msgbox Salzhoeft_Lagerhaus_Text_KistenHinweis, MSGBOX_SIGN
 	end
 
 Salzhoeft_Lagerhaus_EventScript_Liste::
@@ -60,8 +75,8 @@ Salzhoeft_Lagerhaus_Text_SuenjeIntro:
 	.string "KNUT, dieser Wichser.$"
 
 Salzhoeft_Lagerhaus_Text_SuenjeDefeat:
-	.string "Na schön. Guck dich um.\n"
-	.string "Verstehen wirst du's eh nicht.$"
+	.string "Na schön. Schau in die offene\n"
+	.string "Kiste. Kapierst du eh nicht.$"
 
 Salzhoeft_Lagerhaus_Text_SuenjeDanach:
 	.string "SÜNJE: Bald sind die Glocken\n"
@@ -115,6 +130,17 @@ Salzhoeft_Lagerhaus_Text_HelmeDanach:
 Salzhoeft_Lagerhaus_Text_Kisten:
 	.string "Kisten voller Salz. Aufgedruckt:\n"
 	.string "“SALZHÖFT - NORDEN”.$"
+
+Salzhoeft_Lagerhaus_Text_SuenjeKiste:
+	.string "SÜNJE: Die offene Kiste\n"
+	.string "da vorn? Schau ruhig rein.\p"
+	.string "Ist eh zu spät.$"
+
+Salzhoeft_Lagerhaus_Text_KistenHinweis:
+	.string "Kisten voller Salz, fest\n"
+	.string "vernagelt.\p"
+	.string "Nur die kleine Kiste vorn\n"
+	.string "bei SÜNJE steht offen.$"
 
 Salzhoeft_Lagerhaus_Text_Liste:
 	.string "Eine Liste an der Wand: Kisten,\n"

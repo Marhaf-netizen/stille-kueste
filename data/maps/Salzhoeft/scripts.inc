@@ -188,7 +188,12 @@ Salzhoeft_EventScript_SiedehausSchild::
 Salzhoeft_EventScript_SiedehausTuer::
 	goto_if_ge VAR_UNUSED_0x404E, 28, Salzhoeft_EventScript_SiedehausOffen
 	goto_if_eq VAR_UNUSED_0x404E, 27, Salzhoeft_EventScript_Klopfen
+	goto_if_eq VAR_UNUSED_0x404E, 26, Salzhoeft_EventScript_SiedehausHinweis   @ v2.5.6
 	msgbox Salzhoeft_Text_SiedehausTuer, MSGBOX_SIGN
+	end
+
+Salzhoeft_EventScript_SiedehausHinweis::
+	msgbox Salzhoeft_Text_SiedehausHinweis, MSGBOX_SIGN
 	end
 
 Salzhoeft_EventScript_SiedehausOffen::
@@ -624,6 +629,12 @@ Salzhoeft_Text_SiedehausSchild:
 Salzhoeft_Text_SiedehausTuer:
 	.string "Die Tür ist innen verriegelt.\n"
 	.string "Drinnen zischt und brodelt es.$"
+
+Salzhoeft_Text_SiedehausHinweis:
+	.string "Die Tür ist innen verriegelt.\n"
+	.string "Drinnen zischt und brodelt es.\p"
+	.string "Erst mal herausfinden, was\n"
+	.string "im LAGERHAUS steckt.$"
 
 Salzhoeft_Text_Klopfen1:
 	.string "Die Tür ist innen verriegelt.\n"

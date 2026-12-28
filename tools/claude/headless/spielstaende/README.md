@@ -27,6 +27,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 20_tiefe_zeichen.sav | SALZHÖFT-LAGERHAUS (2,4) über SÜNJE, SÜNJE erneut besiegt (Kampfübergang mit dem Zeichen der TIEFE) (v2.5.3, aus `tiefe_zeichen_test.py`, Start 04) | 28 |
 | 21_entwicklungsitems.sav | DÜNENRUINE (4,29) unter dem FINSTERSTEIN, aufgehoben (v2.5.4, aus `entwicklungsitems_test.py` F, Start 19) | 41 |
 | 22_ep_teiler.sav | KELLER der APOTHEKE (16,11) über dem Ball, Kellerszene erneut gespielt, EP-TEILER im Beutel (v2.5.5, aus `korrekturen_v255_test.py`, Start 04; Test-ROM) | 28 |
+| 23_lagerhaus.sav | SALZHÖFT (17,14) vor der Siedehaustür, nach dem Klopfen; offene Kiste im LAGERHAUS angesehen (v2.5.6, aus `lagerhaus_hinweis_test.py`, Start 04) | 28 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

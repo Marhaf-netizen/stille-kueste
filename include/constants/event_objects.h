@@ -422,6 +422,7 @@ enum
     OBJ_EVENT_GFX_SEEKARTE,      // Stille Kueste v2.4: KLIPPs Seekarte auf dem Tisch im Labor
     OBJ_EVENT_GFX_GEZEITENUHR,   // Stille Kueste v2.5: Gezeitenuhr in WATTENHAVEN
     OBJ_EVENT_GFX_HINNERK_LIEGT, // Stille Kueste v2.5.5: HINNERK am Boden im Keller
+    OBJ_EVENT_GFX_OFFENE_KISTE,  // Stille Kueste v2.5.6: offene Kiste im LAGERHAUS
     NUM_OBJ_EVENT_GFX,
 };
 
