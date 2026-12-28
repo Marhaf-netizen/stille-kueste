@@ -316,6 +316,17 @@ const struct Tileset gTileset_Salzhoeft =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Irrlichtmoor =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Irrlichtmoor,
+    .palettes = gTilesetPalettes_Irrlichtmoor,
+    .metatiles = gMetatiles_Irrlichtmoor,
+    .metatileAttributes = gMetatileAttributes_Irrlichtmoor,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_PokemonSchool =
 {
     .isCompressed = TRUE,

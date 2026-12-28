@@ -1,4 +1,4 @@
-@ Irrlichtmoor – Moor nördlich von Fennhusen (v1.6), Akt 1 Szene 4
+@ Irrlichtmoor – Moor nördlich von Fennhusen (v1.6, seit v2.5.8 Labyrinth mit Trainern), Akt 1 Szene 4
 @ VAR_UNUSED_0x404E: 19 = Moor betreten, 20 = Marin vor der Hütte besiegt,
 @                    21 = Versteck durchsucht (Funkgerät und Seekarte)
 @ Rätsel: In jeder der drei Gabelungen tanzen falsche Lichter (Irrlichter); das echte Licht hält still
@@ -62,7 +62,7 @@ Irrlichtmoor_EventScript_Graben::
 	waitmoncry
 	closemessage
 	fadescreen FADE_TO_BLACK
-	warpsilent MAP_IRRLICHTMOOR, 11, 40
+	warpsilent MAP_IRRLICHTMOOR, 8, 64
 	waitstate
 	releaseall
 	end
@@ -131,6 +131,114 @@ Irrlichtmoor_Movement_MarinWeg:
 	walk_up
 	walk_up
 	step_end
+
+@ ---------------------------------------------------------------
+@ v2.5.8: Trainer im Moor (HAUKE und TALEA am Bohlenweg nach Salzhöft sind Pflicht, JELLE, ALKE, BENNE abseits)
+Irrlichtmoor_EventScript_Hauke::
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_1, Irrlichtmoor_Text_HaukeIntro, Irrlichtmoor_Text_HaukeNiederlage
+	msgbox Irrlichtmoor_Text_HaukeDanach, MSGBOX_AUTOCLOSE
+	end
+
+Irrlichtmoor_EventScript_Talea::
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_2, Irrlichtmoor_Text_TaleaIntro, Irrlichtmoor_Text_TaleaNiederlage
+	msgbox Irrlichtmoor_Text_TaleaDanach, MSGBOX_AUTOCLOSE
+	end
+
+Irrlichtmoor_EventScript_Jelle::
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_3, Irrlichtmoor_Text_JelleIntro, Irrlichtmoor_Text_JelleNiederlage
+	msgbox Irrlichtmoor_Text_JelleDanach, MSGBOX_AUTOCLOSE
+	end
+
+Irrlichtmoor_EventScript_Alke::
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_4, Irrlichtmoor_Text_AlkeIntro, Irrlichtmoor_Text_AlkeNiederlage
+	msgbox Irrlichtmoor_Text_AlkeDanach, MSGBOX_AUTOCLOSE
+	end
+
+Irrlichtmoor_EventScript_Benne::
+	trainerbattle_single TRAINER_GRUNT_WEATHER_INST_5, Irrlichtmoor_Text_BenneIntro, Irrlichtmoor_Text_BenneNiederlage
+	msgbox Irrlichtmoor_Text_BenneDanach, MSGBOX_AUTOCLOSE
+	end
+
+Irrlichtmoor_Text_HaukeIntro:
+	.string "Halt. Der Weg nach SALZHÖFT\n"
+	.string "gehört heute der TIEFE.\p"
+	.string "Die Lichter haben dich\n"
+	.string "durchgelassen? Ich nicht.$"
+
+Irrlichtmoor_Text_HaukeNiederlage:
+	.string "Verdammt … Dann geh halt.\n"
+	.string "Das Meer merkt sich dich.$"
+
+Irrlichtmoor_Text_HaukeDanach:
+	.string "Was in SALZHÖFT in den\n"
+	.string "Kisten liegt, geht dich nichts\l"
+	.string "an. Hörst du?$"
+
+Irrlichtmoor_Text_TaleaIntro:
+	.string "Du hast unsere Lichter\n"
+	.string "gesehen, oder?\p"
+	.string "Hübsch, nicht? Sie halten so\n"
+	.string "schön still an der Kette.$"
+
+Irrlichtmoor_Text_TaleaNiederlage:
+	.string "Scheiße. Der PROPHET wird\n"
+	.string "nicht begeistert sein.$"
+
+Irrlichtmoor_Text_TaleaDanach:
+	.string "Lauf ruhig weiter. Oben\n"
+	.string "warten Leute, die nicht so\l"
+	.string "nett sind wie ich.$"
+
+Irrlichtmoor_Text_JelleIntro:
+	.string "Pst! Im Moorwasser beißt\n"
+	.string "nachts was Großes an.\p"
+	.string "Seit Wochen. Ich will wissen,\n"
+	.string "was es ist. Aber erst du!$"
+
+Irrlichtmoor_Text_JelleNiederlage:
+	.string "Na gut. Dann sitz ich eben\n"
+	.string "weiter allein hier.$"
+
+Irrlichtmoor_Text_JelleDanach:
+	.string "Manchmal zieht es an der\n"
+	.string "Schnur, und es ist kein Fisch.\p"
+	.string "Es ist ein Stiefel.\n"
+	.string "Mit Socke drin.$"
+
+Irrlichtmoor_Text_AlkeIntro:
+	.string "Die Lichter da draußen?\n"
+	.string "Die meisten sind echt.\p"
+	.string "Nur die angebundenen nicht.\n"
+	.string "Die armen Dinger …\p"
+	.string "Willst du hören, was die\n"
+	.string "Toten im Moor flüstern?$"
+
+Irrlichtmoor_Text_AlkeNiederlage:
+	.string "Sie flüstern: Lass die Hexe\n"
+	.string "in Ruhe. Na schön.$"
+
+Irrlichtmoor_Text_AlkeDanach:
+	.string "UBBO hat den Lichtern\n"
+	.string "geglaubt. Jetzt liegt er\l"
+	.string "im Graben.\p"
+	.string "Folg keinem Licht, das tanzt.$"
+
+Irrlichtmoor_Text_BenneIntro:
+	.string "Ich stech hier Torf, seit\n"
+	.string "ich laufen kann.\p"
+	.string "Und jetzt trau ich mich nicht\n"
+	.string "mal mehr allein raus.\p"
+	.string "Mal sehen, ob du dich\n"
+	.string "wehren kannst!$"
+
+Irrlichtmoor_Text_BenneNiederlage:
+	.string "Du kannst es. Gut.\n"
+	.string "Dann pass auf dich auf.$"
+
+Irrlichtmoor_Text_BenneDanach:
+	.string "Bleib auf den Bohlen. Neben\n"
+	.string "den Brettern ist das Moor\l"
+	.string "tiefer, als es aussieht.$"
 
 Irrlichtmoor_EventScript_Schild::
 	msgbox Irrlichtmoor_Text_Schild, MSGBOX_SIGN

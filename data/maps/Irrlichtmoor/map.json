@@ -30,7 +30,7 @@
       "local_id": "LOCALID_MOOR_MARIN",
       "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
       "x": 11,
-      "y": 5,
+      "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -43,7 +43,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 4,
-      "y": 13,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -56,7 +56,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 12,
-      "y": 13,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -69,7 +69,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 18,
-      "y": 13,
+      "y": 26,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -82,7 +82,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 6,
-      "y": 24,
+      "y": 41,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -95,7 +95,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 16,
-      "y": 24,
+      "y": 41,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -108,7 +108,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 6,
-      "y": 34,
+      "y": 55,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_JOG_IN_PLACE_DOWN",
       "movement_range_x": 0,
@@ -121,7 +121,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(LITWICK)",
       "x": 16,
-      "y": 34,
+      "y": 55,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -133,8 +133,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
-      "x": 19,
-      "y": 4,
+      "x": 5,
+      "y": 17,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -148,7 +148,7 @@
       "local_id": "LOCALID_VERMISST_UBBO",
       "graphics_id": "OBJ_EVENT_GFX_OLD_MAN_LYING_DOWN",
       "x": 8,
-      "y": 33,
+      "y": 54,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 0,
@@ -160,8 +160,8 @@
     },
     {
       "graphics_id": "OBJ_EVENT_GFX_CUTTABLE_TREE",
-      "x": 18,
-      "y": 40,
+      "x": 19,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -174,7 +174,7 @@
     {
       "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
       "x": 21,
-      "y": 39,
+      "y": 48,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
       "movement_range_x": 0,
@@ -183,12 +183,116 @@
       "trainer_sight_or_berry_tree_id": "ITEM_SPELL_TAG",
       "script": "Common_EventScript_FindItem",
       "flag": "FLAG_UNUSED_0x055"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_M",
+      "x": 14,
+      "y": 10,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Irrlichtmoor_EventScript_Hauke",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_AQUA_MEMBER_F",
+      "x": 8,
+      "y": 11,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "Irrlichtmoor_EventScript_Talea",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "x": 2,
+      "y": 34,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "Irrlichtmoor_EventScript_Jelle",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HEX_MANIAC",
+      "x": 4,
+      "y": 45,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Irrlichtmoor_EventScript_Alke",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_HIKER",
+      "x": 19,
+      "y": 62,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "Irrlichtmoor_EventScript_Benne",
+      "flag": "0"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 4,
+      "y": 35,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUPER_POTION",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_UNUSED_0x297"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 1,
+      "y": 47,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUPER_POTION",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_UNUSED_0x298"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 20,
+      "y": 60,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_GREAT_BALL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_UNUSED_0x299"
     }
   ],
   "warp_events": [
     {
       "x": 11,
-      "y": 5,
+      "y": 19,
       "elevation": 0,
       "dest_map": "MAP_IRRLICHTMOOR_VERSTECK",
       "dest_warp_id": "0"
@@ -198,7 +302,7 @@
     {
       "type": "trigger",
       "x": 7,
-      "y": 45,
+      "y": 67,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
       "var_value": "18",
@@ -207,7 +311,7 @@
     {
       "type": "trigger",
       "x": 8,
-      "y": 45,
+      "y": 67,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
       "var_value": "18",
@@ -216,7 +320,7 @@
     {
       "type": "trigger",
       "x": 9,
-      "y": 45,
+      "y": 67,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
       "var_value": "18",
@@ -225,7 +329,7 @@
     {
       "type": "trigger",
       "x": 5,
-      "y": 12,
+      "y": 25,
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
@@ -234,7 +338,7 @@
     {
       "type": "trigger",
       "x": 17,
-      "y": 12,
+      "y": 25,
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
@@ -243,7 +347,7 @@
     {
       "type": "trigger",
       "x": 15,
-      "y": 22,
+      "y": 39,
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
@@ -252,7 +356,7 @@
     {
       "type": "trigger",
       "x": 7,
-      "y": 32,
+      "y": 53,
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
@@ -261,7 +365,7 @@
     {
       "type": "trigger",
       "x": 11,
-      "y": 8,
+      "y": 22,
       "elevation": 3,
       "var": "VAR_UNUSED_0x404E",
       "var_value": "19",
@@ -269,26 +373,8 @@
     },
     {
       "type": "trigger",
-      "x": 15,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Irrlichtmoor_EventScript_NachNorden"
-    },
-    {
-      "type": "trigger",
-      "x": 16,
-      "y": 1,
-      "elevation": 3,
-      "var": "VAR_TEMP_1",
-      "var_value": "0",
-      "script": "Irrlichtmoor_EventScript_NachNorden"
-    },
-    {
-      "type": "trigger",
-      "x": 17,
-      "y": 1,
+      "x": 11,
+      "y": 14,
       "elevation": 3,
       "var": "VAR_TEMP_1",
       "var_value": "0",
@@ -299,7 +385,7 @@
     {
       "type": "sign",
       "x": 10,
-      "y": 48,
+      "y": 68,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "Irrlichtmoor_EventScript_Schild"

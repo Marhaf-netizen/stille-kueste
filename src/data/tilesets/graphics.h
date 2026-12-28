@@ -550,6 +550,28 @@ const u16 gTilesetPalettes_Salzhoeft[][16] =
     INCGFX_U16("data/tilesets/secondary/salzhoeft/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Irrlichtmoor[] = INCGFX_U32("data/tilesets/secondary/irrlichtmoor/tiles.png", ".4bpp.fastSmol", "-num_tiles 321 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Irrlichtmoor[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/irrlichtmoor/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Leuchtturm[] = INCGFX_U32("data/tilesets/secondary/leuchtturm/tiles.png", ".4bpp.fastSmol", "-num_tiles 105 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Leuchtturm[][16] =

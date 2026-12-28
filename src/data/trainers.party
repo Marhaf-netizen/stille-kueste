@@ -468,7 +468,7 @@ Level: 32
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_1 ===
-Name: GRUNT
+Name: HAUKE
 Class: Team Aqua
 Pic: Aqua Grunt M
 Gender: Male
@@ -476,39 +476,71 @@ Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Zubat
-Level: 32
+Shuppet
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Night Shade
+- Shadow Sneak
+- Screech
+- Spite
+
+Croagunk
+Level: 17
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Poison Sting
+- Mud-Slap
+- Feint Attack
+- Taunt
 
 === TRAINER_GRUNT_MT_PYRE_2 ===
-Name: GRUNT
+Name: TALEA
 Class: Team Aqua
-Pic: Aqua Grunt M
-Gender: Male
+Pic: Aqua Grunt F
+Gender: Female
 Music: Aqua
 Double Battle: No
 AI: Check Bad Move
 
-Carvanha
-Level: 32
+Litwick
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Ember
+- Astonish
+- Smog
+- Confuse Ray
+
+Wooper
+Level: 18
+IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Mud Shot
+- Slam
+- Tail Whip
 
 === TRAINER_GRUNT_MT_PYRE_3 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt M
+Name: JELLE
+Class: Fisherman
+Pic: Fisherman
 Gender: Male
-Music: Aqua
+Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Poochyena
-Level: 30
+Wooper
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Water Gun
+- Mud Shot
+- Slam
+- Tail Whip
 
-Carvanha
-Level: 30
+Barboach
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mud-Slap
+- Water Gun
+- Water Pulse
+- Rest
 
 === TRAINER_GRUNT_WEATHER_INST_4 ===
 Name: GRUNT
@@ -10596,21 +10628,29 @@ Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_MT_PYRE_4 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt F
+Name: ALKE
+Class: Hex Maniac
+Pic: Hex Maniac
 Gender: Female
-Music: Aqua
+Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Wailmer
-Level: 30
+Phantump
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Astonish
+- Leech Seed
+- Confuse Ray
+- Ingrain
 
-Zubat
-Level: 30
+Litwick
+Level: 19
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Ember
+- Smog
+- Minimize
+- Confuse Ray
 
 === TRAINER_GRUNT_JAGGED_PASS ===
 Name: GRUNT
@@ -10988,21 +11028,29 @@ Level: 34
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_GRUNT_WEATHER_INST_5 ===
-Name: GRUNT
-Class: Team Aqua
-Pic: Aqua Grunt F
-Gender: Female
-Music: Aqua
+Name: BENNE
+Class: Hiker
+Pic: Hiker
+Gender: Male
+Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Zubat
-Level: 27
+Roggenrola
+Level: 16
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Tackle
+- Harden
+- Sand Attack
+- Headbutt
 
-Poochyena
-Level: 27
+Stunfisk
+Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+- Mud-Slap
+- Water Gun
+- Thunder Shock
+- Bide
 
 === TRAINER_TABITHA_MT_CHIMNEY ===
 Name: TABITHA

@@ -39,13 +39,13 @@ TT,,,,,,,,,,,S.===,,,,TT
 TT,,,,,,,,,,,,.===,,,,TT
 TTTTTTTTTTTTTT.===.TTTTT
 TTTTTTTTTTTTTT.===.TTTTT
-~~~~~~~~~~~~~~.===.~~~~~
-~~~~~~~~~~~~~~~===~~~~~~
-~~~~~~~~~~~~~~~===~~~~~~
-~~~~~~~~~~~~~~~===~~~~~~
-~~~~~~~~~~~~~~~===~~~~~~
-~~~~~~~~~~~~~~~===~~~~~~
-~~~~~~~~~~~~~~~===~~~~~~
+TTTTTTTTTTTTTT.===..TTTT
+TTTTTTTTTTTTTT.===..TTTT
+TTTTTTTTTTTTTT.===..TTTT
+TTTTTTTTTTTTTT.===..TTTT
+TTTTTTTTTTTTTT.===..TTTT
+TTTTTTTTTTTTTT.===..TTTT
+TTTTTTTTTTTTTT.===..TTTT
 '''.strip('\n').split('\n')
 H, W = len(KARTE), len(KARTE[0])
 assert all(len(r) == W for r in KARTE), [(i, len(r)) for i, r in enumerate(KARTE) if len(r) != W]
