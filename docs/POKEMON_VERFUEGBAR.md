@@ -1,4 +1,4 @@
-# Verfügbare Pokémon (Stand v2.4.1)
+# Verfügbare Pokémon (Stand v2.4.1, Entwicklungs-Items v2.5.4)
 
 Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenchecken mit dem Nutzer: Was fehlt, was soll weg?
 
@@ -56,3 +56,61 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 - Kap Nordfeuer: Snomnom, Seemops, Frospino, Shnebedeck; Schneeheide: Schneppke, Shnebedeck, Petznief, Gelatini
 - CELEBI: Schrein in Lindenhag seit v2.3.14, Fang-Ereignis erst im Nachspiel (N6)
 - Legendäre laut Bibel: Regirock, Registeel, Regice, Regigigas, Kyogre, dunkles Lugia, Suicune, Arktos, Zekrom
+
+## Entwicklungs-Items (erzeugt von `tools/claude/itemcheck.py`)
+
+53 Karten sind vom Spielstart aus erreichbar. Fundorte im erreichbaren Spiel; „schon im Spiel“ nennt die erreichbaren POKéMON (wild, Geschenk oder deren Entwicklung), die das Item brauchen. Nicht mitgezählt: Anführersymbol, Gierspenst-Münze, Pokéball.
+
+| Item | Konstante | Fundorte | schon im Spiel |
+| --- | --- | --- | --- |
+| Abyssschuppe | ITEM_DEEP_SEA_SCALE | Wattenhaven (versteckt (14,22)) | – |
+| Abysszahn | ITEM_DEEP_SEA_TOOTH | Wattenhaven (versteckt (7,10)) | – |
+| Blattstein | ITEM_LEAF_STONE | FortreeCity_House1 (Ball (7,4)); MossdeepCity_Mart (Laden) | Gloom, Nuzleaf, Weepinbell |
+| Donnerstein | ITEM_THUNDER_STONE | MossdeepCity_Mart (Laden) | Eelektrik |
+| Drachenschuppe | ITEM_DRAGON_SCALE | Wattenhaven (versteckt (3,20)) | – |
+| Dubiosdisc | ITEM_DUBIOUS_DISC | geplant: Akt 3 KRÄHENKAI | – |
+| Duftbeutel | ITEM_SACHET | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Düsterumhang | ITEM_REAPER_CLOTH | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Edle Teeschale | ITEM_MASTERPIECE_TEACUP | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Eisstein | ITEM_ICE_STONE | geplant: Akt 3 SCHNEEHEIDE | – |
+| Feuerstein | ITEM_FIRE_STONE | Fennhusen (Skript); MossdeepCity_Mart (Laden) | – |
+| Finsterstein | ITEM_DUSK_STONE | DesertRuins (versteckt (4,28)); MossdeepCity_Mart (Laden) | Lampent |
+| Fluchrüstung | ITEM_MALICIOUS_ARMOR | geplant: v2.9.1 GLUTMOOR | – |
+| Funkelstein | ITEM_DAWN_STONE | geplant: Akt 3 KAP NORDFEUER | – |
+| Galarnuss-Kranz | ITEM_GALARICA_WREATH | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Galarnuss-Reif | ITEM_GALARICA_CUFF | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Glorienrüstung | ITEM_AUSPICIOUS_ARMOR | geplant: v2.9.1 GLUTMOOR | – |
+| King-Stein | ITEM_KINGS_ROCK | Seeweg (versteckt (13,54)) | – |
+| Legierungsmetall | ITEM_METAL_ALLOY | geplant: Akt 3 KRÄHENKAI | – |
+| Leuchtstein | ITEM_SHINY_STONE | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Löchrige Kanne | ITEM_CHIPPED_POT | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Magmaisierer | ITEM_MAGMARIZER | geplant: v2.9.1 GLUTMOOR | – |
+| Metallmantel | ITEM_METAL_COAT | Salzhoeft_Lagerhaus (Ball (8,12)) | – |
+| Mondstein | ITEM_MOON_STONE | MossdeepCity_Mart (Laden); Nebelgrotte (Ball (3,40)) | – |
+| Ovaler Stein | ITEM_OVAL_STONE | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Rissige Kanne | ITEM_CRACKED_POT | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Saftiger Apfel | ITEM_SYRUPY_APPLE | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Sahnehäubchen | ITEM_WHIPPED_DREAM | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Saurer Apfel | ITEM_TART_APPLE | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Scharfklaue | ITEM_RAZOR_CLAW | geplant: Akt 3 KAP NORDFEUER | – |
+| Scharfzahn | ITEM_RAZOR_FANG | Wanderduenen (versteckt (36,26)) | – |
+| Schwarzaugit | ITEM_BLACK_AUGURITE | geplant: v2.9.1 GLUTMOOR | – |
+| Schönschuppe | ITEM_PRISM_SCALE | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Schützer | ITEM_PROTECTOR | Seeweg (Ball (17,49)) | – |
+| Simple Teeschale | ITEM_UNREMARKABLE_TEACUP | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Sonnenstein | ITEM_SUN_STONE | MossdeepCity_Mart (Laden); Wanderduenen (Ball (18,29)) | Gloom |
+| Stromisierer | ITEM_ELECTIRIZER | geplant: Akt 3 KRÄHENKAI | – |
+| Süßer Apfel | ITEM_SWEET_APPLE | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Torfblock | ITEM_PEAT_BLOCK | geplant: v2.9.1 GLUTMOOR | – |
+| Unlichtschriftrolle | ITEM_SCROLL_OF_DARKNESS | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Upgrade | ITEM_UPGRADE | Salzhoeft_Lagerhaus (versteckt (4,2)) | – |
+| Verbindungsschnur | ITEM_LINKING_CORD | Funkhoehe (Skript); MossdeepCity_Mart (Laden) | Boldore, Kadabra, Phantump |
+| Wasser-Schriftrolle | ITEM_SCROLL_OF_WATERS | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Wasserstein | ITEM_WATER_STONE | Fennhusen (Skript); MossdeepCity_Mart (Laden) | Shellder |
+| Zucker-Beere | ITEM_BERRY_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Zucker-Blume | ITEM_FLOWER_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Zucker-Erdbeere | ITEM_STRAWBERRY_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Zucker-Herz | ITEM_LOVE_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Zucker-Kleeblatt | ITEM_CLOVER_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Zucker-Schleife | ITEM_RIBBON_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
+| Zucker-Stern | ITEM_STAR_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |

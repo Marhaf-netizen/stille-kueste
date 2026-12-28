@@ -186,6 +186,14 @@
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "DesertRuins_EventScript_Tafel2"
+    },
+    {
+      "type": "hidden_item",
+      "x": 4,
+      "y": 28,
+      "elevation": 3,
+      "item": "ITEM_DUSK_STONE",
+      "flag": "FLAG_UNUSED_0x295"
     }
   ]
 }

@@ -25,6 +25,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 18_wanderduenen.sav | WATTENHAVEN (38,16) unter MAIK auf der Lichtung, MAIK besiegt, DÜNENKRAUT abgegeben (TM PSYCHOKINESE), SCHRIFTLESER im Beutel, DÜNENRUINE besucht (v2.5.1, aus `wanderduenen_test.py`, Start 17) | 41 |
 | 19_regirock.sav | DÜNENRUINE (8,23) vor der offenen Pforte, REGIROCK von HARK und FENNA geraubt; KINGLER kann ZERTRÜMMERER (Attacke 1, von der Test-ROM gelehrt) (v2.5.2, aus `regirock_test.py`, Start 18) | 41 |
 | 20_tiefe_zeichen.sav | SALZHÖFT-LAGERHAUS (2,4) über SÜNJE, SÜNJE erneut besiegt (Kampfübergang mit dem Zeichen der TIEFE) (v2.5.3, aus `tiefe_zeichen_test.py`, Start 04) | 28 |
+| 21_entwicklungsitems.sav | DÜNENRUINE (4,29) unter dem FINSTERSTEIN, aufgehoben (v2.5.4, aus `entwicklungsitems_test.py` F, Start 19) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,
