@@ -924,8 +924,12 @@ enum BattleTransition GetTrainerBattleTransition(void)
     if (DoesTrainerHaveMugshot(trainerId))
         return B_TRANSITION_MUGSHOT;
 
-    if (trainerClass == TRAINER_CLASS_TEAM_MAGMA
-        || trainerClass == TRAINER_CLASS_MAGMA_LEADER
+    // Stille Kueste v2.5.3: Klasse KUTTE (TEAM_MAGMA, Uebergelaufene wie ULF und KAI) zeigt
+    // das Zeichen der TIEFE wie die TIEFE selbst (Wunsch des Nutzers, 28.12.2026)
+    if (trainerClass == TRAINER_CLASS_TEAM_MAGMA)
+        return B_TRANSITION_AQUA;
+
+    if (trainerClass == TRAINER_CLASS_MAGMA_LEADER
         || trainerClass == TRAINER_CLASS_MAGMA_ADMIN)
         return B_TRANSITION_MAGMA;
 
