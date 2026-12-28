@@ -56,6 +56,16 @@ Entscheidungen, die die Story oder die Bibel ändern würden, nicht selbst
 treffen: als offene Frage in die Tabelle „Offene Entscheidungen“ eintragen
 und mit dem Vorschlag weiterbauen.
 
+Antworten des Nutzers auf offene Fragen (Wunsch des Nutzers, 28.12.2026): Sobald der
+Nutzer in einer Sitzung eine Frage beantwortet, die Zeile in „Offene Entscheidungen“ auf
+„Entschieden (Nutzer, Datum): …“ setzen. Verlangt die Antwort Arbeit an Fertigem (z. B.
+anders färben, ein Vorschlag wird abgelehnt), ist das ein eigenes Paket
+(`- [ ] vX.Y.Z Nachtrag: …`, mit Datum und „Entscheidung des Nutzers“) direkt hinter dem
+nächsten offenen Paket der Roadmap, damit es der nächste Lauf erledigt; ist in der
+Sitzung Zeit, gleich umsetzen und abhaken. Sofort committen und pushen. Jeder Lauf liest
+zu Beginn die Tabelle mit: Ein „Entschieden (Nutzer …)“, das dem Stand im Spiel
+widerspricht und noch kein Paket hat, bekommt eines nach dieser Regel.
+
 ## Testregeln (Wunsch des Nutzers, 26.12.2026: Ressourcen sparen)
 
 - **Normales Paket:** Kein voller Durchlauf. Getestet wird nur das Neue mit einem
