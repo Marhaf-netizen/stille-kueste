@@ -302,8 +302,10 @@ static const u8 sUnusedBrendan_Gfx[] = INCGFX_U8("graphics/battle_transitions/un
 static const u8 sUnusedLass_Gfx[] = INCGFX_U8("graphics/battle_transitions/unused_lass.png", ".4bpp");
 static const u32 sShrinkingBoxTileset[] = INCGFX_U32("graphics/battle_transitions/shrinking_box.png", ".4bpp");
 static const u16 sEvilTeam_Palette[] = INCGFX_U16("graphics/battle_transitions/evil_team.pal", ".gbapal");
-static const u32 sTeamAqua_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_aqua.png", ".4bpp.smol");
-static const u32 sTeamAqua_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_aqua.bin", ".smolTM");
+// Stille Kueste v2.5.3: Zeichen der TIEFE statt Team-Aqua-Logo (tools/claude/gen_tiefe_zeichen.py)
+static const u16 sTiefe_Palette[] = INCGFX_U16("graphics/battle_transitions/tiefe.pal", ".gbapal");
+static const u32 sTeamAqua_Tileset[] = INCGFX_U32("graphics/battle_transitions/tiefe.png", ".4bpp.smol");
+static const u32 sTeamAqua_Tilemap[] = INCGFX_U32("graphics/battle_transitions/tiefe.bin", ".smolTM");
 static const u32 sTeamMagma_Tileset[] = INCGFX_U32("graphics/battle_transitions/team_magma.png", ".4bpp.smol");
 static const u32 sTeamMagma_Tilemap[] = INCGFX_U32("graphics/battle_transitions/team_magma.bin", ".smolTM");
 static const u32 sRegis_Tileset[] = INCGFX_U32("graphics/battle_transitions/regis.png", ".4bpp", "-num_tiles 53 -Wnum_tiles");
@@ -1387,7 +1389,7 @@ static bool8 Aqua_Init(struct Task *task)
     GetBg0TilesDst(&tilemap, &tileset);
     CpuFill16(0, tilemap, BG_SCREEN_SIZE);
     DecompressDataWithHeaderVram(sTeamAqua_Tileset, tileset);
-    LoadPalette(sEvilTeam_Palette, BG_PLTT_ID(15), sizeof(sEvilTeam_Palette));
+    LoadPalette(sTiefe_Palette, BG_PLTT_ID(15), sizeof(sTiefe_Palette));
 
     task->tState++;
     return FALSE;
