@@ -103,7 +103,7 @@ check(art() == 0 and g.var(TRITT) == 2, f'fremdes KRABBY im Team zählt nicht (A
 neu()
 test(1)
 kellerszene('kingler')
-springe('Irrlichtmoor', 5, 13); g.shot('kingler_moor_vor')
+springe('Irrlichtmoor', 5, 26); g.shot('kingler_moor_vor')
 g.step(UP); g.run(30); g.mash()
 check(art() == KINGLER, f'Irrlichtmoor: Graben mit KINGLER (Art {art()}, {g.map()} {g.pos()})')
 

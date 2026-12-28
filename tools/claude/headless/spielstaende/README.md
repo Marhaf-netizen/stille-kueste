@@ -29,6 +29,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 22_ep_teiler.sav | KELLER der APOTHEKE (16,11) über dem Ball, Kellerszene erneut gespielt, EP-TEILER im Beutel (v2.5.5, aus `korrekturen_v255_test.py`, Start 04; Test-ROM) | 28 |
 | 23_lagerhaus.sav | SALZHÖFT (17,14) vor der Siedehaustür, nach dem Klopfen; offene Kiste im LAGERHAUS angesehen (v2.5.6, aus `lagerhaus_hinweis_test.py`, Start 04) | 28 |
 | 24_bergrand.sav | KLIPPENPFAD (5,2) vor dem Höhleneingang am Nordrand, nach dem Blick auf die neuen Bergränder in ANKERBRÜCK (v2.5.7, aus `bergrand_test.py`, Start 04; Test-ROM) | 28 |
+| 25_irrlichtmoor.sav | IRRLICHTMOOR (11,20) vor der Hüttentür, MARIN 2 besiegt, Rätsel gelöst (mit Sturz), Versteck einmal betreten, aber nicht durchsucht (v2.5.8, aus `moor_test.py A --sichern`, Start 03) | 20 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

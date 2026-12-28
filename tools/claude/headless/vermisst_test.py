@@ -216,9 +216,9 @@ if 'C' in NUR:   # Fennhusen: UBBO im Irrlichtmoor, GESINE
     setze_var(0x40DB, 4); setze_var(0x4002, 0)   # v2.3.8: Quest in Fennhusen als erledigt setzen (LORENZEN sperrt sonst)
     g.goto(8, 1); cross(UP, 'Irrlichtmoor')
     print('Moor', g.pos(), flush=True)
-    g.goto(7, 34); g.shot('c_ubbo'); talk(7, 33, RIGHT)
+    g.goto(7, 55); g.shot('c_ubbo'); talk(7, 54, RIGHT)
     check(g.var(V['UBBO']) == 2 and anzahl(ITEM['ITEM_TASCHENUHR']) == 1, f'Taschenuhr gefunden (Var {g.var(V["UBBO"])})')
-    g.goto(8, 48); cross(DOWN, 'Fennhusen')
+    g.goto(8, 70); cross(DOWN, 'Fennhusen')
     talk(21, 16, RIGHT)
     check(g.var(V['UBBO']) == 3 and anzahl(ITEM['ITEM_WATER_STONE']) >= 1 and anzahl(ITEM['ITEM_TASCHENUHR']) == 0
           and anzahl(ITEM['ITEM_ZETTEL_UBBO']) == 0, f'GESINE: Wasserstein, Uhr und Zettel weg')
