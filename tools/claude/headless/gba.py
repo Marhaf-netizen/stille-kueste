@@ -60,9 +60,20 @@ class Game:
             naming = cb == self.sym.get('CB2_NamingScreen', 0) & ~1
             self.key(START if i < 6 or naming else A, 3, 25)
             if naming: self.run(20); self.key(A, 3, 60)
-            if self.overworld() and self.map() == 'DewfordTown_House2': break
+            if self.overworld() and self.map() in ('DewfordTown_House2', 'Grauwasser_Zimmer'): break
         while not self.scripting(): self.run(10)   # Truck-Sequenz aus Smaragd laeuft noch
-        return self.mash()
+        ok = self.mash()
+        if self.map() == 'Grauwasser_Zimmer':      # v2.5.10: Weckszene mit Radio, dann die Treppe hinunter
+            self.goto(7, 2)
+            for _ in range(6):
+                if self.map() != 'Grauwasser_Zimmer': break
+                self.step(UP)
+            self.run(60)
+            for _ in range(100):
+                if self.scripting(): break
+                self.run(10)
+            ok = self.mash()
+        return ok
     def sb1(self): return self.u(self.sym['gSaveBlock1Ptr'], 4)
     def pos(self): return struct.unpack('<hh', self.mem(self.sb1(), 4))
     def map(self):

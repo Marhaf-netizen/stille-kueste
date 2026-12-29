@@ -138,7 +138,7 @@ static void WarpToTruck(void)
     if (IS_FRLG)
         SetWarpDestination(MAP_GROUP(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), MAP_NUM(MAP_PALLET_TOWN_PLAYERS_HOUSE_2F), WARP_ID_NONE, 6, 6);
     else
-        SetWarpDestination(MAP_GROUP(MAP_DEWFORD_TOWN_HOUSE2), MAP_NUM(MAP_DEWFORD_TOWN_HOUSE2), WARP_ID_NONE, 4, 5);
+        SetWarpDestination(MAP_GROUP(MAP_GRAUWASSER_ZIMMER), MAP_NUM(MAP_GRAUWASSER_ZIMMER), WARP_ID_NONE, 1, 4); // v2.5.10: im Bett, Radio weckt
     WarpIntoMap();
 }
 

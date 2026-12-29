@@ -3,14 +3,34 @@ DewfordTown_House2_MapScripts::
 	.byte 0
 
 DewfordTown_House2_OnFrame:
+	map_script_2 VAR_DEWFORD_TOWN_STATE, 2, DewfordTown_House2_EventScript_Runter
 	map_script_2 VAR_DEWFORD_TOWN_STATE, 0, DewfordTown_House2_EventScript_Opening
 	.2byte 0
+
+@ v2.5.10: Der Spieler kommt nach der Radio-Weckszene die Treppe herunter (7,2)
+@ und geht zur Mutter (6,5), die am Tisch sitzt.
+DewfordTown_House2_EventScript_Runter::
+	lockall
+	delay 20
+	applymovement LOCALID_PLAYER, DewfordTown_House2_Movement_ZurMutter
+	waitmovement 0
+	applymovement 1, Common_Movement_FaceUp
+	waitmovement 0
+	goto DewfordTown_House2_EventScript_Gespraech
+
+DewfordTown_House2_Movement_ZurMutter:
+	walk_down
+	walk_left
+	walk_down
+	face_down
+	step_end
 
 DewfordTown_House2_EventScript_Opening::
 	lockall
 	delay 20
 	applymovement LOCALID_PLAYER, Common_Movement_FaceRight
 	waitmovement 0
+DewfordTown_House2_EventScript_Gespraech::
 	msgbox DewfordTown_House2_Text_Opening1, MSGBOX_DEFAULT
 	playse SE_PIN
 	msgbox DewfordTown_House2_Text_Opening2, MSGBOX_DEFAULT
@@ -26,6 +46,8 @@ DewfordTown_House2_EventScript_Opening::
 	giveitem ITEM_POTION, 3
 	setrespawn HEAL_LOCATION_DEWFORD_TOWN
 	setvar VAR_DEWFORD_TOWN_STATE, 1
+	applymovement 1, Common_Movement_FaceLeft
+	waitmovement 0
 	releaseall
 	end
 

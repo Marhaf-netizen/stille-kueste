@@ -6,7 +6,14 @@
 Grauwasser_Zimmer_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Grauwasser_Zimmer_OnTransition
 	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, Grauwasser_Zimmer_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, Grauwasser_Zimmer_OnFrame
 	.byte 0
+
+@ v2.5.10: Spielbeginn im Bett, geweckt vom Radio (VAR_DEWFORD_TOWN_STATE 0 -> 2,
+@ danach unten die Szene mit der Mutter, 2 -> 1).
+Grauwasser_Zimmer_OnFrame:
+	map_script_2 VAR_DEWFORD_TOWN_STATE, 0, Grauwasser_Zimmer_EventScript_Weckszene
+	.2byte 0
 
 Grauwasser_Zimmer_OnTransition:
 	call SecretBase_EventScript_SetDecorationFlags
@@ -16,6 +23,53 @@ Grauwasser_Zimmer_OnTransition:
 Grauwasser_Zimmer_OnWarp:
 	map_script_2 VAR_SECRET_BASE_INITIALIZED, 0, SecretBase_EventScript_InitDecorations
 	.2byte 0
+
+Grauwasser_Zimmer_EventScript_Weckszene::
+	lockall
+	delay 40
+	call Grauwasser_Zimmer_EventScript_RadioFlackern
+	msgbox Grauwasser_Zimmer_Text_Radio1, MSGBOX_DEFAULT
+	msgbox Grauwasser_Zimmer_Text_Radio2, MSGBOX_DEFAULT
+	call Grauwasser_Zimmer_EventScript_RadioFlackern
+	msgbox Grauwasser_Zimmer_Text_Radio3, MSGBOX_DEFAULT
+	call Grauwasser_Zimmer_EventScript_RadioFlackern
+	msgbox Grauwasser_Zimmer_Text_Radio4, MSGBOX_DEFAULT
+	closemessage
+	call Grauwasser_Zimmer_EventScript_RadioFlackern
+	setmetatile 4, 0, METATILE_GrauwasserZimmer_RadioDunkel, TRUE
+	special DrawWholeMapView
+	playse SE_PC_OFF
+	waitse
+	msgbox Grauwasser_Zimmer_Text_Radio5, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, Grauwasser_Zimmer_Movement_Aufstehen
+	waitmovement 0
+	setmetatile 4, 0, METATILE_GrauwasserZimmer_Radio, TRUE
+	setvar VAR_DEWFORD_TOWN_STATE, 2
+	releaseall
+	end
+
+@ Skala flackert, das Radio rauscht
+Grauwasser_Zimmer_EventScript_RadioFlackern::
+	playse SE_M_SAND_ATTACK
+	setmetatile 4, 0, METATILE_GrauwasserZimmer_RadioDunkel, TRUE
+	special DrawWholeMapView
+	delay 6
+	setmetatile 4, 0, METATILE_GrauwasserZimmer_Radio, TRUE
+	special DrawWholeMapView
+	delay 10
+	setmetatile 4, 0, METATILE_GrauwasserZimmer_RadioDunkel, TRUE
+	special DrawWholeMapView
+	delay 4
+	setmetatile 4, 0, METATILE_GrauwasserZimmer_Radio, TRUE
+	special DrawWholeMapView
+	waitse
+	return
+
+Grauwasser_Zimmer_Movement_Aufstehen:
+	walk_right
+	face_up
+	step_end
 
 Grauwasser_Zimmer_EventScript_PC::
 	lockall
@@ -143,8 +197,8 @@ Grauwasser_Zimmer_Text_FensterLicht:
 	.string "dreiundvierzig.$"
 
 Grauwasser_Zimmer_Text_Fernseher:
-	.string "Im Fernsehen läuft der\n"
-	.string "Wetterbericht.\p"
+	.string "Das alte Radio rauscht. Dann\n"
+	.string "kommt der Wetterbericht.\p"
 	.string "Nebel an der ganzen Küste.\n"
 	.string "Von See keine Meldungen.$"
 
@@ -179,3 +233,43 @@ Grauwasser_Zimmer_Text_Danke:
 	.string "Asset Repo.\p"
 	.string "Unterbau: pokeemerald-\n"
 	.string "expansion (rh-hideout).$"
+
+Grauwasser_Zimmer_Text_Radio1:
+	.string "Krrrsch… ksssh…\p"
+	.string "Das alte Radio springt an.\n"
+	.string "Es rauscht, die Skala flackert.$"
+
+Grauwasser_Zimmer_Text_Radio2:
+	.string "“…hier ist die KÜSTENWELLE\n"
+	.string "mit den Nachrichten am Morgen.\p"
+	.string "Auch in dieser Woche gibt es\n"
+	.string "keine Spur von den Vermissten.\p"
+	.string "An der ganzen Küste fehlen\n"
+	.string "weiter Fischer und Taucher.\p"
+	.string "Die Behörden sagen: An der\n"
+	.string "Lage hat sich nichts geändert.$"
+
+Grauwasser_Zimmer_Text_Radio3:
+	.string "Ksssh… …die Fischerei liegt\n"
+	.string "still. Kaum ein Kutter fährt.\p"
+	.string "Das Salzwerk in SALZHÖFT hat\n"
+	.string "die Hälfte der Leute entlassen.\p"
+	.string "Die Küste steckt tief in der\n"
+	.string "Rezession. Wer kann, zieht weg.$"
+
+Grauwasser_Zimmer_Text_Radio4:
+	.string "Krrsch… …zum Wetter: Nebel und\n"
+	.string "Nieselregen an der ganzen Küste.\p"
+	.string "Auch die nächsten Tage bleibt\n"
+	.string "es trüb. Keine Sonne in Sicht.\p"
+	.string "Das war die KÜSTENWELLE.\n"
+	.string "Passen Sie auf sich auf.\p"
+	.string "Und bleiben Sie vom Wasser\n"
+	.string "weg.”$"
+
+Grauwasser_Zimmer_Text_Radio5:
+	.string "Das Radio knackt. Dann ist es\n"
+	.string "still.\p"
+	.string "Von unten ruft deine MUTTER.\p"
+	.string "MUTTER: {PLAYER}? Bist du wach?\n"
+	.string "Komm bitte runter.$"
