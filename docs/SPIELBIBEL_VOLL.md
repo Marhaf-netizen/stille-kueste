@@ -213,7 +213,7 @@ Die zwölf Grundfragen sind vom Nutzer am 24.12.2026 bestätigt, drei weitere am
 | Wann kommt die Weiche zum Beitritt zur TIEFE? | Entschieden (Nutzer, 25.12.2026): als erstes Paket von Akt 3, direkt nach Marins Flucht; das Akt-2-Finale v3.0 bleibt ohne Weiche | – |
 | Feuerzähler am Kap Nordfeuer | Entschieden (Nutzer, 25.12.2026): Das Nordfeuer brennt bis kurz vor Gunnars Arena, dann greift die TIEFE es an und löscht es; nach Orden 8 wird es neu entzündet, erst dann „8 von 8“ | – |
 | Texte im neuen Ton | Entschieden (Nutzer, 25.12.2026): eigenes Paket v2.3.2 vor v2.4, das die vorhandenen Texte nachschärft | – |
-| Namen von Orten und Figuren | vorerst wie in diesem Entwurf (Nutzer: „passt erstmal“, bleibt bewusst offen, 25.12.2026) | eigene Vorschläge |
+| Namen von Orten und Figuren | Entschieden (Nutzer, 29.12.2026): Die bisher eingebauten Namen passen und bleiben so. Bisher: vorerst wie in diesem Entwurf (Nutzer: „passt erstmal“, bleibt bewusst offen, 25.12.2026) | eigene Vorschläge |
 | Drittes zusätzliches Legendäres (kein Manaphy) | Entschieden (Nutzer, 25.12.2026): ZEKROM, Gewitter über Funkhöhe und Watt | – |
 
 ## Ideen für später (Wünsche des Nutzers, noch nicht in der Roadmap)
