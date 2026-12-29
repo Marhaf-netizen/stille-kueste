@@ -51,8 +51,8 @@ Die Stille Küste zieht sich von Grauwasser im Süden nach Norden bis zum Kap. V
 | 2 | Wanderdünen | Route (Dünen) | östlich von WATTENHAVEN, Sandsturm, DÜNENRUINE mit Tafeln in der SCHRIFT DER ALTEN, CHEMIKER MAIK am Weg (fertig v2.5.1; Pforte von REGIROCK mit Rätsel, DIE TIEFE raubt REGIROCK, seit v2.5.2) | – |
 | 2 | Rungholt | versunkene Stadt | nur bei Ebbe begehbar, Kirchturm (Arena), Glocken | Glockenlicht im Kirchturm |
 | 2 | Kloster Stillwasser | Kloster | Abtrünnige der TIEFE, Arena im Kreuzgang | Klosterlicht |
-| 3 | Krähenkai | Schmugglerhafen | halb in der Hand der Sekte, Arena im Hafenspeicher | Hafenfeuer |
-| 3 | Kap Nordfeuer | Kap mit Turm | letzte Arena, Blick auf Tiefholm | Nordfeuer |
+| 3 | Krähenkai | Schmugglerhafen | halb in der Hand der Sekte, Arena im Hafenspeicher; Werkstatt von ALWIN (v3.1.1), Fitnessstudio von EICH, dem GYM BRO (v3.1.3) | Hafenfeuer |
+| 3 | Kap Nordfeuer | Kap mit Turm | letzte Arena, Blick auf Tiefholm; LAVITA selten in einer Felshöhle (v3.1.4) | Nordfeuer |
 | 3 | Tiefholm | Tempelinsel | Tempel der TIEFE, gefangene Fischer, Abstieg nach Rungholt | – |
 | Nachspiel | offen | – | nach dem Abspann; u. a. das schwarze Lugia fangen (Wahl an HINNERKs Maschine) und Kyogre fangen; der Spieler wird selbst Arenaleiter (Ideen N1–N5 in `SPIELBIBEL.md`, Wunsch des Nutzers 25.12.2026) | – |
 
