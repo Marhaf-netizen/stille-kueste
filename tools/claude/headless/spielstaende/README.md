@@ -30,6 +30,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 23_lagerhaus.sav | SALZHÖFT (17,14) vor der Siedehaustür, nach dem Klopfen; offene Kiste im LAGERHAUS angesehen (v2.5.6, aus `lagerhaus_hinweis_test.py`, Start 04) | 28 |
 | 24_bergrand.sav | KLIPPENPFAD (5,2) vor dem Höhleneingang am Nordrand, nach dem Blick auf die neuen Bergränder in ANKERBRÜCK (v2.5.7, aus `bergrand_test.py`, Start 04; Test-ROM) | 28 |
 | 25_irrlichtmoor.sav | IRRLICHTMOOR (11,20) vor der Hüttentür, MARIN 2 besiegt, Rätsel gelöst (mit Sturz), Versteck einmal betreten, aber nicht durchsucht (v2.5.8, aus `moor_test.py A --sichern`, Start 03) | 20 |
+| 26_vor_bertold.sav | SIEDEHAUS (13,10) direkt vor BERTOLD, Salzsieder auf dem Weg besiegt, neue Levelkurve (v2.5.8.1, aus `salzhoeft_kurve_test.py --sichern`, Start 23) | 28 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

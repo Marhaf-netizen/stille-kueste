@@ -158,7 +158,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Nickit
-Level: 20
+Level: 18
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Tail Whip
@@ -166,7 +166,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Snarl
 
 Frillish
-Level: 21
+Level: 19
 Ability: Water Absorb
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Water Pulse
@@ -3653,7 +3653,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Nacli
-Level: 22
+Level: 19
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Rock Throw
@@ -3685,7 +3685,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Binacle
-Level: 23
+Level: 20
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Scratch
 - Rock Throw
@@ -3700,14 +3700,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Roggenrola
-Level: 22
+Level: 19
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Rock Throw
 - Headbutt
 
 Rolycoly
-Level: 23
+Level: 20
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Rapid Spin
@@ -3723,13 +3723,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Glimmet
-Level: 23
+Level: 20
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Rock Throw
 - Smack Down
 
 Nacli
-Level: 24
+Level: 21
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Rock Throw
@@ -5024,26 +5024,26 @@ Double Battle: No
 AI: Basic Trainer
 
 Nacli
-Level: 24
+Level: 21
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Tackle
 - Rock Throw
 
 Binacle
-Level: 25
+Level: 22
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Scratch
 - Rock Throw
 
 Naclstack
-Level: 26
+Level: 23
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Rock Throw
 - Headbutt
 - Smack Down
 
 Garganacl
-Level: 27
+Level: 24
 Ability: Purifying Salt
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Throw
