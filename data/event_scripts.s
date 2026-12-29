@@ -238,6 +238,7 @@ gStdScripts_End::
 	.include "data/scripts/zufallstexte.inc"
 	.include "data/scripts/vm.inc"
 	.include "data/scripts/glumanda.inc"   @ v2.4.1
+	.include "data/scripts/medaillon.inc"  @ v2.5.12
 	.include "data/maps/LavaridgeTown_HerbShop/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_1F/scripts.inc"
 	.include "data/maps/LavaridgeTown_Gym_B1F/scripts.inc"

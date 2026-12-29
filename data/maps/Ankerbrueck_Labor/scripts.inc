@@ -159,6 +159,7 @@ Ankerbrueck_Labor_EventScript_Klipp::
 	end
 
 Ankerbrueck_Labor_EventScript_KlippNorden::
+	call Medaillon_EventScript_Nachreichen   @ v2.5.12: aeltere Spielstaende
 	msgbox Ankerbrueck_Labor_Text_KlippNorden, MSGBOX_DEFAULT
 	release
 	end
@@ -206,6 +207,7 @@ Ankerbrueck_Labor_EventScript_Morgen::
 	waitmovement 0
 	msgbox Ankerbrueck_Labor_Text_Auftrag, MSGBOX_DEFAULT
 	giveitem ITEM_SUPER_POTION, 3
+	call Medaillon_EventScript_Geben   @ v2.5.12
 	msgbox Ankerbrueck_Labor_Text_KlippNorden, MSGBOX_DEFAULT
 	releaseall
 	end

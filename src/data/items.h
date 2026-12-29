@@ -7275,6 +7275,27 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_RevivalHerb,
     },
 
+    // v2.5.12: Trage-Item, wirkt nur beim POKeMON des Vaters (Angriff x1,1).
+    // Keine Wichtigkeit (sonst nicht tragbar); Preis 0 (nicht verkaufbar),
+    // Wegwerfen sperrt item_menu.c. v3.1.1 nimmt es mit Medaillon_Entfernen weg.
+    [ITEM_MEDAILLON] =
+    {
+        .name = ITEM_NAME("Vaters Medaillon"),
+        .price = 0,
+        .holdEffect = HOLD_EFFECT_MEDAILLON,
+        .description = COMPOUND_STRING(
+            "Stärkt den ANGRIFF, aber\n"
+            "nur beim POKéMON deines\n"
+            "Vaters. Sonst nutzlos."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_HELD_ITEM,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 10,
+        .iconPic = gItemIcon_Medaillon,
+        .iconPalette = gItemIconPalette_Medaillon,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

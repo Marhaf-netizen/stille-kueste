@@ -7,12 +7,15 @@
 #include "global.h"
 #include "constants/characters.h"
 #include "event_data.h"
+#include "item.h"
 #include "new_game.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "string_util.h"
+#include "vater_mon.h"
 #include "constants/region_map_sections.h"
 #include "constants/event_objects.h"
+#include "constants/items.h"
 #include "constants/species.h"
 #include "constants/vars.h"
 
@@ -165,4 +168,44 @@ void VaterMon_Figur(void)
     VaterMon_Puffern();
     VarSet(VAR_OBJ_GFX_ID_2, gSpecialVar_0x8009 == SPECIES_KINGLER ? OBJ_EVENT_GFX_SPECIES(KINGLER_KERBE)
                                                                   : OBJ_EVENT_GFX_SPECIES(KRABBY_KERBE));
+}
+
+// v2.5.12: Ist dieses POKEMON das des Vaters? Fuer die Schadensberechnung (VATERS MEDAILLON),
+// darum zuerst die billigen Pruefungen am POKEMON selbst; nur ein Altstand ohne Merkmal
+// durchsucht einmal alle Plaetze (und bekommt dabei das Merkmal).
+// Spaeter (v3.0.3) kommt METALLER in IstArt dazu.
+bool32 VaterMon_IstVater(struct Pokemon *mon)
+{
+    if (mon == NULL || !IstArt(&mon->box))
+        return FALSE;
+    if (GetBoxMonData(&mon->box, MON_DATA_MODERN_FATEFUL_ENCOUNTER))
+        return TRUE;
+    if (AlterStand(&mon->box))
+        return IstVaterMon(mon);
+    return FALSE;
+}
+
+// v2.5.12, fuer v3.1.1 (ALWIN baut das MEDAILLON um): nimmt VATERS MEDAILLON aus dem Beutel,
+// aus dem PC und jedem POKEMON, das es traegt (Team, Pension, Boxen).
+void Medaillon_Entfernen(void)
+{
+    u32 i;
+    u16 keins = ITEM_NONE;
+    struct BoxPokemon *mon;
+
+    while (CheckBagHasItem(ITEM_MEDAILLON, 1))
+        RemoveBagItem(ITEM_MEDAILLON, 1);
+    for (i = 0; i < PC_ITEMS_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->pcItems[i].itemId == ITEM_MEDAILLON)
+            RemovePCItem(i, gSaveBlock1Ptr->pcItems[i].quantity);
+    }
+    CompactPCItems();
+    for (i = 0; i < PLAETZE; i++)
+    {
+        mon = Platz(i);
+        if (mon != NULL && GetBoxMonData(mon, MON_DATA_SANITY_HAS_SPECIES)
+         && GetBoxMonData(mon, MON_DATA_HELD_ITEM) == ITEM_MEDAILLON)
+            SetBoxMonData(mon, MON_DATA_HELD_ITEM, &keins);
+    }
 }

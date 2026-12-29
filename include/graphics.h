@@ -1226,6 +1226,8 @@ extern const u32 gItemIcon_BlackGlasses[];
 extern const u32 gItemIcon_MetalCoat[];
 extern const u16 gItemIconPalette_MetalCoat[];
 // Choice Items
+extern const u32 gItemIcon_Medaillon[];
+extern const u16 gItemIconPalette_Medaillon[];
 extern const u32 gItemIcon_ChoiceBand[];
 extern const u16 gItemIconPalette_ChoiceBand[];
 extern const u32 gItemIcon_ChoiceSpecs[];

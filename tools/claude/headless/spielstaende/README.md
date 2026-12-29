@@ -33,6 +33,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 26_vor_bertold.sav | SIEDEHAUS (13,10) direkt vor BERTOLD, Salzsieder auf dem Weg besiegt, neue Levelkurve (v2.5.8.1, aus `salzhoeft_kurve_test.py --sichern`, Start 23) | 28 |
 | 27_weckszene.sav | GRAUWASSER (8,9) vor dem Haus, neues Spiel mit Weckszene (Radio) und Startszene gespielt, KRABBY im Team, noch ohne POKéDEX (v2.5.10, aus `radio_test.py --sichern`, Start: neues Spiel) | 0 |
 | 28_orden_karte.sav | LABOR in ANKERBRÜCK (8,2) am Tisch nach der Morgen-Szene mit KLIPPs neuer Erklärung zu Wärtern und ORDEN (v2.5.11, aus `orden_text_test.py --sichern`, Start 15) | 15 |
+| 29_medaillon.sav | LABOR in ANKERBRÜCK (8,2) am Tisch nach der Morgen-Szene, VATERS MEDAILLON im Beutel (FLAG\_MEDAILLON) (v2.5.12, aus `medaillon_test.py --sichern`, Start 15) | 15 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

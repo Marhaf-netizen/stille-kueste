@@ -221,6 +221,7 @@ static const u8 sText_DepositHowManyVar1[] = _("Wie viele\n{STR_VAR_1} ablegen?"
 static const u8 sText_DepositedVar2Var1s[] = _("{STR_VAR_2}× {STR_VAR_1}\nabgelegt.");
 static const u8 sText_NoRoomForItems[] = _("Kein Platz mehr\nfür Items.");
 static const u8 sText_CantStoreImportantItems[] = _("Wichtige Items\nbleiben im\nBEUTEL!");
+static const u8 sText_MedaillonBehalten[] = _("Das MEDAILLON deines Vaters\nwirfst du nicht weg.");
 
 static void Task_LoadBagSortOptions(u8 taskId);
 static void ItemMenu_SortByName(u8 taskId);
@@ -1890,6 +1891,12 @@ static void ItemMenu_Toss(u8 taskId)
     s16 *data = gTasks[taskId].data;
 
     RemoveContextWindow();
+    // Stille Kueste v2.5.12: VATERS MEDAILLON wirft man nicht weg.
+    if (gSpecialVar_ItemId == ITEM_MEDAILLON)
+    {
+        DisplayItemMessage(taskId, FONT_NORMAL, sText_MedaillonBehalten, HandleErrorMessage);
+        return;
+    }
     tItemCount = 1;
     if (tQuantity == 1)
     {

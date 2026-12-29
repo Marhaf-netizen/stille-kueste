@@ -8,6 +8,7 @@
 #include "battle_main.h"
 #include "battle_pyramid.h"
 #include "battle_util.h"
+#include "vater_mon.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_setup.h"
@@ -7168,6 +7169,11 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     case HOLD_EFFECT_CHOICE_SPECS:
         if (IsBattleMoveSpecial(move) && GetActiveGimmick(battlerAtk) != GIMMICK_DYNAMAX)
             modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.5));
+        break;
+    case HOLD_EFFECT_MEDAILLON: // Stille Kueste v2.5.12: nur das POKeMON des Vaters, physische Attacken
+        if (IsBattleMovePhysical(move) && IsOnPlayerSide(battlerAtk)
+         && VaterMon_IstVater(GetBattlerMon(battlerAtk)))
+            modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.1));
         break;
     default:
         break;

@@ -1295,6 +1295,9 @@ const u16 gItemIconPalette_MetalCoat[] = INCGFX_U16("graphics/items/icon_palette
 
 // Choice Items
 
+const u32 gItemIcon_Medaillon[] = INCGFX_U32("graphics/items/icons/medaillon.png", ".4bpp.smol");
+const u16 gItemIconPalette_Medaillon[] = INCGFX_U16("graphics/items/icon_palettes/medaillon.pal", ".gbapal");
+
 const u32 gItemIcon_ChoiceBand[] = INCGFX_U32("graphics/items/icons/choice_band.png", ".4bpp.smol");
 const u16 gItemIconPalette_ChoiceBand[] = INCGFX_U16("graphics/items/icon_palettes/choice_band.pal", ".gbapal");
 

@@ -2511,4 +2511,7 @@
 #define FLAG_REGIROCK_GERAUBT     FLAG_UNUSED_0x289   // DIE TIEFE hat REGIROCK aus der DUENENRUINE fortgeschleppt (bis zum Nachspiel nicht fangbar)
 #define FLAG_RUINE_KUTTEN_WEG     FLAG_UNUSED_0x28A   // gesetzt = Kutten in der DUENENRUINE versteckt (nur in der Szene sichtbar; ON_TRANSITION setzt es)
 
+// v2.5.12: VATERS MEDAILLON
+#define FLAG_MEDAILLON            FLAG_UNUSED_0x29A   // KLIPP hat das MEDAILLON gegeben (Morgen nach EDDAs Orden oder beim naechsten Treffen)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

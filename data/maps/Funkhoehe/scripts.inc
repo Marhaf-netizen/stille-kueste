@@ -469,6 +469,7 @@ Funkhoehe_EventScript_Schnur:
 Funkhoehe_EventScript_Klipp::
 	lock
 	faceplayer
+	call Medaillon_EventScript_Nachreichen   @ v2.5.12: aeltere Spielstaende
 	goto_if_set FLAG_LAPRAS_GELIEHEN, Funkhoehe_EventScript_KlippDanach
 	msgbox Funkhoehe_Text_KlippNochmal, MSGBOX_DEFAULT
 	call Funkhoehe_EventScript_LaprasGeben

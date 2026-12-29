@@ -136,6 +136,8 @@ enum HoldEffect
     HOLD_EFFECT_OGERPON_MASK,
     // Gen2 hold effect
     HOLD_EFFECT_BERSERK_GENE,
+    // Stille Kueste (v2.5.12)
+    HOLD_EFFECT_MEDAILLON,          // Angriff x1,1, nur beim POKeMON des Vaters
     HOLD_EFFECT_COUNT
 };
 
