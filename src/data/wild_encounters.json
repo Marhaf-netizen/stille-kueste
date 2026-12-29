@@ -36861,28 +36861,28 @@
             "encounter_rate": 6,
             "mons": [
               {
-                "min_level": 28,
-                "max_level": 31,
+                "min_level": 26,
+                "max_level": 29,
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 28,
-                "max_level": 31,
+                "min_level": 26,
+                "max_level": 29,
                 "species": "SPECIES_WAILMER"
               },
               {
-                "min_level": 29,
-                "max_level": 31,
+                "min_level": 27,
+                "max_level": 29,
                 "species": "SPECIES_FINIZEN"
               },
               {
-                "min_level": 29,
-                "max_level": 32,
+                "min_level": 27,
+                "max_level": 30,
                 "species": "SPECIES_PELIPPER"
               },
               {
-                "min_level": 30,
-                "max_level": 32,
+                "min_level": 28,
+                "max_level": 30,
                 "species": "SPECIES_TENTACRUEL"
               }
             ]
@@ -36895,28 +36895,28 @@
             "encounter_rate": 4,
             "mons": [
               {
-                "min_level": 28,
-                "max_level": 31,
+                "min_level": 26,
+                "max_level": 29,
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 28,
-                "max_level": 31,
+                "min_level": 26,
+                "max_level": 29,
                 "species": "SPECIES_WAILMER"
               },
               {
-                "min_level": 29,
-                "max_level": 31,
+                "min_level": 27,
+                "max_level": 29,
                 "species": "SPECIES_FINIZEN"
               },
               {
-                "min_level": 29,
-                "max_level": 32,
+                "min_level": 27,
+                "max_level": 30,
                 "species": "SPECIES_PELIPPER"
               },
               {
-                "min_level": 30,
-                "max_level": 32,
+                "min_level": 28,
+                "max_level": 30,
                 "species": "SPECIES_TENTACRUEL"
               }
             ]

@@ -1,11 +1,12 @@
 # v2.4: KLIPPs Leih-LAPRAS und der SEEWEG ohne Fenster pruefen.
 # Start: spielstaende/09_kerbe.sav (Funkstation, Stand 39, vier Orden, FLIEGEN noch nicht erhalten).
 #  1. raus auf die Funkhoehe, an der LANDESTELLE (4,14) nach links: ohne LAPRAS kein SURFER
-#  2. ILKA ansprechen: EDDA funkt (FLIEGEN), danach KLIPP; KLIPP kommt, leiht LAPRAS (OT KLIPP, Lv 30,
+#  2. ILKA ansprechen: EDDA funkt (FLIEGEN), danach KLIPP; KLIPP kommt, leiht LAPRAS (OT KLIPP, Lv 20 seit v2.5.12.2,
 #     kennt SURFER), gibt die VERBINDUNGSSCHNUR; Stand 40
 #  3. an der LANDESTELLE SURFER mit LAPRAS, links auf den SEEWEG, Schwimmer ONNO, wilde POKeMON
 #     (nur Arten aus der Liste), nach Norden bis zur Hafeneinfahrt (Trigger schickt zurueck)
-#  4. -> spielstaende/12_seeweg.sav (auf dem SEEWEG vor der Einfahrt, surfend)
+#  4. -> spielstaende/12_seeweg.sav (auf dem SEEWEG vor der Einfahrt, surfend); mit --neu stattdessen
+#     spielstaende/31_lapras20.sav (v2.5.12.2: LAPRAS Lv 20, wilde Lv 26-30, Schwimmer 27-29)
 # usage: seeweg_test.py [ROM]   Screenshots: $SHOTS/seeweg/
 import sys, os, re
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
@@ -84,9 +85,10 @@ check(g.var(STORY) == 40, f'Stand 40: {g.var(STORY)}')
 check(g.flag(flagnr('FLAG_LAPRAS_GELIEHEN')), 'FLAG_LAPRAS_GELIEHEN')
 n, p = team()
 check(n >= 2, f'LAPRAS im Team: {n} POKeMON')
-# Art ist verschluesselt; Pruefung ueber Level 30 und OT-ID 30461 des letzten POKeMON
+# Art ist verschluesselt; Pruefung ueber Level 20 (seit v2.5.12.2) und OT-ID 30461 des letzten POKeMON
 a = p + (n - 1) * 100
-check(g.u(a + 84, 1) == 30 and g.u(a + 4, 4) & 0xFFFF == 30461, f'LAPRAS Lv 30 mit OT-ID von KLIPP: Lv {g.u(a + 84, 1)}, ID {g.u(a + 4, 4) & 0xFFFF}')
+check(g.u(a + 84, 1) == 20 and g.u(a + 4, 4) & 0xFFFF == 30461, f'LAPRAS Lv 20 mit OT-ID von KLIPP: Lv {g.u(a + 84, 1)}, ID {g.u(a + 4, 4) & 0xFFFF}')
+print('Team (Level):', [g.u(p + i * 100 + 84, 1) for i in range(n)], flush=True)
 
 # 3. SURFER an der LANDESTELLE
 g.goto(4, 14); g.cmd(f'k {LEFT} 3'); g.run(20); g.key(A, 3, 60)
@@ -126,6 +128,9 @@ for i in range(80):
         if len(b) > 2: wild.append(b[2])
     heilen()
 wild = [w for w in wild if w]
+stufen = [b[3][1] for b in g.battles[start:] if len(b) > 3]
+print('Gegner-Level (ONNO und wilde):', stufen, flush=True)
+check(stufen and all(26 <= l <= 30 for l in stufen), f'Gegner auf dem SEEWEG Lv 26-30: {stufen}')
 print('wilde und Trainer-Gegner (Art):', wild, flush=True)
 check(len(wild) >= 1, f'wilde Kaempfe auf dem SEEWEG: {wild}')
 fremd = [w for w in wild if w not in WILD and w not in (418, 72)]   # 418 Bamelin (ONNO)
@@ -141,7 +146,7 @@ for i in range(300):
     g.key(A, 3, 14)
 check(g.map() == 'Seeweg' and g.pos()[1] >= 4, f'Einfahrt gesperrt, Spieler zurueck: {g.pos()}')
 g.shot('einfahrt')
-sichere(g, HIER + '/spielstaende/12_seeweg.sav')
+sichere(g, HIER + ('/spielstaende/31_lapras20.sav' if '--neu' in sys.argv else '/spielstaende/12_seeweg.sav'))
 print('Spielstand gesichert:', g.map(), g.pos(), flush=True)
 g.p.kill()
 print('FEHLER:', fehler if fehler else 'keine', flush=True)

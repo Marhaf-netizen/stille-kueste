@@ -2840,11 +2840,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Buizel
-Level: 29
+Level: 27
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Tentacool
-Level: 29
+Level: 27
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_DOMINIK ===
@@ -2857,7 +2857,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Wailmer
-Level: 31
+Level: 29
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_DOUGLAS ===
@@ -8226,11 +8226,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Horsea
-Level: 29
+Level: 27
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Pelipper
-Level: 30
+Level: 28
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_IMANI ===
@@ -8243,11 +8243,11 @@ Double Battle: No
 AI: Check Bad Move
 
 Spheal
-Level: 30
+Level: 28
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 Finizen
-Level: 31
+Level: 29
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 
 === TRAINER_KYLA ===

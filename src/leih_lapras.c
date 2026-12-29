@@ -1,5 +1,5 @@
 // Die Stille Kueste (v2.4): KLIPPs Leih-LAPRAS.
-// KLIPP leiht dem Spieler auf der Funkhoehe sein LAPRAS (Lv 30, Originaltrainer KLIPP, feste
+// KLIPP leiht dem Spieler auf der Funkhoehe sein LAPRAS (Lv 20 seit v2.5.12.2, vorher 30; Originaltrainer KLIPP, feste
 // Trainer-ID LEIH_LAPRAS_OTID). Bis zum fuenften Orden geht SURFER nur, wenn dieses LAPRAS im Team
 // ist (field_move.c, HasBadgeForFieldMove); freilassen laesst es sich nicht (pokemon_storage_system.c).
 #include "global.h"
@@ -50,10 +50,10 @@ void LeihLapras_Geben(void)
     u8 name[PLAYER_NAME_LENGTH + 1];
     u32 gender = MALE;
     u32 ball = ITEM_POKE_BALL;
-    u16 moves[MAX_MON_MOVES] = {MOVE_SURF, MOVE_ICE_SHARD, MOVE_SING, MOVE_CONFUSE_RAY};
+    u16 moves[MAX_MON_MOVES] = {MOVE_SURF, MOVE_ICE_SHARD, MOVE_SING, MOVE_LIFE_DEW};
     u32 i;
 
-    CreateMonWithIVs(&mon, SPECIES_LAPRAS, 30, Random32(), OTID_STRUCT_PRESET(LEIH_LAPRAS_OTID), USE_RANDOM_IVS);
+    CreateMonWithIVs(&mon, SPECIES_LAPRAS, 20, Random32(), OTID_STRUCT_PRESET(LEIH_LAPRAS_OTID), USE_RANDOM_IVS);
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
         u32 pp = GetMovePP(moves[i]);
