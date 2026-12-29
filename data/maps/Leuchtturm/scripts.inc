@@ -290,6 +290,13 @@ Leuchtturm_Text_EddaIntro:
 	.string "tatsächlich gebracht.\p"
 	.string "Ich bin EDDA. Ich halte das\n"
 	.string "Feuer in diesem Turm.\p"
+	.string "KLIPP hat dir von den Wärtern\n"
+	.string "und ihren ORDEN erzählt?\p"
+	.string "Mein Feuer brennt noch. Die\n"
+	.string "anderen Wärter brauchen\l"
+	.string "jemanden, der ihnen hilft.\p"
+	.string "Erst sehe ich, ob du das\n"
+	.string "kannst.\p"
 	.string "Meine Vögel fliegen nicht mehr\n"
 	.string "aufs Meer. Aber kämpfen können\l"
 	.string "sie noch.\p"
@@ -307,6 +314,9 @@ Leuchtturm_Text_Orden:
 Leuchtturm_Text_OrdenInfo:
 	.string "EDDA: Er zeigt, dass du dich im\n"
 	.string "Dunkeln zurechtfindest.\p"
+	.string "Der erste von acht. Bring den\n"
+	.string "anderen Wärtern ihr Licht\l"
+	.string "zurück.\p"
 	.string "Nimm das auch noch mit.$"
 
 Leuchtturm_Text_TMInfo:
