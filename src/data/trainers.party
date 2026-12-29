@@ -639,21 +639,21 @@ Double Battle: No
 AI: Basic Trainer
 
 Murkrow
-Level: 26
+Level: 24
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Wing Attack
 - Pursuit
 - Astonish
 
 Mareanie
-Level: 27
+Level: 25
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Poison Sting
 - Bite
 - Peck
 
 Carvanha
-Level: 28
+Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Bite
 - Aqua Jet
@@ -3463,13 +3463,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Electrike
-Level: 27
+Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Quick Attack
 - Spark
 
 Voltorb
-Level: 28
+Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Rollout
@@ -3514,13 +3514,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Magnemite
-Level: 27
+Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Tackle
 
 Voltorb
-Level: 27
+Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Rollout
@@ -4026,7 +4026,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Mudbray
-Level: 26
+Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Bulldoze
 - Double Kick
@@ -4034,7 +4034,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Smash
 
 Boldore
-Level: 26
+Level: 24
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Rock Blast
 - Headbutt
@@ -4051,7 +4051,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Pelipper
-Level: 24
+Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Wing Attack
 - Water Gun
@@ -4059,7 +4059,7 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Mist
 
 Skarmory
-Level: 27
+Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Wing Attack
 - Metal Claw
@@ -4076,14 +4076,14 @@ Double Battle: No
 AI: Check Bad Move
 
 Tynamo
-Level: 24
+Level: 22
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Tackle
 - Spark
 - Charge Beam
 
 Pachirisu
-Level: 25
+Level: 23
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Quick Attack
@@ -4988,13 +4988,13 @@ Double Battle: No
 AI: Basic Trainer
 
 Tynamo
-Level: 30
+Level: 28
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Spark
 - Tackle
 
 Chinchou
-Level: 31
+Level: 29
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 Ability: Volt Absorb
 - Spark
@@ -5002,13 +5002,13 @@ Ability: Volt Absorb
 - Take Down
 
 Rotom
-Level: 32
+Level: 30
 IVs: 10 HP / 10 Atk / 10 Def / 10 SpA / 10 SpD / 10 Spe
 - Astonish
 - Spark
 
 Lanturn
-Level: 33
+Level: 31
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 Ability: Volt Absorb
 - Spark
@@ -6118,7 +6118,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Pachirisu
-Level: 28
+Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Quick Attack
@@ -12015,13 +12015,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Blitzle
-Level: 27
+Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Quick Attack
 
 Meditite
-Level: 28
+Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Thunder Punch
 - Headbutt
@@ -12197,20 +12197,20 @@ Double Battle: No
 AI: Basic Trainer
 
 Greedent
-Level: 26
+Level: 24
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Tackle
 - Bite
 - Tail Whip
 
 Mareanie
-Level: 26
+Level: 24
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Poison Sting
 - Peck
 
 Frillish
-Level: 26
+Level: 24
 Ability: Water Absorb
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 - Bubble
@@ -15978,13 +15978,13 @@ Double Battle: No
 AI: Check Bad Move
 
 Joltik
-Level: 27
+Level: 25
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Bug Bite
 
 Charjabug
-Level: 28
+Level: 26
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Spark
 - Bite
