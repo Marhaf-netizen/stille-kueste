@@ -75,7 +75,7 @@ Das Krabby des Vaters hat eine eigene Reise: Es sieht, was an der Küste passier
 
 ### Kommissar Lorenzen (Wunsch des Nutzers, 25.12.2026)
 
-Der Detektiv aus der Nebenquest in Fennhusen (v2.3.8) deckt Krabbys Tat und verschwindet danach. Er kommt in Akt 3 wieder und gehört zum Pool der Verbündeten für das Finale (siehe „Finale mit Verbündeten“ unter „Ideen für später“). Entschieden (Nutzer, 25.12.2026): Er hat die TIEFE seitdem auf eigene Faust verfolgt und taucht in Krähenkai auf; seine Mitschuld am „Unfall“ verbindet ihn mit dem Spieler.
+Der Detektiv aus der Nebenquest in Fennhusen (v2.3.8) deckt Krabbys Tat und verschwindet danach. Er taucht in Akt 2 bei der Razzia in WATTENHAVEN wieder auf (v2.5.14, Entscheidung des Nutzers, 29.12.2026), kommt in Akt 3 wieder und gehört zum Pool der Verbündeten für das Finale (siehe „Finale mit Verbündeten“ unter „Ideen für später“). Entschieden (Nutzer, 25.12.2026): Er hat die TIEFE seitdem auf eigene Faust verfolgt und taucht in Krähenkai auf; seine Mitschuld am „Unfall“ verbindet ihn mit dem Spieler.
 
 ### HINNERKs Maschine und das schwarze Lugia (Wunsch des Nutzers, 25.12.2026)
 
