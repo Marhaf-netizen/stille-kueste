@@ -1,0 +1,69 @@
+{
+ "gTileset_Fortree": {
+  "basis": 280,
+  "original": [
+   729,
+   730,
+   672,
+   673,
+   674,
+   676,
+   677,
+   686
+  ]
+ },
+ "gTileset_Dewford": {
+  "basis": 412,
+  "original": [
+   515,
+   516,
+   517,
+   518,
+   521,
+   522,
+   523,
+   524,
+   530,
+   536,
+   531,
+   526,
+   523,
+   524,
+   525,
+   530,
+   536
+  ]
+ },
+ "gTileset_Ankerbrueck": {
+  "basis": 434,
+  "original": []
+ },
+ "gTileset_Fennhusen": {
+  "basis": 411,
+  "original": [
+   672,
+   673,
+   674,
+   675,
+   802,
+   803,
+   804
+  ]
+ },
+ "gTileset_Salzhoeft": {
+  "basis": 483,
+  "original": [
+   672,
+   673,
+   674,
+   675,
+   802,
+   803,
+   804
+  ]
+ },
+ "gTileset_Slateport": {
+  "basis": 406,
+  "original": []
+ }
+}

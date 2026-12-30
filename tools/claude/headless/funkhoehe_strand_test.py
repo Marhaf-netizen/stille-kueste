@@ -1,6 +1,6 @@
 # v2.5.13.1: Strand mit Treppe links vom Center der FUNKHOEHE und verschobenes Center pruefen.
 # Start: spielstaende/11_christian.sav (Funkhoehe 19,6). Weg ueber den Klippenvorsprung (3,7) die Treppe (3,8)
-# hinunter auf den Strand (x 1-3, y 9-13), dort entlang, wieder hinauf, dann ins Center (Tuer 6,13) und zurueck.
+# hinunter auf den Strand (x 1-3, y 9-13), dort entlang, wieder hinauf, dann ins Center (Tuer 7,13 seit v2.5.13.4) und zurueck.
 # Am Ende entsteht spielstaende/33_funkstrand.sav (vor der Center-Tuer).
 # usage: funkhoehe_strand_test.py [ROM]   Screenshots: $SHOTS/funkstrand/
 import sys, os
@@ -24,13 +24,13 @@ for _ in range(4): g.step(RIGHT); g.run(5)
 check(g.pos()[0] == 3, f'Klippe zum Center blockt (x bleibt 3): {g.pos()}')
 g.goto(3, 9); g.step(UP); g.run(5); g.step(UP); g.run(5)
 check(g.pos() == (3, 7), f'wieder oben: {g.pos()}')
-g.goto(6, 14); g.step(UP); g.run(80); g.mash()
+g.goto(7, 14); g.step(UP); g.run(80); g.mash()
 check('Center' in g.map(), f'im Center: {g.map()}')
 for _ in range(8):
     if 'Center' not in g.map(): break
     g.step(DOWN); g.run(20)
 g.run(80); g.mash()
-check(g.map() == 'Funkhoehe' and g.pos() == (6, 14), f'vor der Center-Tuer: {g.map()} {g.pos()}'); g.shot('center')
+check(g.map() == 'Funkhoehe' and g.pos() == (7, 14), f'vor der Center-Tuer: {g.map()} {g.pos()}'); g.shot('center')
 sichere(g, HIER + '/spielstaende/33_funkstrand.sav'); print('Spielstand gesichert:', g.map(), g.pos(), flush=True)
 g.p.kill()
 print('FEHLER:', fehler if fehler else 'keine', flush=True)

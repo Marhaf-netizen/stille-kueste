@@ -121,6 +121,11 @@ def flips(t):
 
 
 # ---------------------------------------------------------------- Tilesets
+# v2.5.13.4: freigestellte Gebaeude-Metatiles (freistellen.py) haengen hinter dem Gruen; erst zuruecksetzen,
+# danach muss freistellen.py wieder laufen (Reihenfolge: ... gen_gruen.py, zuletzt freistellen.py)
+if os.path.exists(root + '/tools/claude/freistellen.json'):
+    import subprocess
+    subprocess.run([sys.executable, root + '/tools/claude/freistellen.py', root, '--zurueck'], check=True)
 general_mt = open(root + '/data/tilesets/primary/general/metatiles.bin', 'rb').read()
 general_attr = open(root + '/data/tilesets/primary/general/metatile_attributes.bin', 'rb').read()
 rahtak_pal = [tuple(quelle('rahtak').getpalette()[i * 3:i * 3 + 3]) for i in range(16)]

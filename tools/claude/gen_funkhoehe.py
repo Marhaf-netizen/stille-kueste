@@ -49,7 +49,7 @@ for y in range(9, 14):
     for x in (1, 2, 3): setze(x, y, 's')
 TREPPE = ((2, 8), (3, 8))
 assert all(len(r) == W for r in KARTE), [(i, len(r)) for i, r in enumerate(KARTE) if len(r) != W]
-STATION, CENTER, LADEN = (6, 1), (5, 10), (16, 10)     # v2.5.13.1: Center von x 3 auf x 5 (stand auf der Uferkante)     # Station 11 x 8, Tuer bei (11, 7)
+STATION, CENTER, LADEN = (6, 1), (6, 10), (16, 10)     # v2.5.13.1: Center von x 3 auf x 5 (stand auf der Uferkante); v2.5.13.4: auf x 6, eine Reihe Gras zur Klippe     # Station 11 x 8, Tuer bei (11, 7)
 
 def at(x, y):
     if x < 0: return '~'
@@ -114,6 +114,8 @@ for j in range(8):
         if m < 0x200 and m not in (0x003,): m, c, z = 0x001, 0, 3       # Gras statt Baum/Klippe (Schild bleibt)
         if z == 4: z = 3
         M[sx + i, sy + j] = [m, c, z]
+
+# v2.5.13.4: Klippen- und Felskacheln unter dem Dach der Station entfernt danach tools/claude/freistellen.py.
 r4 = lambda a: list(range(a, a + 4))
 def stamp(x, y, rows, free=()):
     for j, r in enumerate(rows):

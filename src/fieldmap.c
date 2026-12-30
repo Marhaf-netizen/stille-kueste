@@ -572,6 +572,21 @@ static void ClearSavedMapView(void)
 // nur in Dewford und Salzhoeft). Ein Spielstand von vor v2.4.4 wuerde dort sonst den alten Boden
 // aus dem gespeicherten Kartenausschnitt zuruecklegen (halbe Baeume, begehbare Felsen).
 #define GRUEN_PALETTE 11
+// v2.5.13.4: dasselbe fuer die freigestellten Gebaeude (tools/claude/freistellen.py)
+#include "freistellen.h"
+static bool32 IsFreigestelltMetatile(u16 block)
+{
+    const struct Tileset *ts = gMapHeader.mapLayout->secondaryTileset;
+    u32 id = block & MAPGRID_METATILE_ID_MASK, k;
+
+    for (k = 0; sFreigestellt[k].ts != NULL; k++)
+    {
+        if (sFreigestellt[k].ts == ts)
+            return id >= sFreigestellt[k].erstes;
+    }
+    return FALSE;
+}
+
 static bool32 IsGruenMetatile(u16 block)
 {
     const struct Tileset *ts = gMapHeader.mapLayout->secondaryTileset;
@@ -618,6 +633,7 @@ static void LoadSavedMapView(void)
             // dann bleibt der Block der verbundenen Karte stehen (z. B. WATTENHAVEN oberhalb des SEEWEGS)
             if (!SkipCopyingMetatileFromSavedMap(&sBackupMapData[j + width * i], width, yMode)
              && !IsGruenMetatile(sBackupMapData[j + width * i])
+             && !IsFreigestelltMetatile(sBackupMapData[j + width * i])
              && !((*mapView & MAPGRID_METATILE_ID_MASK) == MAPGRID_UNDEFINED && sBackupMapData[j + width * i] != MAPGRID_UNDEFINED))
                 sBackupMapData[j + width * i] = *mapView;
             mapView++;

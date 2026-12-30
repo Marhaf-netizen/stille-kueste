@@ -111,7 +111,7 @@ def run(g):
     g.shot('nach_ilka')                            # Tuer ist seit v2.3 offen (Warp in die Station)
     talk(14, 9, UP, 'stationsschild', 3); talk(14, 16, UP, 'ortsschild_funk', 3)
     talk(5, 7, LEFT, 'hinrich', 3); talk(6, 15, LEFT, 'gesa', 3)
-    door(4, 14, 'FortreeCity_PokemonCenter_1F'); g.shot('center_funk'); talk(7, 4, UP, 'schwester_funk', 4)
+    door(7, 14, 'FortreeCity_PokemonCenter_1F'); g.shot('center_funk'); talk(7, 4, UP, 'schwester_funk', 4)
     talk(5, 6, LEFT, 'center_funk_mann', 3); out(7, 8); status('nach Center')
     door(17, 14, 'FortreeCity_Mart'); g.goto(3, 3); g.cmd(f'k {LEFT} 3'); g.run(20); g.key(A, 3, 90); g.key(A, 3, 60)
     g.key(A, 3, 90); g.shot('laden_funk')
