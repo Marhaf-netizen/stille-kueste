@@ -1337,6 +1337,26 @@ void SetDaycareCompatibilityString(void)
     StringCopy(gStringVar4, sCompatibilityMessages[whichString]);
 }
 
+// Stille Kueste v2.5.13.11: eigene, nuechterne Texte fuer die BRUTSAEULEN im Labor (Basis), die Pension bleibt
+static const u8 sBasisCompatText0[] = _("Die Werte passen sehr gut.\nEine Paarung ist wahrscheinlich.");
+static const u8 sBasisCompatText1[] = _("Die Werte passen.\nEine Paarung ist möglich.");
+static const u8 sBasisCompatText2[] = _("Die Werte passen kaum.\nEine Paarung ist selten.");
+static const u8 sBasisCompatText3[] = _("Nicht kompatibel. Die beiden\nkönnen sich nicht paaren.");
+static const u8 *const sBasisCompatibilityMessages[] = { sBasisCompatText0, sBasisCompatText1, sBasisCompatText2, sBasisCompatText3 };
+
+void SetBasisCompatibilityString(void)
+{
+    u8 score = GetDaycareCompatibilityScoreFromSave();
+    u8 which = 0;
+    if (score == PARENTS_INCOMPATIBLE)
+        which = 3;
+    else if (score == PARENTS_LOW_COMPATIBILITY)
+        which = 2;
+    else if (score == PARENTS_MED_COMPATIBILITY)
+        which = 1;
+    StringCopy(gStringVar4, sBasisCompatibilityMessages[which]);
+}
+
 bool8 NameHasGenderSymbol(const u8 *name, u8 genderRatio)
 {
     u8 i;

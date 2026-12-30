@@ -289,7 +289,7 @@ Basis_EventScript_Zustand:
 	setvar VAR_0x8004, 1
 	call Basis_EventScript_Gewachsen
 	special GetDaycareMonNicknames
-	special SetDaycareCompatibilityString
+	special SetBasisCompatibilityString
 	special ShowFieldMessageStringVar4
 	waitmessage
 	waitbuttonpress
