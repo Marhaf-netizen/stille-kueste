@@ -13844,8 +13844,8 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("Itemradar"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "Ein Gerät, das ver- borgene\n"
-            "Items via Schallwellen ortet."),
+            "Ortet versteckte Items\n"
+            "mit Schallwellen."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,

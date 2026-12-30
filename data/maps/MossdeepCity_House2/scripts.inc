@@ -1,5 +1,7 @@
 @ TAUCHERHAUS in WATTENHAVEN (v2.5): SMILLA (ab Stand 41, FLAG_SMILLA_HAUS_WEG) und der alte Taucher OLE.
 @ v2.5.1: KLIPP funkt beim ersten Gespräch, SMILLA gibt den SCHRIFTLESER (FLAG_SCHRIFTLESER).
+@ v2.5.13.5: Danach gibt SMILLA ihr altes ITEMRADAR (FLAG_ITEMRADAR); ältere Spielstände mit SCHRIFTLESER
+@ bekommen es beim nächsten Gespräch.
 MossdeepCity_House2_MapScripts::
 	.byte 0
 
@@ -7,6 +9,7 @@ MossdeepCity_House2_EventScript_Smilla::
 	lock
 	faceplayer
 	goto_if_unset FLAG_SCHRIFTLESER, MossdeepCity_House2_EventScript_SmillaFunk
+	goto_if_unset FLAG_ITEMRADAR, MossdeepCity_House2_EventScript_RadarSpaeter
 	goto_if_set FLAG_EBBE, MossdeepCity_House2_EventScript_SmillaEbbe
 	msgbox MossdeepCity_House2_Text_SmillaDanach, MSGBOX_DEFAULT
 	release
@@ -24,8 +27,25 @@ MossdeepCity_House2_EventScript_SmillaFunk:
 	giveitem ITEM_SCHRIFTLESER
 	setflag FLAG_SCHRIFTLESER
 	msgbox MossdeepCity_House2_Text_NachFunk, MSGBOX_DEFAULT
+	call MossdeepCity_House2_EventScript_Radar
 	release
 	end
+
+@ v2.5.13.5: ITEMRADAR
+MossdeepCity_House2_EventScript_RadarSpaeter:
+	msgbox MossdeepCity_House2_Text_RadarSpaeter, MSGBOX_DEFAULT
+	call MossdeepCity_House2_EventScript_Radar
+	release
+	end
+
+MossdeepCity_House2_EventScript_Radar:
+	msgbox MossdeepCity_House2_Text_Radar, MSGBOX_DEFAULT
+	giveitem ITEM_DOWSING_MACHINE
+	goto_if_eq VAR_RESULT, FALSE, MossdeepCity_House2_EventScript_RadarVoll
+	setflag FLAG_ITEMRADAR
+	msgbox MossdeepCity_House2_Text_RadarDanach, MSGBOX_DEFAULT
+MossdeepCity_House2_EventScript_RadarVoll:
+	return
 
 MossdeepCity_House2_EventScript_SmillaEbbe:
 	msgbox MossdeepCity_House2_Text_SmillaEbbe, MSGBOX_DEFAULT
@@ -94,3 +114,22 @@ MossdeepCity_House2_Text_SmillaDanach:
 	.string "der Ruine in den DÜNEN?\p"
 	.string "Ich frage mich, was die\n"
 	.string "Alten über RUNGHOLT wussten.$"
+
+MossdeepCity_House2_Text_RadarSpaeter:
+	.string "SMILLA: Warte mal, eins hab\n"
+	.string "ich dir noch gar nicht\l"
+	.string "gegeben.$"
+
+MossdeepCity_House2_Text_Radar:
+	.string "SMILLA: Und nimm das hier.\n"
+	.string "Mein altes ITEMRADAR.\p"
+	.string "Damit haben wir im Watt nach\n"
+	.string "verlorenem Zeug gesucht.\l"
+	.string "Unter mir taucht keiner mehr.$"
+
+MossdeepCity_House2_Text_RadarDanach:
+	.string "SMILLA: Der Sand in den DÜNEN\n"
+	.string "verschluckt alles. Wenn es\l"
+	.string "piept, lohnt sich das Suchen.\p"
+	.string "Leg es auf SELECT, dann hast\n"
+	.string "du es schneller zur Hand.$"

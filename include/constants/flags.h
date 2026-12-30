@@ -2522,4 +2522,7 @@
 #define FLAG_GLUT_PANFLAM_WEG     FLAG_UNUSED_0x29F   // gesetzt = PANFLAM versteckt
 #define FLAG_GLUT_FLEMMLI_WEG     FLAG_UNUSED_0x2A0   // gesetzt = FLEMMLI versteckt
 
+// v2.5.13.5: ITEMRADAR von SMILLA im TAUCHERHAUS
+#define FLAG_ITEMRADAR            FLAG_UNUSED_0x2A1   // SMILLA hat das ITEMRADAR gegeben
+
 #endif // GUARD_CONSTANTS_FLAGS_H
