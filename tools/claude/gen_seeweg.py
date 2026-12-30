@@ -4,6 +4,7 @@
 # Aenderungen: Die Inselhoehle (Kuppel bei x 7-11, y 17-21) wird zu Meer; im Osten (x >= 34,
 # y 0-58) liegt die Kueste mit grossen Baeumen hinter den Felsnadeln (Stil wie oben rechts in Route 105).
 # Rechts unten (y 58-79) schliesst die Funkhoehe an (deren Meerstreifen x 0-2, Versatz 58).
+# Seit v2.5.13.3 unten links ein Riff am Westrand mit der Durchfahrt (0-1, 65-67).
 # usage: gen_seeweg.py ROOT
 import sys, struct, os
 root = sys.argv[1]
@@ -52,6 +53,18 @@ for y in range(0, 59):
             elif y == 57: m = 0x1E4 if links else 0x1E5
             else: m = 0x1DC if links else 0x1DD
             M[x, y] = [m, 1, 0]
+
+# v2.5.13.3 (Wunsch des Nutzers): Der Westrand unten links (x 0-1, y 63-79) war offenes Wasser bis an den
+# Kartenrand. Jetzt schliesst ein Riff aus Felsen ihn ab; frei bleibt nur die Durchfahrt (0-1, 65-67) nach
+# Westen (spaeter RUNGHOLT), in der bis zum Ruinenraetsel drei WAILMER liegen (Figuren in map.json).
+FELS = ((0x150, 0x151, 0x158, 0x159), (0x175, 0x176, 0x17D, 0x17E))
+for k, y0 in enumerate((63, 68, 70, 72, 74, 76, 78)):
+    f = FELS[k % 2]
+    for j in (0, 1):
+        for i in (0, 1):
+            M[i, y0 + j] = [f[i + 2 * j], 1, 1]
+DURCHFAHRT = [(x, y) for x in (0, 1) for y in (65, 66, 67)]
+assert all(M[c][1] == 0 for c in DURCHFAHRT)
 
 d = root + '/data/layouts/Seeweg'; os.makedirs(d, exist_ok=True)
 open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', M[x, y][0] | M[x, y][1] << 10 | M[x, y][2] << 12) for y in range(H) for x in range(W)))
