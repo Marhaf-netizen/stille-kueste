@@ -1,6 +1,7 @@
 @ v2.5.13.2: SALZGROTTE 1F (Wunsch des Nutzers, 30.12.2026), Kopie des Mondbergs aus Feuerrot (LAYOUT_SALZGROTTE_1F).
 @ Eingang unten (18,37) aus der WINDHEIDE (Felshügel oben, Tür 11,3). Leiterlöcher nach B1F wie im Mondberg.
-@ Trainer: WANDERER JOOST (TRAINER_ALBERT), PICKNICKER FENJA (TRAINER_HOPE); alter SALZHAUER (42,7).
+@ Trainer: WANDERER JOOST (TRAINER_ALBERT), PICKNICKER FENJA (TRAINER_HOPE, seit v2.5.13.9 auf 45,12); alter SALZHAUER (42,7).
+@ v2.5.13.9: Fels-Objekt (4,24) vor TM SCHAUFLER, Findling (43,25) vor AP-PLUS, Leiter (9,34) in den Nebenraum auf B1F.
 
 Salzgrotte_1F_MapScripts::
 	.byte 0
@@ -58,7 +59,11 @@ Salzgrotte_1F_Text_Hauer:
 	.string "runter in den Kohlenstollen.\p"
 	.string "Wer zur FUNKHÖHE will, muss\n"
 	.string "durch. Nimm die Leiter dort\l"
-	.string "links oben.$"
+	.string "links oben.\p"
+	.string "Seit dem letzten Beben liegt\n"
+	.string "überall Geröll im Weg.\p"
+	.string "Manchen Brocken kriegst du nur\n"
+	.string "mit Kraft oder Schlägen weg.$"
 
 Salzgrotte_1F_Text_Schild:
 	.string "SALZGROTTE\p"

@@ -115,7 +115,7 @@ g.shot('1f_wild'); warte(); schutz()
 
 # --- 1F: Trainer, SALZHAUER, Leiter nach B1F
 trainer('JOOST', 14, 17, LEFT)
-trainer('FENJA', 32, 4, RIGHT)
+trainer('FENJA', 44, 12, RIGHT)          # v2.5.13.9: FENJA steht jetzt rechts an Zeile 12
 hin(43, 7); g.step(LEFT); g.key(A, 3, 20); warte()
 durch(5, 6, 'Salzgrotte_B1F')
 durch(22, 18, 'Salzgrotte_B2F'); g.shot('b2f')

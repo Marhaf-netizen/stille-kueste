@@ -14,7 +14,34 @@
   "show_map_name": true,
   "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
   "connections": 0,
-  "object_events": [],
+  "object_events": [
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 5,
+      "y": 27,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_SUPER_REPEL",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_SALZGROTTE_ITEM_1"
+    },
+    {
+      "graphics_id": "OBJ_EVENT_GFX_ITEM_BALL",
+      "x": 28,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "ITEM_MYSTIC_WATER",
+      "script": "Common_EventScript_FindItem",
+      "flag": "FLAG_SALZGROTTE_ITEM_12"
+    }
+  ],
   "warp_events": [
     {
       "x": 3,
@@ -71,6 +98,20 @@
       "elevation": 3,
       "dest_map": "MAP_FUNKHOEHE",
       "dest_warp_id": "3"
+    },
+    {
+      "x": 3,
+      "y": 24,
+      "elevation": 3,
+      "dest_map": "MAP_SALZGROTTE_1F",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 10,
+      "y": 27,
+      "elevation": 3,
+      "dest_map": "MAP_SALZGROTTE_B2F",
+      "dest_warp_id": "5"
     }
   ],
   "coord_events": [],
@@ -90,6 +131,14 @@
       "elevation": 3,
       "item": "ITEM_BIG_MUSHROOM",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE_121_HP_UP"
+    },
+    {
+      "type": "sign",
+      "x": 29,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "Salzgrotte_B1F_EventScript_Spalt"
     }
   ]
 }

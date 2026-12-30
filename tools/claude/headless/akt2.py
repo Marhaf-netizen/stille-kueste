@@ -1,6 +1,7 @@
 # Akt 2 ohne Fenster (ab v2.2): vom Morgen nach dem Akt-1-Finale (/tmp/finale.state aus akt1.py)
 # ueber die Windheide zur Funkhoehe: Titel „AKT 2“, drei Trainer, Ankunft, ILKA, Center, Laden.
 # v2.5.13.2: zwischen Windheide und Funkhoehe die SALZGROTTE (1F, B1F, B2F, B3F mit ILKA, zurueck ueber B2F/B1F).
+# v2.5.13.9: der Umbau (Felsen, Felsstufen, neue Leitern) braucht hier nichts: Wegsuche, neue Leitern werden gemieden.
 # v2.3: danach die Funkstation (Arena 4): Aufnahmen, Schalter-Raetsel, fuenf Trainer, ILKA, Funkfeuer.
 # usage: akt2.py [ROM]            (startet ab /tmp/finale.state)
 #        akt2.py --station [ROM]  (startet ab /tmp/funkhoehe.state, nur die Funkstation)
