@@ -26,8 +26,11 @@ Siedehaus_OnFrame:
 	map_script_2 VAR_TEMP_2, 0, Siedehaus_EventScript_Betreten
 	.2byte 0
 
+@ v2.5.13.10: nur beim ersten Betreten (FLAG_UNUSED_0x2B1), nicht nach jedem Ventil aus dem Keller
 Siedehaus_EventScript_Betreten::
 	setvar VAR_TEMP_2, 1
+	goto_if_set FLAG_UNUSED_0x2B1, Siedehaus_EventScript_BetretenEnde
+	setflag FLAG_UNUSED_0x2B1
 	goto_if_set FLAG_BADGE03_GET, Siedehaus_EventScript_BetretenEnde
 	goto_if_defeated TRAINER_COLE, Siedehaus_EventScript_BetretenEnde
 	lockall

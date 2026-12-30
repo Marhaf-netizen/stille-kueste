@@ -12,6 +12,13 @@ Irrlichtmoor_MapScripts::
 
 Irrlichtmoor_OnTransition:
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
+	@ v2.5.13.10: besiegte Kutten HAUKE und TALEA sind weg (auch in älteren Spielständen)
+	goto_if_not_defeated TRAINER_GRUNT_MT_PYRE_1, Irrlichtmoor_OnTransition_Talea
+	setflag FLAG_UNUSED_0x2AF
+Irrlichtmoor_OnTransition_Talea:
+	goto_if_not_defeated TRAINER_GRUNT_MT_PYRE_2, Irrlichtmoor_OnTransition_Weiter
+	setflag FLAG_UNUSED_0x2B0
+Irrlichtmoor_OnTransition_Weiter:
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_UNUSED_0x035
 	end
@@ -134,15 +141,51 @@ Irrlichtmoor_Movement_MarinWeg:
 
 @ ---------------------------------------------------------------
 @ v2.5.8: Trainer im Moor (HAUKE und TALEA am Bohlenweg nach Salzhöft sind Pflicht, JELLE, ALKE, BENNE abseits)
+@ v2.5.13.10 (Hinweis des Nutzers, 30.12.2026): nach dem Sieg sagen sie ihren Satz und verschwinden im Nebel
 Irrlichtmoor_EventScript_Hauke::
-	trainerbattle_single TRAINER_GRUNT_MT_PYRE_1, Irrlichtmoor_Text_HaukeIntro, Irrlichtmoor_Text_HaukeNiederlage
-	msgbox Irrlichtmoor_Text_HaukeDanach, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_1, Irrlichtmoor_Text_HaukeIntro, Irrlichtmoor_Text_HaukeNiederlage, Irrlichtmoor_EventScript_HaukeWeg
+	goto Irrlichtmoor_EventScript_HaukeWeg
 	end
 
+Irrlichtmoor_EventScript_HaukeWeg::
+	lock
+	faceplayer
+	msgbox Irrlichtmoor_Text_HaukeDanach, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, 0
+	goto Irrlichtmoor_EventScript_KutteWeg
+
 Irrlichtmoor_EventScript_Talea::
-	trainerbattle_single TRAINER_GRUNT_MT_PYRE_2, Irrlichtmoor_Text_TaleaIntro, Irrlichtmoor_Text_TaleaNiederlage
-	msgbox Irrlichtmoor_Text_TaleaDanach, MSGBOX_AUTOCLOSE
+	trainerbattle_single TRAINER_GRUNT_MT_PYRE_2, Irrlichtmoor_Text_TaleaIntro, Irrlichtmoor_Text_TaleaNiederlage, Irrlichtmoor_EventScript_TaleaWeg
+	goto Irrlichtmoor_EventScript_TaleaWeg
 	end
+
+Irrlichtmoor_EventScript_TaleaWeg::
+	lock
+	faceplayer
+	msgbox Irrlichtmoor_Text_TaleaDanach, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_0x8004, 1
+	goto Irrlichtmoor_EventScript_KutteWeg
+
+Irrlichtmoor_EventScript_KutteWeg::
+	fadescreen FADE_TO_BLACK
+	goto_if_eq VAR_0x8004, 1, Irrlichtmoor_EventScript_KutteWegTalea
+	setflag FLAG_UNUSED_0x2AF
+	removeobject LOCALID_MOOR_HAUKE
+	goto Irrlichtmoor_EventScript_KutteWegEnde
+Irrlichtmoor_EventScript_KutteWegTalea:
+	setflag FLAG_UNUSED_0x2B0
+	removeobject LOCALID_MOOR_TALEA
+Irrlichtmoor_EventScript_KutteWegEnde:
+	fadescreen FADE_FROM_BLACK
+	msgbox Irrlichtmoor_Text_KutteWeg, MSGBOX_DEFAULT
+	release
+	end
+
+Irrlichtmoor_Text_KutteWeg:
+	.string "Die Kutte ist im Nebel\n"
+	.string "verschwunden.$"
 
 Irrlichtmoor_EventScript_Jelle::
 	trainerbattle_single TRAINER_GRUNT_MT_PYRE_3, Irrlichtmoor_Text_JelleIntro, Irrlichtmoor_Text_JelleNiederlage

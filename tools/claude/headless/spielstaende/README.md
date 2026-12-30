@@ -42,6 +42,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 35_salzgrotte.sav | FUNKHÖHE (11,9) vor der Station nach ILKAs Szene, SALZGROTTE durchquert (alle fünf Trainer besiegt, ILKA auf B3F gefunden), Tür offen (v2.5.13.2, aus `salzgrotte_test.py`, Start 30) | 36 |
 | 36_duenen_seeweg.sav | WANDERDÜNEN (20,17) im glatten Sand, neue Figuren geladen, PUDERSAND, HYPERTRANK und TM SANDSTURM aufgehoben, GERRIT, TAMMO und ELSKE besiegt (v2.5.13.3, aus `seeweg_duenen_test.py` D, Start 34) | 41 |
 | 37_freigestellt.sav | FUNKHÖHE (11,9) vor der Funkstation, Gebäude freigestellt (v2.5.13.4, aus `freistellen_test.py`, Start 33) | 36 |
+| 38_kutten_weg.sav | IRRLICHTMOOR (14,10) auf HAUKEs Platz, HAUKE und TALEA besiegt und verschwunden (v2.5.13.10, aus `kutten_siedehaus_test.py A --sichern`, Start 04) | 28 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,
