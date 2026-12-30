@@ -9565,6 +9565,58 @@
       "border_filepath": "data/layouts/Wanderduenen/border.bin",
       "blockdata_filepath": "data/layouts/Wanderduenen/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_SALZGROTTE_1F",
+      "name": "Salzgrotte1F_Layout",
+      "width": 48,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_Cave_Frlg",
+      "border_filepath": "data/layouts/Salzgrotte1F/border.bin",
+      "blockdata_filepath": "data/layouts/Salzgrotte1F/map.bin",
+      "layout_version": "frlg_hoenn"
+    },
+    {
+      "id": "LAYOUT_SALZGROTTE_B1F",
+      "name": "SalzgrotteB1F_Layout",
+      "width": 49,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_Cave_Frlg",
+      "border_filepath": "data/layouts/SalzgrotteB1F/border.bin",
+      "blockdata_filepath": "data/layouts/SalzgrotteB1F/map.bin",
+      "layout_version": "frlg_hoenn"
+    },
+    {
+      "id": "LAYOUT_SALZGROTTE_B2F",
+      "name": "SalzgrotteB2F_Layout",
+      "width": 48,
+      "height": 40,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_Cave_Frlg",
+      "border_filepath": "data/layouts/SalzgrotteB2F/border.bin",
+      "blockdata_filepath": "data/layouts/SalzgrotteB2F/map.bin",
+      "layout_version": "frlg_hoenn"
+    },
+    {
+      "id": "LAYOUT_SALZGROTTE_B3F",
+      "name": "SalzgrotteB3F_Layout",
+      "width": 24,
+      "height": 22,
+      "border_width": 2,
+      "border_height": 2,
+      "primary_tileset": "gTileset_General_Frlg",
+      "secondary_tileset": "gTileset_Cave_Frlg",
+      "border_filepath": "data/layouts/SalzgrotteB3F/border.bin",
+      "blockdata_filepath": "data/layouts/SalzgrotteB3F/map.bin",
+      "layout_version": "frlg_hoenn"
     }
   ]
 }

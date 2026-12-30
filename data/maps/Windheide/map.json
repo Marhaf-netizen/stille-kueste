@@ -18,11 +18,6 @@
       "map": "MAP_SALZHOEFT",
       "offset": 0,
       "direction": "down"
-    },
-    {
-      "map": "MAP_FUNKHOEHE",
-      "offset": 0,
-      "direction": "up"
     }
   ],
   "object_events": [
@@ -170,6 +165,13 @@
       "elevation": 0,
       "dest_map": "MAP_WINDHEIDE_HUETTE",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 11,
+      "y": 3,
+      "elevation": 0,
+      "dest_map": "MAP_SALZGROTTE_1F",
+      "dest_warp_id": "3"
     }
   ],
   "coord_events": [

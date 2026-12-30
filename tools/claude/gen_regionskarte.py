@@ -62,7 +62,8 @@ ROUTEN = [
     ('NEBELGROTTE', [(9, 12)], 'MAPSEC_GRANITE_CAVE', 'hoehle'),
     ('DEICHWEG', [(11, 11), (12, 11), (13, 11), (13, 10), (13, 9)], 'MAPSEC_ROUTE_108', 'weg'),
     ('IRRLICHTMOOR', [(14, 8), (15, 8), (16, 8), (16, 7)], 'MAPSEC_ROUTE_113', 'weg'),
-    ('WINDHEIDE', [(16, 5), (16, 4)], 'MAPSEC_ROUTE_119', 'weg'),
+    ('WINDHEIDE', [(16, 5)], 'MAPSEC_ROUTE_119', 'weg'),
+    ('SALZGROTTE', [(16, 4)], 'MAPSEC_RUSTURF_TUNNEL', 'hoehle'),   # v2.5.13.2, zwischen Windheide und Funkhoehe
     ('UHLENWALD', [(c, 11) for c in range(14, 20)], 'MAPSEC_PETALBURG_WOODS', 'weg'),   # v2.3.13
     ('SEEWEG', [(15, 3), (14, 3), (13, 3)], 'MAPSEC_ROUTE_105', 'wasser'),   # v2.4, mit KLIPPs LAPRAS
     ('WANDERDÜNEN', [(14, 2), (15, 2)], 'MAPSEC_ROUTE_111', 'strand'),   # v2.5.1, oestlich von Wattenhaven

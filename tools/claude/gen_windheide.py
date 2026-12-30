@@ -6,6 +6,8 @@
 # Unten muendet der Weg bei x 21-22 in Salzhoeft, oben bei x 10-12 in die Funkhoehe (beide Versatz 0).
 # v2.3.12: links eine Nische (7-9,16) hinter einem rissigen Felsen (9,16, ZERTRUEMMERER), rechts eine Nische (20-22,10 und 21,9)
 # hinter einem Findling (20,10, STAERKE: zweimal nach rechts schieben); Objekte in map.json.
+# v2.5.13.2: Oben kein Kartenuebergang mehr zur Funkhoehe, sondern der Eingang der SALZGROTTE: kleiner Felshuegel
+# H (x 9-13, y 0-3) wie der der Wuestenruine (Route 111, General-Metatiles) auf Sand, Eingang (11,3) = Warp in map.json.
 # usage: gen_windheide.py ROOT
 import sys, struct, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,10 +15,10 @@ import baeume
 root = sys.argv[1]
 # ~ Meer  . Heide  , hohes Gras  = Weg  T Baum  S Schild
 KARTE = '''
-~~~~~~TTTT===TTTTTTTTTTT
-~~~~~~TTTT===TTTTTTTTTTT
-~~~~~~.TT.===..,,,,TTTTT
-~~~~~~....===..,,,,,TTTT
+~~~~~~TTTHHHHHTTTTTTTTTT
+~~~~~~TT=HHHHH=TTTTTTTTT
+~~~~~~.T=HHHHH=.,,,,TTTT
+~~~~~~..=HHHHH=.,,,,,TTT
 ~~~~~~,,..===...,,,,TTTT
 ~~~~~~,,,.===......TTTTT
 ~~~~~~,,,.===S.....TTTTT
@@ -66,7 +68,7 @@ def at(x, y):
     if x < 0: return '~' if y < UNTEN else 'T'
     if x >= W: return 'T'
     if y >= H: return '=' if x in (21, 22) else 'T'
-    if y < 0: return '=' if 10 <= x <= 12 else 'T'
+    if y < 0: return 'T'
     return KARTE[y][x]
 wasser = lambda x, y: at(x, y) == '~'
 def baum(x, y):   # v2.4.2: Baum, der auch als Baum gezeichnet wird (nicht Uferkante)
@@ -110,6 +112,12 @@ for j, r in enumerate(HAUS):
     for i, m in enumerate(r):
         M[HUETTE[0] + i, HUETTE[1] + j] = [m, 0 if m == 0x2A5 else 1, 0]
 huette = lambda x, y: HUETTE[0] <= x < HUETTE[0] + 4 and HUETTE[1] <= y < HUETTE[1] + 4
+# v2.5.13.2: Felshuegel mit dem Eingang der SALZGROTTE (5 x 4, aus Route 111 um die Wuestenruine)
+HUEGEL = [[0x121, 0x080, 0x081, 0x0A4, 0x121], [0x080, 0x073, 0x071, 0x075, 0x0A4],
+          [0x088, 0x07B, 0x064, 0x07D, 0x08A], [0x090, 0x079, 0x0A7, 0x079, 0x092]]
+for j, r in enumerate(HUEGEL):
+    for i, m in enumerate(r):
+        M[9 + i, j] = [m, 0 if m in (0x121, 0x0A7) else 1, 3 if m in (0x121, 0x0A7) else 0]
 assert all(M[x, y][0] < 0x200 for y in range(8) for x in range(W))
 assert all(M[x, y][0] < 0x200 or y >= UNTEN or huette(x, y) for y in range(H) for x in range(W))
 

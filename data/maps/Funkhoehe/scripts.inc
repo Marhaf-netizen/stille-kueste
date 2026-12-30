@@ -14,6 +14,10 @@
 @ FLAG_LAPRAS_FIGUR_WEG verstecken KLIPP (vor 40) und die LAPRAS-Figur (außer in der Szene).
 @ v2.3.18: TISCHTENNISSPIELER CHRISTIAN = TRAINER_TAKASHI (19,2, Wiese rechts neben der Station,
 @ abseits des Wegs), RELAXO Lv 29.
+@ v2.5.13.2: Unten kein Kartenübergang mehr zur Windheide, sondern der Ausgang der SALZGROTTE (11,20, Warp 3).
+@ Die Ankunft (Stand 34) liegt jetzt auf (10,21) und (12,21) vor dem Höhlenausgang. ILKA steht erst vor der
+@ Station, wenn man sie unten in der SALZGROTTE (B3F) gefunden hat (FLAG_ILKA_GROTTE); vorher hängt an der
+@ Tür ein Zettel.
 
 Funkhoehe_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Funkhoehe_OnTransition
@@ -32,6 +36,7 @@ Funkhoehe_OnTransition:
 	setflag FLAG_VISITED_FORTREE_CITY
 	clearflag FLAG_UNUSED_0x043
 	call_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_IlkaDrinnen
+	call_if_unset FLAG_ILKA_GROTTE, Funkhoehe_EventScript_IlkaDrinnen   @ v2.5.13.2: noch in der SALZGROTTE
 	call_if_eq VAR_UNUSED_0x404E, 38, Funkhoehe_EventScript_Abend
 	setflag FLAG_LAPRAS_FIGUR_WEG
 	setflag FLAG_KLIPP_FUNKHOEHE_WEG
@@ -72,9 +77,14 @@ Funkhoehe_EventScript_Ankunft::
 	waitmovement 0
 	delay 30
 	msgbox Funkhoehe_Text_Ankunft, MSGBOX_DEFAULT
+	call_if_unset FLAG_ILKA_GROTTE, Funkhoehe_EventScript_AnkunftZettel
 	setvar VAR_UNUSED_0x404E, 35
 	releaseall
 	end
+
+Funkhoehe_EventScript_AnkunftZettel::
+	msgbox Funkhoehe_Text_AnkunftZettel, MSGBOX_DEFAULT
+	return
 
 @ ---------------------------------------------------------------
 @ ILKA vor der Station: hört das Funkgerät, kopiert die Stimme, geht hinein
@@ -106,6 +116,8 @@ Funkhoehe_EventScript_Ilka::
 	playse SE_DOOR
 	removeobject LOCALID_FUNK_ILKA
 	setflag FLAG_UNUSED_0x043
+	setmetatile 11, 7, 0x2CA, FALSE          @ v2.5.13.2: Tür gleich offen (vorher erst nach Verlassen der Karte)
+	special DrawWholeMapView
 	delay 20
 	msgbox Funkhoehe_Text_IlkaWeg, MSGBOX_DEFAULT
 	setvar VAR_UNUSED_0x404E, 36
@@ -224,7 +236,11 @@ Funkhoehe_EventScript_Ortsschild::
 
 Funkhoehe_EventScript_Tuer::
 	goto_if_ge VAR_UNUSED_0x404E, 36, Funkhoehe_EventScript_TuerOffen
+	goto_if_unset FLAG_ILKA_GROTTE, Funkhoehe_EventScript_TuerZettel
 	msgbox Funkhoehe_Text_TuerZu, MSGBOX_SIGN
+	end
+Funkhoehe_EventScript_TuerZettel:
+	msgbox Funkhoehe_Text_TuerZettel, MSGBOX_SIGN
 Funkhoehe_EventScript_TuerOffen:
 	end
 
@@ -238,10 +254,10 @@ Funkhoehe_Text_Ankunft:
 	.string "glatt und still.$"
 
 Funkhoehe_Text_Ilka1:
-	.string "Stopp! Bleib da stehen! Da\n"
-	.string "liegen Kabel!\p"
-	.string "…Du bist nicht von hier. Was\n"
-	.string "willst du auf meiner Klippe?\p"
+	.string "Da bist du ja. Bleib da stehen!\n"
+	.string "Hier oben liegen auch Kabel!\p"
+	.string "…Also. Du bist nicht von hier.\n"
+	.string "Was willst du auf meiner Klippe?\p"
 	.string "Du erzählst von SALZHÖFT, von\n"
 	.string "den Kutten und von GRETE.\l"
 	.string "Und vom Funkgerät.\p"
@@ -365,6 +381,17 @@ Funkhoehe_Text_Ortsschild:
 
 Funkhoehe_Text_TuerZu:
 	.string "Die Tür ist verriegelt.$"
+
+Funkhoehe_Text_TuerZettel:
+	.string "Die Tür ist verriegelt. Ein\n"
+	.string "Zettel klemmt im Rahmen:\p"
+	.string "“STROM WEG. BIN UNTEN IN DER\n"
+	.string "SALZGROTTE, KABEL FLICKEN.\l"
+	.string "NICHTS ANFASSEN! ILKA”$"
+
+Funkhoehe_Text_AnkunftZettel:
+	.string "An der Tür der Station flattert\n"
+	.string "ein Zettel im Wind.$"
 
 
 @ ---------------------------------------------------------------

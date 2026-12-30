@@ -910,6 +910,31 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
+
+// Stille Kueste v2.5.13.2: Feuerrot-Tilesets fuer die SALZGROTTE auch im Smaragd-Build (SALZGROTTE_HDR)
+const struct Tileset gTileset_General_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_General_Frlg,
+    .palettes = gTilesetPalettes_General_Frlg,
+    .metatiles = gMetatiles_General_Frlg,
+    .metatileAttributes = gMetatileAttributes_General_Frlg,
+    .callback = NULL,   // Animationen nur im Feuerrot-Build
+};
+
+const struct Tileset gTileset_Cave_Frlg =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Cave_Frlg,
+    .palettes = gTilesetPalettes_Cave_Frlg,
+    .metatiles = gMetatiles_Cave_Frlg,
+    .metatileAttributes = gMetatileAttributes_Cave_Frlg,
+    .callback = NULL,
+};
+
+
 #else
 
 // FRLG tilesets

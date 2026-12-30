@@ -3,6 +3,9 @@
 # Center und Laden sind General-Metatiles wie in Baumhausen. Meer im Westen, Land eine Stufe hoeher.
 # Die untersten 8 Zeilen bestehen nur aus General-Metatiles (Kartenuebergang zur Windheide, Weg x 10-12, Versatz 0).
 # v2.4: Weg links bis an die LANDESTELLE (x 3, y 14-15) verlaengert, dort geht es aufs Meer (SEEWEG).
+# v2.5.13.2: Unten kein Kartenuebergang mehr zur Windheide, sondern der Ausgang der SALZGROTTE: Felshuegel H
+# (x 9-13, y 17-20, wie der der Wuestenruine) mit dem Eingang (11,20), davor ein Sandweg um den Huegel herum
+# (x 8 und 14, y 16-21, unten Zeile 21) zurueck auf den Weg nach oben.
 # usage: gen_funkhoehe.py ROOT
 import sys, struct, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -26,12 +29,12 @@ KARTE = '''
 ~~~.......===.........TT
 ~~~.================..TT
 ~~~.......===.S.......TT
-~~~.,,,,..===...,,,,..TT
-~~~.,,,,..===...,,,,..TT
-~~~.,,,,..===...,,,,.TTT
-~~~~.,,,..===...,,,,.TTT
-~~~~......===........TTT
-~~~~TTTTTT===TTTTTTTTTTT
+~~~.,,,,=======.,,,,..TT
+~~~.,,,,=HHHHH=.,,,,..TT
+~~~.,,,,=HHHHH=.,,,,.TTT
+~~~~.,,,=HHHHH=.,,,,.TTT
+~~~~....=HHHHH=......TTT
+~~~~TTTT=======TTTTTTTTT
 '''.strip('\n').split('\n')
 KARTE = [r[:24] for r in KARTE]
 H, W = len(KARTE), 24
@@ -51,7 +54,7 @@ STATION, CENTER, LADEN = (6, 1), (5, 10), (16, 10)     # v2.5.13.1: Center von x
 def at(x, y):
     if x < 0: return '~'
     if x >= W: return 'T'
-    if y >= H: return '=' if 10 <= x <= 12 else 'T'
+    if y >= H: return 'T'
     if y < 0: return 'T'
     return KARTE[y][x]
 wasser = lambda x, y: at(x, y) == '~'
@@ -118,6 +121,12 @@ def stamp(x, y, rows, free=()):
 stamp(*CENTER, [r4(0x048), r4(0x050), r4(0x058), r4(0x060)], {0x061})
 stamp(*LADEN, [[0x028, 0x029, 0x029, 0x02B], r4(0x030), r4(0x038), [0x060, 0x041, 0x042, 0x043]], {0x041})
 
+# v2.5.13.2: Felshuegel mit dem Ausgang der SALZGROTTE (5 x 4, aus Route 111 um die Wuestenruine)
+HUEGEL = [[0x121, 0x080, 0x081, 0x0A4, 0x121], [0x080, 0x073, 0x071, 0x075, 0x0A4],
+          [0x088, 0x07B, 0x064, 0x07D, 0x08A], [0x090, 0x079, 0x0A7, 0x079, 0x092]]
+for j, r in enumerate(HUEGEL):
+    for i, m in enumerate(r):
+        M[9 + i, 17 + j] = [m, 0 if m in (0x121, 0x0A7) else 1, 3 if m in (0x121, 0x0A7) else 0]
 assert all(M[x, y][0] < 0x200 for y in range(H - 8, H) for x in range(W))
 tuer = (sx + 5, sy + 6)
 print('Stationstuer', tuer, 'Metatile 0x%03X' % M[tuer][0], 'Kollision', M[tuer][1], '| Center-Tuer', (CENTER[0] + 1, CENTER[1] + 3),

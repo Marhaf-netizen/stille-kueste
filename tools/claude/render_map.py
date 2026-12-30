@@ -26,15 +26,17 @@ def load(sym):
     mt=open(d+'/metatiles.bin','rb').read()
     return im,pals,[struct.unpack_from('<8H',mt,i*16) for i in range(len(mt)//16)]
 P=load(L['primary_tileset']); S=load(L['secondary_tileset'])
-pals=P[1][:6]+S[1][6:13]+P[1][13:]
+FR=L['primary_tileset'].endswith('_Frlg')
+NP=640 if FR else 512; NPAL=7 if FR else 6
+pals=P[1][:NPAL]+S[1][NPAL:13]+P[1][13:]
 def tile(idx):
-    im=P[0] if idx<512 else S[0]; i=idx if idx<512 else idx-512
+    im=P[0] if idx<NP else S[0]; i=idx if idx<NP else idx-NP
     w=im.width//8
     return im.crop(((i%w)*8,(i//w)*8,(i%w)*8+8,(i//w)*8+8)) if i < w*(im.height//8) else None
 cache={}
 def meta(mid):
     if mid in cache: return cache[mid]
-    m=(P[2] if mid<512 else S[2]); i=mid if mid<512 else mid-512
+    m=(P[2] if mid<NP else S[2]); i=mid if mid<NP else mid-NP
     img=Image.new('RGBA',(16,16),(0,0,0,255))
     if i<len(m):
         for layer in range(2):

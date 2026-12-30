@@ -801,8 +801,13 @@ string generate_layout_headers_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald")
-         || (version == "firered" && layout_version != "frlg"))
+        // Stille Kueste v2.5.13.2: "frlg_hoenn" = Layout im FRLG-Format (Tilesets aus Feuerrot), das auch im
+        // Smaragd-Build gebaut wird (SALZGROTTE). Sonst wie "frlg".
+        bool frlgHoenn = (layout_version == "frlg_hoenn");
+        if (frlgHoenn)
+            layout_version = "frlg";
+        if (!frlgHoenn && ((version == "emerald" && layout_version != "emerald")
+         || (version == "firered" && layout_version != "frlg")))
             continue;
         string layoutName = json_to_string(layout, "name");
         string border_label = layoutName + "_Border";
@@ -859,7 +864,8 @@ string generate_layouts_table_text(Json layouts_data) {
             else if (version == "firered")
                 layout_version = "frlg";
         }
-        if ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg")) {
+        bool frlgHoenn = (layout_version == "frlg_hoenn");   // Stille Kueste v2.5.13.2, siehe oben
+        if (!frlgHoenn && ((version == "emerald" && layout_version != "emerald") || (version == "firered" && layout_version != "frlg"))) {
             text << "\t.4byte NULL\n";
         } else {
             string layout_name = json_to_string(layout, "name", true);

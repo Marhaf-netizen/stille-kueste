@@ -1,5 +1,6 @@
 # Akt 2 ohne Fenster (ab v2.2): vom Morgen nach dem Akt-1-Finale (/tmp/finale.state aus akt1.py)
 # ueber die Windheide zur Funkhoehe: Titel „AKT 2“, drei Trainer, Ankunft, ILKA, Center, Laden.
+# v2.5.13.2: zwischen Windheide und Funkhoehe die SALZGROTTE (1F, B1F, B2F, B3F mit ILKA, zurueck ueber B2F/B1F).
 # v2.3: danach die Funkstation (Arena 4): Aufnahmen, Schalter-Raetsel, fuenf Trainer, ILKA, Funkfeuer.
 # usage: akt2.py [ROM]            (startet ab /tmp/finale.state)
 #        akt2.py --station [ROM]  (startet ab /tmp/funkhoehe.state, nur die Funkstation)
@@ -58,8 +59,27 @@ def run(g):
                 if g.goto(21, 0): g.step(UP); g.run(30); g.mash()
             elif m == 'Windheide':
                 if ziel == 'Windheide': return
-                if g.goto(11, 0): g.step(UP); g.run(30); g.mash()
+                if g.goto(11, 4): g.step(UP); g.run(60); g.mash()   # v2.5.13.2: Felshuegel, Tuer (11,3)
+            elif m.startswith('Salzgrotte'): grotte(ziel)
             else: g.step(DOWN); g.mash()
+    import json, os
+    def warps():
+        return {(w['x'], w['y']) for w in json.load(open(f"{ROOT}/data/maps/{g.map()}/map.json"))['warp_events']}
+    # v2.5.13.2: Weg durch die SALZGROTTE (Ebene: Ziel-Warp), ILKA auf B3F; Leitern meiden, ausser der Ziel-Leiter
+    def grotte(ziel):
+        for _ in range(30):
+            m = g.map()
+            if m == ziel or not m.startswith('Salzgrotte'): return
+            ilka = g.flag(0x2A2)                       # FLAG_ILKA_GROTTE
+            if m == 'Salzgrotte_B3F' and not ilka:
+                g.goto(11, 19, warps()); g.cmd(f'k {DOWN} 3'); g.run(20); g.key(A, 3, 60); g.mash(shots=('ilka_grotte', 4)); continue
+            x, y = {'Salzgrotte_1F': (5, 6), 'Salzgrotte_B1F': (22, 18) if not ilka else (45, 4),
+                    'Salzgrotte_B2F': (8, 38) if not ilka else (5, 10), 'Salzgrotte_B3F': (3, 2)}[m]
+            try: g.goto(x, y, warps() - {(x, y)})
+            except RuntimeError: g.mash()
+            g.run(60); g.mash()
+            if m == 'Salzgrotte_B1F' and ilka and g.map() == m and g.pos() != (45, 4):
+                g.goto(21, 18, warps()); g.step(UP); g.run(60); g.mash()   # aus B1F unten links wieder nach B2F
     def heide(x, y):                               # laufen in der Windheide, auch ueber Niederlagen hinweg
         for _ in range(10):
             if g.map() == 'Windheide' and g.goto(x, y): return
@@ -74,13 +94,14 @@ def run(g):
     g.shot('windheide_unten')
     heide(15, 33); status('nach SVEN'); heide(11, 21); status('nach MALTE'); heide(14, 9); status('nach PIET')
     g.goto(14, 7); g.cmd(f'k {UP} 3'); g.run(10); g.goto(13, 7); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60); g.mash(shots=('schild_heide', 3))
-    heide(11, 1); g.shot('windheide_oben')
+    heide(11, 4); g.shot('windheide_oben')
     print('Kaempfe in der Windheide', g.battles[-4:])
-    g.step(UP); g.run(40); cross(g, UP, 'Funkhoehe'); g.run(20)
-    for _ in range(4):
+    g.step(UP); g.run(60); g.mash(); status('SALZGROTTE')   # v2.5.13.2: Tuer im Felshuegel (11,3)
+    for _ in range(6):
         if g.map() == 'Funkhoehe': break
         weiter('Funkhoehe')
-    g.goto(11, 21); g.step(UP); g.run(30)
+    status('aus der SALZGROTTE'); assert g.flag(0x2A2), 'ILKA in der SALZGROTTE nicht gefunden'
+    g.goto(10, 21); g.run(30)
     g.mash(shots=('ankunft_funk', 4)); status('Ankunft Funkhoehe')
     assert g.var(STORY) == 35, g.var(STORY)
     g.goto(11, 16); g.shot('funkhoehe')

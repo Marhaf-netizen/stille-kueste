@@ -27,12 +27,13 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
 | Salzhöft (Salzwiese) | Geosali, Klonkett, Kiesling, Bithora | 19–23 |
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
+| Salzgrotte (v2.5.13.2, Pflicht zwischen Windheide und Funkhöhe, vier Ebenen) | Zubat, Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel, Geosali, Klonkett (Lunastein und Sonnfel ab B1F häufiger) | 24–27 |
 | Funkhöhe | Pampuli, Pachirisu, Waaty, Panzaeron, Zapplardin, selten Rotom | 26–28 |
 | Seeweg (v2.4, beim Surfen mit KLIPPs LAPRAS) | Tentacha, Wailmer, Normifin, Pelipper, selten Tentoxa | 24–28 (bis v2.5.13: 26–30) |
 | Wattenhaven (v2.5, beim Surfen im Hafen und bei Flut über dem Watt) | Tentacha, Wailmer, Normifin, Pelipper, selten Tentoxa | 24–28 (bis v2.5.13: 26–30) |
 | Wanderdünen (v2.5.1, im Sand) | Sandan, Knacklion, Hippopotas, Sankabuh, selten Kabuto und Schilterus, sehr selten Aerodactyl | 26–30 (bis v2.5.13: 32–36) |
 
-Zusammen 57 Arten (49 wild, dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe.
+Zusammen 57 Arten (49 wild; seit v2.5.13.2 dazu neun neue aus der Salzgrotte: Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel; dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe.
 
 ## Strandgut-Pool (v2.3.6)
 
@@ -44,7 +45,8 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 
 - **PFLANZE** und **KÄFER**: seit v2.3.13 im Uhlenwald (freiwillige Abzweigung vom Deichweg), seit v2.3.14 dazu ein PFLANZE-Starter nach der Prüfung der Harmonie in Lindenhag. Volbeat und Illumise gibt es dort immer (selten), nicht nur nachts: Die Tageszeit-Tabellen (`OW_TIME_OF_DAY_ENCOUNTERS`) sind aus, und die Uhr steht ohnehin meist auf Story-Zeit.
 - **FEUER**: erst im Glutmoor (v2.9.1).
-- **EIS**, **DRACHE**, **FEE**: gar nicht. Eis kommt mit der Schneeheide (Akt 3).
+- **FEE**: seit v2.5.13.2 Piepi in der Salzgrotte.
+- **EIS**, **DRACHE**: gar nicht. Eis kommt mit der Schneeheide (Akt 3).
 - **KAMPF**: nur Glibunkel (Gift/Kampf).
 - **PSYCHO**: Spoink, dazu Abra als Geschenk (v2.3.7).
 - **WASSER** zum Angeln und Surfen: erst ab v2.4 (Lapras, Seeweg).
