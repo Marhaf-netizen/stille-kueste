@@ -36,8 +36,17 @@ KARTE = '''
 KARTE = [r[:24] for r in KARTE]
 H, W = len(KARTE), 24
 for y in range(1, 9): KARTE[y] = KARTE[y][:21] + 'TTT'
+# v2.5.13.1 (Wunsch des Nutzers, 30.12.2026): kleiner Strand s (x 1-3, y 9-13) unter der Klippe links vom Center,
+# Treppe hinunter (2-3, 8) von einem Klippenvorsprung (x 2-3, y 6-8) aus.
+def setze(x, y, c):
+    KARTE[y] = KARTE[y][:x] + c + KARTE[y][x + 1:]
+for y in (6, 7, 8):
+    for x in (2, 3): setze(x, y, '.')
+for y in range(9, 14):
+    for x in (1, 2, 3): setze(x, y, 's')
+TREPPE = ((2, 8), (3, 8))
 assert all(len(r) == W for r in KARTE), [(i, len(r)) for i, r in enumerate(KARTE) if len(r) != W]
-STATION, CENTER, LADEN = (6, 1), (3, 10), (16, 10)     # Station 11 x 8, Tuer bei (11, 7)
+STATION, CENTER, LADEN = (6, 1), (5, 10), (16, 10)     # v2.5.13.1: Center von x 3 auf x 5 (stand auf der Uferkante)     # Station 11 x 8, Tuer bei (11, 7)
 
 def at(x, y):
     if x < 0: return '~'
@@ -46,20 +55,36 @@ def at(x, y):
     if y < 0: return 'T'
     return KARTE[y][x]
 wasser = lambda x, y: at(x, y) == '~'
+sand = lambda x, y: at(x, y) == 's'
+unten = lambda x, y: at(x, y) in '~s'
 def baum(x, y):   # v2.4.2: Baum, der auch als Baum gezeichnet wird (nicht Uferkante)
     return at(x, y) == 'T' and not any(wasser(x + a, y + b) for a, b in ((0, -1), (0, 1), (-1, 0), (1, 0), (-1, 1), (1, 1)))
 M = {}
 EW = (0x17A, 0x17C, 0x182, 0x079, 0x184, 0x172, 0x173, 0x174)
+ES = (0x088, 0x08A, 0x090, 0x091, 0x092, 0x080, 0x081, 0x082)   # v2.5.13.1: Kante zum Strand (wie am Klippenpfad)
 for y in range(H):
     for x in range(W):
         k = KARTE[y][x]
-        if k == '~': M[x, y] = [0x170, 0, 1]; continue
-        n, s, w, e = wasser(x, y - 1), wasser(x, y + 1), wasser(x - 1, y), wasser(x + 1, y)
+        if k == '~':
+            sn, sw_, se, snw, sne = sand(x, y - 1), sand(x - 1, y), sand(x + 1, y), sand(x - 1, y - 1), sand(x + 1, y - 1)
+            if sn or sw_ or se or snw or sne:              # Wasser am Strand (Kanten wie im Watt bei Ebbe)
+                m = 0x146 if sn and sw_ else 0x145 if sn and se else 0x12C if sn else (0x125 if snw else 0x11D) if sw_ \
+                    else (0x123 if sne else 0x11B) if se else 0x12D if snw else 0x12B
+                M[x, y] = [m, 0, 1]; continue
+            M[x, y] = [0x170, 0, 1]; continue
+        if k == 's':
+            M[x, y] = [0x11C if not sand(x, y - 1) else 0x124, 0, 3]; continue
+        if (x, y) in TREPPE: M[x, y] = [0x0AF if (x, y) == TREPPE[0] else 0x0CF, 0, 3]; continue
+        n, s, w, e = unten(x, y - 1), unten(x, y + 1), unten(x - 1, y), unten(x + 1, y)
         if n or s or w or e:
-            m = (EW[2] if w else EW[4] if e else EW[3]) if s else (EW[5] if w else EW[7] if e else EW[6]) if n else (EW[0] if w else EW[1])
+            nb = (x, y + 1) if s else (x - 1, y) if w else (x + 1, y) if e else (x, y - 1)
+            E = EW if wasser(*nb) else ES
+            m = (E[2] if w else E[4] if e else E[3]) if s else (E[5] if w else E[7] if e else E[6]) if n else (E[0] if w else E[1])
             M[x, y] = [m, 1, 3]; continue
         if wasser(x - 1, y + 1): M[x, y] = [0x089, 1, 3]; continue
         if wasser(x + 1, y + 1): M[x, y] = [0x074, 1, 3]; continue
+        if sand(x - 1, y + 1): M[x, y] = [0x08B, 1, 3]; continue
+        if sand(x + 1, y + 1): M[x, y] = [0x083, 1, 3]; continue
         if k == 'T': M[x, y] = [baeume.general(x, y, baum(x, y - 1), baum(x, y + 1)), 1, 3]   # v2.4.2
         elif k == ',': M[x, y] = [0x00D, 0, 3]
         elif k == 'S': M[x, y] = [0x003, 1, 3]

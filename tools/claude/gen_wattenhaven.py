@@ -132,7 +132,7 @@ stamp(*LADEN, [[0x028, 0x029, 0x029, 0x02B], r4(0x030), r4(0x038), [0x060, 0x041
 stamp(*TAUCHER, HAUS, {0x2DC})                                                                         # Taucherhaus
 stamp(*FISCHER, HAUS, {0x2DC})                                                                         # Fischerhaus
 for x, y in ((24, 6), (33, 9), (21, 18), (28, 16)): put(x, y, 0x003)                                   # Schilder
-for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (32, 15), (33, 15), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen
+for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (33, 14), (33, 15), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen (v2.5.13.1: (32,15) lag im Fischerhaus, jetzt (33,14))
 for x, y, m in ((32, 19, 0x33E), (33, 19, 0x33F), (33, 20, 0x20C), (19, 23, 0x33F), (20, 23, 0x33E), (19, 22, 0x20C)):
     put(x, y, m)                                                                                       # Kisten
 for x, y in ((22, 24), (27, 24), (31, 24), (19, 20)): put(x, y, 0x32D)                                 # Poller

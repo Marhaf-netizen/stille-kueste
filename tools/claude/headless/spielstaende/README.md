@@ -37,6 +37,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 30_finale_leichter.sav | SALZHÖFT (10,9) am Morgen nach dem Akt-1-Finale mit der neuen, leichteren Kurve (MARIN 3 alle Lv 24, GRETE 24/25/26), BERTOLD, MARIN und GRETE besiegt, KRABBY Lv 23 wie vor BERTOLD (v2.5.12.1, aus `finale_kurve_test.py --sichern`, Start 26) | 33 |
 | 31_lapras20.sav | SEEWEG (18,4) surfend vor der Hafeneinfahrt von WATTENHAVEN, KLIPPs LAPRAS mit Lv 20 im Team, ONNO besiegt (v2.5.12.2, aus `seeweg_test.py --neu`, Start 09) | 40 |
 | 32_glutstube.sav | WINDHEIDE (17,16) vor HARDERs Hütte, Sturmnacht gespielt (HAUKE und TALKE besiegt), FEURIGEL Lv 20 im Team, PANFLAM und FLEMMLI bleiben in der Hütte (v2.5.13, aus `glutstube_test.py`, Start 08) | 39 |
+| 33_funkstrand.sav | FUNKHÖHE (6,14) vor der Tür des verschobenen Centers, Strand und Treppe einmal begangen (v2.5.13.1, aus `funkhoehe_strand_test.py`, Start 11) | 36 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

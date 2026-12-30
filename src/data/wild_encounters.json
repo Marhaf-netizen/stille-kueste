@@ -36861,28 +36861,28 @@
             "encounter_rate": 6,
             "mons": [
               {
-                "min_level": 26,
-                "max_level": 29,
+                "min_level": 24,
+                "max_level": 27,
                 "species": "SPECIES_TENTACOOL"
               },
               {
-                "min_level": 26,
-                "max_level": 29,
+                "min_level": 24,
+                "max_level": 27,
                 "species": "SPECIES_WAILMER"
               },
               {
-                "min_level": 27,
-                "max_level": 29,
+                "min_level": 25,
+                "max_level": 27,
                 "species": "SPECIES_FINIZEN"
               },
               {
-                "min_level": 27,
-                "max_level": 30,
+                "min_level": 25,
+                "max_level": 28,
                 "species": "SPECIES_PELIPPER"
               },
               {
-                "min_level": 28,
-                "max_level": 30,
+                "min_level": 26,
+                "max_level": 28,
                 "species": "SPECIES_TENTACRUEL"
               }
             ]
@@ -36929,63 +36929,63 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 32,
-                "max_level": 34,
+                "min_level": 26,
+                "max_level": 28,
                 "species": "SPECIES_SANDSHREW"
               },
               {
-                "min_level": 32,
-                "max_level": 34,
+                "min_level": 26,
+                "max_level": 28,
                 "species": "SPECIES_TRAPINCH"
               },
               {
-                "min_level": 33,
-                "max_level": 35,
+                "min_level": 27,
+                "max_level": 29,
                 "species": "SPECIES_HIPPOPOTAS"
               },
               {
-                "min_level": 33,
-                "max_level": 35,
+                "min_level": 27,
+                "max_level": 29,
                 "species": "SPECIES_SILICOBRA"
               },
               {
-                "min_level": 34,
-                "max_level": 36,
+                "min_level": 28,
+                "max_level": 30,
                 "species": "SPECIES_SANDSHREW"
               },
               {
-                "min_level": 34,
-                "max_level": 36,
+                "min_level": 28,
+                "max_level": 30,
                 "species": "SPECIES_TRAPINCH"
               },
               {
-                "min_level": 35,
-                "max_level": 36,
+                "min_level": 29,
+                "max_level": 30,
                 "species": "SPECIES_HIPPOPOTAS"
               },
               {
-                "min_level": 35,
-                "max_level": 36,
+                "min_level": 29,
+                "max_level": 30,
                 "species": "SPECIES_SILICOBRA"
               },
               {
-                "min_level": 32,
-                "max_level": 35,
+                "min_level": 26,
+                "max_level": 29,
                 "species": "SPECIES_KABUTO"
               },
               {
-                "min_level": 32,
-                "max_level": 35,
+                "min_level": 26,
+                "max_level": 29,
                 "species": "SPECIES_SHIELDON"
               },
               {
-                "min_level": 34,
-                "max_level": 36,
+                "min_level": 28,
+                "max_level": 30,
                 "species": "SPECIES_AERODACTYL"
               },
               {
-                "min_level": 34,
-                "max_level": 36,
+                "min_level": 28,
+                "max_level": 30,
                 "species": "SPECIES_KABUTO"
               }
             ]
