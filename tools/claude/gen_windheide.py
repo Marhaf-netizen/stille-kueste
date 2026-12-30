@@ -101,8 +101,17 @@ for y in range(H):
                 else 0x120 if L else 0x122 if R else 0x121
             M[x, y] = [m, 0, 3]
         else: M[x, y] = [0x001, 0, 3]
+# v2.5.13: HARDERs Huette (4 x 4, Haus wie in Fennhusen, gleiche Metatile-Nummern im Salzhoeft-Tileset) im Gras
+# rechts vom Weg; Tuer (17,14) begehbar, Warp in map.json nach MAP_WINDHEIDE_HUETTE. Weit weg von beiden
+# Kartenuebergaengen, darum duerfen hier Secondary-Metatiles stehen.
+HUETTE = (16, 11)
+HAUS = [[0x322, 0x323, 0x323, 0x324], [0x285, 0x286, 0x286, 0x287], [0x28D, 0x29D, 0x29E, 0x28F], [0x295, 0x2A5, 0x2A6, 0x297]]
+for j, r in enumerate(HAUS):
+    for i, m in enumerate(r):
+        M[HUETTE[0] + i, HUETTE[1] + j] = [m, 0 if m == 0x2A5 else 1, 0]
+huette = lambda x, y: HUETTE[0] <= x < HUETTE[0] + 4 and HUETTE[1] <= y < HUETTE[1] + 4
 assert all(M[x, y][0] < 0x200 for y in range(8) for x in range(W))
-assert all(M[x, y][0] < 0x200 or y >= UNTEN for y in range(H) for x in range(W))
+assert all(M[x, y][0] < 0x200 or y >= UNTEN or huette(x, y) for y in range(H) for x in range(W))
 
 d = root + '/data/layouts/Windheide'; os.makedirs(d, exist_ok=True)
 open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', M[x, y][0] | M[x, y][1] << 10 | M[x, y][2] << 12) for y in range(H) for x in range(W)))

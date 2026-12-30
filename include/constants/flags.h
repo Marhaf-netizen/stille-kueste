@@ -2514,4 +2514,12 @@
 // v2.5.12: VATERS MEDAILLON
 #define FLAG_MEDAILLON            FLAG_UNUSED_0x29A   // KLIPP hat das MEDAILLON gegeben (Morgen nach EDDAs Orden oder beim naechsten Treffen)
 
+// v2.5.13: Die Glutstube (HARDERs Huette in der WINDHEIDE, Feuer-Starter)
+#define FLAG_GLUT_STURMNACHT      FLAG_UNUSED_0x29B   // Sturmnacht gespielt, beide Kutten (HAUKE, TALKE) besiegt: HARDER gibt ein Junges
+#define FLAG_GLUT_STARTER         FLAG_UNUSED_0x29C   // FEURIGEL, PANFLAM oder FLEMMLI erhalten
+#define FLAG_GLUT_KUTTEN_WEG      FLAG_UNUSED_0x29D   // gesetzt = Kutten in der Huette versteckt (nur in der Szene sichtbar; ON_TRANSITION setzt es)
+#define FLAG_GLUT_FEURIGEL_WEG    FLAG_UNUSED_0x29E   // gesetzt = FEURIGEL in der Huette versteckt (vom Spieler gewaehlt)
+#define FLAG_GLUT_PANFLAM_WEG     FLAG_UNUSED_0x29F   // gesetzt = PANFLAM versteckt
+#define FLAG_GLUT_FLEMMLI_WEG     FLAG_UNUSED_0x2A0   // gesetzt = FLEMMLI versteckt
+
 #endif // GUARD_CONSTANTS_FLAGS_H

@@ -217,6 +217,7 @@ gStdScripts_End::
 	.include "data/maps/Salzhoeft/scripts.inc"
 	.include "data/maps/Salzhoeft_Lagerhaus/scripts.inc"
 	.include "data/maps/Windheide/scripts.inc"
+	.include "data/maps/Windheide_Huette/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/maps/Uhlenwald/scripts.inc"
 	.include "data/maps/Seeweg/scripts.inc"

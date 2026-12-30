@@ -9,6 +9,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Krabby | vom Vater, Startszene in Grauwasser | 5 |
 | Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
 | Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Uhlenwald) | 10 |
+| Feurigel, Panflam oder Flemmli (eines zur Wahl) | HARDER in seiner Hütte in der WINDHEIDE nach der Sturmnacht (v2.5.13, freiwillig, ab Orden 3, zwei Kämpfe gegen Kutten; Spieler ist Originaltrainer, bei vollem Team in den PC) | 20 |
 | Bauz | ASS-TRAINER JULIAN im Uhlenwald nach dem Sieg (v2.3.18, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC) | 5 |
 | Glumanda (Easter Egg) | KLIPPENPFAD, Nische im Fels hinter dem hohen Gras: zurückgelassen von ULF; mit dem Ball aus ULFs Kutte (Kampf in Ankerbrück, nur mit dem POKéMON des Vaters im Team) aufnehmen (v2.4.1, freiwillig, einmalig; Originaltrainer ULF, versteckte Fähigkeit SOLARKRAFT, 1 KP, bei vollem Team in den PC) | 5 |
 | Lapras (geliehen) | KLIPP auf der Funkhöhe (v2.4, Story; Originaltrainer KLIPP, lässt sich nicht freilassen) | 20 (bis v2.5.12.1: 30) |
