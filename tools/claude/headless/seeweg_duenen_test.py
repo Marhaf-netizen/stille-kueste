@@ -166,6 +166,8 @@ else:
               seen.add(n); q.append(n)
   rand = sorted(y for x, y in seen if x == 0)
   check(rand == [65, 66, 67], f'Westrand nur in der Durchfahrt erreichbar: {rand}')
+  sued = sorted(x for x, y in seen if y == h - 1)
+  check(not sued, f'Suedrand geschlossen (v2.5.13.6): {sued}')
   if not surft(): aufs_wasser()
   heilen()
   kaempfe('RIKLEF', lid('LOCALID_SEE_RIKLEF'), 'TRAINER_SPENCER', (22, 66))
@@ -220,6 +222,7 @@ else:
   g.p.kill()
 
 # ---------------------------------------------------------------- D
+if '--nur-seeweg' in sys.argv: print('FEHLER:', fehler if fehler else 'keine', flush=True); sys.exit(1 if fehler else 0)
 g = lade(HIER + '/spielstaende/34_itemradar.sav', ROM)
 print('Start D:', g.map(), g.pos(), flush=True)
 check(g.map() == 'Wanderduenen', f'in den WANDERDUENEN: {g.map()}')

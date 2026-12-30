@@ -4,7 +4,7 @@
 # Aenderungen: Die Inselhoehle (Kuppel bei x 7-11, y 17-21) wird zu Meer; im Osten (x >= 34,
 # y 0-58) liegt die Kueste mit grossen Baeumen hinter den Felsnadeln (Stil wie oben rechts in Route 105).
 # Rechts unten (y 58-79) schliesst die Funkhoehe an (deren Meerstreifen x 0-2, Versatz 58).
-# Seit v2.5.13.3 unten links ein Riff am Westrand mit der Durchfahrt (0-1, 65-67).
+# Seit v2.5.13.3 unten links ein Riff am Westrand mit der Durchfahrt (0-1, 65-67), seit v2.5.13.6 auch am Suedrand.
 # usage: gen_seeweg.py ROOT
 import sys, struct, os
 root = sys.argv[1]
@@ -63,6 +63,18 @@ for k, y0 in enumerate((63, 68, 70, 72, 74, 76, 78)):
     for j in (0, 1):
         for i in (0, 1):
             M[i, y0 + j] = [f[i + 2 * j], 1, 1]
+# v2.5.13.6 (Entscheidung des Nutzers, 30.12.2026): auch der Suedrand (y 78-79) bekommt ein Riff; die Luecken bei
+# x 28 und x 39 schliessen Felsen eine Reihe hoeher (27-28 und 38-39, y 76-77).
+SUED = [(x, 78) for x in (2, 4, 6, 8, 10, 14, 16, 18, 20, 22, 24, 26, 31, 33, 35, 37)] + [(27, 76), (38, 76)]
+for k, (x0, y0) in enumerate(SUED):
+    f = FELS[k % 2]
+    for j in (0, 1):
+        for i in (0, 1):
+            M[x0 + i, y0 + j] = [f[i + 2 * j], 1, 1]
+# Damit die Bucht unten links mit der Durchfahrt vom Meer aus erreichbar bleibt, faellt der Fels (8-9, 64-65) weg.
+for j in (0, 1):
+    for i in (0, 1):
+        M[8 + i, 64 + j] = list(MEER)
 DURCHFAHRT = [(x, y) for x in (0, 1) for y in (65, 66, 67)]
 assert all(M[c][1] == 0 for c in DURCHFAHRT)
 
