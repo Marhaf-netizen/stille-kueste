@@ -74,6 +74,33 @@ for y in range(7, 12):
         if y == 7: m = 0x1a3 if x == 36 else 0x1a6
         else: m = 0x1ad if x == 36 else 0x1af if x == 46 else 0x1ae
         MB1[y][x] = WASSER(m)
+# v2.5.13.8: See im Stil der METEORFAELLE (Metatiles aus gen_meteor_salz.py) mit Wasserfall als Kulisse.
+# Der See reicht jetzt von x 29 bis 46 (Zeilen 7-9) und x 36-46 (Zeilen 10-11); von oben links (x 30-34) stuerzt ein
+# Wasserfall (Zeilen 3-6) aus einem kleinen oberen Becken (Zeilen 1-2) in den See, eingefasst von Felswaenden.
+# Wasserfall und oberes Becken haben Kollision (nur Kulisse, bis ein spaeteres Paket sie mit KASKADE oeffnet).
+MW = dict(zip(('wasser rand_ol rand_o rand_or rand_l rand_r rand_ul rand_u rand_ur ecke_l ecke_r fall_ol fall_o '
+               'fall_or fall fall_u gischt innen_l innen_r').split(), range(0x322, 0x335)))
+SEE = lambda n: MW[n] | 1 << 12                     # surfbar, Hoehe 1
+KUL = lambda n: MW[n] | 1 << 10 | 1 << 12           # Kulisse mit Kollision
+for x in range(29, 36): MB1[0][x] = WAND(0x2c4)     # Fels ueber dem oberen Becken
+for y in range(1, 7):
+    MB1[y][29] = WAND(0x299); MB1[y][35] = WAND(0x299)
+MB1[1][30] = KUL('rand_ol'); MB1[1][34] = KUL('rand_or')
+for x in range(31, 34): MB1[1][x] = KUL('rand_o')
+MB1[2][30] = KUL('ecke_l'); MB1[2][34] = KUL('ecke_r')
+for x in range(31, 34): MB1[2][x] = KUL('wasser')
+for x in range(30, 35):
+    MB1[3][x] = KUL('fall_ol' if x == 30 else 'fall_or' if x == 34 else 'fall_o')
+    MB1[4][x] = MB1[5][x] = KUL('fall'); MB1[6][x] = KUL('fall_u'); MB1[7][x] = SEE('gischt')
+MB1[7][29] = SEE('rand_ol'); MB1[7][35] = SEE('rand_o'); MB1[7][46] = SEE('rand_or')
+for x in range(36, 46): MB1[7][x] = SEE('rand_o')
+for y in (8, 9):
+    MB1[y][29] = SEE('rand_l'); MB1[y][46] = SEE('rand_r')
+    for x in range(30, 46): MB1[y][x] = SEE('wasser')
+MB1[10][36] = SEE('rand_l'); MB1[10][46] = SEE('rand_r')
+for x in range(37, 46): MB1[10][x] = SEE('wasser')
+MB1[11][36] = SEE('rand_ul'); MB1[11][46] = SEE('rand_ur')
+for x in range(37, 46): MB1[11][x] = SEE('rand_u')
 raum_wand(MB1, 28, 35, 10)
 MB1[11][29] = WAND(0x294)                # verschlossener Hoehleneingang (Platzhalter v3.0.4)
 MB1[11][33] = WAND(0x321)                # v2.5.13.7: Schrift der Alten (gen_schrift_salz.py), Raetsel im Osten

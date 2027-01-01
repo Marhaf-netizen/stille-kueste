@@ -130,3 +130,15 @@ Salzgrotte_B1F_Text_NischeOffen:
 	.string "aus Salz weg!\p"
 	.string "Dahinter liegt eine kleine\n"
 	.string "Nische.$"
+
+@ v2.5.13.8: Wasserfall im Stil der METEORFÄLLE (30-34, 3-6), vorerst nur Kulisse mit Kollision.
+@ Was oben am Wasserfall liegt, ist noch offen (Offene Entscheidungen, später mit KASKADE).
+Salzgrotte_B1F_EventScript_Wasserfall::
+	msgbox Salzgrotte_B1F_Text_Wasserfall, MSGBOX_SIGN
+	end
+
+Salzgrotte_B1F_Text_Wasserfall:
+	.string "Ein Wasserfall stürzt tosend\n"
+	.string "aus der Höhe in den See.\p"
+	.string "Salzige Gischt sprüht auf.\n"
+	.string "Hinauf kommt man so nicht.$"

@@ -1432,3 +1432,23 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
 }
 
+
+// v2.5.13.8 (Stille Küste): Wasser und Wasserfall im Stil der Meteorfälle in der SALZGROTTE.
+// gen_meteor_salz.py hat die Smaragd-Kacheln 432-461 (Wasser) und 496-501 (Wasserfall) an die Plätze 272-301
+// und 302-307 von gTileset_Cave_Frlg kopiert; hier laufen dazu die Smaragd-Animationen im gleichen Takt.
+static void TilesetAnim_CaveFrlg(u16 timer)
+{
+    if (timer % 16 == 1)
+        AppendTilesetAnimToBuffer(gTilesetAnims_General_Water[(timer / 16) % ARRAY_COUNT(gTilesetAnims_General_Water)],
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 272)), 30 * TILE_SIZE_4BPP);
+    if (timer % 16 == 3)
+        AppendTilesetAnimToBuffer(gTilesetAnims_General_Waterfall[(timer / 16) % ARRAY_COUNT(gTilesetAnims_General_Waterfall)],
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY_FRLG + 302)), 6 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_CaveFrlg(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_CaveFrlg;
+}

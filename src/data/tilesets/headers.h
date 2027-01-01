@@ -931,7 +931,7 @@ const struct Tileset gTileset_Cave_Frlg =
     .palettes = gTilesetPalettes_Cave_Frlg,
     .metatiles = gMetatiles_Cave_Frlg,
     .metatileAttributes = gMetatileAttributes_Cave_Frlg,
-    .callback = NULL,
+    .callback = InitTilesetAnim_CaveFrlg, // Stille Küste v2.5.13.8: Wasser der SALZGROTTE
 };
 
 
