@@ -42,7 +42,7 @@ ZIELE = [   # Name, Feld, MAPSEC
     ('WINDHEIDE', (16, 5), 'MAPSEC_ROUTE_119'), ('FUNKHOEHE', (16, 3), 'MAPSEC_FORTREE_CITY'),
     ('WÜNSCHELWALD', (17, 11), 'MAPSEC_PETALBURG_WOODS'), ('LINDENHAG', (20, 11), 'MAPSEC_ROUTE_120'),   # v2.3.13 / v2.3.14
 ]
-GEPLANT = [('WATTENHAVEN', (13, 2)), ('KLOSTER', (22, 3)), ('RUNGHOLT', (7, 4))]
+GEPLANT = [('KLOSTER', (22, 3))]   # WATTENHAVEN (v2.5) und RUNGHOLT (v2.6) gibt es inzwischen
 
 def wandkarte(name='karte'):
     g.goto(11, 2); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60); g.run(60); g.shot(f'{name}_text')
@@ -60,7 +60,7 @@ def ins_center():
         for f in VISITED: setflag(f)
     else:
         check(not fehlt, f'Flugziele beim Betreten freigeschaltet (fehlend: {fehlt})')
-    g.goto(4, 14); cross(UP, 'FortreeCity_PokemonCenter_1F'); g.run(30)
+    g.goto(7, 14); cross(UP, 'FortreeCity_PokemonCenter_1F'); g.run(30)
 
 if 'A' in NUR_RK:
     umziehen('/tmp/funkhoehe.state', ins_center, SAV)
@@ -81,7 +81,7 @@ if 'A' in NUR_RK:
     g.p.kill()
 
 FLUEGE = [('Grauwasser', (10, 14), (2, 11)), ('Ankerbrueck', (10, 11), (5, 10)), ('Fennhusen', (13, 8), (3, 8)),
-          ('Salzhoeft', (16, 6), (4, 19)), ('Funkhoehe', (16, 3), (4, 14))]
+          ('Salzhoeft', (16, 6), (4, 19)), ('Funkhoehe', (16, 3), (7, 14))]
 def fliegen(ziel, feld, pos):
     for _ in range(4):
         g.run(60); g.cmd(f"w {g.sym['sStartMenuCursorPos']:x} 1")          # POKeMON

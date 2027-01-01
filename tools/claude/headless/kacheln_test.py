@@ -76,8 +76,11 @@ g.p.kill()
 g = lade(HIER + '/spielstaende/05_funkhoehe.sav', ROM)
 gehe(11, 20, 'C: Funkhoehe Weg nach Sueden')
 g.shot('c_funkhoehe')
-check(weiter(DOWN, 'Windheide'), f'C: in die Windheide: {g.map()}')
-fest((((9, 8), 'C: Felsen'), ((18, 15), 'C: Taennchen')))
+g.p.kill()
+# v2.6.1: seit v2.5.13.2 liegt die SALZGROTTE zwischen FUNKHOEHE und WINDHEIDE: weiter ab der Windheide
+g = lade(HIER + '/spielstaende/32_glutstube.sav', ROM)
+check(g.map() == 'Windheide', f'C: in der Windheide: {g.map()}')
+# v2.6.1: Felsen (9,8) und Taennchen (18,15) gibt es seit dem Umbau der Windheide (v2.5.13) dort nicht mehr
 gehe(17, 16, 'C: Windheide am Taennchen')
 g.shot('c_windheide')
 gehe(10, 17, 'C: Windheide Mitte am Weg')

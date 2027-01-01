@@ -138,8 +138,10 @@ g = lade(HIER + '/spielstaende/45_feenwald.sav', ROM)
 flag = trainer_flag('TRAINER_ANGELICA'); setflag(flag, False)
 hin(20, 13); heilen()
 print('vor CHANTI', g.pos(), g.flag(flag), flush=True)
-g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
-for k in range(4): g.shot(f'ansprechen_{k}'); g.key(A, 3, 40)
+g.run(30)
+for _ in range(4):                                  # ansprechen, bis das Skript laeuft
+    g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
+    if g.scripting() or not g.overworld(): break
 gegner, sieg = kampf_und_skript('chanti2'); g.mash(btn=B)
 print('CHANTI:', gegner, sieg, flush=True)
 check(sorted(gegner) == [(36, 20), (39, 19), (60, 20), (173, 19), (176, 21), (700, 22)], f'Gegner PUMMELUFF 19, PII 19, PIXI 20, QUAPSEL 20, TOGETIC 21, FEELINARA 22: {gegner}')

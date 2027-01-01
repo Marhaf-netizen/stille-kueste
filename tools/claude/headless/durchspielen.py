@@ -1,4 +1,4 @@
-# Spielt die Demo ohne Fenster vom Intro bis zum Ende (v1.0: Turmspitze) durch (wenige Minuten).
+# Spielt ohne Fenster vom Intro bis zum aktuellen Story-Ende durch (Demo, dann akt1.py und akt2.py; seit v2.6 bis RUNGHOLT).
 # Screenshots landen in /home/claude/shots. usage: durchspielen.py [ROM]
 import sys, random
 from gba import *
@@ -162,7 +162,7 @@ g.cmd('F /tmp/nach_edda.state')
 g.goto(6, 2); g.step(UP); g.run(60); status('Turmspitze')
 g.mash(shots=('spitze', 6)); g.shot('spitze_ende'); status('Ende der Demo')
 print('Boot versteckt', g.flag(0x31), 'Edda oben versteckt', g.flag(0x32))
-g.cmd('F /tmp/spitze.state'); g.goto(10, 3); g.step(UP); g.run(80); g.mash(); status('wieder unten'); g.shot('wieder_unten')
+g.cmd('F /tmp/spitze.state'); g.goto(13, 10); g.step(UP); g.run(80); g.mash(); status('wieder unten'); g.shot('wieder_unten')   # v2.6.1: Laternentuer seit v2.4.3 auf (13,9)
 for _ in range(5): g.step(DOWN)                # durchs offene Gitter zurueck nach Ankerbrueck
 g.goto(6, 17); cross(DOWN, 'Ankerbrueck'); g.run(60); g.shot('tor_von_aussen'); status('Ende v0.9')
 door(5, 10, 'SlateportCity_PokemonCenter_1F'); talk(7, 4, UP); out(7, 8)    # heilen vor dem Rueckweg
@@ -175,6 +175,8 @@ g.goto(6, 18) and g.goto(8, 45); cross(DOWN, 'Grauwasser'); g.goto(7, 10); g.ste
 
 
 # --- Akt 1 (ab v1.4): eigenes Skript, startet vom Zustand auf der Turmspitze ---
+# v2.6.1: ab Akt 1 sind die Gegner auf ein Team ausgelegt; der Bot spielt mit festen Kampfwerten (testbot_stark.py)
+import testbot_stark; testbot_stark.an()
 import akt1; akt1.run(g)
 
 # --- Akt 2 (ab v2.2): Windheide und Funkhoehe ---

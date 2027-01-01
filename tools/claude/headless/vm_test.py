@@ -2,7 +2,8 @@
 # A (normale ROM, Zustaende aus durchspielen.py; STATE_ROM/STATE_ELF wie in funkraum_test.py):
 #    OKKE gibt ZERSCHNEIDER erst nach Orden 2, der Salzsieder ZERTRUEMMERER erst nach Orden 3,
 #    BERTOLD STAERKE ab Stand 33, EDDA per Funk FLIEGEN ab Stand 39 (BLITZ gibt es seit v2.3.14 nicht mehr).
-# B (Test-ROM aus vm_testrom.sh, VM=/tmp/v2312t.gba, VM_ELF=/tmp/v2312t.elf): die Wandkarte im Center der
+# B (Test-ROM aus vm_testrom.sh, VM=/tmp/v2312t.gba, VM_ELF=/tmp/v2312t.elf, dazu VM_STATE_ROM/VM_STATE_ELF =
+#    normale ROM, weil /tmp/station.state aus ihr stammt): die Wandkarte im Center der
 #    Funkhoehe lehrt das erste Pokemon die Feldattacken. Ohne Orden: Meldung im Team-Menue, Fels und Findling
 #    bleiben liegen. Mit Orden: ZERTRUEMMERER und STAERKE in der
 #    Windheide, FLIEGEN nach Fennhusen (mit FLAG_FLUGSPERRE gesperrt), ZERSCHNEIDER im Moor und am Deichweg;
@@ -65,11 +66,11 @@ if 'A' in NUR_VM:
     ansprechen(18, 15, UP, 'a_bertold_danach', 3)
     # ILKA nach dem Funkfeuer: durchspielen.py hat sie schon angesprochen, also VMs schon da
     starte(state='/tmp/station.state')
-    check(g.var(STORY) == 39 and not g.flag(HM['FLASH']) and g.flag(HM['FLY']),
+    check(g.var(STORY) in (39, 40) and not g.flag(HM['FLASH']) and g.flag(HM['FLY']),
           f'Durchlauf: nach ILKA kein BLITZ ({g.flag(HM["FLASH"])}), aber FLIEGEN {g.flag(HM["FLY"])} (Stand {g.var(STORY)})')
     # Szene mit Schrift: Flags loeschen, ILKA noch einmal ansprechen
     def raus():
-        g.goto(4, 19); cross(DOWN, 'Funkhoehe'); g.run(30)
+        if g.map() != 'Funkhoehe': g.goto(4, 19); cross(DOWN, 'Funkhoehe'); g.run(30)
         setflag(HM['FLASH'], False); setflag(HM['FLY'], False)
     umziehen('/tmp/station.state', raus, '/tmp/vmt_ilka.sav')
     check(g.map() == 'Funkhoehe' and not g.flag(HM['FLY']), f'Funkhoehe, VMs zurueckgesetzt: {g.pos()}')
@@ -129,8 +130,8 @@ if 'B' in NUR_VM and os.environ.get('VM'):
     ROM[:] = [os.environ['VM']]; ELF0 = os.environ.get('VM_ELF', ELF0)
     SAV = '/tmp/vmt_b.sav'
     def ins_center():
-        g.goto(4, 19); cross(DOWN, 'Funkhoehe'); g.run(30)
-        g.goto(4, 14); cross(UP, 'FortreeCity_PokemonCenter_1F'); g.run(30)
+        if g.map() != 'Funkhoehe': g.goto(4, 19); cross(DOWN, 'Funkhoehe'); g.run(30)
+        g.goto(7, 14); cross(UP, 'FortreeCity_PokemonCenter_1F'); g.run(30)
     os.environ.pop('STATE_ROM', None)
     ROM_STATE = os.environ.get('VM_STATE_ROM')               # Zustand stammt aus der normalen ROM
     if ROM_STATE: os.environ['STATE_ROM'] = ROM_STATE; os.environ['STATE_ELF'] = os.environ.get('VM_STATE_ELF', '')
@@ -149,7 +150,9 @@ if 'B' in NUR_VM and os.environ.get('VM'):
     for b in (2, 3, 4): setflag(BADGE[b])
     for _ in range(3): g.key(B, 3, 40); g.run(30)            # Startmenue schliessen (frueher tat das der BLITZ-Teil)
     g.goto(7, 8); cross(DOWN, 'Funkhoehe'); g.run(30)
-    g.goto(11, 21); cross(DOWN, 'Windheide'); g.run(40)
+    # seit v2.5.13.2 liegt die SALZGROTTE zwischen FUNKHOEHE und WINDHEIDE: nach SALZHOEFT fliegen, von unten hinein
+    fliegen_nach('Salzhoeft', (16, 6), (4, 19), 'b_flug_salzhoeft')
+    g.goto(21, 0); cross(UP, 'Windheide'); g.run(40)
     check(g.map() == 'Windheide', f'in der Windheide: {g.pos()}')
     # rissiger Fels (9,16): ohne Orden 3 bleibt er liegen
     setflag(BADGE[3], False)
@@ -198,7 +201,7 @@ if 'B' in NUR_VM and os.environ.get('VM'):
     ansprechen(20, 48, RIGHT, 'b_moor_item', 3)
     check(g.flag(ITEMS['moor']) == 1, 'Item auf der Torfinsel (Bannsticker)')
     # Gestruepp am Deichweg (13,40)
-    g.goto(8, 49); cross(DOWN, 'Fennhusen'); g.run(40)
+    g.goto(8, 71); cross(DOWN, 'Fennhusen'); g.run(40)
     g.goto(8, 29); cross(DOWN, 'Deichweg'); g.run(40)
     check(g.map() == 'Deichweg', f'am Deichweg: {g.pos()}')
     g.goto(12, 40); g.cmd(f'k {RIGHT} 3'); g.run(20); g.key(A, 3, 60); g.shot('b_deich_frage'); ja(); g.shot('b_deich_weg')

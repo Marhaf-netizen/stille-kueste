@@ -105,11 +105,13 @@ def pool(arten):
                 entwickelt.add(e['ziel'])
                 # alle Formen des Ziels zaehlen mit (Puponcho -> VIVILLON_ICY_SNOW, Form 0 ist MEADOW)
                 entwickelt.update(arten.get(e['ziel'], {}).get('formen', []))
+    # eigene Sonderformen ohne Formtabelle (KADABRA_HUT) zaehlen wie ihre entwickelte Nummer
+    entw_dex = {arten[z]['dex'] for z in entwickelt if z in arten}
     p = []
     for name, a in arten.items():
         if name in ('SPECIES_NONE', 'SPECIES_EGG') or not a['dex'] or a['dex'] == 'NATIONAL_DEX_NONE':
             continue
-        if a['flags'] or name in entwickelt:
+        if a['flags'] or name in entwickelt or a['dex'] in entw_dex:
             continue
         if a['formen'] and a['formen'][0] != name:
             continue

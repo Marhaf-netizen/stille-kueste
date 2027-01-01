@@ -139,7 +139,7 @@ def christian():
             g.step(DOWN); g.run(80); g.mash()
     check(g.map() == 'Funkhoehe', f'auf der Funkhoehe: {g.map()} {g.pos()}')
     # Figuren kommen aus dem Spielstand: einmal ins Center und zurueck, damit CHRISTIAN geladen wird
-    g.goto(4, 14); g.step(UP); g.run(80); g.mash()
+    g.goto(7, 14); g.step(UP); g.run(80); g.mash()   # v2.6.1: Center-Tuer seit v2.5.13.4 auf (7,13)
     print('im Center:', g.map(), g.pos(), flush=True)
     for _ in range(4):
         if g.map() == 'Funkhoehe': break

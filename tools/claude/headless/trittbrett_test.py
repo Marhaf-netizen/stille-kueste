@@ -60,7 +60,7 @@ for _ in range(5): g.key(B, 4, 90)
 g.mash(btn=B)
 # 3. Brett im FUNKRAUM: drei Zettel abnehmen
 g.goto(3, 8); cross(UP, 'FallarborTown_PokemonCenter_1F'); hoch('Fennhusen')
-talk(3, 6, RIGHT, 'a_brett', 6)
+talk(8, 5, UP, 'a_brett', 6)
 check([g.var(v) for v in (JELLE, FLOCKE, BRUNO)] == [1, 1, 1], f'drei Zettel genommen: {[g.var(v) for v in (JELLE, FLOCKE, BRUNO)]}')
 runter('FallarborTown_PokemonCenter_1F'); g.goto(7, 7); cross(DOWN, 'Fennhusen')
 talk(12, 17, DOWN); talk(5, 9, DOWN); talk(7, 2, LEFT)     # Familien vor der Loesung
@@ -115,7 +115,7 @@ check([g.var(v) for v in (JELLE, FLOCKE, BRUNO)] == [3, 3, 3], f'Lohn abgeholt: 
 check(geld() - vorher == 1500 and anzahl(ITEM['ITEM_HYPER_POTION']) - hyper == 2 and anzahl(ITEM['ITEM_FIRE_STONE']) - feuer == 1,
       f'Lohn: {geld() - vorher} P, Hypertraenke +{anzahl(ITEM["ITEM_HYPER_POTION"]) - hyper}, Feuerstein +{anzahl(ITEM["ITEM_FIRE_STONE"]) - feuer}')
 check(all(anzahl(ITEM[f'ITEM_ZETTEL_{n}']) == 0 for n in ('JELLE', 'FLOCKE', 'BRUNO')), 'Zettel abgegeben')
-g.goto(3, 8); cross(UP, 'FallarborTown_PokemonCenter_1F'); hoch('Fennhusen'); talk(3, 6, RIGHT, 'a_brett_stempel', 6)
+g.goto(3, 8); cross(UP, 'FallarborTown_PokemonCenter_1F'); hoch('Fennhusen'); talk(8, 5, UP, 'a_brett_stempel', 6)
 runter('FallarborTown_PokemonCenter_1F'); g.goto(7, 7); cross(DOWN, 'Fennhusen')
 g.goto(8, 0); cross(UP, 'Irrlichtmoor')
 check(g.map() == 'Irrlichtmoor', f'Weg ins Moor frei: {g.map()}')

@@ -109,7 +109,7 @@ def bis_text(sym, n=200):
         g.key(A, 3, 30)
     return False
 def brett(btn=A):
-    talk(3, 6, RIGHT, btn)
+    talk(8, 5, UP, btn)
 
 if 'A' in NUR:   # alter Spielstand, Beeren-Umzug, Ankerbrueck: Zettel KAI und ABRA, Beutel
     os.system('cp /tmp/fr_funkraum.sav /tmp/vm_a.sav')
@@ -123,7 +123,7 @@ if 'A' in NUR:   # alter Spielstand, Beeren-Umzug, Ankerbrueck: Zettel KAI und A
           f'Beeren aus der Tasche VERMISST in die Item-Tasche umgezogen ({anzahl(ITEM["ITEM_ORAN_BERRY"])} Sinelbeeren)')
     beutel('a_items_mit_beere', P_ITEMS)
     # Brett: KAI nein, dann ja; ABRA ja
-    g.goto(3, 6); g.cmd(f'k {RIGHT} 3'); g.run(20); g.key(A, 3, 60)
+    g.goto(8, 5); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
     bis_text('Vermisst_Text_Abnehmen'); g.shot('a_frage')   # Frage beim Zettel von KAI, dort NEIN
     g.key(DOWN, 3, 20); g.key(A, 3, 40); g.mash(btn=B)    # NEIN bei KAI, ABRA mit B ablehnen
     check(g.var(V['KAI']) == 0 and anzahl(ITEM['ITEM_ZETTEL_KAI']) == 0, 'Zettel KAI nicht abgenommen (Nein)')
@@ -140,7 +140,7 @@ if 'B' in NUR:   # Ankerbrueck -> Klippenpfad -> Nebelgrotte (ABRA) -> Klippenpf
     starte('/tmp/vm_b.sav')
     runter(); raus()
     check(g.map() == 'Ankerbrueck', f'in Ankerbrueck {g.pos()}')
-    talk(4, 19, UP); talk(21, 15, UP)          # ANKE und LENE mit Zettel
+    talk(4, 17, DOWN); talk(21, 15, UP)          # ANKE und LENE mit Zettel
     heilen(); schutz()
     g.goto(10, 38); cross(DOWN, 'Klippenpfad'); g.goto(5, 2); cross(UP, 'Nebelgrotte')
     print('Grotte', g.map(), g.pos(), flush=True)
@@ -187,9 +187,9 @@ if 'B' in NUR:   # Ankerbrueck -> Klippenpfad -> Nebelgrotte (ABRA) -> Klippenpf
     runter(); raus()
     check(g.map() == 'Ankerbrueck', f'zurueck in Ankerbrueck {g.pos()}')
     g.shot('c_anke_kai')
-    g0 = geld(); talk(4, 19, UP)
+    g0 = geld(); talk(4, 17, DOWN)
     check(g.var(V['KAI']) == 3 and geld() == g0 + 3000 and anzahl(ITEM['ITEM_ZETTEL_KAI']) == 0, f'ANKE: 3.000 P ({g0} -> {geld()})')
-    talk(5, 19, UP); talk(4, 19, UP)
+    talk(5, 17, DOWN); talk(4, 17, DOWN)
     n0, g0 = party_anzahl(), geld()
     g.goto(21, 15); g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)   # LENE: ABRA behalten (Ja), kein Spitzname
     check(bis_text('gText_NicknameThisPokemon'), 'LENE fragt nach dem Spitznamen'); g.shot('c_lene_spitzname')
@@ -231,13 +231,14 @@ if 'D' in NUR:   # Salzhoeft: JORK im Lagerhaus, TELSE
     if g.map() != 'Funkraum': hoch()
     # Stand nach dem Lagerhaus (27): KNUT und SUeNJE besiegt (Trainer-Flags), KNUT versteckt
     if g.var(STORY) < 27: setze_var(STORY, 27)
-    setze_flag(0x500 + 4, 1); setze_flag(0x500 + 5, 0); setze_flag(0x3C, 1)   # SUeNJE fuer den Test noch nicht besiegt
+    setze_flag(0x500 + 4, 1); setze_flag(0x500 + 5, 1); setze_flag(0x3C, 1)   # KNUT und SUeNJE besiegt
     brett()
     check(g.var(V['JORK']) == 1 and anzahl(ITEM['ITEM_ZETTEL_JORK']) == 1, 'Zettel JORK genommen')
     runter(); raus()
     g.goto(5, 14); cross(UP, 'Salzhoeft_Lagerhaus'); print('Lagerhaus', g.pos(), flush=True)
+    hin(1, 3); setze_flag(0x500 + 5, 0)   # SUeNJE erst am Platz zuruecksetzen, sonst sieht sie den Spieler
     talk(1, 3, UP)
-    check(g.var(V['JORK']) == 1, 'SUeNJE noch nicht besiegt: JORK bleibt')
+    check(g.var(V['JORK']) == 1, f'SUeNJE noch nicht besiegt: JORK bleibt (Var {g.var(V["JORK"])}, Flag {g.flag(0x505)})')
     setze_flag(0x500 + 5, 1)
     g.shot('d_jork_lager'); talk(1, 3, UP)
     check(g.var(V['JORK']) == 2, f'JORK befreit (Var {g.var(V["JORK"])})')

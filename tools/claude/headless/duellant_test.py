@@ -29,7 +29,7 @@ def cross(k, ziel):
         g.step(k)
     g.run(40); g.mash()
 
-g = lade(HIER + '/spielstaende/07_vater_kingler.sav', ROM)
+g = lade(HIER + '/spielstaende/32_glutstube.sav', ROM)   # v2.6.1: Windheide (SALZGROTTE liegt seit v2.5.13.2 dazwischen)
 print('Start:', g.map(), g.pos(), flush=True)
 # Trainer-Flag: TRAINER_FLAGS_START (0x500) + Nummer von TRAINER_HIDEO
 import re
@@ -39,10 +39,8 @@ for l in open(os.path.join(HIER, '../../../include/constants/opponents.h')):
     if m: nr = int(m.group(1))
 FLAG = 0x500 + nr
 
-# aus der Funkstation hinaus, nach Sueden in die Windheide
-g.goto(4, 19); cross(DOWN, 'Funkhoehe')
-print('draussen:', g.map(), g.pos(), flush=True)
-g.goto(12, 21); cross(DOWN, 'Windheide')
+# v2.6.1: TORBEN ist in Stand 32 schon besiegt: Trainer-Flag loeschen
+a = g.sb1() + g.flagoff + FLAG // 8; g.cmd(f'w {a:x} {g.u(a, 1) & ~(1 << FLAG % 8):x}')
 check(g.map() == 'Windheide', f'in der Windheide: {g.map()} {g.pos()}')
 
 # Nische oben links: TORBEN steht auf (8,3), Blick nach unten, Sicht 2

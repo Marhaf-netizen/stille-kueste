@@ -13,7 +13,7 @@ def run(g):
         g.run(40); g.mash()
     def out(x, y): g.goto(x, y); cross(DOWN, 'Ankerbrueck'); g.run(60)
     g.cmd('G /tmp/spitze.state'); g.run(10)
-    g.goto(10, 3); g.step(UP); g.run(80); g.mash()
+    g.goto(13, 10); g.step(UP); g.run(80); g.mash()   # v2.6.1: Laternentuer seit v2.4.3 auf (13,9)
     for _ in range(5): g.step(DOWN)
     g.goto(6, 17); cross(DOWN, 'Ankerbrueck'); g.run(60)
     g.goto(15, 17); g.step(UP); g.run(40); g.mash(shots=('morgen', 5)); status('Morgen im Labor')

@@ -64,7 +64,7 @@ def hoch(name):                                    # vom Center-Eingang die Trep
 def runter(center):
     g.goto(2, 6); g.step(LEFT); g.run(80); g.mash()
     check(g.map() == center and g.pos() in ((1, 6), (2, 6)), f'Treppe runter nach {center}: {g.map()} {g.pos()}')
-def brett(name): talk(3, 6, RIGHT, f'brett_{name}', 4)
+def brett(name): talk(8, 5, UP, f'brett_{name}', 4)
 
 if 'A' in NUR:   # vor dem Orden ist die Treppe gesperrt
     def weg_a():
@@ -78,7 +78,7 @@ if 'A' in NUR:   # vor dem Orden ist die Treppe gesperrt
 
 if 'B' in NUR:   # nach dem Orden: Einfuehrung genau einmal, danach Treppe frei
     def weg_b():
-        g.goto(10, 3); g.step(UP); g.run(80); g.mash()
+        g.goto(13, 10); g.step(UP); g.run(80); g.mash()
         for _ in range(5): g.step(DOWN)
         g.goto(6, 17); cross(DOWN, 'Ankerbrueck'); g.goto(5, 10)
     umziehen('/tmp/spitze.state', weg_b, '/tmp/fr_b.sav')
@@ -148,7 +148,7 @@ if 'D' in NUR:   # Grauwasser: dynamischen Warp im Funkraum auf das Center in Gr
 if 'E' in NUR:   # Fennhusen, Salzhoeft, Funkhoehe aus spaeteren Zustaenden
     for state, ort, tuer, center in (('/tmp/fennhusen.state', 'Fennhusen', (3, 8), 'FallarborTown_PokemonCenter_1F'),
                                      ('/tmp/salzhoeft.state', 'Salzhoeft', (4, 19), 'VerdanturfTown_PokemonCenter_1F'),
-                                     ('/tmp/funkhoehe.state', 'Funkhoehe', (4, 14), 'FortreeCity_PokemonCenter_1F')):
+                                     ('/tmp/funkhoehe.state', 'Funkhoehe', (7, 14), 'FortreeCity_PokemonCenter_1F')):
         def weg():
             if g.map() == ort: g.goto(*tuer); cross(UP, center); g.run(80); g.mash()
         umziehen(state, weg, f'/tmp/fr_{ort}.sav')

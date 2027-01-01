@@ -112,7 +112,10 @@ class Game:
             calm = 0
             if b and self.mon(0)[3] and self.mon(1)[3]: self.choose(); self.last = [self.mon(0)[2:], self.mon(1)[0], self.mon(1)[2:]]
             if self.tshots and not b: self.textshot()
-            self.key(btn, 3, 14)
+            # v2.6.1: mit mehr als einem POKeMON fragt der Kampf beim Wechsel des Gegners "Tauschen?";
+            # A fuehrt ins Team-Menue (dort haengt der Bot sonst fest) -> dort immer B
+            im_team = self.u(self.sym['gMain'] + 4, 4) & ~1 == self.sym['CB2_UpdatePartyMenu'] & ~1
+            self.key(B if im_team else btn, 3, 14)
             if shots and i % shots[1] == 0: self.shot(f'{shots[0]}_{n:03d}'); n += 1
         return False
     def grid(self):

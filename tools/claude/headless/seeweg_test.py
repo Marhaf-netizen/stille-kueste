@@ -6,7 +6,7 @@
 #  3. an der LANDESTELLE SURFER mit LAPRAS, links auf den SEEWEG, Schwimmer ONNO, wilde POKeMON
 #     (nur Arten aus der Liste), nach Norden bis zur Hafeneinfahrt (Trigger schickt zurueck)
 #  4. -> spielstaende/12_seeweg.sav (auf dem SEEWEG vor der Einfahrt, surfend); mit --neu stattdessen
-#     spielstaende/31_lapras20.sav (v2.5.12.2: LAPRAS Lv 20, wilde Lv 26-30, Schwimmer 27-29)
+#     spielstaende/31_lapras20.sav (v2.5.12.2: LAPRAS Lv 20, wilde Lv 24-28, Schwimmer 27-29)
 # usage: seeweg_test.py [ROM]   Screenshots: $SHOTS/seeweg/
 import sys, os, re
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
@@ -130,7 +130,7 @@ for i in range(80):
 wild = [w for w in wild if w]
 stufen = [b[3][1] for b in g.battles[start:] if len(b) > 3]
 print('Gegner-Level (ONNO und wilde):', stufen, flush=True)
-check(stufen and all(26 <= l <= 30 for l in stufen), f'Gegner auf dem SEEWEG Lv 26-30: {stufen}')
+check(stufen and all(24 <= l <= 30 for l in stufen), f'Gegner auf dem SEEWEG Lv 24-30 (wild 24-28 seit v2.5.13, Trainer 27-29): {stufen}')
 print('wilde und Trainer-Gegner (Art):', wild, flush=True)
 check(len(wild) >= 1, f'wilde Kaempfe auf dem SEEWEG: {wild}')
 fremd = [w for w in wild if w not in WILD and w not in (418, 72)]   # 418 Bamelin (ONNO)

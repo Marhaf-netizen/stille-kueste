@@ -19,6 +19,7 @@ ROM = sys.argv[1] if len(sys.argv) > 1 else '/tmp/v2315t.gba'
 from gba import A, B, UP, DOWN, LEFT, RIGHT
 from spielstand import lade
 KRABBY, KINGLER = 98, 99
+KRABBY_K, KINGLER_K = 1574, 1575   # seit v2.3.17: POKeMON des Vaters mit Kerbe (Nachruestung schon beim Laden)
 STORY, TRITT = 0x404E, 0x40DB
 fehler = []; g = None
 
@@ -88,9 +89,9 @@ def keller_einmal(name):
 neu()
 check(g.var(STORY) == 39, f'Start: {g.map()} Stand {g.var(STORY)}')
 labor('kingler')
-check(art() == KINGLER and weg() == 2, f'Altstand: POKéMON des Vaters erkannt und nachgerüstet (Art {art()}, Weg {weg()})')
+check(art() in (KINGLER, KINGLER_K) and weg() in (1, 2), f'Altstand: POKéMON des Vaters erkannt und nachgerüstet (Art {art()}, Weg {weg()})')
 labor('kingler2')
-check(art() == KINGLER and weg() == 1, f'danach über das Merkmal gefunden (Weg {weg()})')
+check(art() in (KINGLER, KINGLER_K) and weg() == 1, f'danach über das Merkmal gefunden (Weg {weg()})')
 wand('kingler')
 setvar(TRITT, 2); springe('Fennhusen_Apotheke', 5, 4)
 ansehen(UP, n=1)
@@ -120,12 +121,12 @@ import gba
 g.p.kill(); os.environ.pop('SAV', None); g = gba.Game(ROM); g.intro(); g.mash()
 check(g.map() == 'DewfordTown_House2' and g.var(0x4052) == 1, f'Startszene durch: {g.map()} {g.pos()}')
 labor('neu')
-check(art() == KRABBY and weg() == 1, f'neues Spiel: KRABBY über das Merkmal erkannt (Art {art()}, Weg {weg()})')
+check(art() in (KRABBY, KRABBY_K) and weg() == 1, f'neues Spiel: KRABBY über das Merkmal erkannt (Art {art()}, Weg {weg()})')
 
 # ---------------------------------------------------------------- Spielstand 07 (Merkmal gesetzt, KINGLER)
 from spielstand import sichere
 neu(); labor('stand07'); springe('MauvilleCity_Gym', 4, 20)
-check(art() == KINGLER and g.map() == 'MauvilleCity_Gym', f'Spielstand 07: {g.map()} {g.pos()}')
+check(art() in (KINGLER, KINGLER_K) and g.map() == 'MauvilleCity_Gym', f'Spielstand 07: {g.map()} {g.pos()}')
 sichere(g, HIER + '/spielstaende/07_vater_kingler.sav')
 
 g.p.kill()
