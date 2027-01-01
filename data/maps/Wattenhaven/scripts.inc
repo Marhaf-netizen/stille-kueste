@@ -161,36 +161,94 @@ Wattenhaven_EventScript_RungholtZurueck:
 
 @ ---------------------------------------------------------------
 @ Figuren und Schilder
+@ v2.5.15: Der Angler am Kai (31,21) gibt die PROFIANGEL (FLAG_RECEIVED_GOOD_ROD), wenn man ihm mit der ANGEL
+@ ein geangeltes POKeMON zeigt: KARPADOR oder SCHMERBE im Team (beide gibt es nur an der Angel).
 Wattenhaven_EventScript_Fischer::
-	msgbox Wattenhaven_Text_Fischer, MSGBOX_NPC
-	end
-
-@ v2.5.14: Matrose JANNES am Kai (22,21), Hinweis fuer die falsche Pflegestation (FLAG_PFLEGE_HINWEIS_JANNES).
-Wattenhaven_EventScript_Jannes::
 	lock
 	faceplayer
-	goto_if_ge VAR_PFLEGE, 2, Wattenhaven_EventScript_JannesDanach
-	goto_if_set FLAG_PFLEGE_HINWEIS_JANNES, Wattenhaven_EventScript_JannesNochmal
-	msgbox Wattenhaven_Text_Jannes, MSGBOX_DEFAULT
-	setflag FLAG_PFLEGE_HINWEIS_JANNES
-	goto_if_unset FLAG_PFLEGE_HINWEIS_LISTE, Wattenhaven_EventScript_JannesEnde
-	msgbox Wattenhaven_Text_JannesListe, MSGBOX_DEFAULT
-Wattenhaven_EventScript_JannesEnde:
+	goto_if_set FLAG_RECEIVED_GOOD_ROD, Wattenhaven_EventScript_FischerDanach
+	goto_if_unset FLAG_RECEIVED_OLD_ROD, Wattenhaven_EventScript_FischerOhneAngel
+	checkspecies SPECIES_MAGIKARP
+	goto_if_eq VAR_RESULT, TRUE, Wattenhaven_EventScript_FischerGezeigt
+	checkspecies SPECIES_BARBOACH
+	goto_if_eq VAR_RESULT, TRUE, Wattenhaven_EventScript_FischerGezeigt
+	msgbox Wattenhaven_Text_FischerAufgabe, MSGBOX_DEFAULT
 	release
 	end
 
-Wattenhaven_EventScript_JannesNochmal:
-	msgbox Wattenhaven_Text_JannesNochmal, MSGBOX_DEFAULT
+Wattenhaven_EventScript_FischerOhneAngel:
+	msgbox Wattenhaven_Text_Fischer, MSGBOX_DEFAULT
 	release
 	end
 
-Wattenhaven_EventScript_JannesDanach:
-	msgbox Wattenhaven_Text_JannesDanach, MSGBOX_DEFAULT
+Wattenhaven_EventScript_FischerGezeigt:
+	msgbox Wattenhaven_Text_FischerGezeigt, MSGBOX_DEFAULT
+	giveitem ITEM_GOOD_ROD
+	goto_if_eq VAR_RESULT, FALSE, Wattenhaven_EventScript_FischerEnde
+	setflag FLAG_RECEIVED_GOOD_ROD
+	msgbox Wattenhaven_Text_FischerProfi, MSGBOX_DEFAULT
+Wattenhaven_EventScript_FischerEnde:
 	release
 	end
 
-Wattenhaven_Text_Jannes:
-	.string "JANNES: Ich fahr zur See, Monate\n"
+Wattenhaven_EventScript_FischerDanach:
+	msgbox Wattenhaven_Text_FischerDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_Text_FischerAufgabe:
+	.string "Du hast ja HINRICHs alte ANGEL!\n"
+	.string "Der alte Knurrhahn lebt noch?\p"
+	.string "Dann zeig mal, was du kannst.\n"
+	.string "Bring mir ein KARPADOR oder ein\l"
+	.string "SCHMERBE, selbst geangelt.\p"
+	.string "Im Team, damit ich's sehe.$"
+
+Wattenhaven_Text_FischerGezeigt:
+	.string "Sieh an, ein selbst geangeltes\n"
+	.string "POKéMON! Nicht schlecht.\p"
+	.string "Damit bist du zu gut für die\n"
+	.string "alte ANGEL. Nimm die hier.$"
+
+Wattenhaven_Text_FischerProfi:
+	.string "Mit der PROFIANGEL beißen auch\n"
+	.string "SEEPER, MUSCHAS und andere.\p"
+	.string "Und wer weiß, was da draußen\n"
+	.string "noch schwimmt, seit das Meer\l"
+	.string "so still ist.$"
+
+Wattenhaven_Text_FischerDanach:
+	.string "Die richtig großen Fische gibt\n"
+	.string "es nur mit der SUPERANGEL.\p"
+	.string "Die kriegt man nicht geschenkt.\n"
+	.string "Die muss man sich erangeln.$"
+
+@ v2.5.14: Matrose TJARK am Kai (22,21), Hinweis fuer die falsche Pflegestation (FLAG_PFLEGE_HINWEIS_TJARK).
+Wattenhaven_EventScript_Tjark::
+	lock
+	faceplayer
+	goto_if_ge VAR_PFLEGE, 2, Wattenhaven_EventScript_TjarkDanach
+	goto_if_set FLAG_PFLEGE_HINWEIS_TJARK, Wattenhaven_EventScript_TjarkNochmal
+	msgbox Wattenhaven_Text_Tjark, MSGBOX_DEFAULT
+	setflag FLAG_PFLEGE_HINWEIS_TJARK
+	goto_if_unset FLAG_PFLEGE_HINWEIS_LISTE, Wattenhaven_EventScript_TjarkEnde
+	msgbox Wattenhaven_Text_TjarkListe, MSGBOX_DEFAULT
+Wattenhaven_EventScript_TjarkEnde:
+	release
+	end
+
+Wattenhaven_EventScript_TjarkNochmal:
+	msgbox Wattenhaven_Text_TjarkNochmal, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_EventScript_TjarkDanach:
+	msgbox Wattenhaven_Text_TjarkDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_Text_Tjark:
+	.string "TJARK: Ich fahr zur See, Monate\n"
 	.string "am Stück. Mein SEEPER hab ich\l"
 	.string "solange zu KNUDSEN gegeben.\p"
 	.string "In seine Pflegestation, da\n"
@@ -204,18 +262,18 @@ Wattenhaven_Text_Jannes:
 	.string "Verkauft hat er es. Ich hab's\n"
 	.string "der Polizei gemeldet …$"
 
-Wattenhaven_Text_JannesListe:
+Wattenhaven_Text_TjarkListe:
 	.string "Eine Spendenliste mit “Herr\n"
 	.string "SEEPER, 12.000 P”? Das war\l"
 	.string "mein SEEPER! Das war der Preis!$"
 
-Wattenhaven_Text_JannesNochmal:
-	.string "JANNES: Die Polizei wollte\n"
+Wattenhaven_Text_TjarkNochmal:
+	.string "TJARK: Die Polizei wollte\n"
 	.string "jemanden schicken. Hoffentlich\l"
 	.string "bald.$"
 
-Wattenhaven_Text_JannesDanach:
-	.string "JANNES: Der KOMMISSAR weiß\n"
+Wattenhaven_Text_TjarkDanach:
+	.string "TJARK: Der KOMMISSAR weiß\n"
 	.string "jetzt, wer mein SEEPER hat.\p"
 	.string "Er holt es zurück, sagt er.\n"
 	.string "Danke dir!$"

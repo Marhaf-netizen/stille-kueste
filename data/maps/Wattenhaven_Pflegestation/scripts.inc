@@ -1,7 +1,7 @@
 @ Die falsche Pflegestation (v2.5.14, Wunsch des Nutzers, 29.12.2026): KNUDSENs "Pflegestation fuer
 @ Meeres-POKeMON" am Hafen von WATTENHAVEN (Tuer 28,23), Layout LAYOUT_PFLEGESTATION (gen_pflegestation.py).
 @ Freiwillige Nebenquest vor RUNGHOLT. Zwei Hinweise in beliebiger Reihenfolge: die SPENDENLISTE auf dem Tresen
-@ (FLAG_PFLEGE_HINWEIS_LISTE) und der Matrose JANNES am Kai, dessen SEEPER verkauft wurde (FLAG_PFLEGE_HINWEIS_JANNES).
+@ (FLAG_PFLEGE_HINWEIS_LISTE) und der Matrose TJARK am Kai, dessen SEEPER verkauft wurde (FLAG_PFLEGE_HINWEIS_TJARK).
 @ Mit beiden kommt KOMMISSAR LORENZEN dazu, sobald der Spieler ueber (5-6,16) geht; KNUDSEN flieht in den
 @ Hinterraum (VAR_PFLEGE 1, Tuer 3,9 offen). Dort: enge Becken mit SCHIGGY, HYDROPI und PLINFA, Kampf gegen
 @ KNUDSEN (TRAINER_GRUNT_SPACE_CENTER_3, POKeMON-ZUECHTER), LORENZEN fuehrt ihn ab (VAR_PFLEGE 2). Der Spieler
@@ -65,7 +65,7 @@ Wattenhaven_Pflegestation_EventScript_Knudsen::
 	lock
 	faceplayer
 	goto_if_set FLAG_PFLEGE_HINWEIS_LISTE, Wattenhaven_Pflegestation_EventScript_KnudsenNervoes
-	goto_if_set FLAG_PFLEGE_HINWEIS_JANNES, Wattenhaven_Pflegestation_EventScript_KnudsenNervoes
+	goto_if_set FLAG_PFLEGE_HINWEIS_TJARK, Wattenhaven_Pflegestation_EventScript_KnudsenNervoes
 	msgbox Wattenhaven_Pflegestation_Text_Knudsen, MSGBOX_DEFAULT
 	msgbox Wattenhaven_Pflegestation_Text_Spende, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Wattenhaven_Pflegestation_EventScript_KeineSpende
@@ -106,7 +106,7 @@ Wattenhaven_Pflegestation_EventScript_Liste::
 	msgbox Wattenhaven_Pflegestation_Text_Liste, MSGBOX_DEFAULT
 	goto_if_ge VAR_PFLEGE, 1, Wattenhaven_Pflegestation_EventScript_ListeEnde
 	setflag FLAG_PFLEGE_HINWEIS_LISTE
-	goto_if_unset FLAG_PFLEGE_HINWEIS_JANNES, Wattenhaven_Pflegestation_EventScript_ListeEnde
+	goto_if_unset FLAG_PFLEGE_HINWEIS_TJARK, Wattenhaven_Pflegestation_EventScript_ListeEnde
 	msgbox Wattenhaven_Pflegestation_Text_ListeSeeper, MSGBOX_DEFAULT
 Wattenhaven_Pflegestation_EventScript_ListeEnde:
 	releaseall
@@ -129,7 +129,7 @@ Wattenhaven_Pflegestation_EventScript_TuerEnde:
 @ Mit beiden Hinweisen: LORENZEN kommt herein, KNUDSEN flieht in den Hinterraum.
 Wattenhaven_Pflegestation_EventScript_Razzia::
 	goto_if_unset FLAG_PFLEGE_HINWEIS_LISTE, Wattenhaven_Pflegestation_EventScript_RazziaEnde
-	goto_if_unset FLAG_PFLEGE_HINWEIS_JANNES, Wattenhaven_Pflegestation_EventScript_RazziaEnde
+	goto_if_unset FLAG_PFLEGE_HINWEIS_TJARK, Wattenhaven_Pflegestation_EventScript_RazziaEnde
 	lockall
 	getplayerxy VAR_0x8005, VAR_0x8006
 	call_if_eq VAR_0x8005, 6, Wattenhaven_Pflegestation_EventScript_LorenzenLinks
@@ -413,7 +413,7 @@ Wattenhaven_Pflegestation_Text_Liste:
 
 Wattenhaven_Pflegestation_Text_ListeSeeper:
 	.string "“Herr SEEPER” … 12.000 P.\n"
-	.string "Das SEEPER von JANNES!$"
+	.string "Das SEEPER von TJARK!$"
 
 Wattenhaven_Pflegestation_Text_Dose:
 	.string "Eine Spendendose aus Blech.\n"
@@ -435,7 +435,7 @@ Wattenhaven_Pflegestation_Text_LorenzenDa:
 	.string "FENNHUSEN.\p"
 	.string "LORENZEN: Keine Sorge, da steht\n"
 	.string "immer noch “Unfall” im Bericht.\p"
-	.string "Ich bin wegen JANNES hier.\n"
+	.string "Ich bin wegen TJARK hier.\n"
 	.string "Er hat sein SEEPER gemeldet.\p"
 	.string "Und du hast die Liste gesehen?\n"
 	.string "Gut. Dann reden wir mal.$"

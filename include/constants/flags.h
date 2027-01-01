@@ -2550,12 +2550,15 @@
 
 // v2.5.14: Die falsche Pflegestation in WATTENHAVEN (Stand der Quest in VAR_PFLEGE)
 #define FLAG_PFLEGE_HINWEIS_LISTE   FLAG_UNUSED_0x2BA   // SPENDENLISTE in der Station gelesen
-#define FLAG_PFLEGE_HINWEIS_JANNES  FLAG_UNUSED_0x2BB   // Matrose JANNES am Kai hat von seinem SEEPER erzaehlt
+#define FLAG_PFLEGE_HINWEIS_TJARK  FLAG_UNUSED_0x2BB   // Matrose TJARK am Kai hat von seinem SEEPER erzaehlt
 #define FLAG_PFLEGE_LORENZEN_VORN   FLAG_UNUSED_0x493   // gesetzt = LORENZEN im Vorraum versteckt (ON_TRANSITION setzt es immer)
 #define FLAG_PFLEGE_KNUDSEN_VORN    FLAG_UNUSED_0x494   // gesetzt = KNUDSEN hinter dem Tresen versteckt (ab VAR_PFLEGE 1)
 #define FLAG_PFLEGE_KNUDSEN_HINTEN  FLAG_UNUSED_0x495   // gesetzt = KNUDSEN im Hinterraum versteckt (ausser VAR_PFLEGE 1)
 #define FLAG_PFLEGE_LORENZEN_HINTEN FLAG_UNUSED_0x496   // gesetzt = LORENZEN im Hinterraum versteckt (ausser VAR_PFLEGE 1-2)
 #define FLAG_PFLEGE_JUNGE_WEG       FLAG_UNUSED_0x497   // gesetzt = SCHIGGY, HYDROPI, PLINFA versteckt (VAR_PFLEGE 3)
 #define FLAG_PFLEGE_TOMKE           FLAG_UNUSED_0x498   // TOMKE im FUNKRAUM hat von den zwei Jungen erzaehlt
+
+// v2.5.15: Angeln
+#define FLAG_GRAUWASSER_ANGLER_WEG  FLAG_UNUSED_0x499   // gesetzt = OPA HINRICH am Steg versteckt (Abend, Stand 1-14)
 
 #endif // GUARD_CONSTANTS_FLAGS_H

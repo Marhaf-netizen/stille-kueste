@@ -1,15 +1,15 @@
 # v2.5.14: Die falsche Pflegestation in WATTENHAVEN ohne Fenster pruefen.
 # Start: spielstaende/17_wattenhaven.sav (WATTENHAVEN 20,13, Stand 41).
 #   Station (Tuer 28,23): KNUDSEN (Spende abgelehnt), Tuer zum Hinterraum zu, SPENDENLISTE (Hinweis 1);
-#   hinaus ueber (5,16) ohne Szene; Matrose JANNES am Kai (22,21, Hinweis 2); wieder hinein: LORENZEN kommt,
+#   hinaus ueber (5,16) ohne Szene; Matrose TJARK am Kai (22,21, Hinweis 2); wieder hinein: LORENZEN kommt,
 #   KNUDSEN flieht, Tuer offen; Hinterraum: Kampf gegen KNUDSEN, Wahl mit "Spaeter", LORENZEN erneut ansprechen,
-#   Nein am Bild, dann HYDROPI (Lv 20). Becken leer; hinaus, JANNES danach, FUNKRAUM: TOMKE erzaehlt einmal.
+#   Nein am Bild, dann HYDROPI (Lv 20). Becken leer; hinaus, TJARK danach, FUNKRAUM: TOMKE erzaehlt einmal.
 # Am Ende entsteht spielstaende/42_pflegestation.sav (WATTENHAVEN vor der Station, 28,24).
 # usage: pflegestation_test.py [ROM]   Screenshots: $SHOTS/pflegestation/
 import sys, os, re, json
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 os.environ['SHOTS'] = os.environ.get('SHOTS', '/home/claude/shots') + '/pflegestation'
-os.environ.setdefault('TEXTSHOTS', 'Wattenhaven_Pflegestation_Text_*,Wattenhaven_Text_Jannes*,Funkraum_Text_PflegerinWattenhaven')
+os.environ.setdefault('TEXTSHOTS', 'Wattenhaven_Pflegestation_Text_*,Wattenhaven_Text_Tjark*,Funkraum_Text_PflegerinWattenhaven')
 ROM = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else None
 from gba import A, B, UP, DOWN, LEFT, RIGHT
 from spielstand import lade, sichere
@@ -26,7 +26,7 @@ def trainernr(name):
     for l in open(ROOT + '/include/constants/opponents.h'):
         m = re.match(r'#define %s\s+(\d+)' % name, l)
         if m: return 0x500 + int(m.group(1))
-LISTE, JANNES, JUNGE, TOMKE = (flagnr('FLAG_PFLEGE_' + n) for n in ('HINWEIS_LISTE', 'HINWEIS_JANNES', 'JUNGE_WEG', 'TOMKE'))
+LISTE, TJARK, JUNGE, TOMKE = (flagnr('FLAG_PFLEGE_' + n) for n in ('HINWEIS_LISTE', 'HINWEIS_TJARK', 'JUNGE_WEG', 'TOMKE'))
 KNUDSEN = trainernr('TRAINER_GRUNT_SPACE_CENTER_3')
 VAR = 0x40F9
 SQUIRTLE, MUDKIP, PIPLUP = 0, 0, 0
@@ -114,9 +114,9 @@ check(g.flag(LISTE), 'SPENDENLISTE gelesen (Hinweis 1)')
 # hinaus ueber (5,16): ohne zweiten Hinweis keine Szene
 durch(5, 17, 'Wattenhaven', DOWN)
 check(g.var(VAR) == 0, 'beim Hinausgehen noch keine Razzia')
-# JANNES am Kai
+# TJARK am Kai
 hin(22, 22); drehen(UP); g.key(A, 3, 30); g.mash()
-check(g.flag(JANNES), 'JANNES erzaehlt vom SEEPER (Hinweis 2)')
+check(g.flag(TJARK), 'TJARK erzaehlt vom SEEPER (Hinweis 2)')
 # wieder hinein: LORENZEN, KNUDSEN flieht
 durch(28, 23, 'Wattenhaven_Pflegestation', UP)
 if g.pos() == (5, 17): g.step(UP); g.run(20)

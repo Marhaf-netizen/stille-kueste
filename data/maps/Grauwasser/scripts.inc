@@ -17,6 +17,7 @@ Grauwasser_OnTransition:
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	call Grauwasser_EventScript_SetTime
 	setflag FLAG_UNUSED_0x033
+	call Grauwasser_EventScript_AnglerSichtbar   @ v2.5.15
 	goto_if_ge VAR_UNUSED_0x404E, 1, Grauwasser_EventScript_SetEvening
 	setflag FLAG_UNUSED_0x021
 	clearflag FLAG_UNUSED_0x022
@@ -440,3 +441,55 @@ Grauwasser_Text_TownSign:
 Grauwasser_Text_NeighborDoor:
 	.string "Die Tür ist verschlossen.\n"
 	.string "Niemand macht auf.$"
+
+@ v2.5.15: OPA HINRICH am Steg (13,9) gibt die ANGEL (FLAG_RECEIVED_OLD_ROD), ohne Bedingung.
+@ Versteckt nur am Abend der Story (Stand 1-14, FLAG_GRAUWASSER_ANGLER_WEG), sonst immer da.
+Grauwasser_EventScript_AnglerSichtbar:
+	clearflag FLAG_GRAUWASSER_ANGLER_WEG
+	goto_if_lt VAR_UNUSED_0x404E, 1, Grauwasser_EventScript_AnglerSichtbarEnde
+	goto_if_ge VAR_UNUSED_0x404E, 15, Grauwasser_EventScript_AnglerSichtbarEnde
+	setflag FLAG_GRAUWASSER_ANGLER_WEG
+Grauwasser_EventScript_AnglerSichtbarEnde:
+	return
+
+Grauwasser_EventScript_Angler::
+	lock
+	faceplayer
+	goto_if_set FLAG_RECEIVED_OLD_ROD, Grauwasser_EventScript_AnglerDanach
+	msgbox Grauwasser_Text_Angler, MSGBOX_DEFAULT
+	giveitem ITEM_OLD_ROD
+	goto_if_eq VAR_RESULT, FALSE, Grauwasser_EventScript_AnglerEnde
+	setflag FLAG_RECEIVED_OLD_ROD
+	msgbox Grauwasser_Text_AnglerErklaert, MSGBOX_DEFAULT
+Grauwasser_EventScript_AnglerEnde:
+	release
+	end
+
+Grauwasser_EventScript_AnglerDanach:
+	msgbox Grauwasser_Text_AnglerDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Grauwasser_Text_Angler:
+	.string "OPA HINRICH: Na, du? Setz\n"
+	.string "dich ruhig ein Weilchen her.\p"
+	.string "Dein Vater und ich, wir haben\n"
+	.string "hier jeden Morgen geangelt.\p"
+	.string "Er war immer zuerst da. Und\n"
+	.string "hat nie was gefangen.\p"
+	.string "Hier, nimm seine alte ANGEL.\n"
+	.string "Die lag bei mir im Schuppen.$"
+
+Grauwasser_Text_AnglerErklaert:
+	.string "Stell dich ans Wasser und wirf\n"
+	.string "sie aus. Wenn es zuckt, zieh!\p"
+	.string "Meistens beißt nur ein KARPADOR.\n"
+	.string "Aber man weiß nie.\p"
+	.string "In WATTENHAVEN sitzt ein alter\n"
+	.string "Kumpel von mir am Kai. Der hat\l"
+	.string "bessere Angeln als ich.$"
+
+Grauwasser_Text_AnglerDanach:
+	.string "OPA HINRICH: Beißt was?\n"
+	.string "Geduld. Das Meer gibt,\l"
+	.string "wenn es will.$"

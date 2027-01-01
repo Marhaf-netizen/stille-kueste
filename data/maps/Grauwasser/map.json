@@ -137,6 +137,20 @@
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Vermisst_EventScript_PiepsHeim",
       "flag": "FLAG_VERMISST_PIEPS_HEIM"
+    },
+    {
+      "local_id": "LOCALID_GRAUWASSER_ANGLER",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "x": 13,
+      "y": 9,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Grauwasser_EventScript_Angler",
+      "flag": "FLAG_GRAUWASSER_ANGLER_WEG"
     }
   ],
   "warp_events": [

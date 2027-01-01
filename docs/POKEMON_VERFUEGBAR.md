@@ -10,7 +10,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
 | Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Uhlenwald) | 10 |
 | Feurigel, Panflam oder Flemmli (eines zur Wahl) | HARDER in seiner Hütte in der WINDHEIDE nach der Sturmnacht (v2.5.13, freiwillig, ab Orden 3, zwei Kämpfe gegen Kutten; Spieler ist Originaltrainer, bei vollem Team in den PC) | 20 |
-| Schiggy, Hydropi oder Plinfa (eines zur Wahl) | KOMMISSAR LORENZEN im Hinterraum von KNUDSENs falscher Pflegestation in WATTENHAVEN nach dem Kampf gegen KNUDSEN (v2.5.14, freiwillig, zwei Hinweise: SPENDENLISTE und Matrose JANNES; Spieler ist Originaltrainer, bei vollem Team in den PC; die anderen zwei kommen zu TOMKE) | 20 |
+| Schiggy, Hydropi oder Plinfa (eines zur Wahl) | KOMMISSAR LORENZEN im Hinterraum von KNUDSENs falscher Pflegestation in WATTENHAVEN nach dem Kampf gegen KNUDSEN (v2.5.14, freiwillig, zwei Hinweise: SPENDENLISTE und Matrose TJARK; Spieler ist Originaltrainer, bei vollem Team in den PC; die anderen zwei kommen zu TOMKE) | 20 |
 | Bauz | ASS-TRAINER JULIAN im Uhlenwald nach dem Sieg (v2.3.18, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC) | 5 |
 | Glumanda (Easter Egg) | KLIPPENPFAD, Nische im Fels hinter dem hohen Gras: zurückgelassen von ULF; mit dem Ball aus ULFs Kutte (Kampf in Ankerbrück, nur mit dem POKéMON des Vaters im Team) aufnehmen (v2.4.1, freiwillig, einmalig; Originaltrainer ULF, versteckte Fähigkeit SOLARKRAFT, 1 KP, bei vollem Team in den PC) | 5 |
 | Lapras (geliehen) | KLIPP auf der Funkhöhe (v2.4, Story; Originaltrainer KLIPP, lässt sich nicht freilassen) | 20 (bis v2.5.12.1: 30) |
@@ -35,6 +35,17 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Wanderdünen (v2.5.1, im Sand) | Sandan, Knacklion, Hippopotas, Sankabuh, selten Kabuto und Schilterus, sehr selten Aerodactyl | 26–30 (bis v2.5.13: 32–36) |
 
 Zusammen 57 Arten (49 wild; seit v2.5.13.2 dazu neun neue aus der Salzgrotte: Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel; dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe.
+
+## Angeln (v2.5.15)
+
+ANGEL von OPA HINRICH in GRAUWASSER, PROFIANGEL vom Angler in WATTENHAVEN (gegen ein geangeltes KARPADOR oder SCHMERBE), SUPERANGEL ab v3.1.2. Tabellen aus `tools/claude/gen_angeln.py`, Level nach der Karte.
+
+| Gewässer | ANGEL | PROFIANGEL | SUPERANGEL (ab Lv 30) |
+| --- | --- | --- | --- |
+| Küste (GRAUWASSER, STRAND, KLIPPENPFAD, ANKERBRÜCK, DEICHWEG, WINDHEIDE, FUNKHÖHE, SEEWEG, WATTENHAVEN, WANDERDÜNEN) | Karpador, Tentacha | Seeper, dazu zwei aus Muschas, Remoraid, Finneon | Garados, Wailmer, Sharpedo, selten Dratini, Barschwa |
+| Süßwasser (FENNHUSEN, NEBELGROTTE, SALZGROTTE) | Karpador, Schmerbe | Schmerbe, Goldini, Marill | Garados, Welsar, Golking, selten Dratini, Barschwa |
+
+Neu wild durch das Angeln: Karpador, Seeper, Remoraid, Finneon, Schmerbe, Goldini, Marill, mit der SUPERANGEL dazu Garados, Welsar, Golking, Sharpedo, Dratini, Barschwa (Muschas, Tentacha, Wailmer gab es schon).
 
 ## Strandgut-Pool (v2.3.6)
 
