@@ -37590,9 +37590,9 @@
                 "species": "SPECIES_AERODACTYL"
               },
               {
-                "min_level": 28,
-                "max_level": 30,
-                "species": "SPECIES_KABUTO"
+                "min_level": 19,
+                "max_level": 22,
+                "species": "SPECIES_GIBLE"
               }
             ]
           },

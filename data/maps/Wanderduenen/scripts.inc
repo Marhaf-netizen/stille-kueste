@@ -1,9 +1,9 @@
 @ Wanderdünen – Route östlich von WATTENHAVEN (v2.5.1), Dünen wie auf Sylt, Sandsturm.
 @ Karte aus tools/claude/gen_wanderduenen.py (General + Mauville, Sand aus Route 111). Links (Versatz 0) WATTENHAVEN.
-@ Wild Lv 26-30 (seit v2.5.13.1): Sandan, Knacklion, Hippopotas, Sankabuh, selten Kabuto, Schilterus, Aerodactyl,
+@ Wild Lv 26-30 (seit v2.5.13.1): Sandan, Knacklion, Hippopotas, Sankabuh, selten Kabuto, Schilterus, Aerodactyl, seit v2.5.18 Kaumalat Lv 19-22 (1 %),
 @ seit v2.5.13.3 nur im welligen Sand der Duenenfelder.
 @ Trainer (v2.5.13.3): ARCHAEOLOGE GERRIT = TRAINER_CHIP, ARCHAEOLOGE TAMMO = TRAINER_GARRISON,
-@ PICKNICKERIN ELSKE = TRAINER_CELIA. Items: Pudersand, Hypertrank, TM Sandsturm (FLAG_UNUSED_0x2AC-0x2AE).
+@ PICKNICKERIN ELSKE = TRAINER_CELIA, CAMPER BENNO = TRAINER_DUDLEY (v2.5.18, zeigt KAUMALAT). Items: Pudersand, Hypertrank, TM Sandsturm (FLAG_UNUSED_0x2AC-0x2AE).
 @ Die Ruine (Tür 26,7) führt in die DÜNENRUINE (MAP_DESERT_RUINS). Versteckt oben rechts (36,3) das DÜNENKRAUT
 @ (FLAG_HIDDEN_ITEM_ROUTE_128_HEART_SCALE_2) für MAIKs Nebenquest.
 
@@ -41,6 +41,30 @@ Wanderduenen_EventScript_Elske::
 	trainerbattle_single TRAINER_CELIA, Wanderduenen_Text_ElskeIntro, Wanderduenen_Text_ElskeDefeat
 	msgbox Wanderduenen_Text_ElskePost, MSGBOX_AUTOCLOSE
 	end
+
+Wanderduenen_EventScript_Benno::
+	trainerbattle_single TRAINER_DUDLEY, Wanderduenen_Text_BennoIntro, Wanderduenen_Text_BennoDefeat
+	msgbox Wanderduenen_Text_BennoPost, MSGBOX_AUTOCLOSE
+	end
+
+Wanderduenen_Text_BennoIntro:
+	.string "Pssst! Nicht so laut!\p"
+	.string "Hier im Sand schlafen kleine\n"
+	.string "Landhaie. Mein KAUMALAT hab\l"
+	.string "ich hier gefunden!$"
+
+Wanderduenen_Text_BennoDefeat:
+	.string "Autsch! Die Zähne hat es\n"
+	.string "wohl nur für mich.$"
+
+Wanderduenen_Text_BennoPost:
+	.string "Wilde KAUMALAT sind ganz\n"
+	.string "selten und noch klein.\p"
+	.string "Sie graben sich im welligen\n"
+	.string "Sand ein. Man muss Glück haben\l"
+	.string "und lange suchen.\p"
+	.string "Aber wer eins großzieht,\n"
+	.string "hat später einen Drachen!$"
 
 Wanderduenen_Text_GerritIntro:
 	.string "Die Punkte am Hügel sind älter\n"
