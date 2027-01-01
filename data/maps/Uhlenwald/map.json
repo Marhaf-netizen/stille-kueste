@@ -162,7 +162,7 @@
       "trainer_type": "TRAINER_TYPE_NORMAL",
       "trainer_sight_or_berry_tree_id": "3",
       "script": "Uhlenwald_EventScript_Chanti",
-      "flag": "0"
+      "flag": "FLAG_CHANTI_EVOLI"
     }
   ],
   "warp_events": [],

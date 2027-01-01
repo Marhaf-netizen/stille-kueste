@@ -23,6 +23,11 @@
       "map": "MAP_IRRLICHTMOOR",
       "offset": 0,
       "direction": "up"
+    },
+    {
+      "map": "MAP_BLUETENPFAD",
+      "offset": 8,
+      "direction": "right"
     }
   ],
   "object_events": [

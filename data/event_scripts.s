@@ -221,6 +221,8 @@ gStdScripts_End::
 	.include "data/maps/Wattenhaven_Pflegestation/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/maps/Uhlenwald/scripts.inc"
+	.include "data/maps/Bluetenpfad/scripts.inc"
+	.include "data/maps/Feenwald/scripts.inc"
 	.include "data/maps/Seeweg/scripts.inc"
 	.include "data/maps/Wattenhaven/scripts.inc"
 	.include "data/maps/Wanderduenen/scripts.inc"

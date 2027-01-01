@@ -2562,6 +2562,12 @@
 #define FLAG_GRAUWASSER_ANGLER_WEG  FLAG_UNUSED_0x499   // gesetzt = OPA HINRICH am Steg versteckt (Abend, Stand 1-14)
 
 // v2.5.16: CHANTI im UHLENWALD
-#define FLAG_CHANTI_EVOLI           FLAG_UNUSED_0x49A   // CHANTI hat dem Spieler ein EVOLI geschenkt
+#define FLAG_CHANTI_EVOLI           FLAG_UNUSED_0x49A   // CHANTI hat dem Spieler ein EVOLI geschenkt (seit v2.5.17 auch: CHANTI im UHLENWALD versteckt)
+
+// v2.5.17: BLUETENPFAD und FEENWALD
+#define FLAG_CHANTI_FEEN_WEG        FLAG_UNUSED_0x49B   // gesetzt = CHANTI im FEENWALD versteckt (ON_TRANSITION: bis FLAG_CHANTI_EVOLI)
+#define FLAG_BLUETEN_SUPERTRANK     FLAG_UNUSED_0x49C   // Ball auf dem BLUETENPFAD (21,2)
+#define FLAG_BLUETEN_HONIG          FLAG_UNUSED_0x49D   // Ball auf dem BLUETENPFAD (33,21)
+#define FLAG_FEEN_FEENDAUNE         FLAG_UNUSED_0x49E   // Ball im FEENWALD (9,8)
 
 #endif // GUARD_CONSTANTS_FLAGS_H

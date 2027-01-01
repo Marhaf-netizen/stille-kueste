@@ -9628,6 +9628,28 @@
       "border_filepath": "data/layouts/Pflegestation/border.bin",
       "blockdata_filepath": "data/layouts/Pflegestation/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_BLUETENPFAD",
+      "name": "Bluetenpfad_Layout",
+      "width": 60,
+      "height": 24,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Feenwald",
+      "border_filepath": "data/layouts/Bluetenpfad/border.bin",
+      "blockdata_filepath": "data/layouts/Bluetenpfad/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_FEENWALD",
+      "name": "Feenwald_Layout",
+      "width": 40,
+      "height": 36,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Feenwald",
+      "border_filepath": "data/layouts/Feenwald/border.bin",
+      "blockdata_filepath": "data/layouts/Feenwald/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

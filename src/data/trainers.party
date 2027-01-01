@@ -2397,7 +2397,7 @@ Level: 21
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_JESSICA_1 ===
-Name: JESSICA
+Name: ELFI
 Class: Beauty
 Pic: Beauty
 Gender: Female
@@ -2405,21 +2405,21 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Kecleon
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Bind
-- Lick
-- Fury Swipes
-- Feint Attack
+Cutiefly (F)
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Fairy Wind
+- Struggle Bug
+- Stun Spore
+- Draining Kiss
 
-Seviper
-Level: 29
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-- Poison Tail
-- Screech
-- Glare
-- Crunch
+Vulpix (F)
+Level: 20
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Ember
+- Quick Attack
+- Confuse Ray
+- Baby-Doll Eyes
 
 === TRAINER_CONNIE ===
 Name: CONNIE
@@ -5720,7 +5720,7 @@ Level: 17
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
 === TRAINER_VANESSA ===
-Name: VANESSA
+Name: ROSI
 Class: Pokefan
 Pic: Pokefan F
 Gender: Female
@@ -5728,9 +5728,21 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move
 
-Pikachu @ Oran Berry
-Level: 30
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Skitty (F)
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Double Slap
+- Sing
+- Fake Out
+- Disarming Voice
+
+Snubbull (F)
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Bite
+- Charm
+- Lick
+- Headbutt
 
 === TRAINER_BETHANY ===
 Name: BETHANY
@@ -8123,21 +8135,53 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Swift
 
 === TRAINER_ANGELICA ===
-Name: ANGELICA
-Class: Parasol Lady
+Name: CHANTI
+Class: Niedlich
 Pic: Parasol Lady
 Gender: Female
-Music: Female
+Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Castform
-Level: 30
-IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
-- Rain Dance
-- Weather Ball
-- Thunder
-- Water Pulse
+Jigglypuff (F)
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Sing
+- Pound
+- Disarming Voice
+- Rollout
+
+Cleffa (F)
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Pound
+- Charm
+- Sweet Kiss
+- Disarming Voice
+
+Clefable (F)
+Level: 20
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Disarming Voice
+- Metronome
+- Moonlight
+- Double Slap
+
+Togekiss (F)
+Level: 21
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Air Slash
+- Fairy Wind
+- Ancient Power
+- Yawn
+
+Sylveon (F)
+Level: 22
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Draining Kiss
+- Quick Attack
+- Swift
+- Baby-Doll Eyes
 
 === TRAINER_MADELINE_2 ===
 Name: MADELINE
@@ -8800,7 +8844,7 @@ Level: 17
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_DIANA_2 ===
-Name: DIANA
+Name: PAULA
 Class: Picnicker
 Pic: Picnicker
 Gender: Female
@@ -8808,17 +8852,21 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Shroomish
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Roselia (F)
+Level: 17
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Absorb
+- Stun Spore
+- Leech Seed
+- Poison Sting
 
-Gloom
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Swablu
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Flabebe (F)
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Fairy Wind
+- Vine Whip
+- Tackle
+- Wish
 
 === TRAINER_DIANA_3 ===
 Name: DIANA
@@ -8935,21 +8983,29 @@ Level: 6
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_MIU_AND_YUKI ===
-Name: MIU & YUKI
+Name: MIA & LEA
 Class: Twins
 Pic: Twins
-Gender: Male
+Gender: Female
 Music: Twins
-Double Battle: Yes
+Double Battle: No
 AI: Check Bad Move
 
-Beautifly
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Plusle
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Spark
+- Quick Attack
+- Helping Hand
+- Encore
 
-Dustox
-Level: 26
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Minun
+Level: 18
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Spark
+- Quick Attack
+- Helping Hand
+- Charm
 
 === TRAINER_AMY_AND_LIV_3 ===
 Name: AMY & LIV
@@ -14238,38 +14294,37 @@ Level: 25
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
 === TRAINER_PAT ===
-Name: PAT
+Name: FINE
 Class: Pkmn Breeder
 Pic: Pokemon Breeder F
 Gender: Female
 Music: Female
 Double Battle: No
-Multi Party: Half
 AI: Check Bad Move
 
-Poochyena
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Happiny (F)
+Level: 19
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Pound
+- Charm
+- Defense Curl
+- Copycat
 
-Shroomish
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Togepi (F)
+Level: 20
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Metronome
+- Sweet Kiss
+- Ancient Power
+- Yawn
 
-Electrike
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Marill
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Sandshrew
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
-
-Gulpin
-Level: 25
-IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+Clefairy (F)
+Level: 21
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Disarming Voice
+- Sing
+- Follow Me
+- Minimize
 
 === TRAINER_CRISTIN_1 ===
 Name: CRISTIN

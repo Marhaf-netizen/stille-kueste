@@ -152,7 +152,9 @@
     "Salzgrotte_1F",
     "Salzgrotte_B1F",
     "Salzgrotte_B2F",
-    "Salzgrotte_B3F"
+    "Salzgrotte_B3F",
+    "Bluetenpfad",
+    "Feenwald"
   ],
   "gMapGroup_IndoorLittleroot": [
     "LittlerootTown_BrendansHouse_1F",

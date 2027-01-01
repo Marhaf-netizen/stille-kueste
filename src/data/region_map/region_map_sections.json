@@ -250,17 +250,17 @@
     },
     {
       "id": "MAPSEC_ROUTE_116",
-      "name": "ROUTE 116",
-      "x": 1,
-      "y": 5,
-      "width": 4,
+      "name": "FEENWALD",
+      "x": 17,
+      "y": 9,
+      "width": 1,
       "height": 1
     },
     {
       "id": "MAPSEC_ROUTE_117",
-      "name": "ROUTE 117",
-      "x": 5,
-      "y": 6,
+      "name": "BLÜTENPFAD",
+      "x": 14,
+      "y": 9,
       "width": 3,
       "height": 1
     },

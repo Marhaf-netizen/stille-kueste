@@ -27,6 +27,8 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Deichweg | Voltilamm, Wolly, Kleptifux, Wuffels, Wingull | 9–12 (bis v2.4: 12–15) |
 | Uhlenwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 10–13 (bis v2.4: 13–17) |
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
+| Blütenpfad (v2.5.17, freiwillig östlich von Fennhusen, ZERSCHNEIDER) | Flabébé, Pummeluff, Wommel, Snubbull, Pii, selten Parfi und Flauschling | 15–19 |
+| Feenwald (v2.5.17, hinter dem Blütenpfad) | Piepi, Flauschling, Parfi, Togepi, Wonneira, Wommel, Flabébé, Pummeluff, selten Chaneira | 17–20 |
 | Salzhöft (Salzwiese) | Geosali, Klonkett, Kiesling, Bithora | 19–23 |
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
 | Salzgrotte (v2.5.13.2, Pflicht zwischen Windheide und Funkhöhe, vier Ebenen) | Zubat, Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel, Geosali, Klonkett (Lunastein und Sonnfel ab B1F häufiger) | 24–27 |
