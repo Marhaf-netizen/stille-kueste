@@ -423,6 +423,7 @@ enum
     OBJ_EVENT_GFX_GEZEITENUHR,   // Stille Kueste v2.5: Gezeitenuhr in WATTENHAVEN
     OBJ_EVENT_GFX_HINNERK_LIEGT, // Stille Kueste v2.5.5: HINNERK am Boden im Keller
     OBJ_EVENT_GFX_OFFENE_KISTE,  // Stille Kueste v2.5.6: offene Kiste im LAGERHAUS
+    OBJ_EVENT_GFX_ZINTL,         // Stille Kueste v2.5.19: HERR ZINTL in der Schule
     NUM_OBJ_EVENT_GFX,
 };
 

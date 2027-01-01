@@ -2570,4 +2570,9 @@
 #define FLAG_BLUETEN_HONIG          FLAG_UNUSED_0x49D   // Ball auf dem BLUETENPFAD (33,21)
 #define FLAG_FEEN_FEENDAUNE         FLAG_UNUSED_0x49E   // Ball im FEENWALD (9,8)
 
+// v2.5.19: Die Schule von HERRN ZINTL in WATTENHAVEN
+#define FLAG_ZINTL_STEIN            FLAG_UNUSED_0x49F   // DONNERSTEIN abgegeben, PIKACHU ist RAICHU (versteckt das PIKACHU)
+#define FLAG_ZINTL_TM               FLAG_UNUSED_0x4A0   // TM DONNERBLITZ erhalten
+#define FLAG_ZINTL_RAICHU_WEG       FLAG_UNUSED_0x4A1   // gesetzt = RAICHU versteckt (ON_TRANSITION: bis FLAG_ZINTL_STEIN)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

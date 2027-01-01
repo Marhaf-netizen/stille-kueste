@@ -58,6 +58,12 @@ G = [list(r + ('T' if y < 26 else 'C') * (W - 40)) for y, r in enumerate(KARTE)]
 # v2.5.1: Weg nach Osten in die WANDERDUENEN (Zeilen 16-17): Pflaster bis x 34, ab x 35 Sandweg aus General
 # (s, bis an den Rand; die WANDERDUENEN sind rechts mit Versatz 0 angeschlossen). Lichtung (38-39, 14-15) fuer MAIK.
 for x in range(31, 35): G[17][x] = 'p'
+# v2.5.19: SCHULE von HERRN ZINTL oben rechts (Haus 35-38, 3-6, Tuer (36,6)) auf einer Lichtung im Wald;
+# der Pflasterweg der Zeilen 7-8 geht bis x 38 weiter.
+for y in range(3, 9):
+    for x in range(34, 40): G[y][x] = 'g'
+for y in (7, 8):
+    for x in range(33, 39): G[y][x] = 'p'
 for x in (33, 34): G[16][x] = 'p'
 for y in (16, 17):
     for x in range(35, W): G[y][x] = 's'
@@ -70,6 +76,7 @@ for y in range(14, 27):
 for y in (6, 7):
     for x in (4, 5, 6): G[y][x] = '~'
 CENTER, LADEN, TAUCHER, FISCHER = (20, 3), (25, 3), (30, 3), (29, 13)
+SCHULE = (35, 3)    # v2.5.19: Schule von HERRN ZINTL, Tuer (36,6)
 PFLEGE = (27, 20)   # v2.5.14: KNUDSENs "Pflegestation fuer Meeres-POKeMON" am Hafen, Tuer (28,23)
 
 def at(x, y): return G[min(max(y, 0), H - 1)][min(max(x, 0), W - 1)]
@@ -133,7 +140,8 @@ stamp(*LADEN, [[0x028, 0x029, 0x029, 0x02B], r4(0x030), r4(0x038), [0x060, 0x041
 stamp(*TAUCHER, HAUS, {0x2DC})                                                                         # Taucherhaus
 stamp(*FISCHER, HAUS, {0x2DC})                                                                         # Fischerhaus
 stamp(*PFLEGE, HAUS, {0x2DC})                                                                          # Pflegestation (v2.5.14)
-for x, y in ((24, 6), (33, 9), (21, 18), (28, 16)): put(x, y, 0x003)                                   # Schilder
+stamp(*SCHULE, HAUS, {0x2DC})                                                                          # Schule (v2.5.19)
+for x, y in ((24, 6), (33, 9), (21, 18), (28, 16), (34, 6)): put(x, y, 0x003)                                   # Schilder
 for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (33, 14), (33, 15), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen (v2.5.13.1: (32,15) lag im Fischerhaus, jetzt (33,14))
 for x, y, m in ((32, 19, 0x33E), (33, 19, 0x33F), (33, 20, 0x20C), (19, 23, 0x33F), (20, 23, 0x33E), (19, 22, 0x20C)):
     put(x, y, m)                                                                                       # Kisten

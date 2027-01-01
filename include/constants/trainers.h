@@ -180,6 +180,7 @@ enum __attribute__((packed)) TrainerPicID
     TRAINER_PIC_DUELLANT,   // Stille Kueste v2.3.16
     TRAINER_PIC_JULIAN,     // Stille Kueste v2.3.18
     TRAINER_PIC_TISCHTENNIS,   // Stille Kueste v2.3.18
+    TRAINER_PIC_ZINTL,   // Stille Kueste v2.5.19: HERR ZINTL
     TRAINER_PIC_COUNT,
 };
 
@@ -527,6 +528,7 @@ enum TrainerClassID
     TRAINER_CLASS_DUELLANT,   // Stille Kueste v2.3.16
     TRAINER_CLASS_TISCHTENNIS,   // Stille Kueste v2.3.18
     TRAINER_CLASS_NIEDLICH,   // Stille Kueste v2.5.16: CHANTI
+    TRAINER_CLASS_LEHRER,   // Stille Kueste v2.5.19: HERR ZINTL
 
     TRAINER_CLASS_COUNT,
 };

@@ -1,0 +1,183 @@
+# v2.5.19: Die Schule von HERRN ZINTL in WATTENHAVEN ab spielstaende/43_angeln.sav (Hilfen wie feenwald_test.py).
+# Gespraech, Kampf 1, Nein zum Stein, ohne Stein nachfragen, DONNERSTEIN (im Speicher in den Beutel),
+# Abgabe, Entwicklung zu RAICHU, Kampf 2, TM DONNERBLITZ. -> spielstaende/46_schule.sav
+# Der Test setzt Orden 2 und lehrt das erste POKeMON ZERSCHNEIDER (direkt im Speicher), schneidet das
+# Gestruepp am Eingang, kaempft gegen die fuenf Trainer, setzt FLAG_CHANTI_EVOLI (wie nach dem UHLENWALD),
+# kaempft im FEENWALD gegen CHANTI (Kampf 2), liest den Text am Teich und sammelt wilde POKeMON
+# (Arten und Level gegen die Tabellen). -> spielstaende/45_feenwald.sav
+# Wie chanti_test.py: mit DEBUG=1 laufen lassen (ohne bleibt der Treiber manchmal in Kaempfen haengen).
+# usage: feenwald_test.py [ROM]   Screenshots: $SHOTS/feenwald/
+import sys, os, re, struct, json
+HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
+os.environ['SHOTS'] = os.environ.get('SHOTS', '/home/claude/shots') + '/schule'
+os.environ.setdefault('TEXTSHOTS', 'Schule_Text_*')
+ROM = next((a for a in sys.argv[1:] if a.endswith('.gba')), None)
+from gba import A, B, UP, DOWN, LEFT, RIGHT
+from spielstand import lade, sichere
+DEX_SEEN, DEX_CAUGHT = 13720, 13849
+SHOTS_AN = True
+g = None
+fehler = []
+g = None
+# (Hilfen wie in julian_christian_test.py)
+
+def check(ok, text):
+    print(('OK     ' if ok else 'FEHLER ') + text, flush=True)
+    if not ok: fehler.append(text)
+
+def trainer_flag(name):
+    for l in open(os.path.join(HIER, '../../../include/constants/opponents.h')):
+        m = re.match(rf'#define {name}\s+(\d+)', l)
+        if m: return 0x500 + int(m.group(1))
+
+def dex(o, nr): return g.u(g.sb1() + o + (nr - 1) // 8, 1) >> ((nr - 1) % 8) & 1
+
+def team():
+    n = g.u(g.u(g.sym['gPlayerPartyCountPtr'], 4), 1); p = g.u(g.sym['gPlayerPartyPtr'], 4)
+    return n, p
+
+def heilen():
+    n, p = team()
+    for i in range(n):
+        a = p + i * 100; mx = g.u(a + 88, 2)
+        g.cmd(f'w {a + 86:x} {mx & 0xFF:x}'); g.cmd(f'w {a + 87:x} {mx >> 8:x}')
+
+def team_auffuellen():
+    """Team mit Kopien des ersten POKeMON auf 6 auffuellen (andere PID, damit keine echten Doppel)."""
+    n, p = team()
+    erstes = g.mem(p, 100)
+    for i in range(n, 6):
+        for k, b in enumerate(erstes):
+            g.cmd(f'w {p + i * 100 + k:x} {b:x}')
+    g.cmd(f"w {g.u(g.sym['gPlayerPartyCountPtr'], 4):x} 6")
+
+def cross(k, ziel):
+    for _ in range(10):
+        if g.map() == ziel: break
+        g.step(k)
+    g.run(40); g.mash()
+
+def kampf_und_skript(name):
+    """Kampf ausfechten (eigenes POKeMON mit Werten 400), danach Skript mit B (Nein beim Spitznamen)."""
+    gegner = []; sieg = None; war = False
+    for i in range(4000):
+        kampf = not g.overworld()
+        if war and not kampf: sieg = g.outcome()
+        war = kampf
+        if not kampf and not g.scripting() and i > 30: break
+        if kampf and g.mon(1)[3]:
+            art = g.mon(1)[0]
+            if art not in [a for a, l in gegner]:
+                gegner.append((art, g.mon(1)[3])); g.run(400)
+                if SHOTS_AN: g.shot(f'{name}_kampf_{len(gegner)}')
+            if g.mon(0)[3]:
+                a = g.sym['gBattleMons']
+                if g.u(a + 4, 2) != 400:                           # Funktionstest: Werte 400 im Kampf
+                    for o in (2, 4, 6, 8, 10): g.cmd(f'w {a + o:x} 90'); g.cmd(f'w {a + o + 1:x} 1')
+                g.cmd(f"w {g.sym['gActionSelectionCursor']:x} 0")      # immer KAMPF
+                pp = g.mem(a + 37, 4); gut = [k for k in range(4) if pp[k]] or [0]
+                g.cmd(f"w {g.sym['gMoveSelectionCursor']:x} {gut[(i // 40) % len(gut)]:x}")
+        if g.tshots and not kampf: g.textshot()
+        if os.environ.get('DEBUG') and i % 100 == 0: g.shot(f'{name}_dbg_{i:04d}')
+        im_team = g.u(g.sym['gMain'] + 4, 4) & ~1 == g.sym['CB2_UpdatePartyMenu'] & ~1
+        g.key(B if im_team else A if kampf or sieg is None else B, 3, 14)   # Tauschen? -> zurueck
+    heilen()
+    return gegner, sieg
+
+
+def setflag(f, an=True):
+    a = g.sb1() + g.flagoff + f // 8; v = g.u(a, 1)
+    g.cmd(f'w {a:x} {(v | 1 << f % 8) if an else (v & ~(1 << f % 8)):x}')
+
+OFFS = [[0, 0, 0, 0, 0, 0, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3, 1, 1, 2, 3, 2, 3],
+        [1, 1, 2, 3, 2, 3, 0, 0, 0, 0, 0, 0, 2, 3, 1, 1, 3, 2, 2, 3, 1, 1, 3, 2]]
+def lehre(slot, move, pp):
+    """Attacke in Platz slot des ersten POKeMON schreiben (Substruktur 1 entschluesseln, Pruefsumme neu)."""
+    n, p = team(); raw = bytearray(g.mem(p, 100))
+    pid, ot = struct.unpack_from('<II', raw, 0); key = pid ^ ot
+    dec = bytearray(48)
+    for i in range(12): struct.pack_into('<I', dec, 4 * i, struct.unpack_from('<I', raw, 32 + 4 * i)[0] ^ key)
+    o = OFFS[1][pid % 24] * 12
+    w = struct.unpack_from('<H', dec, o + 2 * slot)[0]; struct.pack_into('<H', dec, o + 2 * slot, (w & ~0x7FF) | move)
+    dec[o + 8 + slot] = (dec[o + 8 + slot] & 0x80) | pp
+    cs = 0
+    for i in range(12):
+        v = struct.unpack_from('<I', dec, 4 * i)[0]; cs += v + (v >> 16)
+    struct.pack_into('<H', raw, 28, cs & 0xFFFF)
+    for i in range(12): struct.pack_into('<I', raw, 32 + 4 * i, struct.unpack_from('<I', dec, 4 * i)[0] ^ key)
+    for k in range(100): g.cmd(f'w {p + k:x} {raw[k]:x}')
+
+wild = {}
+def hin(x, y, tries=40):
+    for _ in range(tries):
+        if g.pos() == (x, y): return True
+        if not g.free():
+            karte = g.map()
+            gg, s = kampf_und_skript('weg'); g.mash(btn=B); t = g.u(g.sym['gBattleTypeFlags'], 4)
+            if not t & 8:                                   # kein Trainerkampf: wilde POKeMON merken
+                for art, lv in gg: wild.setdefault(karte, []).append((art, lv))
+        else:
+            echt = g.mash; g.mash = lambda *a, **k: True      # Kaempfe nicht in goto, sondern hier
+            try: g.goto(x, y, tries=4, stop=lambda: not g.free())
+            except RuntimeError as e: print('goto', e, flush=True); return False
+            finally: g.mash = echt
+    return g.pos() == (x, y)
+
+def tabelle(karte):
+    d = json.load(open(HIER + '/../../../src/data/wild_encounters.json'))
+    sp = {}
+    for l in open(HIER + '/../../../include/constants/species.h'):
+        m = re.match(r'\s*(SPECIES_\w+) = (\d+),', l)
+        if m: sp[m.group(1)] = int(m.group(2))
+    sp['SPECIES_FLABEBE'] = sp['SPECIES_FLABEBE_RED']
+    for e in d['wild_encounter_groups'][0]['encounters']:
+        if e.get('map') == karte:
+            return {(sp[m['species']], lv) for m in e['land_mons']['mons'] for lv in range(m['min_level'], m['max_level'] + 1)}
+
+
+def tasche(p):
+    base = g.sym['gBagPockets'] + p * 8; return g.u(base, 4), g.u(base + 4, 2)
+def inhalt(p):
+    ptr, cap = tasche(p); return [g.u(ptr + i * 4, 2) for i in range(cap) if g.u(ptr + i * 4, 2)]
+def gib(item, p=0):
+    ptr, cap = tasche(p); key = g.u(g.u(g.sym['gSaveBlock2Ptr'], 4) + 0xAC, 2)
+    for i in range(cap):
+        if g.u(ptr + i * 4, 2) == 0:
+            q = 1 ^ key
+            for k, v in enumerate((item & 0xFF, item >> 8, q & 0xFF, q >> 8 & 0xFF)): g.cmd(f'w {ptr + i * 4 + k:x} {v:x}')
+            return
+def ansprechen(richtung=UP):
+    g.cmd(f'k {richtung} 3'); g.run(20); g.key(A, 3, 60)
+STEIN = 213
+g = lade(HIER + '/spielstaende/43_angeln.sav', ROM)
+print('Start:', g.map(), g.pos(), flush=True)
+hin(36, 7); g.shot('schule_aussen'); g.step(UP); g.run(80); g.mash()
+check(g.map() == 'Wattenhaven_Schule', f'in der Schule: {g.map()} {g.pos()}')
+hin(5, 5); g.shot('klasse')
+t1, t2 = trainer_flag('TRAINER_FREDRICK'), trainer_flag('TRAINER_ED')
+hin(4, 3); ansprechen(RIGHT)
+gegner, sieg = kampf_und_skript('kampf1'); g.mash(btn=B)
+print('Kampf 1:', gegner, sieg, flush=True)
+check(sorted(a for a, l in gegner) == [25, 58, 179] and sieg == 1 and g.flag(t1), f'Kampf 1 gegen WOLLY, FUKANO, PIKACHU gewonnen: {gegner}')
+check(not g.flag(0x49F), 'Nein zum Stein: noch kein RAICHU')
+ansprechen(RIGHT); g.mash(btn=B)
+check(g.free() and not g.flag(0x49F), 'ohne DONNERSTEIN: nur Erinnerung')
+gib(STEIN)
+check(STEIN in inhalt(0), 'DONNERSTEIN im Beutel')
+ansprechen(RIGHT)
+gegner, sieg = kampf_und_skript('kampf2'); g.mash(btn=B)
+print('Kampf 2:', gegner, sieg, flush=True)
+check(g.flag(0x49F), 'DONNERSTEIN abgegeben, PIKACHU ist RAICHU (FLAG_ZINTL_STEIN)')
+check(STEIN not in inhalt(0), 'DONNERSTEIN aus dem Beutel')
+check(sorted(a for a, l in gegner) == [26, 58, 179] and sieg == 1 and g.flag(t2), f'Kampf 2 gegen WOLLY, FUKANO, RAICHU gewonnen: {gegner}')
+check(g.flag(0x4A0), 'TM DONNERBLITZ erhalten (FLAG_ZINTL_TM, giveitem erfolgreich)')
+ansprechen(RIGHT); g.mash(btn=B)
+check(g.free(), 'Text danach, Spieler frei')
+hin(2, 7); g.shot('raichu'); ansprechen(); g.mash(btn=B)
+hin(5, 10); g.step(DOWN); g.run(80); g.mash()
+check(g.map() == 'Wattenhaven', f'wieder draussen: {g.map()} {g.pos()}')
+sichere(g, HIER + '/spielstaende/46_schule.sav')
+print('Spielstand gesichert:', g.map(), g.pos(), flush=True)
+g.p.kill()
+print('FEHLER:', fehler if fehler else 'keine', flush=True)
+sys.exit(1 if fehler else 0)

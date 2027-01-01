@@ -219,6 +219,7 @@ gStdScripts_End::
 	.include "data/maps/Windheide/scripts.inc"
 	.include "data/maps/Windheide_Huette/scripts.inc"
 	.include "data/maps/Wattenhaven_Pflegestation/scripts.inc"
+	.include "data/maps/Wattenhaven_Schule/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"
 	.include "data/maps/Uhlenwald/scripts.inc"
 	.include "data/maps/Bluetenpfad/scripts.inc"

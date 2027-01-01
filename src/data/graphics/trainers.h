@@ -109,6 +109,8 @@ const u32 gTrainerFrontPic_Julian[] = INCGFX_U32("graphics/trainers/front_pics/j
 const u16 gTrainerPalette_Julian[] = INCGFX_U16("graphics/trainers/front_pics/julian.png", ".gbapal");
 const u32 gTrainerFrontPic_Tischtennis[] = INCGFX_U32("graphics/trainers/front_pics/tischtennis.png", ".4bpp.smol");   // Stille Kueste v2.3.18
 const u16 gTrainerPalette_Tischtennis[] = INCGFX_U16("graphics/trainers/front_pics/tischtennis.png", ".gbapal");
+const u32 gTrainerFrontPic_Zintl[] = INCGFX_U32("graphics/trainers/front_pics/zintl.png", ".4bpp.smol");   // Stille Kueste v2.5.19
+const u16 gTrainerPalette_Zintl[] = INCGFX_U16("graphics/trainers/front_pics/zintl.png", ".gbapal");
 const u32 gTrainerFrontPic_PsychicM[] = INCGFX_U32("graphics/trainers/front_pics/psychic_m.png", ".4bpp.smol");
 const u16 gTrainerPalette_PsychicM[] = INCGFX_U16("graphics/trainers/front_pics/psychic_m.png", ".gbapal");
 
@@ -1243,5 +1245,9 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_TISCHTENNIS] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Tischtennis, gTrainerPalette_Tischtennis),
+    },
+    [TRAINER_PIC_ZINTL] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_Zintl, gTrainerPalette_Zintl),
     },
 };

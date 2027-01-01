@@ -488,6 +488,7 @@ const u16 gObjectEventPic_Duellant[] = INCGFX_U16("graphics/object_events/pics/p
 
 const u16 gObjectEventPal_NpcBlue[] = INCGFX_U16("graphics/object_events/palettes/npc_blue.pal", ".gbapal");   // Stille Kueste v2.3.16: auch ohne FRLG (DUELLANT)
 const u16 gObjectEventPic_Julian[] = INCGFX_U16("graphics/object_events/pics/people/julian.png", ".4bpp", "-mwidth 2 -mheight 4");   // Stille Kueste v2.3.18
+const u16 gObjectEventPic_Zintl[] = INCGFX_U16("graphics/object_events/pics/people/zintl.png", ".4bpp", "-mwidth 2 -mheight 4");   // Stille Kueste v2.5.19
 const u16 gObjectEventPic_Tischtennis[] = INCGFX_U16("graphics/object_events/pics/people/tischtennis.png", ".4bpp", "-mwidth 2 -mheight 4");   // Stille Kueste v2.3.18
 const u16 gObjectEventPal_NpcGreen[] = INCGFX_U16("graphics/object_events/palettes/npc_green.pal", ".gbapal");   // Stille Kueste v2.3.18: auch ohne FRLG (JULIAN)
 const u16 gObjectEventPic_GlumandaLiegt[] = INCGFX_U16("graphics/object_events/pics/pokemon/glumanda_liegt.png", ".4bpp");   // Stille Kueste v2.4.1

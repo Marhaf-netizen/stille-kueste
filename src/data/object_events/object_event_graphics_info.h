@@ -4645,6 +4645,26 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Julian = {
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 
+// Stille Kueste v2.5.19: HERR ZINTL (Wissenschaftler aus Feuerrot mit Glatze, Palette NPC_WHITE)
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Zintl = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_NPC_WHITE,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_4,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .tracks = TRACKS_FOOT,
+    .compressionMode = OBJECT_EVENT_COMPRESSION_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_Zintl,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
 // Stille Kueste v2.3.18: CHRISTIAN (TISCHTENNIS)
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Tischtennis = {
     .tileTag = TAG_NONE,

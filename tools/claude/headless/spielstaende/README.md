@@ -50,6 +50,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 43_angeln.sav | WATTENHAVEN (24,24) über dem Anleger, ANGEL (per Speicher wie von HINRICH) und PROFIANGEL vom Angler, ein geangeltes KARPADOR im Team (v2.5.15, aus `angeln_test.py` B, Start 42) | 41 |
 | 44_chanti.sav | UHLENWALD (16,10) auf der Lichtung unter CHANTIs Platz, CHANTI besiegt, EVOLI Lv 10 im Team (v2.5.16, aus `chanti_test.py`, Start 10) | 16 |
 | 45_feenwald.sav | FEENWALD (20,13) auf dem Platz vor dem Teich unter CHANTI, BLÜTENPFAD mit allen fünf Trainern gespielt, CHANTI (Kampf 2, seit v2.5.17.1 mit QUAPSEL und TOGETIC) besiegt; Orden 2 und ZERSCHNEIDER (Attacke 1) vom Test gesetzt, FLAG\_CHANTI\_EVOLI gesetzt, aber kein EVOLI im Team (v2.5.17, aus `feenwald_test.py`, Start 03) | 18 |
+| 46_schule.sav | WATTENHAVEN (36,7) vor der Tür der SCHULE, Quest von HERRN ZINTL ganz gespielt (beide Kämpfe, RAICHU, TM DONNERBLITZ im Beutel) (v2.5.19, aus `schule_test.py`, Start 43) | 41 |
 | 46_kaumalat.sav | WANDERDÜNEN (20,17) im glatten Sand, CAMPER BENNO besiegt und Nachtext gelesen, wildes KAUMALAT Lv 22 gefangen (im Team, POKéDEX gefangen; per gesetztem Zufallswert) (v2.5.18, aus `kaumalat_test.py`, Start 36) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
