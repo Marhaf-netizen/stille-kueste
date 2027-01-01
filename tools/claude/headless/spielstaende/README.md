@@ -44,6 +44,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 37_freigestellt.sav | FUNKHÖHE (11,9) vor der Funkstation, Gebäude freigestellt (v2.5.13.4, aus `freistellen_test.py`, Start 33) | 36 |
 | 38_kutten_weg.sav | IRRLICHTMOOR (14,10) auf HAUKEs Platz, HAUKE und TALEA besiegt und verschwunden (v2.5.13.10, aus `kutten_siedehaus_test.py A --sichern`, Start 04) | 28 |
 | 39_salzgrotte_umbau.sav | SALZGROTTE 1F (31,30) unter der neuen Felsstufe, Umbau durchlaufen: ZAUBERWASSER im Wassergang, TM SCHAUFLER und AP-PLUS aus den Taschen; erstes POKéMON kann ZERTRÜMMERER und STÄRKE (Attacke 3 und 4, von der Test-ROM gelehrt), KLIPPs LAPRAS im Team (v2.5.13.9, aus `salzgrotte_umbau_test.py`, Start 35; Test-ROM) | 36 |
+| 40_schrift_alten.sav | SALZGROTTE B1F (45,13) am Ende des Wassergangs über der offenen Nische, Punkt-Tafel (33,11) mit SCHRIFTLESER gelesen, still gestanden, GLÜCKS-EI aufgehoben; SCHRIFTLESER, ZERTRÜMMERER/STÄRKE (Attacke 3 und 4) und KLIPPs LAPRAS von der Test-ROM (v2.5.13.7, aus `schrift_alten_test.py` B, Start 35; Test-ROM) | 36 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

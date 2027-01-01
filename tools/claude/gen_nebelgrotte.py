@@ -266,7 +266,7 @@ MAP = """
 ########################
 #####D##################
 ####...#################
-####.....###############
+####.....#####S#########
 ####............########
 #####...............####
 #########............###
@@ -316,61 +316,81 @@ MAP = """
 W, H = 24, len(MAP)
 for y, r in enumerate(MAP): assert len(r) == W, (y, len(r))
 GLYPH = dict(k='kerze', b='boot', f='flasche', m='muscheln', p='ball', u='puppe', l='laterne', M='muetze', t='stiefel', c='schale')
-def at(x, y): return MAP[min(max(y, 0), H - 1)][min(max(x, 0), W - 1)]
-def rock(x, y): return at(x, y) in '#D'
-def z(x, y):
-    if not rock(x, y): return 0
-    return 1 if any(not rock(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)) else 2
-def sandy(x, y): return at(x, y) in 's' + ''.join(GLYPH)
-out = []
-for y in range(H):
-    for x in range(W):
-        c = at(x, y); col = 1; e = 0; h0 = z(x, y)
-        if c in '#D':
-            n, s, w, o = (z(x, y-1) < h0, z(x, y+1) < h0, z(x-1, y) < h0, z(x+1, y) < h0)
-            wet = any(at(x+i, y+j) in 'sw' + ''.join(GLYPH) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-            deep = any(at(x+i, y+j) == 'W' for i, j in ((1, 0), (-1, 0), (0, -1)))
-            if s: m = (0x30C if wet else 0x312 if h0 > 1 else 0x2F8) if w else (0x30D if wet else 0x313 if h0 > 1 else 0x2FA) if o else 0x2F9
-            elif n: m = (0x398 if deep else 0x2FC if wet else 0x302) if w else (0x399 if deep else 0x2FD if wet else 0x303) if o else 0x390
-            elif w: m = 0x304 if wet else 0x30A if h0 > 1 else 0x2F0
-            elif o: m = 0x305 if wet else 0x30B if h0 > 1 else 0x2F2
-            elif z(x+1, y+1) < h0: m = 0x2EB
-            elif z(x-1, y+1) < h0: m = 0x2EC
-            elif z(x+1, y-1) < h0 or z(x-1, y-1) < h0: m = 0x2F3
-            else: m = 0x2F1
-            if c == 'D': m, col, e = 0x306, 0, 3
-        else:
-            e, col = 3, 0
-            if c == '.': m = 0x2F5 if (x * 7 + y * 13 + x * y) % 11 == 0 else 0x2F1
-            elif c == 'o': m, col = 0x2EF, 1
-            elif c == 'E': m = 0x2F6
-            elif c == 'L': m = new['stufe']
-            elif c in GLYPH: m, col = new[GLYPH[c]], 1
-            elif c == 's':
-                f = [at(x+i, y+j) in '.oEL' for i, j in ((0, -1), (0, 1), (-1, 0), (1, 0))]
-                m = sandrand(*f) if any(f) else new[0x124]
-            elif c == 'w':
-                N, S, L, R = sandy(x, y-1), sandy(x, y+1), sandy(x-1, y), sandy(x+1, y)
-                m = 0x18E if N and L else 0x18D if N and R else 0x186 if S and L else 0x185 if S and R else \
-                    0x1A6 if N else 0x196 if S else 0x19F if L else 0x19D if R else \
-                    0x1A7 if sandy(x-1, y-1) else 0x1A5 if sandy(x+1, y-1) else 0x195 if sandy(x+1, y+1) else \
-                    0x197 if sandy(x-1, y+1) else 0x19E
-                m = new[m]
-            elif c == 'W':
-                f = lambda i, j: at(x+i, y+j) in 'sw'
-                N, S, L, R = f(0, -1), f(0, 1), f(-1, 0), f(1, 0)
-                m = 0x1A4 if N and L else 0x1A3 if N and R else 0x19C if S and L else 0x19B if S and R else \
-                    0x1BE if N else 0x1AE if S else 0x1B7 if L else 0x1B5 if R else \
-                    0x1BF if f(-1, -1) else 0x1BD if f(1, -1) else 0x1AD if f(1, 1) else 0x1AF if f(-1, 1) else 0x170
-                m, col, e = new[m], 1, 1
-        out.append([m, col, e])
-def put(x, y, m, c=1, e=0): out[y * W + x] = [m, c, e]
-for y, r in enumerate(MAP):
-    for x, c in enumerate(r):
-        if c == 'D': put(x, y - 1, 0x2FE); put(x - 1, y, 0x316); put(x + 1, y, 0x307)
-        if c == 'E': put(x, y + 1, 0x2E6); put(x - 1, y + 1, 0x2E5); put(x + 1, y + 1, 0x2E7)
+# v2.5.13.7: Kammer hinter der Schriftwand (S): offen = Wand weg, Raum (12-16, 2-4) frei
+KAMMER = [(x, y) for y in (2, 3, 4) for x in range(12, 17)] + [(14, 5)]
+def baue(MAP):
+    def at(x, y): return MAP[min(max(y, 0), H - 1)][min(max(x, 0), W - 1)]
+    def rock(x, y): return at(x, y) in '#DS'
+    def z(x, y):
+        if not rock(x, y): return 0
+        return 1 if any(not rock(x + i, y + j) for i in (-1, 0, 1) for j in (-1, 0, 1)) else 2
+    def sandy(x, y): return at(x, y) in 's' + ''.join(GLYPH)
+    out = []
+    for y in range(H):
+        for x in range(W):
+            c = at(x, y); col = 1; e = 0; h0 = z(x, y)
+            if c in '#DS':
+                n, s, w, o = (z(x, y-1) < h0, z(x, y+1) < h0, z(x-1, y) < h0, z(x+1, y) < h0)
+                wet = any(at(x+i, y+j) in 'sw' + ''.join(GLYPH) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+                deep = any(at(x+i, y+j) == 'W' for i, j in ((1, 0), (-1, 0), (0, -1)))
+                if s: m = (0x30C if wet else 0x312 if h0 > 1 else 0x2F8) if w else (0x30D if wet else 0x313 if h0 > 1 else 0x2FA) if o else 0x2F9
+                elif n: m = (0x398 if deep else 0x2FC if wet else 0x302) if w else (0x399 if deep else 0x2FD if wet else 0x303) if o else 0x390
+                elif w: m = 0x304 if wet else 0x30A if h0 > 1 else 0x2F0
+                elif o: m = 0x305 if wet else 0x30B if h0 > 1 else 0x2F2
+                elif z(x+1, y+1) < h0: m = 0x2EB
+                elif z(x-1, y+1) < h0: m = 0x2EC
+                elif z(x+1, y-1) < h0 or z(x-1, y-1) < h0: m = 0x2F3
+                else: m = 0x2F1
+                if c == 'D': m, col, e = 0x306, 0, 3
+                if c == 'S': m = 0x235       # Schrift der Alten (Punkte im Stein)
+            else:
+                e, col = 3, 0
+                if c == '.': m = 0x2F5 if (x * 7 + y * 13 + x * y) % 11 == 0 else 0x2F1
+                elif c == 'o': m, col = 0x2EF, 1
+                elif c == 'E': m = 0x2F6
+                elif c == 'L': m = new['stufe']
+                elif c in GLYPH: m, col = new[GLYPH[c]], 1
+                elif c == 's':
+                    f = [at(x+i, y+j) in '.oEL' for i, j in ((0, -1), (0, 1), (-1, 0), (1, 0))]
+                    m = sandrand(*f) if any(f) else new[0x124]
+                elif c == 'w':
+                    N, S, L, R = sandy(x, y-1), sandy(x, y+1), sandy(x-1, y), sandy(x+1, y)
+                    m = 0x18E if N and L else 0x18D if N and R else 0x186 if S and L else 0x185 if S and R else \
+                        0x1A6 if N else 0x196 if S else 0x19F if L else 0x19D if R else \
+                        0x1A7 if sandy(x-1, y-1) else 0x1A5 if sandy(x+1, y-1) else 0x195 if sandy(x+1, y+1) else \
+                        0x197 if sandy(x-1, y+1) else 0x19E
+                    m = new[m]
+                elif c == 'W':
+                    f = lambda i, j: at(x+i, y+j) in 'sw'
+                    N, S, L, R = f(0, -1), f(0, 1), f(-1, 0), f(1, 0)
+                    m = 0x1A4 if N and L else 0x1A3 if N and R else 0x19C if S and L else 0x19B if S and R else \
+                        0x1BE if N else 0x1AE if S else 0x1B7 if L else 0x1B5 if R else \
+                        0x1BF if f(-1, -1) else 0x1BD if f(1, -1) else 0x1AD if f(1, 1) else 0x1AF if f(-1, 1) else 0x170
+                    m, col, e = new[m], 1, 1
+            out.append([m, col, e])
+    def put(x, y, m, c=1, e=0): out[y * W + x] = [m, c, e]
+    for y, r in enumerate(MAP):
+        for x, c in enumerate(r):
+            if c == 'D': put(x, y - 1, 0x2FE); put(x - 1, y, 0x316); put(x + 1, y, 0x307)
+            if c == 'E': put(x, y + 1, 0x2E6); put(x - 1, y + 1, 0x2E5); put(x + 1, y + 1, 0x2E7)
+
+    return out
+out = baue(MAP)
+OFFEN = [list(r) for r in MAP]
+for x, y in KAMMER: OFFEN[y][x] = '.'
+out_offen = baue([''.join(r) for r in OFFEN])
+for i, (c, o) in enumerate(zip(out, out_offen)):
+    if o[2] == 3 and c != o: c[2] = 3       # Kammerboden liegt schon geschlossen auf Hoehe 3
+
 d = root + '/data/layouts/Nebelgrotte'; os.makedirs(d, exist_ok=True)
 open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', m | c << 10 | e << 12) for m, c, e in out))
+diff = [(i % W, i // W, o) for i, (c, o) in enumerate(zip(out, out_offen)) if c != o]
+with open(root + '/data/maps/Nebelgrotte/kammer.inc', 'w') as f:
+    f.write('@ erzeugt von tools/claude/gen_nebelgrotte.py (v2.5.13.7): Kacheln der offenen Kammer hinter der Schriftwand\n')
+    f.write('Nebelgrotte_EventScript_KammerKacheln::\n')
+    for x, y, (m, c, e) in diff: f.write('\tsetmetatile %d, %d, 0x%X, %s\n' % (x, y, m, 'TRUE' if c else 'FALSE'))
+    f.write('\treturn\n')
+print('Kammer: %d Kacheln' % len(diff))
 open(d + '/border.bin', 'wb').write(struct.pack('<4H', *[0x2F1 | 0x400] * 4))
 # ---------------------------------------------------------------- Dateien schreiben
 assert len(px) <= 512 and len(mts) <= 512, (len(px), len(mts))

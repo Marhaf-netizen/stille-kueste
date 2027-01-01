@@ -15,11 +15,20 @@ Nebelgrotte_MapScripts::
 Nebelgrotte_OnTransition:
 	special Vermisst_Figuren   @ v2.3.7: Figuren der Vermisstenaufträge
 	setflag FLAG_UNUSED_0x027
+	call_if_unset FLAG_NEBEL_KAMMER_OFFEN, Nebelgrotte_EventScript_KammerZu
 	end
+
+@ v2.5.13.7: Solange die Schriftwand steht, sind die Items der Kammer versteckt
+@ (die Flags werden beim Öffnen gelöscht; vorher kann sie niemand aufheben).
+Nebelgrotte_EventScript_KammerZu:
+	setflag FLAG_NEBEL_RIESENNUGGET
+	setflag FLAG_NEBEL_TM_ERDBEBEN
+	return
 
 @ Nach dem Boss liegt die Mütze nicht mehr zwischen den Kerzen
 Nebelgrotte_OnLoad:
 	call_if_ge VAR_UNUSED_0x404E, 9, Nebelgrotte_EventScript_RemoveCap
+	call_if_set FLAG_NEBEL_KAMMER_OFFEN, Nebelgrotte_EventScript_KammerKacheln
 	end
 
 Nebelgrotte_EventScript_RemoveCap:
@@ -376,3 +385,107 @@ Nebelgrotte_Text_Boots:
 Nebelgrotte_Text_Bowl:
 	.string "Eine Schale voller Münzen\n"
 	.string "und Ringe.$"
+
+@ ---------------------------------------------------------------
+@ v2.5.13.7: SCHRIFT DER ALTEN an der Nordwand (14,5). Ohne SCHRIFTLESER nur Punkte, mit ihm die
+@ Übersetzung; dann mit STÄRKE (Orden 3, ein POKéMON mit der Attacke) die Wand schieben. Dahinter die
+@ Kammer (12-16, 2-4) mit RIESENNUGGET und TM ERDBEBEN. Kacheln der offenen Kammer: kammer.inc
+@ (erzeugt von tools/claude/gen_nebelgrotte.py).
+Nebelgrotte_EventScript_Schrift::
+	lockall
+	goto_if_set FLAG_NEBEL_KAMMER_OFFEN, Nebelgrotte_EventScript_SchriftEnde
+	braillemsgbox Nebelgrotte_Braille_Wand1
+	braillemsgbox Nebelgrotte_Braille_Wand2
+	checkitem ITEM_SCHRIFTLESER
+	goto_if_eq VAR_RESULT, FALSE, Nebelgrotte_EventScript_SchriftOhneLeser
+	msgbox Nebelgrotte_Text_SchriftLeser, MSGBOX_DEFAULT
+	msgbox Nebelgrotte_Text_SchriftWand, MSGBOX_DEFAULT
+	checkfieldmove FIELD_MOVE_STRENGTH, TRUE
+	goto_if_eq VAR_RESULT, PARTY_SIZE, Nebelgrotte_EventScript_SchriftOhneStaerke
+	setfieldeffectargument 0, VAR_RESULT
+	msgbox Nebelgrotte_Text_StaerkeFrage, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Nebelgrotte_EventScript_SchriftEnde
+	closemessage
+	dofieldeffect FLDEFF_USE_STRENGTH
+	waitstate
+	msgbox Nebelgrotte_Text_StaerkeEingesetzt, MSGBOX_DEFAULT
+	closemessage
+	playse SE_M_STRENGTH
+	setvar VAR_0x8004, 1  @ vertical pan
+	setvar VAR_0x8005, 1  @ horizontal pan
+	setvar VAR_0x8006, 8  @ num shakes
+	setvar VAR_0x8007, 5  @ shake delay
+	special ShakeCamera
+	setflag FLAG_NEBEL_KAMMER_OFFEN
+	call Nebelgrotte_EventScript_KammerKacheln
+	special DrawWholeMapView
+	playse SE_M_ROCK_THROW
+	clearflag FLAG_NEBEL_RIESENNUGGET
+	clearflag FLAG_NEBEL_TM_ERDBEBEN
+	addobject LOCALID_NEBEL_NUGGET
+	addobject LOCALID_NEBEL_TM
+	msgbox Nebelgrotte_Text_KammerOffen, MSGBOX_DEFAULT
+Nebelgrotte_EventScript_SchriftEnde:
+	releaseall
+	end
+
+Nebelgrotte_EventScript_SchriftOhneLeser:
+	msgbox Nebelgrotte_Text_SchriftOhneLeser, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Nebelgrotte_EventScript_SchriftOhneStaerke:
+	msgbox Nebelgrotte_Text_SchriftOhneStaerke, MSGBOX_DEFAULT
+	releaseall
+	end
+
+	.include "data/maps/Nebelgrotte/kammer.inc"
+
+Nebelgrotte_Braille_Wand1:
+	brailleformat 1, 0, 27, 19, 4, 3
+	.braille "WER STARK IST\n"
+	.braille "SCHIEBE DIE\n"
+	.braille "WAND.$"
+
+Nebelgrotte_Braille_Wand2:
+	brailleformat 1, 0, 27, 19, 4, 3
+	.braille "DAHINTER\n"
+	.braille "RUHT WAS DAS\n"
+	.braille "MEER NICHT\n"
+	.braille "BEKAM.$"
+
+Nebelgrotte_Text_SchriftOhneLeser:
+	.string "Lauter Punkte im Stein.\n"
+	.string "Sie ergeben für dich keinen\l"
+	.string "Sinn.$"
+
+Nebelgrotte_Text_SchriftLeser:
+	.string "Der SCHRIFTLESER piept und\n"
+	.string "übersetzt die Punkte:$"
+
+Nebelgrotte_Text_SchriftWand:
+	.string "“Wer stark ist, schiebe die\n"
+	.string "Wand.\p"
+	.string "Dahinter ruht, was das Meer\n"
+	.string "nicht bekam.”$"
+
+Nebelgrotte_Text_SchriftOhneStaerke:
+	.string "Die Wand ist schwer wie ein\n"
+	.string "Fels. Nur ein sehr starkes\l"
+	.string "POKéMON könnte sie schieben.$"
+
+Nebelgrotte_Text_StaerkeFrage:
+	.string "Unten an der Wand ist ein\n"
+	.string "Spalt. Sie liegt nur lose auf.\p"
+	.string "Möchtest du STÄRKE einsetzen?$"
+
+Nebelgrotte_Text_StaerkeEingesetzt:
+	.string "{STR_VAR_1} setzt STÄRKE ein\n"
+	.string "und stemmt sich gegen die Wand!$"
+
+Nebelgrotte_Text_KammerOffen:
+	.string "Knirschend gleitet die Wand\n"
+	.string "zur Seite.\p"
+	.string "Dahinter liegt eine kleine\n"
+	.string "Kammer, trocken und still.\l"
+	.string "Seit Jahrhunderten unberührt.$"

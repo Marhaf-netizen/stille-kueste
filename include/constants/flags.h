@@ -2541,4 +2541,11 @@
 #define FLAG_SALZGROTTE_ITEM_11   FLAG_UNUSED_0x2B3   // AP-PLUS hinter dem Findling (1F 45,24)
 #define FLAG_SALZGROTTE_ITEM_12   FLAG_UNUSED_0x2B4   // ZAUBERWASSER am Ende des Wassergangs (B1F 28,12)
 
+// v2.5.13.7: SCHRIFT DER ALTEN in NEBELGROTTE und SALZGROTTE
+#define FLAG_NEBEL_KAMMER_OFFEN   FLAG_UNUSED_0x2B5   // Schriftwand (14,5) mit STAERKE geschoben, Kammer offen
+#define FLAG_NEBEL_RIESENNUGGET   FLAG_UNUSED_0x2B6   // RIESENNUGGET in der Kammer (13,3); bis zum Oeffnen gesetzt (versteckt)
+#define FLAG_NEBEL_TM_ERDBEBEN    FLAG_UNUSED_0x2B7   // TM ERDBEBEN in der Kammer (15,3); bis zum Oeffnen gesetzt (versteckt)
+#define FLAG_SALZ_NISCHE_OFFEN    FLAG_UNUSED_0x2B8   // SALZGROTTE B1F: am Ende des Ufers still gestanden, Nische offen
+#define FLAG_SALZ_GLUECKSEI       FLAG_UNUSED_0x2B9   // GLUECKS-EI in der Nische (45,15); bis zum Oeffnen gesetzt (versteckt)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

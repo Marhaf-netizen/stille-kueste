@@ -654,6 +654,7 @@ gSpecials::
 	def_special Vermisst_GibAbra
 	def_special LeihLapras_Geben
 	def_special Glumanda_Geben
+	def_special Salzgrotte_StilleStarten
 	def_special LeihLapras_PruefeTeam
 	def_special Trittbrett_HatKrabby
 	def_special VaterMon_Markiere

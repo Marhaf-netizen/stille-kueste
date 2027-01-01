@@ -76,8 +76,10 @@ for y in range(7, 12):
         MB1[y][x] = WASSER(m)
 raum_wand(MB1, 28, 35, 10)
 MB1[11][29] = WAND(0x294)                # verschlossener Hoehleneingang (Platzhalter v3.0.4)
+MB1[11][33] = WAND(0x321)                # v2.5.13.7: Schrift der Alten (gen_schrift_salz.py), Raetsel im Osten
 for y in (12, 13):
     for x in range(28, 47): MB1[y][x] = BODEN(0x281)
+for x, y in ((45, 14), (46, 14), (45, 15), (46, 15)): MB1[y][x] = WAND(SCHWARZ) | 3 << 12   # v2.5.13.7: Nische (oeffnet sich)
 schreibe('B1F', mmb1['width'], mmb1['height'], flach(MB1), rand(mmb1))
 
 loch = struct.unpack_from('<H', lies(mm1), (6 * mm1['width'] + 5) * 2)[0]
