@@ -10,6 +10,7 @@ MossdeepCity_House2_EventScript_Smilla::
 	faceplayer
 	goto_if_unset FLAG_SCHRIFTLESER, MossdeepCity_House2_EventScript_SmillaFunk
 	goto_if_unset FLAG_ITEMRADAR, MossdeepCity_House2_EventScript_RadarSpaeter
+	goto_if_eq VAR_UNUSED_0x404E, 41, MossdeepCity_House2_EventScript_SmillaFurt
 	goto_if_set FLAG_EBBE, MossdeepCity_House2_EventScript_SmillaEbbe
 	msgbox MossdeepCity_House2_Text_SmillaDanach, MSGBOX_DEFAULT
 	release
@@ -47,6 +48,19 @@ MossdeepCity_House2_EventScript_Radar:
 MossdeepCity_House2_EventScript_RadarVoll:
 	return
 
+@ v2.6: SMILLA kennt die Furt nach RUNGHOLT und geht voraus (Stand 42)
+MossdeepCity_House2_EventScript_SmillaFurt:
+	msgbox MossdeepCity_House2_Text_SmillaFurt, MSGBOX_DEFAULT
+	closemessage
+	setvar VAR_UNUSED_0x404E, 42
+	setflag FLAG_SMILLA_HAUS_WEG
+	fadescreen FADE_TO_BLACK
+	playse SE_EXIT
+	removeobject LOCALID_TAUCHER_SMILLA
+	fadescreen FADE_FROM_BLACK
+	release
+	end
+
 MossdeepCity_House2_EventScript_SmillaEbbe:
 	msgbox MossdeepCity_House2_Text_SmillaEbbe, MSGBOX_DEFAULT
 	release
@@ -55,6 +69,20 @@ MossdeepCity_House2_EventScript_SmillaEbbe:
 MossdeepCity_House2_EventScript_Ole::
 	msgbox MossdeepCity_House2_Text_Ole, MSGBOX_NPC
 	end
+
+MossdeepCity_House2_Text_SmillaFurt:
+	.string "SMILLA: Ich hab nachgedacht.\p"
+	.string "Alle drei Taucher wollten\n"
+	.string "nach RUNGHOLT. Und keiner ist\l"
+	.string "zurückgekommen.\p"
+	.string "Bei Ebbe gibt es im Westen\n"
+	.string "eine Furt durch den tiefen\l"
+	.string "Priel. Kaum jemand kennt sie.\p"
+	.string "Allein geh ich da nicht hin.\n"
+	.string "Aber mit dir.\p"
+	.string "Stell die GEZEITENUHR auf\n"
+	.string "Ebbe und lauf im Watt ganz\l"
+	.string "nach Westen. Ich komm nach.$"
 
 MossdeepCity_House2_Text_Smilla:
 	.string "SMILLA: Da bist du ja.\p"

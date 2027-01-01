@@ -9650,6 +9650,17 @@
       "border_filepath": "data/layouts/Feenwald/border.bin",
       "blockdata_filepath": "data/layouts/Feenwald/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUNGHOLT",
+      "name": "Rungholt_Layout",
+      "width": 36,
+      "height": 28,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rungholt",
+      "border_filepath": "data/layouts/Rungholt/border.bin",
+      "blockdata_filepath": "data/layouts/Rungholt/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

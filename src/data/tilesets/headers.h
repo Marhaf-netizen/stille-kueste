@@ -327,6 +327,17 @@ const struct Tileset gTileset_Feenwald =   // v2.5.17: BLÜTENPFAD und FEENWALD
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Rungholt =   // v2.6: RUNGHOLT
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Rungholt,
+    .palettes = gTilesetPalettes_Rungholt,
+    .metatiles = gMetatiles_Rungholt,
+    .metatileAttributes = gMetatileAttributes_Rungholt,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Irrlichtmoor =
 {
     .isCompressed = TRUE,

@@ -53,6 +53,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 46_schule.sav | WATTENHAVEN (36,7) vor der Tür der SCHULE, Quest von HERRN ZINTL ganz gespielt (beide Kämpfe, RAICHU, TM DONNERBLITZ im Beutel) (v2.5.19, aus `schule_test.py`, Start 43) | 41 |
 | 47_fahrrad.sav | ANKERBRÜCK (10,20) auf dem FAHRRAD (registriert), Auftrag SCHWALBINI erledigt, FAHRRAD von ROLF im Beutel (v2.5.20, aus `fahrrad_test.py`, Start 24) | 28 |
 | 48_safari.sav | FENNHUSEN (17,22) vor der Tür der MOOR-SAFARI, Eingangshaus einmal besucht (v2.5.21, aus `safari_test.py`, Start 03) | 18 |
+| 49_rungholt.sav | WATTENHAVEN (2,12) am Westrand des Watts bei Ebbe, aus RUNGHOLT zurück: SMILLA kennt die Furt, Ankunftsszene gespielt, TEDE hat erzählt, DÜSTERUMHANG aufgehoben (v2.6, aus `rungholt_test.py`, Start 46) | 44 |
 | 46_kaumalat.sav | WANDERDÜNEN (20,17) im glatten Sand, CAMPER BENNO besiegt und Nachtext gelesen, wildes KAUMALAT Lv 22 gefangen (im Team, POKéDEX gefangen; per gesetztem Zufallswert) (v2.5.18, aus `kaumalat_test.py`, Start 36) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.

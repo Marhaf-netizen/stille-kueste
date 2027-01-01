@@ -29,6 +29,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
 | Blütenpfad (v2.5.17, freiwillig östlich von Fennhusen, ZERSCHNEIDER) | Flabébé, Pummeluff, Wommel, Snubbull, Pii, selten Parfi und Flauschling | 15–19 |
 | Feenwald (v2.5.17, hinter dem Blütenpfad) | Piepi, Flauschling, Parfi, Togepi, Wonneira, Wommel, Flabébé, Pummeluff, selten Chaneira | 17–20 |
+| Rungholt (v2.6, im Gras der Salzwiesen) | Schalellos, Krebscorps, Driftlon, Nebulak, Bithora, Flunschlik, Algitt, Quabbel, selten Moruda | 32–35 |
 | Salzhöft (Salzwiese) | Geosali, Klonkett, Kiesling, Bithora | 19–23 |
 | Windheide | Pampuli, Pachirisu, Waaty, Pelipper, Panzaeron, Zapplardin | 24–27 |
 | Salzgrotte (v2.5.13.2, Pflicht zwischen Windheide und Funkhöhe, vier Ebenen) | Zubat, Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel, Geosali, Klonkett (Lunastein und Sonnfel ab B1F häufiger) | 24–27 |
@@ -77,18 +78,18 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 
 ## Entwicklungs-Items (erzeugt von `tools/claude/itemcheck.py`)
 
-53 Karten sind vom Spielstart aus erreichbar. Fundorte im erreichbaren Spiel; „schon im Spiel“ nennt die erreichbaren POKéMON (wild, Geschenk oder deren Entwicklung), die das Item brauchen. Nicht mitgezählt: Anführersymbol, Gierspenst-Münze, Pokéball.
+65 Karten sind vom Spielstart aus erreichbar. Fundorte im erreichbaren Spiel; „schon im Spiel“ nennt die erreichbaren POKéMON (wild, Geschenk oder deren Entwicklung), die das Item brauchen. Nicht mitgezählt: Anführersymbol, Gierspenst-Münze, Pokéball.
 
 | Item | Konstante | Fundorte | schon im Spiel |
 | --- | --- | --- | --- |
 | Abyssschuppe | ITEM_DEEP_SEA_SCALE | Wattenhaven (versteckt (14,22)) | – |
 | Abysszahn | ITEM_DEEP_SEA_TOOTH | Wattenhaven (versteckt (7,10)) | – |
 | Blattstein | ITEM_LEAF_STONE | FortreeCity_House1 (Ball (7,4)); MossdeepCity_Mart (Laden) | Gloom, Nuzleaf, Weepinbell |
-| Donnerstein | ITEM_THUNDER_STONE | MossdeepCity_Mart (Laden) | Eelektrik |
-| Drachenschuppe | ITEM_DRAGON_SCALE | Wattenhaven (versteckt (3,20)) | – |
+| Donnerstein | ITEM_THUNDER_STONE | MossdeepCity_Mart (Laden) | Eelektrik, Nosepass |
+| Drachenschuppe | ITEM_DRAGON_SCALE | Wattenhaven (versteckt (3,20)) | Seadra |
 | Dubiosdisc | ITEM_DUBIOUS_DISC | geplant: Akt 3 KRÄHENKAI | – |
-| Duftbeutel | ITEM_SACHET | geplant: v2.8 KLOSTER STILLWASSER | – |
-| Düsterumhang | ITEM_REAPER_CLOTH | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Duftbeutel | ITEM_SACHET | geplant: v2.8 KLOSTER STILLWASSER | Spritzee |
+| Düsterumhang | ITEM_REAPER_CLOTH | Rungholt (Ball (12,14)) | – |
 | Edle Teeschale | ITEM_MASTERPIECE_TEACUP | geplant: v2.8 KLOSTER STILLWASSER | – |
 | Eisstein | ITEM_ICE_STONE | geplant: Akt 3 SCHNEEHEIDE | – |
 | Feuerstein | ITEM_FIRE_STONE | Fennhusen (Skript); MossdeepCity_Mart (Laden) | – |
@@ -100,20 +101,20 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 | Glorienrüstung | ITEM_AUSPICIOUS_ARMOR | geplant: v2.9.1 GLUTMOOR | – |
 | King-Stein | ITEM_KINGS_ROCK | Seeweg (versteckt (13,54)) | – |
 | Legierungsmetall | ITEM_METAL_ALLOY | geplant: Akt 3 KRÄHENKAI | – |
-| Leuchtstein | ITEM_SHINY_STONE | geplant: v2.8 KLOSTER STILLWASSER | – |
-| Löchrige Kanne | ITEM_CHIPPED_POT | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Leuchtstein | ITEM_SHINY_STONE | geplant: v2.8 KLOSTER STILLWASSER | Togetic |
+| Löchrige Kanne | ITEM_CHIPPED_POT | Rungholt (Ball (33,8)) | – |
 | Magmaisierer | ITEM_MAGMARIZER | geplant: v2.9.1 GLUTMOOR | – |
 | Metallmantel | ITEM_METAL_COAT | Salzhoeft_Lagerhaus (Ball (8,12)) | – |
-| Mondstein | ITEM_MOON_STONE | MossdeepCity_Mart (Laden); Nebelgrotte (Ball (3,40)) | – |
-| Ovaler Stein | ITEM_OVAL_STONE | geplant: v2.8 KLOSTER STILLWASSER | – |
-| Rissige Kanne | ITEM_CRACKED_POT | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Mondstein | ITEM_MOON_STONE | MossdeepCity_Mart (Laden); Nebelgrotte (Ball (3,40)); Salzgrotte_B2F (versteckt (20,16)) | Clefairy, Jigglypuff |
+| Ovaler Stein | ITEM_OVAL_STONE | geplant: v2.8 KLOSTER STILLWASSER | Happiny |
+| Rissige Kanne | ITEM_CRACKED_POT | Rungholt (Ball (2,19)) | – |
 | Saftiger Apfel | ITEM_SYRUPY_APPLE | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
-| Sahnehäubchen | ITEM_WHIPPED_DREAM | geplant: v2.8 KLOSTER STILLWASSER | – |
+| Sahnehäubchen | ITEM_WHIPPED_DREAM | geplant: v2.8 KLOSTER STILLWASSER | Swirlix |
 | Saurer Apfel | ITEM_TART_APPLE | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
 | Scharfklaue | ITEM_RAZOR_CLAW | geplant: Akt 3 KAP NORDFEUER | – |
 | Scharfzahn | ITEM_RAZOR_FANG | Wanderduenen (versteckt (36,26)) | – |
 | Schwarzaugit | ITEM_BLACK_AUGURITE | geplant: v2.9.1 GLUTMOOR | – |
-| Schönschuppe | ITEM_PRISM_SCALE | geplant: v2.6 RUNGHOLT (Ruinen und Priel) | – |
+| Schönschuppe | ITEM_PRISM_SCALE | Rungholt (Ball (25,12)) | Feebas |
 | Schützer | ITEM_PROTECTOR | Seeweg (Ball (17,49)) | – |
 | Simple Teeschale | ITEM_UNREMARKABLE_TEACUP | geplant: v2.8 KLOSTER STILLWASSER | – |
 | Sonnenstein | ITEM_SUN_STONE | MossdeepCity_Mart (Laden); Wanderduenen (Ball (18,29)) | Gloom |
@@ -122,7 +123,7 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 | Torfblock | ITEM_PEAT_BLOCK | geplant: v2.9.1 GLUTMOOR | – |
 | Unlichtschriftrolle | ITEM_SCROLL_OF_DARKNESS | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
 | Upgrade | ITEM_UPGRADE | Salzhoeft_Lagerhaus (versteckt (4,2)) | – |
-| Verbindungsschnur | ITEM_LINKING_CORD | Funkhoehe (Skript); MossdeepCity_Mart (Laden) | Boldore, Kadabra, Phantump |
+| Verbindungsschnur | ITEM_LINKING_CORD | Funkhoehe (Skript); MossdeepCity_Mart (Laden) | Boldore, Graveler, Haunter, Kadabra, Phantump |
 | Wasser-Schriftrolle | ITEM_SCROLL_OF_WATERS | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |
 | Wasserstein | ITEM_WATER_STONE | Fennhusen (Skript); MossdeepCity_Mart (Laden) | Shellder |
 | Zucker-Beere | ITEM_BERRY_SWEET | geplant: Nachspiel: SAMMLER in WATTENHAVEN | – |

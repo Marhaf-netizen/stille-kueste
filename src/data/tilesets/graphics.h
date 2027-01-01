@@ -528,6 +528,28 @@ const u16 gTilesetPalettes_Fennhusen[][16] =
     INCGFX_U16("data/tilesets/secondary/fennhusen/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Rungholt[] = INCGFX_U32("data/tilesets/secondary/rungholt/tiles.png", ".4bpp.fastSmol", "-num_tiles 192 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Rungholt[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/rungholt/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Feenwald[] = INCGFX_U32("data/tilesets/secondary/feenwald/tiles.png", ".4bpp.fastSmol", "-num_tiles 192 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Feenwald[][16] =

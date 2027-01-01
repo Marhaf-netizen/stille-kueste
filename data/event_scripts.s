@@ -226,6 +226,7 @@ gStdScripts_End::
 	.include "data/maps/Uhlenwald/scripts.inc"
 	.include "data/maps/Bluetenpfad/scripts.inc"
 	.include "data/maps/Feenwald/scripts.inc"
+	.include "data/maps/Rungholt/scripts.inc"
 	.include "data/maps/Seeweg/scripts.inc"
 	.include "data/maps/Wattenhaven/scripts.inc"
 	.include "data/maps/Wanderduenen/scripts.inc"

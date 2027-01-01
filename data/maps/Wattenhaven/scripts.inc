@@ -146,7 +146,34 @@ Wattenhaven_EventScript_UhrNein:
 @ Westrand des Watts: nach RUNGHOLT geht es erst ab v2.6
 Wattenhaven_EventScript_Rungholt::
 	lockall
-	goto_if_set FLAG_EBBE, Wattenhaven_EventScript_RungholtEbbe
+	goto_if_unset FLAG_EBBE, Wattenhaven_EventScript_RungholtFlut
+	goto_if_eq VAR_UNUSED_0x404E, 42, Wattenhaven_EventScript_FurtSmilla
+	goto_if_ge VAR_UNUSED_0x404E, 43, Wattenhaven_EventScript_Furt
+	goto Wattenhaven_EventScript_RungholtEbbe
+
+@ v2.6: Bei Ebbe führt die Furt durch den Priel nach RUNGHOLT (ab Stand 42, SMILLA kennt den Weg)
+Wattenhaven_EventScript_FurtSmilla:
+	msgbox Wattenhaven_Text_FurtSmilla, MSGBOX_DEFAULT
+	closemessage
+	playse SE_EXIT
+	warp MAP_RUNGHOLT, 34, 13
+	waitstate
+	releaseall
+	end
+
+Wattenhaven_EventScript_Furt:
+	msgbox Wattenhaven_Text_Furt, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Wattenhaven_EventScript_RungholtZurueck
+	closemessage
+	playse SE_EXIT
+	warp MAP_RUNGHOLT, 34, 13
+	waitstate
+	releaseall
+	end
+
+Wattenhaven_EventScript_RungholtFlut:
+	msgbox Wattenhaven_Text_RungholtFlut, MSGBOX_DEFAULT
+	goto Wattenhaven_EventScript_RungholtZurueck
 	msgbox Wattenhaven_Text_RungholtFlut, MSGBOX_DEFAULT
 	goto Wattenhaven_EventScript_RungholtZurueck
 
@@ -362,6 +389,20 @@ Wattenhaven_Text_RungholtFlut:
 	.string "Strömung hinaus aufs Meer.\p"
 	.string "LAPRAS schüttelt den Kopf.\n"
 	.string "Hier geht es nicht weiter.$"
+
+Wattenhaven_Text_FurtSmilla:
+	.string "Hinter dir platscht es.\n"
+	.string "SMILLA kommt durchs Watt.\p"
+	.string "SMILLA: Da bist du ja. Siehst\n"
+	.string "du die hellen Steine im Priel?\p"
+	.string "Das ist die Furt. Tritt nur\n"
+	.string "auf die Steine. Und bleib\l"
+	.string "dicht hinter mir.$"
+
+Wattenhaven_Text_Furt:
+	.string "Bei Ebbe liegt die Furt durch\n"
+	.string "den Priel frei.\p"
+	.string "Nach RUNGHOLT gehen?$"
 
 Wattenhaven_Text_RungholtEbbe:
 	.string "Weit draußen ragt ein\n"

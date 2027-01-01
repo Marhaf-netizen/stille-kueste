@@ -78,6 +78,8 @@ const u16 gMetatileAttributes_Salzhoeft[] = INCBIN_U16("data/tilesets/secondary/
 
 const u16 gMetatiles_Feenwald[] = INCBIN_U16("data/tilesets/secondary/feenwald/metatiles.bin");
 const u16 gMetatileAttributes_Feenwald[] = INCBIN_U16("data/tilesets/secondary/feenwald/metatile_attributes.bin");
+const u16 gMetatiles_Rungholt[] = INCBIN_U16("data/tilesets/secondary/rungholt/metatiles.bin");
+const u16 gMetatileAttributes_Rungholt[] = INCBIN_U16("data/tilesets/secondary/rungholt/metatile_attributes.bin");
 const u16 gMetatiles_Irrlichtmoor[] = INCBIN_U16("data/tilesets/secondary/irrlichtmoor/metatiles.bin");
 const u16 gMetatileAttributes_Irrlichtmoor[] = INCBIN_U16("data/tilesets/secondary/irrlichtmoor/metatile_attributes.bin");
 const u16 gMetatiles_Leuchtturm[] = INCBIN_U16("data/tilesets/secondary/leuchtturm/metatiles.bin");
