@@ -108,6 +108,95 @@ Uhlenwald_EventScript_JulianKeinPlatz:
 	release
 	end
 
+@ v2.5.16: NIEDLICH-TRAINERIN CHANTI (TRAINER_CLARISSA) auf der Lichtung (14,9); sucht das
+@ süßeste POKéMON (glaubt: CELEBI), schenkt nach dem Sieg ein EVOLI Lv 10 (FLAG_CHANTI_EVOLI).
+Uhlenwald_EventScript_Chanti::
+	trainerbattle_single TRAINER_CLARISSA, Uhlenwald_Text_ChantiIntro, Uhlenwald_Text_ChantiDefeat, Uhlenwald_EventScript_ChantiGeschenk
+	goto_if_unset FLAG_CHANTI_EVOLI, Uhlenwald_EventScript_ChantiGeschenk
+	msgbox Uhlenwald_Text_ChantiDanach, MSGBOX_NPC
+	end
+
+Uhlenwald_EventScript_ChantiGeschenk::
+	lock
+	faceplayer
+	msgbox Uhlenwald_Text_ChantiGeschenk, MSGBOX_DEFAULT
+	givemon SPECIES_EEVEE, 10
+	goto_if_eq VAR_RESULT, MON_CANT_GIVE, Uhlenwald_EventScript_ChantiKeinPlatz
+	copyvar VAR_0x8007, VAR_RESULT
+	setvar VAR_TEMP_TRANSFERRED_SPECIES, SPECIES_EEVEE
+	setflag FLAG_CHANTI_EVOLI
+	bufferspeciesname STR_VAR_1, SPECIES_EEVEE
+	playfanfare MUS_OBTAIN_ITEM
+	message Uhlenwald_Text_JulianErhalten
+	waitmessage
+	waitfanfare
+	msgbox gText_NicknameThisPokemon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Uhlenwald_EventScript_ChantiOhneName
+	goto_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Uhlenwald_EventScript_ChantiNameBox
+	call Common_EventScript_GetGiftMonPartySlot
+	call Common_EventScript_NameReceivedPartyMon
+	goto Uhlenwald_EventScript_ChantiOhneName
+	end
+
+Uhlenwald_EventScript_ChantiNameBox:
+	call Common_EventScript_NameReceivedBoxMon
+Uhlenwald_EventScript_ChantiOhneName:
+	call_if_eq VAR_0x8007, MON_GIVEN_TO_PC, Common_EventScript_TransferredToPC
+	msgbox Uhlenwald_Text_ChantiAbschied, MSGBOX_DEFAULT
+	release
+	end
+
+Uhlenwald_EventScript_ChantiKeinPlatz:
+	msgbox Uhlenwald_Text_ChantiKeinPlatz, MSGBOX_DEFAULT
+	release
+	end
+
+Uhlenwald_Text_ChantiIntro:
+	.string "Oh! Hast du es auch gesehen?\n"
+	.string "Das süßeste POKéMON von allen?\p"
+	.string "Ich bin CHANTI! Ich sammle\n"
+	.string "nur die süßesten POKéMON.\p"
+	.string "Und eins fehlt mir noch: das\n"
+	.string "süßeste von allen!\p"
+	.string "Die HAINLEUTE in LINDENHAG\n"
+	.string "haben einen Schrein.\l"
+	.string "Für den Waldgott CELEBI.\p"
+	.string "Klein, grün, riesige Augen …\n"
+	.string "Das MUSS es sein!\p"
+	.string "Aber erst zeig ich dir, wie\n"
+	.string "süß meine Lieblinge sind!$"
+
+Uhlenwald_Text_ChantiDefeat:
+	.string "Neiiin! Meine Süßen!\n"
+	.string "Aber sie waren so niedlich\l"
+	.string "dabei, oder?$"
+
+Uhlenwald_Text_ChantiGeschenk:
+	.string "CHANTI: Du hast ja gar nichts\n"
+	.string "richtig Süßes dabei!\p"
+	.string "Das geht so nicht. Hier,\n"
+	.string "nimm mein EVOLI mit.\p"
+	.string "Damit du auch so süße\n"
+	.string "POKéMON bekommen kannst.$"
+
+Uhlenwald_Text_ChantiAbschied:
+	.string "CHANTI: Gut bürsten, jeden\n"
+	.string "Tag! Und immer schön loben.\p"
+	.string "Ich geh jetzt CELEBI suchen.\n"
+	.string "Wenn du es siehst, sag's mir!$"
+
+Uhlenwald_Text_ChantiKeinPlatz:
+	.string "CHANTI: Du hast ja gar keinen\n"
+	.string "Platz mehr! Nicht mal im PC?\p"
+	.string "Komm wieder, wenn Platz ist.\n"
+	.string "Mein EVOLI wartet hier.$"
+
+Uhlenwald_Text_ChantiDanach:
+	.string "CHANTI: CELEBI soll sich nur\n"
+	.string "ganz selten zeigen …\p"
+	.string "Aber ich bin geduldig. Und\n"
+	.string "ich hab Kekse dabei!$"
+
 @ ---------------------------------------------------------------
 Uhlenwald_Text_JulianIntro:
 	.string "Hey! Du hast den Weg hierher\n"

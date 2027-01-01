@@ -526,6 +526,7 @@ enum TrainerClassID
     TRAINER_CLASS_PAINTER_FRLG,
     TRAINER_CLASS_DUELLANT,   // Stille Kueste v2.3.16
     TRAINER_CLASS_TISCHTENNIS,   // Stille Kueste v2.3.18
+    TRAINER_CLASS_NIEDLICH,   // Stille Kueste v2.5.16: CHANTI
 
     TRAINER_CLASS_COUNT,
 };

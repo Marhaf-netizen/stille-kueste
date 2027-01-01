@@ -418,6 +418,7 @@ const struct TrainerClass gTrainerClasses[TRAINER_CLASS_COUNT] =
     [TRAINER_CLASS_PAINTER_FRLG] =         { _("PAINTER"), 4 },
     [TRAINER_CLASS_DUELLANT] =             { _("DUELLANT"), 8 },   // Stille Kueste v2.3.16
     [TRAINER_CLASS_TISCHTENNIS] =          { _("TISCHTENNIS"), 8 },   // Stille Kueste v2.3.18
+    [TRAINER_CLASS_NIEDLICH] =             { _("NIEDLICH-TRAINERIN"), 10 },   // Stille Kueste v2.5.16: CHANTI
 };
 
 static void (*const sTurnActionsFuncsTable[])(void) =

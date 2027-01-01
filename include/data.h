@@ -149,7 +149,7 @@ struct Trainer
 
 struct TrainerClass
 {
-    u8 name[13];
+    u8 name[19];   // Stille Kueste v2.5.16: Platz fuer NIEDLICH-TRAINERIN
     u8 money;
     u16 ball;
 };

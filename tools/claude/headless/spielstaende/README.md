@@ -48,6 +48,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 41_salzgrotte_wasserfall.sav | SALZGROTTE B1F (40,6) am Ufer über dem neuen See im Stil der Meteorfälle, Wasserfall angesehen (Text gelesen); SCHRIFTLESER, ZERTRÜMMERER/STÄRKE und KLIPPs LAPRAS wie in Stand 40 (v2.5.13.8, aus `meteor_salz_test.py`, Start 40) | 36 |
 | 42_pflegestation.sav | WATTENHAVEN (28,24) vor der Tür der Pflegestation, falsche Pflegestation gelöst: KNUDSEN besiegt und abgeführt, HYDROPI Lv 20 im Team, TOMKE im FUNKRAUM hat erzählt (v2.5.14, aus `pflegestation_test.py`, Start 17) | 41 |
 | 43_angeln.sav | WATTENHAVEN (24,24) über dem Anleger, ANGEL (per Speicher wie von HINRICH) und PROFIANGEL vom Angler, ein geangeltes KARPADOR im Team (v2.5.15, aus `angeln_test.py` B, Start 42) | 41 |
+| 44_chanti.sav | UHLENWALD (16,10) auf der Lichtung unter CHANTIs Platz, CHANTI besiegt, EVOLI Lv 10 im Team (v2.5.16, aus `chanti_test.py`, Start 10) | 16 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

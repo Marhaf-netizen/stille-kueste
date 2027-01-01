@@ -2561,4 +2561,7 @@
 // v2.5.15: Angeln
 #define FLAG_GRAUWASSER_ANGLER_WEG  FLAG_UNUSED_0x499   // gesetzt = OPA HINRICH am Steg versteckt (Abend, Stand 1-14)
 
+// v2.5.16: CHANTI im UHLENWALD
+#define FLAG_CHANTI_EVOLI           FLAG_UNUSED_0x49A   // CHANTI hat dem Spieler ein EVOLI geschenkt
+
 #endif // GUARD_CONSTANTS_FLAGS_H

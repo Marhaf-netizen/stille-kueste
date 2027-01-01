@@ -8090,21 +8090,37 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Sunny Day
 
 === TRAINER_CLARISSA ===
-Name: CLARISSA
-Class: Parasol Lady
+Name: CHANTI
+Class: Niedlich
 Pic: Parasol Lady
 Gender: Female
-Music: Female
+Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Roselia
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Jigglypuff (F)
+Level: 14
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Sing
+- Pound
+- Defense Curl
+- Disarming Voice
 
-Wailmer
-Level: 28
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Cleffa (F)
+Level: 14
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Pound
+- Charm
+- Sweet Kiss
+- Disarming Voice
+
+Sylveon (F)
+Level: 16
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Fairy Wind
+- Quick Attack
+- Baby-Doll Eyes
+- Swift
 
 === TRAINER_ANGELICA ===
 Name: ANGELICA
