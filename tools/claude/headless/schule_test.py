@@ -1,6 +1,6 @@
 # v2.5.19: Die Schule von HERRN ZINTL in WATTENHAVEN ab spielstaende/43_angeln.sav (Hilfen wie feenwald_test.py).
 # Gespraech, Kampf 1, Nein zum Stein, ohne Stein nachfragen, DONNERSTEIN (im Speicher in den Beutel),
-# Abgabe, Entwicklung zu RAICHU, Kampf 2, TM DONNERBLITZ. -> spielstaende/46_schule.sav
+# Abgabe, Entwicklung zu RAICHU, Kampf 2, TM DONNERBLITZ. -> spielstaende/47_schule.sav
 # Der Test setzt Orden 2 und lehrt das erste POKeMON ZERSCHNEIDER (direkt im Speicher), schneidet das
 # Gestruepp am Eingang, kaempft gegen die fuenf Trainer, setzt FLAG_CHANTI_EVOLI (wie nach dem UHLENWALD),
 # kaempft im FEENWALD gegen CHANTI (Kampf 2), liest den Text am Teich und sammelt wilde POKeMON
@@ -176,7 +176,7 @@ check(g.free(), 'Text danach, Spieler frei')
 hin(2, 7); g.shot('raichu'); ansprechen(); g.mash(btn=B)
 hin(5, 10); g.step(DOWN); g.run(80); g.mash()
 check(g.map() == 'Wattenhaven', f'wieder draussen: {g.map()} {g.pos()}')
-sichere(g, HIER + '/spielstaende/46_schule.sav')
+sichere(g, HIER + '/spielstaende/47_schule.sav')
 print('Spielstand gesichert:', g.map(), g.pos(), flush=True)
 g.p.kill()
 print('FEHLER:', fehler if fehler else 'keine', flush=True)

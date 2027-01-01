@@ -1,7 +1,7 @@
-# v2.6: RUNGHOLT ab spielstaende/46_schule.sav (WATTENHAVEN, Stand 41): SMILLA im TAUCHERHAUS (SCHRIFTLESER,
+# v2.6: RUNGHOLT ab spielstaende/47_schule.sav (WATTENHAVEN, Stand 41): SMILLA im TAUCHERHAUS (SCHRIFTLESER,
 # ITEMRADAR, dann die Furt -> 42), GEZEITENUHR auf Ebbe, Westrand: Furt mit SMILLA nach RUNGHOLT, Ankunftsszene
 # (-> 43), TEDE (-> 44), Kette, Kirchentuer, ein Ball, wilde POKeMON im Gras, zurueck nach WATTENHAVEN.
-# -> spielstaende/49_rungholt.sav   (Hilfen wie feenwald_test.py; mit DEBUG=1)
+# -> spielstaende/50_rungholt.sav   (Hilfen wie feenwald_test.py; mit DEBUG=1)
 import sys, os, re, struct, json
 HIER = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HIER)
 os.environ['SHOTS'] = os.environ.get('SHOTS', '/home/claude/shots') + '/rungholt'
@@ -186,7 +186,7 @@ def durch(k, ziel):
         if g.map() == ziel: return True
     return g.map() == ziel
 
-g = lade(HIER + '/spielstaende/46_schule.sav', ROM)
+g = lade(HIER + '/spielstaende/47_schule.sav', ROM)
 print('Start:', g.map(), g.pos(), g.var(STORY), flush=True)
 hin(31, 7); durch(UP, 'MossdeepCity_House2')
 check(g.map() == 'MossdeepCity_House2', f'im TAUCHERHAUS: {g.map()}')
@@ -228,7 +228,7 @@ for _ in range(60):
     g.key(A, 3, 20)
 g.run(80); g.mash()
 check(g.map() == 'Wattenhaven' and g.pos() == (2, 12), f'zurueck in WATTENHAVEN: {g.map()} {g.pos()}')
-sichere(g, HIER + '/spielstaende/49_rungholt.sav')
+sichere(g, HIER + '/spielstaende/50_rungholt.sav')
 print('Spielstand gesichert:', g.map(), g.pos(), flush=True)
 g.p.kill()
 print('FEHLER:', fehler if fehler else 'keine', flush=True)

@@ -1,5 +1,5 @@
 # v2.5.21: MOOR-SAFARI in FENNHUSEN ab spielstaende/03_fennhusen.sav: Schild, Eingangshaus, Empfang und Arbeiter
-# (wegen Umbau geschlossen), wieder hinaus. -> spielstaende/48_safari.sav   (Hilfen wie feenwald_test.py)
+# (wegen Umbau geschlossen), wieder hinaus. -> spielstaende/49_safari.sav   (Hilfen wie feenwald_test.py)
 # Der Test setzt Orden 2 und lehrt das erste POKeMON ZERSCHNEIDER (direkt im Speicher), schneidet das
 # Gestruepp am Eingang, kaempft gegen die fuenf Trainer, setzt FLAG_CHANTI_EVOLI (wie nach dem UHLENWALD),
 # kaempft im FEENWALD gegen CHANTI (Kampf 2), liest den Text am Teich und sammelt wilde POKeMON
@@ -184,7 +184,7 @@ for _ in range(4):
     g.run(30); g.step(DOWN); g.run(80); g.mash()
     if g.map() != 'Fennhusen_Safari': break
 check(g.map() == 'Fennhusen' and g.pos() == (17, 22), f'wieder in FENNHUSEN vor der Tür: {g.map()} {g.pos()}')
-sichere(g, HIER + '/spielstaende/48_safari.sav')
+sichere(g, HIER + '/spielstaende/49_safari.sav')
 g.p.kill()
 print('FEHLER:', fehler if fehler else 'keine', flush=True)
 sys.exit(1 if fehler else 0)

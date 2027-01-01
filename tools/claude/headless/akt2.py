@@ -3,6 +3,7 @@
 # v2.5.13.2: zwischen Windheide und Funkhoehe die SALZGROTTE (1F, B1F, B2F, B3F mit ILKA, zurueck ueber B2F/B1F).
 # v2.5.13.9: der Umbau (Felsen, Felsstufen, neue Leitern) braucht hier nichts: Wegsuche, neue Leitern werden gemieden.
 # v2.3: danach die Funkstation (Arena 4): Aufnahmen, Schalter-Raetsel, fuenf Trainer, ILKA, Funkfeuer.
+# v2.6: danach zurueck nach WATTENHAVEN, SMILLA (Furt), Ebbe, RUNGHOLT mit Ankunft und TEDE (Stand 44).
 # usage: akt2.py [ROM]            (startet ab /tmp/finale.state)
 #        akt2.py --station [ROM]  (startet ab /tmp/funkhoehe.state, nur die Funkstation)
 #        akt2.py --sperre [ROM]   (prueft ab /tmp/salzhoeft.state die Sperre oben in Salzhoeft vor Stand 33)
@@ -231,6 +232,51 @@ def duenen(g):                                     # v2.5.1: SCHRIFTLESER von KL
     g.goto(35, 16); g.step(RIGHT); g.run(30); g.mash(limit=8000)   # MAIK (Trigger x 36), sechs ENTON
     g.goto(47, 16); cross(g, RIGHT, 'Wanderduenen'); g.run(60)
     g.cmd('F /tmp/wanderduenen.state'); status('v2.5.1 fertig (WANDERDUENEN, MAIK besiegt)')
+    rungholt(g)
+
+
+def rungholt(g):                                   # v2.6: SMILLA und die Furt, RUNGHOLT bei Ebbe, TEDE (Stand 44)
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    import json, struct, types
+    layouts = [l.get('id') for l in json.load(open(ROOT + '/data/layouts/layouts.json'))['layouts']]
+    alt = g.grid
+    def grid(self):                                # geladene Karte (Ebbe/Flut); Wasser (Ebene 1) zu Fuss gesperrt
+        w, h, v = alt()
+        if self.map() == 'Wattenhaven':
+            l = self.lay[layouts[self.u(self.sb1() + 50, 2) - 1]]
+            v = struct.unpack(f'<{w*h}H', open(ROOT + '/' + l['blockdata_filepath'], 'rb').read())
+        if self.map() in ('Wattenhaven', 'Rungholt'):
+            v = tuple(x | (1 << 10) if x >> 12 == 1 else x for x in v)
+        return w, h, v
+    g.grid = types.MethodType(grid, g)
+    def talk(x, y, k, n=4, name=None):
+        g.goto(x, y); g.run(20)
+        for _ in range(3):
+            g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+            if g.scripting(): break
+        g.mash(shots=(name, n) if name else None)
+    for _ in range(8):
+        if g.map() == 'Wattenhaven': break
+        g.goto(0, 16) if g.map() == 'Wanderduenen' else None; g.step(LEFT); g.run(10)
+        if not g.free(): g.mash()
+    g.run(40); g.goto(31, 7); cross(g, UP, 'MossdeepCity_House2'); g.run(60)
+    for _ in range(3):
+        if g.var(STORY) >= 42: break
+        talk(4, 5, UP, 6, 'smilla_furt')
+    assert g.var(STORY) == 42, g.var(STORY)
+    g.goto(4, 7); cross(g, DOWN, 'Wattenhaven'); g.run(60)
+    talk(20, 13, UP); g.run(60); g.mash()           # GEZEITENUHR: Ebbe (Ja ist vorgewaehlt)
+    assert g.flag(0x285), 'keine Ebbe'
+    g.goto(17, 13); g.goto(2, 12); g.step(LEFT); g.run(30)
+    for _ in range(80):
+        if g.map() == 'Rungholt': break
+        g.key(A, 3, 20)
+    g.run(120); g.mash(shots=('rungholt_ankunft', 4))
+    assert g.map() == 'Rungholt' and g.var(STORY) == 43, (g.map(), g.var(STORY))
+    g.cmd('F /tmp/rungholt.state'); status('in RUNGHOLT')
+    talk(31, 9, LEFT, 6, 'tede')
+    assert g.var(STORY) == 44, g.var(STORY)
+    status('v2.6 fertig (RUNGHOLT, TEDE)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

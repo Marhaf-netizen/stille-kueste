@@ -1,6 +1,6 @@
 # v2.5.20: FAHRRAD ab spielstaende/24_bergrand.sav (Orden 3, KLIPPENPFAD): ROLF im FAHRRADLADEN, Zettel am Brett
 # im FUNKRAUM von ANKERBRUECK, FLITZ im WUENSCHELWALD, Lohn FAHRRAD, Aufsteigen (registriert, SELECT).
-# -> spielstaende/47_fahrrad.sav   (Hilfen wie feenwald_test.py; mit DEBUG=1)
+# -> spielstaende/48_fahrrad.sav   (Hilfen wie feenwald_test.py; mit DEBUG=1)
 # Der Test setzt Orden 2 und lehrt das erste POKeMON ZERSCHNEIDER (direkt im Speicher), schneidet das
 # Gestruepp am Eingang, kaempft gegen die fuenf Trainer, setzt FLAG_CHANTI_EVOLI (wie nach dem UHLENWALD),
 # kaempft im FEENWALD gegen CHANTI (Kampf 2), liest den Text am Teich und sammelt wilde POKeMON
@@ -198,7 +198,7 @@ flags = g.u(g.sym['gPlayerAvatar'], 1)
 check(flags & 6 != 0 and g.map() == 'Ankerbrueck', f'auf dem FAHRRAD in ANKERBRUECK (Avatar-Flags {flags:#x})')
 for k in (RIGHT, RIGHT, RIGHT, UP, UP): g.step(k); g.run(5)
 g.shot('fahrrad')
-sichere(g, HIER + '/spielstaende/47_fahrrad.sav')
+sichere(g, HIER + '/spielstaende/48_fahrrad.sav')
 print('Spielstand gesichert:', g.map(), g.pos(), flush=True)
 g.p.kill()
 print('FEHLER:', fehler if fehler else 'keine', flush=True)
