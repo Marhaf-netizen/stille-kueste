@@ -49,7 +49,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 42_pflegestation.sav | WATTENHAVEN (28,24) vor der Tür der Pflegestation, falsche Pflegestation gelöst: KNUDSEN besiegt und abgeführt, HYDROPI Lv 20 im Team, TOMKE im FUNKRAUM hat erzählt (v2.5.14, aus `pflegestation_test.py`, Start 17) | 41 |
 | 43_angeln.sav | WATTENHAVEN (24,24) über dem Anleger, ANGEL (per Speicher wie von HINRICH) und PROFIANGEL vom Angler, ein geangeltes KARPADOR im Team (v2.5.15, aus `angeln_test.py` B, Start 42) | 41 |
 | 44_chanti.sav | UHLENWALD (16,10) auf der Lichtung unter CHANTIs Platz, CHANTI besiegt, EVOLI Lv 10 im Team (v2.5.16, aus `chanti_test.py`, Start 10) | 16 |
-| 45_feenwald.sav | FEENWALD (19,13) auf dem Platz vor dem Teich, BLÜTENPFAD mit allen fünf Trainern gespielt, CHANTI (Kampf 2) besiegt; Orden 2 und ZERSCHNEIDER (Attacke 1) vom Test gesetzt, FLAG\_CHANTI\_EVOLI gesetzt, aber kein EVOLI im Team (v2.5.17, aus `feenwald_test.py`, Start 03) | 18 |
+| 45_feenwald.sav | FEENWALD (20,13) auf dem Platz vor dem Teich unter CHANTI, BLÜTENPFAD mit allen fünf Trainern gespielt, CHANTI (Kampf 2, seit v2.5.17.1 mit QUAPSEL und TOGETIC) besiegt; Orden 2 und ZERSCHNEIDER (Attacke 1) vom Test gesetzt, FLAG\_CHANTI\_EVOLI gesetzt, aber kein EVOLI im Team (v2.5.17, aus `feenwald_test.py`, Start 03) | 18 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

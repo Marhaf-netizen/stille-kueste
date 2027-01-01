@@ -64,7 +64,7 @@ ROUTEN = [
     ('IRRLICHTMOOR', [(14, 8), (15, 8), (16, 8), (16, 7)], 'MAPSEC_ROUTE_113', 'weg'),
     ('WINDHEIDE', [(16, 5)], 'MAPSEC_ROUTE_119', 'weg'),
     ('SALZGROTTE', [(16, 4)], 'MAPSEC_RUSTURF_TUNNEL', 'hoehle'),   # v2.5.13.2, zwischen Windheide und Funkhoehe
-    ('UHLENWALD', [(c, 11) for c in range(14, 20)], 'MAPSEC_PETALBURG_WOODS', 'weg'),   # v2.3.13
+    ('WÜNSCHELWALD', [(c, 11) for c in range(14, 20)], 'MAPSEC_PETALBURG_WOODS', 'weg'),   # v2.3.13
     ('BLÜTENPFAD', [(14, 9), (15, 9), (16, 9)], 'MAPSEC_ROUTE_117', 'weg'),   # v2.5.17, östlich von Fennhusen
     ('FEENWALD', [(17, 9)], 'MAPSEC_ROUTE_116', 'weg'),   # v2.5.17
     ('SEEWEG', [(15, 3), (14, 3), (13, 3)], 'MAPSEC_ROUTE_105', 'wasser'),   # v2.4, mit KLIPPs LAPRAS

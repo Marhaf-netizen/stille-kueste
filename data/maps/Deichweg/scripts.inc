@@ -142,7 +142,7 @@ Deichweg_Text_Schild:
 	.string "Süden: ANKERBRÜCK$"
 
 Deichweg_Text_SchildUhlenwald:
-	.string "Osten: UHLENWALD\p"
+	.string "Osten: WÜNSCHELWALD\p"
 	.string "Darunter, in alter Schrift\n"
 	.string "eingeritzt: “Wer zum Hain will,\l"
 	.string "lässt das Meer hinter sich.”$"

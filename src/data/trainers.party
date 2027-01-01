@@ -8167,13 +8167,21 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Moonlight
 - Double Slap
 
-Togekiss (F)
+Togetic (F)
 Level: 21
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
-- Air Slash
 - Fairy Wind
 - Ancient Power
 - Yawn
+- Metronome
+
+Poliwag (F)
+Level: 20
+IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
+- Bubble Beam
+- Hypnosis
+- Double Slap
+- Water Gun
 
 Sylveon (F)
 Level: 22

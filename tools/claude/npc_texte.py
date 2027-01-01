@@ -382,7 +382,7 @@ fig('Julian', 'Uhlenwald', 'Uhlenwald_Text_JulianPost', {0: [
     'JULIAN: Wenn du das BAUZ siehst, sag ihm, dass ich es vermisse.|Meine Wohnung nicht.',
 ]}, kampf=True)
 fig('Lasse', 'Uhlenwald', 'Uhlenwald_Text_LassePost', {0: [
-    'LASSE: Mein Opa sagt, im Uhlenwald verläuft man sich nicht. Der Wald verläuft sich um einen herum.',
+    'LASSE: Mein Opa sagt, im Wünschelwald verläuft man sich nicht. Der Wald verläuft sich um einen herum.',
     'LASSE: Ganz hinten wohnen Leute in den Bäumen. Echt jetzt. Die reden mit keinem.',
     'LASSE: HORNLIU sticht. Aber nur, wenn man es an der Nase packt. Frag nicht.',
 ]}, kampf=True)

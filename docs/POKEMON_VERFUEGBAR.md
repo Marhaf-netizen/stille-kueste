@@ -8,11 +8,11 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | --- | --- | --- |
 | Krabby | vom Vater, Startszene in Grauwasser | 5 |
 | Abra | LENE in Ankerbrück, wenn man ihr vermisstes ABRA aus der Nebelgrotte bringt (Vermisstenauftrag, freiwillig; Originaltrainerin LENE) | 10 |
-| Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Uhlenwald) | 10 |
+| Bisasam, Geckarbor, Chelast oder Endivie (einer zur Wahl) | VATER EIK in LINDENHAG nach der Prüfung der Harmonie (v2.3.14, freiwillig, hinter dem Wünschelwald) | 10 |
 | Feurigel, Panflam oder Flemmli (eines zur Wahl) | HARDER in seiner Hütte in der WINDHEIDE nach der Sturmnacht (v2.5.13, freiwillig, ab Orden 3, zwei Kämpfe gegen Kutten; Spieler ist Originaltrainer, bei vollem Team in den PC) | 20 |
 | Schiggy, Hydropi oder Plinfa (eines zur Wahl) | KOMMISSAR LORENZEN im Hinterraum von KNUDSENs falscher Pflegestation in WATTENHAVEN nach dem Kampf gegen KNUDSEN (v2.5.14, freiwillig, zwei Hinweise: SPENDENLISTE und Matrose TJARK; Spieler ist Originaltrainer, bei vollem Team in den PC; die anderen zwei kommen zu TOMKE) | 20 |
-| Bauz | ASS-TRAINER JULIAN im Uhlenwald nach dem Sieg (v2.3.18, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC) | 5 |
-| Evoli | NIEDLICH-TRAINERIN CHANTI auf der Lichtung im Uhlenwald nach dem Sieg (v2.5.16, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC); Entwicklungen mit Steinen, Zuneigung oder Ort je nach Item-Stand | 10 |
+| Bauz | ASS-TRAINER JULIAN im Wünschelwald nach dem Sieg (v2.3.18, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC) | 5 |
+| Evoli | NIEDLICH-TRAINERIN CHANTI auf der Lichtung im Wünschelwald nach dem Sieg (v2.5.16, freiwillig, einmalig; Spieler ist Originaltrainer, bei vollem Team in den PC); Entwicklungen mit Steinen, Zuneigung oder Ort je nach Item-Stand | 10 |
 | Glumanda (Easter Egg) | KLIPPENPFAD, Nische im Fels hinter dem hohen Gras: zurückgelassen von ULF; mit dem Ball aus ULFs Kutte (Kampf in Ankerbrück, nur mit dem POKéMON des Vaters im Team) aufnehmen (v2.4.1, freiwillig, einmalig; Originaltrainer ULF, versteckte Fähigkeit SOLARKRAFT, 1 KP, bei vollem Team in den PC) | 5 |
 | Lapras (geliehen) | KLIPP auf der Funkhöhe (v2.4, Story; Originaltrainer KLIPP, lässt sich nicht freilassen) | 20 (bis v2.5.12.1: 30) |
 | zufällig aus dem Strandgut-Pool (siehe unten) | TOMKE im FUNKRAUM jedes Centers, 10.000 P je Spende, ab Orden 1 | 5 × Orden |
@@ -25,7 +25,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Klippenpfad | Meikro, Kleptifux, Wingull, Wuffels, Spoink | 5–8 |
 | Nebelgrotte | Zubat, Gruff, Bithora, Muschas, selten Quabbel | 7–10 |
 | Deichweg | Voltilamm, Wolly, Kleptifux, Wuffels, Wingull | 9–12 (bis v2.4: 12–15) |
-| Uhlenwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 10–13 (bis v2.4: 13–17) |
+| Wünschelwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 10–13 (bis v2.4: 13–17) |
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
 | Blütenpfad (v2.5.17, freiwillig östlich von Fennhusen, ZERSCHNEIDER) | Flabébé, Pummeluff, Wommel, Snubbull, Pii, selten Parfi und Flauschling | 15–19 |
 | Feenwald (v2.5.17, hinter dem Blütenpfad) | Piepi, Flauschling, Parfi, Togepi, Wonneira, Wommel, Flabébé, Pummeluff, selten Chaneira | 17–20 |
@@ -37,7 +37,7 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Wattenhaven (v2.5, beim Surfen im Hafen und bei Flut über dem Watt) | Tentacha, Wailmer, Normifin, Pelipper, selten Tentoxa | 24–28 (bis v2.5.13: 26–30) |
 | Wanderdünen (v2.5.1, im Sand) | Sandan, Knacklion, Hippopotas, Sankabuh, selten Kabuto und Schilterus, sehr selten Aerodactyl | 26–30 (bis v2.5.13: 32–36) |
 
-Zusammen 57 Arten (49 wild; seit v2.5.13.2 dazu neun neue aus der Salzgrotte: Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel; dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Uhlenwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe; seit v2.5.16 Evoli von CHANTI im Uhlenwald (Lv 10), dazu nur gesehen bei ihr: Pummeluff, Pii, Feelinara.
+Zusammen 57 Arten (49 wild; seit v2.5.13.2 dazu neun neue aus der Salzgrotte: Golbat, Kleinstein, Georok, Paras, Parasek, Nasgnet, Piepi, Lunastein, Sonnfel; dazu Krabby, Abra, Bauz von JULIAN, das geliehene Lapras und die vier Starter aus Lindenhag, von denen man in einem Spiel nur einen bekommt). Dazu über Entwicklung schon erreichbar: Safcon, Smettbo, Kokuna, Bibor, Schaloko, Papinella, Panekon, Pudox, Duflor, Ultrigaria, Blanas (Level-Entwicklungen der Arten aus dem Wünschelwald), seit v2.3.14 mit dem BLATTSTEIN aus Lindenhag (einer im Spiel) eine von Giflor, Sarzenia oder Tengulist, dazu die Level-Entwicklungen des gewählten Starters: Bisaknosp und Bisaflor, Reptain und Gewaldro, Chelcarain und Chelterrar oder Lorblatt und Meganie; seit v2.3.18 Arboretoss (Lv 17) und Silvarro (Lv 34) aus dem BAUZ von JULIAN. Nur gesehen (im Kampf, v2.3.18): Arboretoss bei JULIAN, Relaxo bei CHRISTIAN auf der Funkhöhe; seit v2.5.16 Evoli von CHANTI im Wünschelwald (Lv 10), dazu nur gesehen bei ihr: Pummeluff, Pii, Feelinara.
 
 ## Angeln (v2.5.15)
 
@@ -58,7 +58,7 @@ TOMKE gibt gegen 10.000 P ein zufälliges Pokémon aus diesem Pool, auf Level 5 
 
 ## Was noch fehlt (Typen ohne fangbares Pokémon)
 
-- **PFLANZE** und **KÄFER**: seit v2.3.13 im Uhlenwald (freiwillige Abzweigung vom Deichweg), seit v2.3.14 dazu ein PFLANZE-Starter nach der Prüfung der Harmonie in Lindenhag. Volbeat und Illumise gibt es dort immer (selten), nicht nur nachts: Die Tageszeit-Tabellen (`OW_TIME_OF_DAY_ENCOUNTERS`) sind aus, und die Uhr steht ohnehin meist auf Story-Zeit.
+- **PFLANZE** und **KÄFER**: seit v2.3.13 im Wünschelwald (freiwillige Abzweigung vom Deichweg), seit v2.3.14 dazu ein PFLANZE-Starter nach der Prüfung der Harmonie in Lindenhag. Volbeat und Illumise gibt es dort immer (selten), nicht nur nachts: Die Tageszeit-Tabellen (`OW_TIME_OF_DAY_ENCOUNTERS`) sind aus, und die Uhr steht ohnehin meist auf Story-Zeit.
 - **FEUER**: erst im Glutmoor (v2.9.1).
 - **FEE**: seit v2.5.13.2 Piepi in der Salzgrotte.
 - **EIS**, **DRACHE**: gar nicht. Eis kommt mit der Schneeheide (Akt 3).

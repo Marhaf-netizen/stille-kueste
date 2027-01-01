@@ -57,7 +57,7 @@ Feenwald_Text_ChantiIntro:
 
 Feenwald_Text_ChantiDefeat:
 	.string "Neiiin! Dabei hab ich jetzt\n"
-	.string "sogar TOGEKISS dabei!$"
+	.string "sogar TOGETIC dabei!$"
 
 Feenwald_Text_ChantiDanach:
 	.string "CHANTI: Es soll am Wasserfall\n"

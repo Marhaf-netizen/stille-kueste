@@ -3194,9 +3194,9 @@ Zufall_Text_Julian_0_4:
 
 Zufall_Text_Lasse_0_0:
 	.string "LASSE: Mein Opa sagt, im\n"
-	.string "Uhlenwald verläuft man sich\l"
-	.string "nicht. Der Wald verläuft sich\l"
-	.string "um einen herum.$"
+	.string "Wünschelwald verläuft man\l"
+	.string "sich nicht. Der Wald\l"
+	.string "verläuft sich um einen herum.$"
 
 Zufall_Text_Lasse_0_1:
 	.string "LASSE: Ganz hinten wohnen\n"
