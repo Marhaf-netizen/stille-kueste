@@ -70,6 +70,7 @@ for y in range(14, 27):
 for y in (6, 7):
     for x in (4, 5, 6): G[y][x] = '~'
 CENTER, LADEN, TAUCHER, FISCHER = (20, 3), (25, 3), (30, 3), (29, 13)
+PFLEGE = (27, 20)   # v2.5.14: KNUDSENs "Pflegestation fuer Meeres-POKeMON" am Hafen, Tuer (28,23)
 
 def at(x, y): return G[min(max(y, 0), H - 1)][min(max(x, 0), W - 1)]
 WASSER = '~wC'
@@ -131,11 +132,12 @@ stamp(*CENTER, [r4(0x048), r4(0x050), r4(0x058), r4(0x060)], {0x061})           
 stamp(*LADEN, [[0x028, 0x029, 0x029, 0x02B], r4(0x030), r4(0x038), [0x060, 0x041, 0x042, 0x043]], {0x041})  # Laden
 stamp(*TAUCHER, HAUS, {0x2DC})                                                                         # Taucherhaus
 stamp(*FISCHER, HAUS, {0x2DC})                                                                         # Fischerhaus
+stamp(*PFLEGE, HAUS, {0x2DC})                                                                          # Pflegestation (v2.5.14)
 for x, y in ((24, 6), (33, 9), (21, 18), (28, 16)): put(x, y, 0x003)                                   # Schilder
 for x, y in ((19, 10), (20, 10), (21, 10), (19, 16), (20, 16), (33, 14), (33, 15), (27, 10), (28, 10)): put(x, y, 0x004, 0)  # Blumen (v2.5.13.1: (32,15) lag im Fischerhaus, jetzt (33,14))
 for x, y, m in ((32, 19, 0x33E), (33, 19, 0x33F), (33, 20, 0x20C), (19, 23, 0x33F), (20, 23, 0x33E), (19, 22, 0x20C)):
     put(x, y, m)                                                                                       # Kisten
-for x, y in ((22, 24), (27, 24), (31, 24), (19, 20)): put(x, y, 0x32D)                                 # Poller
+for x, y in ((22, 24), (31, 24), (19, 20)): put(x, y, 0x32D)                                          # Poller ((27,24) seit v2.5.14 weg: vor der Pflegestation)
 def schiff(x, y): stamp(x, y, [[0x338, 0x339, 0x33A], [0x340, 0x341, 0x342], [0x348, 0x349, 0x34A]])
 schiff(29, 27); schiff(14, 28)
 for i, j in ((2, 31), (13, 34), (30, 33), (6, 37)):                                                             # Felsen im Hafen
@@ -176,5 +178,5 @@ def schreibe(name, K):
 schreibe('Wattenhaven', FLUT); schreibe('Wattenhaven_Ebbe', E)
 tuer = lambda p, dx, dy: (p[0] + dx, p[1] + dy)
 print('Wattenhaven', W, 'x', H, '| Center-Tuer', tuer(CENTER, 1, 3), 'Laden-Tuer', tuer(LADEN, 1, 3),
-      'Taucherhaus-Tuer', tuer(TAUCHER, 1, 3), 'Fischerhaus-Tuer', tuer(FISCHER, 1, 3))
+      'Taucherhaus-Tuer', tuer(TAUCHER, 1, 3), 'Fischerhaus-Tuer', tuer(FISCHER, 1, 3), 'Pflegestation-Tuer', tuer(PFLEGE, 1, 3))
 print('Sandfelder bei Ebbe:', sum(1 for y in range(H) for x in range(W) if sand(x, y)))

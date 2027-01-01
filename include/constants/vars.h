@@ -404,4 +404,8 @@
 #define VAR_AUFTRAG_BRUNO   VAR_UNUSED_0x40F7   // FUKANO BRUNO von OKKE, Fennhusen
 #define VAR_AUFTRAG_BENNO   VAR_UNUSED_0x40F8   // BENNO, Funkhoehe (Windheide); 3 = Lohn: baut den WESENSUMFORMER ein
 
+// v2.5.14: Die falsche Pflegestation: 0 nichts, 1 KNUDSEN in den Hinterraum geflohen (Tuer offen),
+// 2 KNUDSEN besiegt und abgefuehrt (Wahl offen), 3 Junges erhalten
+#define VAR_PFLEGE VAR_UNUSED_0x40F9
+
 #endif // GUARD_CONSTANTS_VARS_H

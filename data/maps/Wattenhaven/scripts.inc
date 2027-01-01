@@ -165,6 +165,61 @@ Wattenhaven_EventScript_Fischer::
 	msgbox Wattenhaven_Text_Fischer, MSGBOX_NPC
 	end
 
+@ v2.5.14: Matrose JANNES am Kai (22,21), Hinweis fuer die falsche Pflegestation (FLAG_PFLEGE_HINWEIS_JANNES).
+Wattenhaven_EventScript_Jannes::
+	lock
+	faceplayer
+	goto_if_ge VAR_PFLEGE, 2, Wattenhaven_EventScript_JannesDanach
+	goto_if_set FLAG_PFLEGE_HINWEIS_JANNES, Wattenhaven_EventScript_JannesNochmal
+	msgbox Wattenhaven_Text_Jannes, MSGBOX_DEFAULT
+	setflag FLAG_PFLEGE_HINWEIS_JANNES
+	goto_if_unset FLAG_PFLEGE_HINWEIS_LISTE, Wattenhaven_EventScript_JannesEnde
+	msgbox Wattenhaven_Text_JannesListe, MSGBOX_DEFAULT
+Wattenhaven_EventScript_JannesEnde:
+	release
+	end
+
+Wattenhaven_EventScript_JannesNochmal:
+	msgbox Wattenhaven_Text_JannesNochmal, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_EventScript_JannesDanach:
+	msgbox Wattenhaven_Text_JannesDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Wattenhaven_Text_Jannes:
+	.string "JANNES: Ich fahr zur See, Monate\n"
+	.string "am Stück. Mein SEEPER hab ich\l"
+	.string "solange zu KNUDSEN gegeben.\p"
+	.string "In seine Pflegestation, da\n"
+	.string "vorn am Hafen.\p"
+	.string "Jetzt bin ich zurück, und er\n"
+	.string "sagt, es ist im Meer. Einfach\l"
+	.string "weggeschwommen.\p"
+	.string "Aber ein Kumpel hat ein SEEPER\n"
+	.string "bei einem Sammler gesehen. Mit\l"
+	.string "meinem roten Band an der Flosse!\p"
+	.string "Verkauft hat er es. Ich hab's\n"
+	.string "der Polizei gemeldet …$"
+
+Wattenhaven_Text_JannesListe:
+	.string "Eine Spendenliste mit “Herr\n"
+	.string "SEEPER, 12.000 P”? Das war\l"
+	.string "mein SEEPER! Das war der Preis!$"
+
+Wattenhaven_Text_JannesNochmal:
+	.string "JANNES: Die Polizei wollte\n"
+	.string "jemanden schicken. Hoffentlich\l"
+	.string "bald.$"
+
+Wattenhaven_Text_JannesDanach:
+	.string "JANNES: Der KOMMISSAR weiß\n"
+	.string "jetzt, wer mein SEEPER hat.\p"
+	.string "Er holt es zurück, sagt er.\n"
+	.string "Danke dir!$"
+
 Wattenhaven_EventScript_Alte::
 	msgbox Wattenhaven_Text_Alte, MSGBOX_NPC
 	end

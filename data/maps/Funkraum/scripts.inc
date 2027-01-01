@@ -494,6 +494,7 @@ Funkraum_EventScript_Pflegerin::
 	msgbox Funkraum_Text_PflegerinIntro, MSGBOX_DEFAULT
 	setflag FLAG_UNUSED_0x046
 Funkraum_EventScript_PflegerinFrage:
+	call_if_ge VAR_PFLEGE, 3, Funkraum_EventScript_PflegerinWattenhaven
 	special Strandgut_Pruefen
 	goto_if_eq VAR_RESULT, 0, Funkraum_EventScript_PflegerinKeinOrden
 	goto_if_eq VAR_RESULT, 1, Funkraum_EventScript_PflegerinVoll
@@ -652,3 +653,19 @@ Funkraum_Text_PflegerinKeinGeld:
 Funkraum_Text_PflegerinNein:
 	.string "Schon gut. Ich bin hier.\n"
 	.string "Jeden Tag.$"
+
+@ v2.5.14: Nach der falschen Pflegestation erzaehlt TOMKE einmal von den zwei Jungen, die LORENZEN gebracht hat.
+Funkraum_EventScript_PflegerinWattenhaven:
+	goto_if_set FLAG_PFLEGE_TOMKE, Funkraum_EventScript_PflegerinWattenhavenEnde
+	setflag FLAG_PFLEGE_TOMKE
+	msgbox Funkraum_Text_PflegerinWattenhaven, MSGBOX_DEFAULT
+Funkraum_EventScript_PflegerinWattenhavenEnde:
+	return
+
+Funkraum_Text_PflegerinWattenhaven:
+	.string "TOMKE: Ein KOMMISSAR hat mir\n"
+	.string "zwei Kleine aus WATTENHAVEN\l"
+	.string "gebracht. Aus engen Becken.\p"
+	.string "Die waren ganz verstört. Jetzt\n"
+	.string "fressen sie wieder. Langsam.\p"
+	.string "Gut, dass du da warst.$"

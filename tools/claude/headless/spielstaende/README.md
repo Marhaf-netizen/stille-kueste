@@ -46,6 +46,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 39_salzgrotte_umbau.sav | SALZGROTTE 1F (31,30) unter der neuen Felsstufe, Umbau durchlaufen: ZAUBERWASSER im Wassergang, TM SCHAUFLER und AP-PLUS aus den Taschen; erstes POKéMON kann ZERTRÜMMERER und STÄRKE (Attacke 3 und 4, von der Test-ROM gelehrt), KLIPPs LAPRAS im Team (v2.5.13.9, aus `salzgrotte_umbau_test.py`, Start 35; Test-ROM) | 36 |
 | 40_schrift_alten.sav | SALZGROTTE B1F (45,13) am Ende des Wassergangs über der offenen Nische, Punkt-Tafel (33,11) mit SCHRIFTLESER gelesen, still gestanden, GLÜCKS-EI aufgehoben; SCHRIFTLESER, ZERTRÜMMERER/STÄRKE (Attacke 3 und 4) und KLIPPs LAPRAS von der Test-ROM (v2.5.13.7, aus `schrift_alten_test.py` B, Start 35; Test-ROM) | 36 |
 | 41_salzgrotte_wasserfall.sav | SALZGROTTE B1F (40,6) am Ufer über dem neuen See im Stil der Meteorfälle, Wasserfall angesehen (Text gelesen); SCHRIFTLESER, ZERTRÜMMERER/STÄRKE und KLIPPs LAPRAS wie in Stand 40 (v2.5.13.8, aus `meteor_salz_test.py`, Start 40) | 36 |
+| 42_pflegestation.sav | WATTENHAVEN (28,24) vor der Tür der Pflegestation, falsche Pflegestation gelöst: KNUDSEN besiegt und abgeführt, HYDROPI Lv 20 im Team, TOMKE im FUNKRAUM hat erzählt (v2.5.14, aus `pflegestation_test.py`, Start 17) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

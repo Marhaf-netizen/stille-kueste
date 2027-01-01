@@ -1,0 +1,223 @@
+{
+  "id": "MAP_WATTENHAVEN_PFLEGESTATION",
+  "name": "Wattenhaven_Pflegestation",
+  "layout": "LAYOUT_PFLEGESTATION",
+  "music": "MUS_OCEANIC_MUSEUM",
+  "region": "REGION_HOENN",
+  "region_map_section": "MAPSEC_MOSSDEEP_CITY",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "local_id": "LOCALID_PFLEGE_KNUDSEN",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 7,
+      "y": 12,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Knudsen",
+      "flag": "FLAG_PFLEGE_KNUDSEN_VORN"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_LORENZEN",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 6,
+      "y": 17,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_PFLEGE_LORENZEN_VORN"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_KNUDSEN2",
+      "graphics_id": "OBJ_EVENT_GFX_FAT_MAN",
+      "x": 7,
+      "y": 6,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_PFLEGE_KNUDSEN_HINTEN"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_LORENZEN2",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_LorenzenHinten",
+      "flag": "FLAG_PFLEGE_LORENZEN_HINTEN"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_SCHIGGY",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(SQUIRTLE)",
+      "x": 2,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Schiggy",
+      "flag": "FLAG_PFLEGE_JUNGE_WEG"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_HYDROPI",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(MUDKIP)",
+      "x": 5,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Hydropi",
+      "flag": "FLAG_PFLEGE_JUNGE_WEG"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_PLINFA",
+      "graphics_id": "OBJ_EVENT_GFX_SPECIES(PIPLUP)",
+      "x": 8,
+      "y": 4,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Plinfa",
+      "flag": "FLAG_PFLEGE_JUNGE_WEG"
+    },
+    {
+      "local_id": "LOCALID_PFLEGE_OMA",
+      "graphics_id": "OBJ_EVENT_GFX_OLD_WOMAN",
+      "x": 2,
+      "y": 14,
+      "elevation": 3,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Oma",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_WATTENHAVEN",
+      "dest_warp_id": "4"
+    },
+    {
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_WATTENHAVEN_PFLEGESTATION",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 3,
+      "y": 7,
+      "elevation": 0,
+      "dest_map": "MAP_WATTENHAVEN_PFLEGESTATION",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 6,
+      "y": 17,
+      "elevation": 0,
+      "dest_map": "MAP_WATTENHAVEN",
+      "dest_warp_id": "4"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 5,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_PFLEGE",
+      "var_value": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Razzia"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 16,
+      "elevation": 3,
+      "var": "VAR_PFLEGE",
+      "var_value": "0",
+      "script": "Wattenhaven_Pflegestation_EventScript_Razzia"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Wattenhaven_Pflegestation_EventScript_Tuer"
+    },
+    {
+      "type": "sign",
+      "x": 6,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Wattenhaven_Pflegestation_EventScript_Liste"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 13,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Wattenhaven_Pflegestation_EventScript_Dose"
+    },
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Wattenhaven_Pflegestation_EventScript_Schaubecken"
+    },
+    {
+      "type": "sign",
+      "x": 9,
+      "y": 9,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
+      "script": "Wattenhaven_Pflegestation_EventScript_Schaubecken"
+    }
+  ]
+}

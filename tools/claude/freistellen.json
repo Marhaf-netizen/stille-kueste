@@ -64,6 +64,11 @@
  },
  "gTileset_Slateport": {
   "basis": 406,
-  "original": []
+  "original": [
+   720,
+   722,
+   32,
+   34
+  ]
  }
 }

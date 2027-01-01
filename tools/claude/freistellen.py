@@ -23,8 +23,8 @@ GEBAEUDE = {
     'LAYOUT_ANKERBRUECK': [(4, 6, 4, 4), (4, 13, 4, 4), (13, 6, 4, 4), (13, 13, 6, 5)],  # Center, Laden, Haus, Institut
     'LAYOUT_FENNHUSEN': [(2, 4, 4, 4), (2, 12, 4, 4), (13, 12, 4, 4), (18, 12, 4, 4)],  # Center, Laden, zwei Haeuser
     'LAYOUT_SALZHOEFT': [(3, 15, 4, 4), (12, 15, 4, 4)],                               # Center, Laden
-    'LAYOUT_WATTENHAVEN': [(20, 3, 4, 4), (25, 3, 4, 4), (30, 3, 4, 4), (29, 13, 4, 4)],  # Center, Laden, Taucher, Fischer
-    'LAYOUT_WATTENHAVEN_EBBE': [(20, 3, 4, 4), (25, 3, 4, 4), (30, 3, 4, 4), (29, 13, 4, 4)],
+    'LAYOUT_WATTENHAVEN': [(20, 3, 4, 4), (25, 3, 4, 4), (30, 3, 4, 4), (29, 13, 4, 4), (27, 20, 4, 4)],  # Center, Laden, Taucher, Fischer, Pflegestation (v2.5.14)
+    'LAYOUT_WATTENHAVEN_EBBE': [(20, 3, 4, 4), (25, 3, 4, 4), (30, 3, 4, 4), (29, 13, 4, 4), (27, 20, 4, 4)],
     'LAYOUT_WINDHEIDE': [(16, 11, 4, 4)],                                              # Glutstube
 }
 

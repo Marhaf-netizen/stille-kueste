@@ -9617,6 +9617,17 @@
       "border_filepath": "data/layouts/SalzgrotteB3F/border.bin",
       "blockdata_filepath": "data/layouts/SalzgrotteB3F/map.bin",
       "layout_version": "frlg_hoenn"
+    },
+    {
+      "id": "LAYOUT_PFLEGESTATION",
+      "name": "Pflegestation_Layout",
+      "width": 11,
+      "height": 18,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_OceanicMuseum",
+      "border_filepath": "data/layouts/Pflegestation/border.bin",
+      "blockdata_filepath": "data/layouts/Pflegestation/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }
