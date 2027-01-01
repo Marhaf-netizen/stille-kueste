@@ -489,3 +489,14 @@ Fennhusen_Text_Laterne3:
 	.string "neue Bohlen bis dahin.\p"
 	.string "Wenn der Weg frei ist, geh.\n"
 	.string "Und komm wieder, hörst du?$"
+
+@ v2.5.21: Schild vor dem Eingangshaus der MOOR-SAFARI
+Fennhusen_EventScript_SafariSchild::
+	msgbox Fennhusen_Text_SafariSchild, MSGBOX_SIGN
+	end
+
+Fennhusen_Text_SafariSchild:
+	.string "MOOR-SAFARI\n"
+	.string "Fangen im echten Moor!\p"
+	.string "Darunter ein Zettel:\n"
+	.string "WEGEN UMBAU GESCHLOSSEN.$"

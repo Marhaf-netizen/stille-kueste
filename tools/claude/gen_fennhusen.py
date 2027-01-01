@@ -106,7 +106,9 @@ HAUS = [[0x322, 0x323, 0x323, 0x324], [0x285, 0x286, 0x286, 0x287], [0x28D, 0x29
 HAEUSER = [(13, 12), (18, 12)]                         # Hannes Haus (verschlossen), HINNERKs Apotheke (v2.3.8)
 stamp(*HAEUSER[0], HAUS)
 stamp(*HAEUSER[1], HAUS, {0x2A5})                      # Tuer (19,15) begehbar, ON_LOAD sperrt sie vor der Quest
-put(6, 19, 0x003); put(10, 7, 0x003)                   # Schilder: Ortsschild, Kapelle
+put(6, 19, 0x003); put(10, 7, 0x003)
+# v2.5.21: Eingangshaus der MOOR-SAFARI am Waldrand unten rechts (16-19, 18-21), Tuer (17,21), Schild (15,18);
+# Zugang ueber einen Weg in Zeile 22 (x 12-19, General-Gras, darunter Kronen). In map.bin direkt eingesetzt.                   # Schilder: Ortsschild, Kapelle
 
 # ---------------------------------------------------------------- Moorkapelle 80x128 (5x8 Metatiles)
 PAL = [(115,197,164), (38,34,44), (176,168,152), (138,130,118), (98,92,86), (102,108,124), (74,78,94),
