@@ -407,5 +407,6 @@
 // v2.5.14: Die falsche Pflegestation: 0 nichts, 1 KNUDSEN in den Hinterraum geflohen (Tuer offen),
 // 2 KNUDSEN besiegt und abgefuehrt (Wahl offen), 3 Junges erhalten
 #define VAR_PFLEGE VAR_UNUSED_0x40F9
+#define VAR_AUFTRAG_SCHWALBINI VAR_UNUSED_0x40FA   // v2.5.20: SCHWALBINI von ROLF (0 unbekannt, 1 Zettel, 2 heimgeflogen, 3 FAHRRAD erhalten)
 
 #endif // GUARD_CONSTANTS_VARS_H

@@ -7296,6 +7296,22 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Medaillon,
     },
 
+    [ITEM_ZETTEL_SCHWALBINI] =   // v2.5.20
+    {
+        .name = ITEM_NAME("Zettel: SCHWALBINI"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "Vom VERMISSTENBRETT.\n"
+            "ROLF, FAHRRADLADEN in\n"
+            "ANKERBRÜCK."),
+        .importance = 1,
+        .pocket = POCKET_VERMISST,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_Zettel,
+        .iconPic = gItemIcon_Letter,
+        .iconPalette = gItemIconPalette_LavaCookieAndLetter,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

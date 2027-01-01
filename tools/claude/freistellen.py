@@ -20,7 +20,7 @@ STAND = root + '/tools/claude/freistellen.json'
 GEBAEUDE = {
     'LAYOUT_FUNKHOEHE': [(6, 1, 11, 8), (6, 10, 4, 4), (16, 10, 4, 4)],              # Station, Center, Laden
     'LAYOUT_GRAUWASSER': [(1, 7, 4, 4), (7, 5, 4, 4), (16, 11, 4, 4), (6, 13, 4, 4)],  # Center, drei Haeuser
-    'LAYOUT_ANKERBRUECK': [(4, 6, 4, 4), (4, 13, 4, 4), (13, 6, 4, 4), (13, 13, 6, 5)],  # Center, Laden, Haus, Institut
+    'LAYOUT_ANKERBRUECK': [(4, 6, 4, 4), (4, 13, 4, 4), (13, 6, 4, 4), (13, 13, 6, 5), (4, 19, 4, 4)],  # Center, Laden, Haus, Institut, Fahrradladen (v2.5.20)
     'LAYOUT_FENNHUSEN': [(2, 4, 4, 4), (2, 12, 4, 4), (13, 12, 4, 4), (18, 12, 4, 4)],  # Center, Laden, zwei Haeuser
     'LAYOUT_SALZHOEFT': [(3, 15, 4, 4), (12, 15, 4, 4)],                               # Center, Laden
     'LAYOUT_WATTENHAVEN': [(20, 3, 4, 4), (25, 3, 4, 4), (30, 3, 4, 4), (29, 13, 4, 4), (27, 20, 4, 4), (35, 3, 4, 4)],  # Center, Laden, Taucher, Fischer, Pflegestation (v2.5.14)

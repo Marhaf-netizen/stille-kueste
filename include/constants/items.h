@@ -1072,6 +1072,7 @@ enum __attribute__((packed)) Item
     ITEM_SCHRIFTLESER = 890,        // v2.5.1: KLIPPs Zusatzgeraet fuer den POKeDEX (SCHRIFT DER ALTEN)
     ITEM_DUENENKRAUT = 891,         // v2.5.1: Kraut aus den WANDERDUENEN fuer MAIK
     ITEM_MEDAILLON = 892,           // v2.5.12: VATERS MEDAILLON (Trage-Item, nur beim POKeMON des Vaters)
+    ITEM_ZETTEL_SCHWALBINI = 893,   // v2.5.20: Zettel von ROLF (FAHRRADLADEN in ANKERBRUECK)
 
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,

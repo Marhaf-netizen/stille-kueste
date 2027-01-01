@@ -1108,3 +1108,77 @@ Vermisst_Text_BennoDanach:
 	.string "Und die Leitung über die\n"
 	.string "Heide flick ich nur noch\l"
 	.string "bei Tag.$"
+
+@ ---------------------------------------------------------------- SCHWALBINI FLITZ von ROLF (v2.5.20)
+@ Zettel ab Orden 2 am Brett von ANKERBRÜCK; FLITZ sitzt im WÜNSCHELWALD (8,14). Mit Zettel erkennt
+@ der Spieler ihn, ruft ihn beim Namen, und FLITZ fliegt allein heim (Stand 2). ROLF schenkt das FAHRRAD.
+
+Vermisst_EventScript_BrettSchwalbini::
+	setvar VAR_0x8004, ITEM_ZETTEL_SCHWALBINI
+	goto_if_ge VAR_AUFTRAG_SCHWALBINI, 3, Vermisst_EventScript_BrettSchwalbiniFertig
+	goto_if_ge VAR_AUFTRAG_SCHWALBINI, 1, Vermisst_EventScript_Leer
+	msgbox Funkraum_Text_AnkerSchwalbini, MSGBOX_DEFAULT
+	call Vermisst_EventScript_Abnehmen
+	call_if_eq VAR_RESULT, TRUE, Vermisst_EventScript_SchwalbiniGenommen
+	return
+
+Vermisst_EventScript_SchwalbiniGenommen:
+	setvar VAR_AUFTRAG_SCHWALBINI, 1
+	return
+
+Vermisst_EventScript_BrettSchwalbiniFertig:
+	msgbox Vermisst_Text_StempelSchwalbini, MSGBOX_DEFAULT
+	return
+
+Vermisst_EventScript_Schwalbini::
+	lock
+	playmoncry SPECIES_TAILLOW, CRY_MODE_NORMAL
+	waitmoncry
+	checkitem ITEM_ZETTEL_SCHWALBINI
+	goto_if_eq VAR_RESULT, FALSE, Vermisst_EventScript_SchwalbiniFremd
+	faceplayer
+	msgbox Vermisst_Text_SchwalbiniErkannt, MSGBOX_DEFAULT
+	closemessage
+	playmoncry SPECIES_TAILLOW, CRY_MODE_NORMAL
+	applymovement LOCALID_UHLEN_FLITZ, Vermisst_Movement_FlitzFliegt
+	waitmovement 0
+	removeobject LOCALID_UHLEN_FLITZ
+	setflag FLAG_VERMISST_SCHWALBINI
+	setvar VAR_AUFTRAG_SCHWALBINI, 2
+	msgbox Vermisst_Text_SchwalbiniWeg, MSGBOX_DEFAULT
+	release
+	end
+
+Vermisst_EventScript_SchwalbiniFremd:
+	msgbox Vermisst_Text_SchwalbiniFremd, MSGBOX_DEFAULT
+	release
+	end
+
+Vermisst_Movement_FlitzFliegt:
+	jump_in_place_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+Vermisst_Text_StempelSchwalbini:
+	.string "VERMISST: SCHWALBINI.\p"
+	.string "Quer darüber ein Stempel in\n"
+	.string "roter Farbe: GEFUNDEN.$"
+
+Vermisst_Text_SchwalbiniFremd:
+	.string "Ein SCHWALBINI. Es sieht dich\n"
+	.string "an, als würde es auf etwas\l"
+	.string "warten.$"
+
+Vermisst_Text_SchwalbiniErkannt:
+	.string "Rote Kehle, ein Ring am Bein …\n"
+	.string "Das ist FLITZ vom Zettel!\p"
+	.string "{PLAYER} ruft: “FLITZ! ROLF\n"
+	.string "wartet auf dich!”$"
+
+Vermisst_Text_SchwalbiniWeg:
+	.string "FLITZ zwitschert und fliegt\n"
+	.string "über die Bäume davon.\p"
+	.string "Richtung Westen. Richtung\n"
+	.string "ANKERBRÜCK.$"

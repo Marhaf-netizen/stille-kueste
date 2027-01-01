@@ -13,6 +13,7 @@ Uhlenwald_MapScripts::
 
 Uhlenwald_OnTransition:
 	call Grauwasser_EventScript_SetTime
+	special Vermisst_Figuren   @ v2.5.20: SCHWALBINI von ROLF
 	end
 
 @ ---------------------------------------------------------------

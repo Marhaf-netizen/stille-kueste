@@ -32,6 +32,7 @@ extern const u8 Funkraum_Text_FennFlocke[];
 extern const u8 Funkraum_Text_FennBruno[];
 extern const u8 Funkraum_Text_FunkBenno[];
 extern const u8 Glumanda_Text_Zettel[];   // v2.4.1, data/scripts/glumanda.inc
+extern const u8 Funkraum_Text_AnkerSchwalbini[];   // v2.5.20
 void Trittbrett_Figuren(void);
 
 const u8 *Vermisst_ZettelText(u32 itemId)
@@ -50,6 +51,7 @@ const u8 *Vermisst_ZettelText(u32 itemId)
     case ITEM_ZETTEL_BRUNO:  return Funkraum_Text_FennBruno;
     case ITEM_ZETTEL_BENNO:  return Funkraum_Text_FunkBenno;
     case ITEM_ZETTEL_ULF:    return Glumanda_Text_Zettel;
+    case ITEM_ZETTEL_SCHWALBINI: return Funkraum_Text_AnkerSchwalbini;   // v2.5.20
     }
     return NULL;
 }
@@ -80,6 +82,9 @@ void Vermisst_Figuren(void)
     Zeige(FLAG_VERMISST_JORK_LAGER, VarGet(VAR_AUFTRAG_JORK) < 2);
     Zeige(FLAG_VERMISST_JORK_HEIM, VarGet(VAR_AUFTRAG_JORK) >= 2 && !nacht);
     Trittbrett_Figuren();                             // v2.3.8: Fennhusen und HINNERKs Keller
+    // v2.5.20: SCHWALBINI von ROLF sitzt im WUENSCHELWALD (ab Orden 2), danach im FAHRRADLADEN
+    Zeige(FLAG_VERMISST_SCHWALBINI, FlagGet(FLAG_BADGE02_GET) && VarGet(VAR_AUFTRAG_SCHWALBINI) < 2);
+    Zeige(FLAG_VERMISST_SCHWALBINI_HEIM, VarGet(VAR_AUFTRAG_SCHWALBINI) >= 2);
     // v2.3.9: BENNO versteckt sich in der Windheide (ab Akt 2), danach zu Hause in der Funkhoehe;
     // in der Basis steht er nur, bis der WESENSUMFORMER eingebaut ist.
     Zeige(FLAG_VERMISST_BENNO, story >= 33 && VarGet(VAR_AUFTRAG_BENNO) < 2);

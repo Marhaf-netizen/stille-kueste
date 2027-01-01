@@ -171,6 +171,7 @@ Funkraum_EventScript_BrettAnker:
 	msgbox Funkraum_Text_AnkerZobiris, MSGBOX_DEFAULT
 	call_if_ge VAR_UNUSED_0x404E, 9, Funkraum_EventScript_AnkerMarke
 	call Vermisst_EventScript_BrettAbra
+	call_if_set FLAG_BADGE02_GET, Vermisst_EventScript_BrettSchwalbini   @ v2.5.20
 	releaseall
 	end
 
@@ -403,6 +404,18 @@ Funkraum_Text_AnkerAbra::
 	.string "“Es findet sonst immer heim.\n"
 	.string "Immer.”\p"
 	.string "Finderlohn: 2.000 P.$"
+
+Funkraum_Text_AnkerSchwalbini::
+	.string "VERMISST: SCHWALBINI\n"
+	.string "Kleiner Vogel, rote Kehle,\l"
+	.string "hört auf den Namen FLITZ.\p"
+	.string "Ist bei einer Probefahrt über\n"
+	.string "den DEICHWEG davongeflogen.\l"
+	.string "Richtung Osten, in den Wald.\p"
+	.string "Es sucht: ROLF, FAHRRADLADEN\n"
+	.string "am Kai von ANKERBRÜCK.\p"
+	.string "Finderlohn: etwas mit zwei\n"
+	.string "Rädern.$"
 
 Funkraum_Text_FennFiete:
 	.string "VERMISST: FIETE\n"
