@@ -88,7 +88,9 @@ const u16 gTilesetPalettes_Rustboro[][16] =
     INCGFX_U16("data/tilesets/secondary/rustboro/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Dewford[] = INCGFX_U32("data/tilesets/secondary/dewford/tiles.png", ".4bpp.fastSmol", "-num_tiles 503 -Wnum_tiles");
+// Stille Kueste v2.8: unkomprimiert (Baum am DEICHWEG war im Emulator John GBA nach dem Entpacken teils verpixelt);
+// 512 Kacheln, die Metatiles nutzen Kacheln bis zur letzten (Index 511).
+const u32 gTilesetTiles_Dewford[] = INCGFX_U32("data/tilesets/secondary/dewford/tiles.png", ".4bpp", "-num_tiles 512 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Dewford[][16] =
 {

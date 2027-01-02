@@ -65,7 +65,7 @@ const struct Tileset gTileset_Rustboro =
 
 const struct Tileset gTileset_Dewford =
 {
-    .isCompressed = TRUE,
+    .isCompressed = FALSE,   // Stille Kueste v2.8, siehe graphics.h
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Dewford,
     .palettes = gTilesetPalettes_Dewford,
