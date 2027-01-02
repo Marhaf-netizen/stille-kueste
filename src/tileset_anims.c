@@ -1452,3 +1452,26 @@ void InitTilesetAnim_CaveFrlg(void)
     sSecondaryTilesetAnimCounterMax = 256;
     sSecondaryTilesetAnimCallback = TilesetAnim_CaveFrlg;
 }
+
+
+// 02.01.2027 (Stille Küste): funkelnde Lichter im FEENWALD (gTileset_Zauberwald, Kacheln 0-1 des Secondary),
+// vier Bilder, die zweite Kachel zwei Bilder versetzt (beide in einem Bild, tools/claude/gen_zauberwald.py).
+static const u16 sZauberwald_Funkeln0[] = INCGFX_U16("data/tilesets/secondary/zauberwald/anim/funkeln/0.png", ".4bpp");
+static const u16 sZauberwald_Funkeln1[] = INCGFX_U16("data/tilesets/secondary/zauberwald/anim/funkeln/1.png", ".4bpp");
+static const u16 sZauberwald_Funkeln2[] = INCGFX_U16("data/tilesets/secondary/zauberwald/anim/funkeln/2.png", ".4bpp");
+static const u16 sZauberwald_Funkeln3[] = INCGFX_U16("data/tilesets/secondary/zauberwald/anim/funkeln/3.png", ".4bpp");
+static const u16 *const sZauberwald_Funkeln[] = {sZauberwald_Funkeln0, sZauberwald_Funkeln1, sZauberwald_Funkeln2, sZauberwald_Funkeln3};
+
+static void TilesetAnim_Zauberwald(u16 timer)
+{
+    if (timer % 12 == 0)
+        AppendTilesetAnimToBuffer(sZauberwald_Funkeln[(timer / 12) % ARRAY_COUNT(sZauberwald_Funkeln)],
+                                  (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(NUM_TILES_IN_PRIMARY)), 2 * TILE_SIZE_4BPP);
+}
+
+void InitTilesetAnim_Zauberwald(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 240;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Zauberwald;
+}

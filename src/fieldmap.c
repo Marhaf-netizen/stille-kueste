@@ -614,6 +614,13 @@ static void LoadSavedMapView(void)
     mapView = gSaveBlock1Ptr->mapView;
     if (SavedMapViewIsEmpty())
         return;
+    // Stille Kueste (02.01.2027): der FEENWALD ist neu gebaut (gTileset_Zauberwald); ein alter Spielstand
+    // wuerde dort die alten Metatiles zuruecklegen. Dort gibt es nichts, was sich merken muesste.
+    if (gMapHeader.mapLayout->secondaryTileset == &gTileset_Zauberwald)
+    {
+        ClearSavedMapView();
+        return;
+    }
 
     width = gBackupMapLayout.width;
     x = gSaveBlock1Ptr->pos.x;

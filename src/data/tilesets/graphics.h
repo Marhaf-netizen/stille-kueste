@@ -574,6 +574,28 @@ const u16 gTilesetPalettes_Kloster[][16] =
     INCGFX_U16("data/tilesets/secondary/kloster/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Zauberwald[] = INCGFX_U32("data/tilesets/secondary/zauberwald/tiles.png", ".4bpp");
+
+const u16 gTilesetPalettes_Zauberwald[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/zauberwald/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Feenwald[] = INCGFX_U32("data/tilesets/secondary/feenwald/tiles.png", ".4bpp.fastSmol", "-num_tiles 192 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Feenwald[][16] =

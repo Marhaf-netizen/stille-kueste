@@ -24,6 +24,7 @@ extern const struct Tileset gTileset_Irrlichtmoor;
 extern const struct Tileset gTileset_Feenwald;   // v2.5.17
 extern const struct Tileset gTileset_Rungholt;   // v2.6
 extern const struct Tileset gTileset_Kloster;   // v2.8
+extern const struct Tileset gTileset_Zauberwald;   // 02.01.2027: FEENWALD
 extern const struct Tileset gTileset_Basis;
 extern const struct Tileset gTileset_Leuchtturm;
 extern const struct Tileset gTileset_Turmspitze;

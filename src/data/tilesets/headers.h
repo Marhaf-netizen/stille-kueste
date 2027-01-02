@@ -349,6 +349,17 @@ const struct Tileset gTileset_Kloster =   // v2.8: KLOSTER STILLWASSER
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Zauberwald =   // 02.01.2027: FEENWALD als Zauberwald (tools/claude/gen_zauberwald.py)
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Zauberwald,
+    .palettes = gTilesetPalettes_Zauberwald,
+    .metatiles = gMetatiles_Zauberwald,
+    .metatileAttributes = gMetatileAttributes_Zauberwald,
+    .callback = InitTilesetAnim_Zauberwald,
+};
+
 const struct Tileset gTileset_Irrlichtmoor =
 {
     .isCompressed = TRUE,

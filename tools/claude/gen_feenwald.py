@@ -62,7 +62,7 @@ open(ZIEL + '/metatiles.bin', 'wb').write(ALT_MT + b''.join(struct.pack('<8H', *
 open(ZIEL + '/metatile_attributes.bin', 'wb').write(ALT_AT + b''.join(struct.pack('<H', a) for a in AT_NEU))
 
 # ---------------------------------------------------------------- Kartenbau (Blöcke)
-def baue(bloecke, felder, stempel=None, general_bis=0, name='', rate=0.0, seed=1):
+def baue(bloecke, felder, stempel=None, general_bis=0, name='', rate=0.0, seed=1, general_ab=10 ** 6):
     BH, BW = len(bloecke), len(bloecke[0])
     assert all(len(r) == BW for r in bloecke), (name, [len(r) for r in bloecke])
     W, H = 2 * BW, 2 * BH
@@ -74,7 +74,11 @@ def baue(bloecke, felder, stempel=None, general_bis=0, name='', rate=0.0, seed=1
     for by in range(BH):
         for bx in range(BW):
             x, y = 2 * bx, 2 * by; k = blk(bx, by)
-            if k == 'T' and x < general_bis:                # einbreite General-Bäume am Übergang
+            gen = x < general_bis or x >= general_ab
+            if k == '=':                                     # Waldweg (General-Sandweg)
+                for dx in (0, 1): M[x + dx, y] = 0x119; M[x + dx, y + 1] = 0x129
+                continue
+            if k == 'T' and gen:                # einbreite General-Bäume am Übergang
                 for dx in (0, 1):
                     for dy in (0, 1):
                         xx, yy = x + dx, y + dy
@@ -99,7 +103,7 @@ def baue(bloecke, felder, stempel=None, general_bis=0, name='', rate=0.0, seed=1
                 g = 0x00D if k == ',' else 0x001
                 for dx in (0, 1):
                     for dy in (0, 1): M[x + dx, y + dy] = g
-                if baum(bx, by + 1) and not (x < general_bis):
+                if baum(bx, by + 1) and not gen:
                     M[x, y + 1] = 0x1C6 if k == ',' else 0x1CE
                     M[x + 1, y + 1] = 0x1C7 if k == ',' else 0x1CF
     if stempel: stempel(M)
@@ -109,12 +113,12 @@ def baue(bloecke, felder, stempel=None, general_bis=0, name='', rate=0.0, seed=1
         for x in range(W):
             r = rnd.random(); art = 'fpv'[rnd.randrange(3)]
             if (x, y) in felder or M[x, y] != 0x001 or r >= rate: continue
-            felder[x, y] = 'f' if x < general_bis else art
+            felder[x, y] = 'f' if x < general_bis or x >= general_ab else art
     for (x, y), k in felder.items():
         assert not M[x, y] & 0xC00, (name, 'Feld auf Baum', x, y)
         assert M[x, y] & 0x3FF in (0x001, 0x00D), (name, 'Feld nicht auf Wiese', x, y, hex(M[x, y]))
         M[x, y] = BLUME[k]
-        assert not (x < general_bis and k != 'f'), (name, 'Sonderblume am Übergang', x, y)
+        assert not ((x < general_bis or x >= general_ab) and k != 'f'), (name, 'Sonderblume am Übergang', x, y)
     return W, H, M
 
 def schreibe(name, W, H, M, border):
@@ -132,21 +136,21 @@ def blumen(liste, art):
 BLUETEN = '''
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 TTTTTTTTT....TTTTTTTTT,,,TTTTT
-TTTTT.....,,,..TTTTT.,,,,..TTT
-TTTT..TT..,,,,...TT....,,...TT
-......TT...,,...........TT..TT
-TTTT......TTT.....,,,TT.....TT
-TTTTTT,,..TTTT...,,,,TT...,,TT
-TTTTTT,,,....TT.......TT......
-TTTTTTT,,,........TT.....,,TTT
+TTTTT.....,,,..TTTTT.,,,,.TTTT
+TTTT..TT..,,,,...TT....,,.TTTT
+......TT...,,...........TTTTTT
+TTTT......TTT.....,,,TT...TTTT
+TTTTTT,,..TTTT...,,,,TT...TTTT
+TTTTTT,,,....TT.......TT..====
+TTTTTTT,,,........TT.....,TTTT
 TTTTTTTTT....TT,,,,....TTTTTTT
 TTTTTTTTTTTTTTTT,,TTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 '''.strip('\n').split('\n')
 FB = {}
-W1, H1, M1 = baue(BLUETEN, FB, general_bis=8, name='Bluetenpfad', rate=0.14, seed=5)
+W1, H1, M1 = baue(BLUETEN, FB, general_bis=8, name='Bluetenpfad', rate=0.14, seed=5, general_ab=52)   # rechts Waldsaum zum FEENWALD (02.01.2027)
 for y in range(H1):                                      # Übergang: nur General-Metatiles
-    for x in range(8): assert M1[x, y] & 0x3FF < 0x200, ('Bluetenpfad Rand', x, y)
+    for x in list(range(8)) + list(range(52, 60)): assert M1[x, y] & 0x3FF < 0x200, ('Bluetenpfad Rand', x, y)
 schreibe('Bluetenpfad', W1, H1, M1, [0x1D4 | 0x400 | 0x3000, 0x1D5 | 0x400 | 0x3000, 0x1DC | 0x400 | 0x3000, 0x1DD | 0x400 | 0x3000])
 
 # ---------------------------------------------------------------- FEENWALD (40 x 36)
@@ -190,6 +194,6 @@ def wasserfall(M):
     for y in range(8, 11): M[14, y] = 0x17C | C; M[25, y] = 0x17A | C
     for x in range(15, 25): M[x, 11] = 0x173 | C
     M[14, 11] = 0x089 | C; M[25, 11] = 0x074 | C
-W2, H2, M2 = baue(FEEN, FF, stempel=wasserfall, name='Feenwald', rate=0.30, seed=9)
-schreibe('Feenwald', W2, H2, M2, [0x1D4 | 0x400 | 0x3000, 0x1D5 | 0x400 | 0x3000, 0x1DC | 0x400 | 0x3000, 0x1DD | 0x400 | 0x3000])
+# Seit 02.01.2027 baut tools/claude/gen_zauberwald.py den FEENWALD (eigenes Tileset gTileset_Zauberwald).
+W2 = H2 = M2 = None
 print('Metatiles', ALT_M + len(MT_NEU), 'Blumen', {k: hex(v) for k, v in BLUME.items()})

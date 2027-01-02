@@ -35,9 +35,10 @@ Feenwald_EventScript_Chanti::
 @ ---------------------------------------------------------------
 Feenwald_Text_Teich:
 	.string "Das Wasser fällt leise in\n"
-	.string "den Teich.\p"
-	.string "Der Platz davor ist still.\n"
-	.string "Als würde er auf etwas warten.$"
+	.string "den Teich. Mitten darin liegt\l"
+	.string "ein flacher, moosiger Stein.\p"
+	.string "Alles ist still. Als würde der\n"
+	.string "Stein auf etwas warten.$"
 
 Feenwald_Text_ChantiIntro:
 	.string "Oh, du bist es! Der mit\n"

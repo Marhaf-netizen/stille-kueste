@@ -9646,7 +9646,7 @@
       "width": 40,
       "height": 36,
       "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Feenwald",
+      "secondary_tileset": "gTileset_Zauberwald",
       "border_filepath": "data/layouts/Feenwald/border.bin",
       "blockdata_filepath": "data/layouts/Feenwald/map.bin",
       "layout_version": "emerald"
