@@ -1,315 +1,136 @@
+@ KREUZGANG des KLOSTERS STILLWASSER (v2.9): Arena 6, MUTTER AGNES, PSYCHO. Karte und Rätsel der Arena von
+@ Moosbach (MAP_MOSSDEEP_CITY_GYM, unerreichbar in Smaragd-Teilen des Spiels): Bodenschalter drehen die
+@ Heiligenfiguren (rotating tile puzzle), die Kreise im Boden sind Teleportfelder. Paletten 6 und 8 von
+@ gTileset_MossdeepGym sind auf Kalkstein umgefärbt. Eingang (6-7,35) = Warp 2 der KLOSTERKIRCHE (Tür (3-4,6)).
+@ Trainer: ALMUT = TRAINER_PRESTON, VEIT = TRAINER_SAMANTHA, HILDE = TRAINER_BLAKE, LAMBERT = TRAINER_VIRGIL,
+@ ODA = TRAINER_SYLVIA, CLEMENS = TRAINER_CLIFFORD, IMMA = TRAINER_NICHOLAS, AGNES = TRAINER_NORMAN_1.
+@ Story: 49 AGNES hat den KREUZGANG geöffnet, 50 AGNES besiegt (Orden 6, FLAG_BADGE06_GET = KASKADE),
+@ KLOSTERLICHT brennt (Leuchtfeuer 5, „7 von 8“).
+
 MossdeepCity_Gym_MapScripts::
-	map_script MAP_SCRIPT_ON_TRANSITION, MossdeepCity_Gym_OnTransition
-	map_script MAP_SCRIPT_ON_LOAD, MossdeepCity_Gym_OnLoad
+	map_script MAP_SCRIPT_ON_TRANSITION, Kreuzgang_OnTransition
 	.byte 0
 
-@ NOTE: Mossdeep Gym was redesigned between R/S and E. Leftover (and now functionally unused) scripts are commented below
-
-MossdeepCity_Gym_OnTransition:
-	setflag FLAG_TEMP_HIDE_FOLLOWER @ Hide follower since it can collide with moving statues
+Kreuzgang_OnTransition:
+	setflag FLAG_TEMP_HIDE_FOLLOWER @ Die Figuren drehen sich und stoßen sonst an den Begleiter
 	end
 
-@ All the below checks are leftover from RS. FLAG_MOSSDEEP_GYM_SWITCH_X is never set
-MossdeepCity_Gym_OnLoad:
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_1, MossdeepCity_Gym_EventScript_SetSwitch1Metatiles
-	goto MossdeepCity_Gym_EventScript_CheckSwitch2
-	end
-
-MossdeepCity_Gym_EventScript_CheckSwitch2::
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_2, MossdeepCity_Gym_EventScript_SetSwitch2Metatiles
-	goto MossdeepCity_Gym_EventScript_CheckSwitch3
-	end
-
-MossdeepCity_Gym_EventScript_CheckSwitch3::
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_3, MossdeepCity_Gym_EventScript_SetSwitch3Metatiles
-	goto MossdeepCity_Gym_EventScript_CheckSwitch4
-	end
-
-MossdeepCity_Gym_EventScript_CheckSwitch4::
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_4, MossdeepCity_Gym_EventScript_SetSwitch4Metatiles
-	end
-
-@ All the below set metatile scripts are leftover from RS and are functionally unused
-MossdeepCity_Gym_EventScript_SetSwitch1Metatiles::
-	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
-	setmetatile 2, 7, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_CheckSwitch2
-	end
-
-MossdeepCity_Gym_EventScript_SetSwitch2Metatiles::
-	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
-	setmetatile 8, 10, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_CheckSwitch3
-	end
-
-MossdeepCity_Gym_EventScript_SetSwitch3Metatiles::
-	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
-	setmetatile 17, 15, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_CheckSwitch4
-	end
-
-MossdeepCity_Gym_EventScript_SetSwitch4Metatiles::
-	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Up, FALSE
-	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	end
-
-MossdeepCity_Gym_EventScript_TateAndLiza::
-	trainerbattle_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaIntro, MossdeepCity_Gym_Text_TateAndLizaDefeat, MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons, MossdeepCity_Gym_EventScript_TateAndLizaDefeated, NO_MUSIC
-	specialvar VAR_RESULT, ShouldTryRematchBattle
-	goto_if_eq VAR_RESULT, TRUE, MossdeepCity_Gym_EventScript_TateAndLizaRematch
-	goto_if_unset FLAG_RECEIVED_TM_CALM_MIND, MossdeepCity_Gym_EventScript_GiveCalmMind2
-	msgbox MossdeepCity_Gym_Text_TateAndLizaPostBattle, MSGBOX_DEFAULT
-	release
-	end
-
-MossdeepCity_Gym_EventScript_TateAndLizaDefeated::
-	message MossdeepCity_Gym_Text_ReceivedMindBadge
-	waitmessage
-	call Common_EventScript_PlayGymBadgeFanfare
-	msgbox MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis, MSGBOX_DEFAULT
-	setflag FLAG_DEFEATED_MOSSDEEP_GYM
-	setflag FLAG_BADGE07_GET
-	setflag FLAG_HIDE_AQUA_HIDEOUT_GRUNTS
-	clearflag FLAG_HIDE_SLATEPORT_CITY_STERNS_SHIPYARD_MR_BRINEY
-	clearflag FLAG_UNKNOWN_0x393
-	setvar VAR_0x8008, 7
-	call Common_EventScript_SetGymTrainers
-	clearflag FLAG_HIDE_SLATEPORT_CITY_HARBOR_PATRONS
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_TEAM_MAGMA
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_TEAM_MAGMA
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_TEAM_MAGMA
-	clearflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_2F_STEVEN
-	setvar VAR_MOSSDEEP_CITY_STATE, 1
-	setflag FLAG_HIDE_MOSSDEEP_CITY_SPACE_CENTER_1F_STEVEN
-	setvar VAR_MOSSDEEP_SPACE_CENTER_STATE, 1
-	call MossdeepCity_Gym_EventScript_GiveCalmMind
-	closemessage
-	delay 30
-	playfanfare MUS_REGISTER_MATCH_CALL
-	msgbox MossdeepCity_Gym_Text_RegisteredTateAndLiza, MSGBOX_DEFAULT
-	waitfanfare
-	closemessage
-	delay 30
-	setflag FLAG_ENABLE_TATE_AND_LIZA_MATCH_CALL
-	release
-	end
-
-MossdeepCity_Gym_EventScript_GiveCalmMind2::
-	giveitem ITEM_TM_CALM_MIND
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_ShowBagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_CALM_MIND
-	release
-	end
-
-MossdeepCity_Gym_EventScript_GiveCalmMind::
-	giveitem ITEM_TM_CALM_MIND
-	goto_if_eq VAR_RESULT, FALSE, Common_EventScript_BagIsFull
-	msgbox MossdeepCity_Gym_Text_ExplainCalmMind, MSGBOX_DEFAULT
-	setflag FLAG_RECEIVED_TM_CALM_MIND
-	return
-
-MossdeepCity_Gym_EventScript_TateAndLizaRematch::
-	trainerbattle_rematch_double TRAINER_TATE_AND_LIZA_1, MossdeepCity_Gym_Text_TateAndLizaPreRematch, MossdeepCity_Gym_Text_TateAndLizaRematchDefeat, MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons
-	msgbox MossdeepCity_Gym_Text_TateAndLizaPostRematch, MSGBOX_AUTOCLOSE
-	end
-
-@ All the below switch scripts are leftover from RS and are functionally unused
-MossdeepCity_Gym_EventScript_Switch1::
-	lockall
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_1, MossdeepCity_Gym_EventScript_ClearSwitch1
-	setflag FLAG_MOSSDEEP_GYM_SWITCH_1
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
-	setmetatile 2, 7, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed::
-	special DrawWholeMapView
-	playse SE_CLICK
-	releaseall
-	end
-
-MossdeepCity_Gym_EventScript_ClearSwitch1::
-	clearflag FLAG_MOSSDEEP_GYM_SWITCH_1
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 5, 5, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
-	setmetatile 2, 7, METATILE_RSMossdeepGym_Switch_Up, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_Switch2::
-	lockall
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_2, MossdeepCity_Gym_EventScript_ClearSwitch2
-	setflag FLAG_MOSSDEEP_GYM_SWITCH_2
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
-	setmetatile 8, 10, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_ClearSwitch2::
-	clearflag FLAG_MOSSDEEP_GYM_SWITCH_2
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 8, 14, METATILE_RSMossdeepGym_RedArrow_Down, FALSE
-	setmetatile 8, 10, METATILE_RSMossdeepGym_Switch_Up, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_Switch3::
-	lockall
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_3, MossdeepCity_Gym_EventScript_ClearSwitch3
-	setflag FLAG_MOSSDEEP_GYM_SWITCH_3
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Left, FALSE
-	setmetatile 17, 15, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_ClearSwitch3::
-	clearflag FLAG_MOSSDEEP_GYM_SWITCH_3
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 15, 17, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
-	setmetatile 17, 15, METATILE_RSMossdeepGym_Switch_Up, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_Switch4::
-	lockall
-	goto_if_set FLAG_MOSSDEEP_GYM_SWITCH_4, MossdeepCity_Gym_EventScript_ClearSwitch4
-	setflag FLAG_MOSSDEEP_GYM_SWITCH_4
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Up, FALSE
-	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Down, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_ClearSwitch4::
-	clearflag FLAG_MOSSDEEP_GYM_SWITCH_4
-	applymovement LOCALID_PLAYER, MossdeepCity_Gym_Movement_WaitAfterSwitchUse
-	waitmovement 0
-	setmetatile 1, 23, METATILE_RSMossdeepGym_RedArrow_Right, FALSE
-	setmetatile 5, 24, METATILE_RSMossdeepGym_Switch_Up, TRUE
-	goto MossdeepCity_Gym_EventScript_DrawMapAfterSwitchUsed
-	end
-
-MossdeepCity_Gym_EventScript_WarpToEntrance::
+Kreuzgang_EventScript_WarpToEntrance::
 	lockall
 	warpmossdeepgym MAP_MOSSDEEP_CITY_GYM, 7, 30
 	waitstate
 	releaseall
 	end
 
-MossdeepCity_Gym_EventScript_Preston::
-	trainerbattle_single TRAINER_PRESTON, MossdeepCity_Gym_Text_PrestonIntro, MossdeepCity_Gym_Text_PrestonDefeat
-	msgbox MossdeepCity_Gym_Text_PrestonPostBattle, MSGBOX_AUTOCLOSE
+@ ---------------------------------------------------------------- MUTTER AGNES
+Kreuzgang_EventScript_Agnes::
+	goto_if_set FLAG_BADGE06_GET, Kreuzgang_EventScript_AgnesDanach
+	trainerbattle_single TRAINER_NORMAN_1, Kreuzgang_Text_AgnesIntro, Kreuzgang_Text_AgnesNiederlage, Kreuzgang_EventScript_AgnesBesiegt, NO_MUSIC
+	release
 	end
 
-MossdeepCity_Gym_EventScript_Virgil::
-	trainerbattle_single TRAINER_VIRGIL, MossdeepCity_Gym_Text_VirgilIntro, MossdeepCity_Gym_Text_VirgilDefeat
-	msgbox MossdeepCity_Gym_Text_VirgilPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Blake::
-	trainerbattle_single TRAINER_BLAKE, MossdeepCity_Gym_Text_BlakeIntro, MossdeepCity_Gym_Text_BlakeDefeat
-	msgbox MossdeepCity_Gym_Text_BlakePostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Hannah::
-	trainerbattle_single TRAINER_HANNAH, MossdeepCity_Gym_Text_HannahIntro, MossdeepCity_Gym_Text_HannahDefeat
-	msgbox MossdeepCity_Gym_Text_HannahPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Samantha::
-	trainerbattle_single TRAINER_SAMANTHA, MossdeepCity_Gym_Text_SamanthaIntro, MossdeepCity_Gym_Text_SamanthaDefeat
-	msgbox MossdeepCity_Gym_Text_SamanthaPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Maura::
-	trainerbattle_single TRAINER_MAURA, MossdeepCity_Gym_Text_MauraIntro, MossdeepCity_Gym_Text_MauraDefeat
-	msgbox MossdeepCity_Gym_Text_MauraPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Sylvia::
-	trainerbattle_single TRAINER_SYLVIA, MossdeepCity_Gym_Text_SylviaIntro, MossdeepCity_Gym_Text_SylviaDefeat
-	msgbox MossdeepCity_Gym_Text_SylviaPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Nate::
-	trainerbattle_single TRAINER_NATE, MossdeepCity_Gym_Text_NateIntro, MossdeepCity_Gym_Text_NateDefeat
-	msgbox MossdeepCity_Gym_Text_NatePostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Macey::
-	trainerbattle_single TRAINER_MACEY, MossdeepCity_Gym_Text_MaceyIntro, MossdeepCity_Gym_Text_MaceyDefeat
-	msgbox MossdeepCity_Gym_Text_MaceyPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Clifford::
-	trainerbattle_single TRAINER_CLIFFORD, MossdeepCity_Gym_Text_CliffordIntro, MossdeepCity_Gym_Text_CliffordDefeat
-	msgbox MossdeepCity_Gym_Text_CliffordPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Nicholas::
-	trainerbattle_single TRAINER_NICHOLAS, MossdeepCity_Gym_Text_NicholasIntro, MossdeepCity_Gym_Text_NicholasDefeat
-	msgbox MossdeepCity_Gym_Text_NicholasPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_Kathleen::
-	trainerbattle_single TRAINER_KATHLEEN, MossdeepCity_Gym_Text_KathleenIntro, MossdeepCity_Gym_Text_KathleenDefeat
-	msgbox MossdeepCity_Gym_Text_KathleenPostBattle, MSGBOX_AUTOCLOSE
-	end
-
-MossdeepCity_Gym_EventScript_GymGuide::
+Kreuzgang_EventScript_AgnesDanach::
 	lock
 	faceplayer
-	goto_if_set FLAG_DEFEATED_MOSSDEEP_GYM, MossdeepCity_Gym_EventScript_GymGuidePostVictory
-	msgbox MossdeepCity_Gym_Text_GymGuideAdvice, MSGBOX_DEFAULT
+	msgbox Kreuzgang_Text_AgnesDanach, MSGBOX_DEFAULT
 	release
 	end
 
-MossdeepCity_Gym_EventScript_GymGuidePostVictory::
-	msgbox MossdeepCity_Gym_Text_GymGuidePostVictory, MSGBOX_DEFAULT
+Kreuzgang_EventScript_AgnesBesiegt::
+	message Kreuzgang_Text_Orden
+	waitmessage
+	call Common_EventScript_PlayGymBadgeFanfare
+	setflag FLAG_BADGE06_GET
+	setflag FLAG_DEFEATED_MOSSDEEP_GYM
+	msgbox Kreuzgang_Text_OrdenInfo, MSGBOX_DEFAULT
+	giveitem ITEM_HM_WATERFALL
+	msgbox Kreuzgang_Text_KaskadeInfo, MSGBOX_DEFAULT
+	giveitem ITEM_TM_CALM_MIND
+	setflag FLAG_RECEIVED_TM_CALM_MIND
+	msgbox Kreuzgang_Text_TmInfo, MSGBOX_DEFAULT
+	msgbox Kreuzgang_Text_Licht1, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_KG_AGNES, Common_Movement_FaceUp
+	waitmovement 0
+	delay 20
+	playse SE_M_PSYBEAM
+	waitse
+	delay 10
+	playse SE_M_HEAL_BELL
+	waitse
+	setvar VAR_0x8005, 5
+	call Leuchtfeuer_EventScript_Entzuendet
+	applymovement LOCALID_KG_AGNES, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox Kreuzgang_Text_Licht2, MSGBOX_DEFAULT
+	setvar VAR_UNUSED_0x404E, 50
 	release
 	end
 
-@ Leftover from RS, functionally unused
-MossdeepCity_Gym_Movement_WaitAfterSwitchUse:
-	delay_16
-	delay_16
-	step_end
-
-MossdeepCity_Gym_EventScript_LeftGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_GymStatueCertified
-	goto MossdeepCity_Gym_EventScript_GymStatue
+@ ---------------------------------------------------------------- Trainer
+Kreuzgang_EventScript_Preston::
+	trainerbattle_single TRAINER_PRESTON, Kreuzgang_Text_AlmutIntro, Kreuzgang_Text_AlmutSieg
+	msgbox Kreuzgang_Text_AlmutDanach, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_RightGymStatue::
-	lockall
-	goto_if_set FLAG_BADGE07_GET, MossdeepCity_Gym_EventScript_GymStatueCertified
-	goto MossdeepCity_Gym_EventScript_GymStatue
+Kreuzgang_EventScript_Samantha::
+	trainerbattle_single TRAINER_SAMANTHA, Kreuzgang_Text_VeitIntro, Kreuzgang_Text_VeitSieg
+	msgbox Kreuzgang_Text_VeitDanach, MSGBOX_AUTOCLOSE
 	end
 
-MossdeepCity_Gym_EventScript_GymStatueCertified::
-	msgbox MossdeepCity_Gym_Text_GymStatueCertified, MSGBOX_DEFAULT
+Kreuzgang_EventScript_Blake::
+	trainerbattle_single TRAINER_BLAKE, Kreuzgang_Text_HildeIntro, Kreuzgang_Text_HildeSieg
+	msgbox Kreuzgang_Text_HildeDanach, MSGBOX_AUTOCLOSE
+	end
+
+Kreuzgang_EventScript_Virgil::
+	trainerbattle_single TRAINER_VIRGIL, Kreuzgang_Text_LambertIntro, Kreuzgang_Text_LambertSieg
+	msgbox Kreuzgang_Text_LambertDanach, MSGBOX_AUTOCLOSE
+	end
+
+Kreuzgang_EventScript_Sylvia::
+	trainerbattle_single TRAINER_SYLVIA, Kreuzgang_Text_OdaIntro, Kreuzgang_Text_OdaSieg
+	msgbox Kreuzgang_Text_OdaDanach, MSGBOX_AUTOCLOSE
+	end
+
+Kreuzgang_EventScript_Clifford::
+	trainerbattle_single TRAINER_CLIFFORD, Kreuzgang_Text_ClemensIntro, Kreuzgang_Text_ClemensSieg
+	msgbox Kreuzgang_Text_ClemensDanach, MSGBOX_AUTOCLOSE
+	end
+
+Kreuzgang_EventScript_Nicholas::
+	trainerbattle_single TRAINER_NICHOLAS, Kreuzgang_Text_ImmaIntro, Kreuzgang_Text_ImmaSieg
+	msgbox Kreuzgang_Text_ImmaDanach, MSGBOX_AUTOCLOSE
+	end
+
+@ ---------------------------------------------------------------- Novizin und Heiligenfiguren am Eingang
+Kreuzgang_EventScript_Novizin::
+	lock
+	faceplayer
+	goto_if_set FLAG_BADGE06_GET, Kreuzgang_EventScript_NovizinDanach
+	msgbox Kreuzgang_Text_Novizin, MSGBOX_DEFAULT
+	release
+	end
+
+Kreuzgang_EventScript_NovizinDanach:
+	msgbox Kreuzgang_Text_NovizinDanach, MSGBOX_DEFAULT
+	release
+	end
+
+Kreuzgang_EventScript_Figur::
+	lockall
+	goto_if_set FLAG_BADGE06_GET, Kreuzgang_EventScript_FigurKerze
+	msgbox Kreuzgang_Text_Figur, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MossdeepCity_Gym_EventScript_GymStatue::
-	msgbox MossdeepCity_Gym_Text_GymStatue, MSGBOX_DEFAULT
+Kreuzgang_EventScript_FigurKerze:
+	msgbox Kreuzgang_Text_FigurKerze, MSGBOX_DEFAULT
 	releaseall
 	end
 
-MossdeepCity_Gym_EventScript_YellowFloorSwitch::
+@ ---------------------------------------------------------------- Bodenschalter (aus Smaragd)
+Kreuzgang_EventScript_YellowFloorSwitch::
 	playse SE_SWITCH
 	waitse
 	playse SE_REPEL
@@ -321,7 +142,7 @@ MossdeepCity_Gym_EventScript_YellowFloorSwitch::
 	freerotatingtilepuzzle
 	end
 
-MossdeepCity_Gym_EventScript_BlueFloorSwitch::
+Kreuzgang_EventScript_BlueFloorSwitch::
 	playse SE_SWITCH
 	waitse
 	playse SE_REPEL
@@ -333,7 +154,7 @@ MossdeepCity_Gym_EventScript_BlueFloorSwitch::
 	freerotatingtilepuzzle
 	end
 
-MossdeepCity_Gym_EventScript_GreenFloorSwitch::
+Kreuzgang_EventScript_GreenFloorSwitch::
 	playse SE_SWITCH
 	waitse
 	playse SE_REPEL
@@ -345,7 +166,7 @@ MossdeepCity_Gym_EventScript_GreenFloorSwitch::
 	freerotatingtilepuzzle
 	end
 
-MossdeepCity_Gym_EventScript_PurpleFloorSwitch::
+Kreuzgang_EventScript_PurpleFloorSwitch::
 	playse SE_SWITCH
 	waitse
 	playse SE_REPEL
@@ -357,7 +178,7 @@ MossdeepCity_Gym_EventScript_PurpleFloorSwitch::
 	freerotatingtilepuzzle
 	end
 
-MossdeepCity_Gym_EventScript_RedFloorSwitch::
+Kreuzgang_EventScript_RedFloorSwitch::
 	playse SE_SWITCH
 	waitse
 	playse SE_REPEL
@@ -369,285 +190,183 @@ MossdeepCity_Gym_EventScript_RedFloorSwitch::
 	freerotatingtilepuzzle
 	end
 
-MossdeepCity_Gym_Text_GymGuideAdvice:
-	.string "Yo, how's it going, CHAMPION-bound\n"
-	.string "{PLAYER}?\p"
-	.string "The GYM LEADERS here use\n"
-	.string "PSYCHIC-type POKéMON.\p"
-	.string "If you go up against them with\n"
-	.string "FIGHTING- or POISON-type POKéMON,\l"
-	.string "they'll inflict horrible damage!\p"
-	.string "Plus, they'll come at you with\n"
-	.string "outstanding combination attacks.\p"
-	.string "If you want to win, you'll need to show\n"
-	.string "them how tight you are with your\l"
-	.string "POKéMON. Go for it!$"
+@ ---------------------------------------------------------------- Texte
+Kreuzgang_Text_AgnesIntro:
+	.string "MUTTER AGNES: Du bist durch.\p"
+	.string "Weißt du, warum ich PSYCHO-\n"
+	.string "POKéMON halte? Sie spüren,\l"
+	.string "was einer denkt. Bevor er es\l"
+	.string "sagt.\p"
+	.string "Damals hätte ich so eines\n"
+	.string "gebraucht. Dann hätte ich\l"
+	.string "früher gesehen, was in ihm\l"
+	.string "wächst.\p"
+	.string "Jetzt zeig mir, was in dir\n"
+	.string "wächst.$"
 
-MossdeepCity_Gym_Text_GymGuidePostVictory:
-	.string "Wow, you're astounding!\n"
-	.string "You're one great TRAINER!$"
+Kreuzgang_Text_AgnesNiederlage:
+	.string "Genug. Ich habe gesehen, was\n"
+	.string "ich sehen musste.$"
 
-MossdeepCity_Gym_Text_PrestonIntro:
-	.string "Battles hinge on the strength of your\n"
-	.string "spirit! The weak-spirited will never win!$"
+Kreuzgang_Text_Orden:
+	.string "{PLAYER} erhält von MUTTER\n"
+	.string "AGNES den SCHWEIGEORDEN!$"
 
-MossdeepCity_Gym_Text_PrestonDefeat:
-	.string "I lost!\n"
-	.string "I must temper my spirit again!$"
+Kreuzgang_Text_OrdenInfo:
+	.string "MUTTER AGNES: Der SCHWEIGE-\n"
+	.string "ORDEN. Hier spricht man wenig.\l"
+	.string "Man hört zu.\p"
+	.string "Mit ihm darfst du KASKADE\n"
+	.string "auch außerhalb von Kämpfen\l"
+	.string "einsetzen. Nimm die hier.$"
 
-MossdeepCity_Gym_Text_PrestonPostBattle:
-	.string "The indecisive lose.\n"
-	.string "That's my warning to you.$"
+Kreuzgang_Text_KaskadeInfo:
+	.string "MUTTER AGNES: Die VM KASKADE.\p"
+	.string "Damit schwimmt dein POKéMON\n"
+	.string "einen Wasserfall hinauf. Was\l"
+	.string "herabstürzt, muss nicht unten\l"
+	.string "bleiben.\p"
+	.string "Und das hier noch.$"
 
-MossdeepCity_Gym_Text_VirgilIntro:
-	.string "Let me see your talent!$"
+Kreuzgang_Text_TmInfo:
+	.string "MUTTER AGNES: GEDANKENGUT.\p"
+	.string "Dein POKéMON sammelt sich und\n"
+	.string "wird stärker im Angriff und in\l"
+	.string "der Abwehr mit Spezialkräften.\p"
+	.string "Ruhe im Kopf. Das fehlt den\n"
+	.string "meisten, die zu mir kommen.$"
 
-MossdeepCity_Gym_Text_VirgilDefeat:
-	.string "You possess spectacular talent!$"
+Kreuzgang_Text_Licht1:
+	.string "MUTTER AGNES: Und jetzt das\n"
+	.string "Licht. Die Treppe im TURM ist\l"
+	.string "lang, und meine Knie sind alt.\p"
+	.string "SILEMBRIM. Du weißt, was\n"
+	.string "zu tun ist.$"
 
-MossdeepCity_Gym_Text_VirgilPostBattle:
-	.string "If there are prodigies in the world,\n"
-	.string "then our GYM LEADERS are them!\p"
-	.string "However, you may be even more talented\n"
-	.string "than them…$"
+Kreuzgang_Text_Licht2:
+	.string "Oben im TURM brennt das\n"
+	.string "KLOSTERLICHT wieder. Zum\l"
+	.string "ersten Mal, seit die Kutten\l"
+	.string "kamen.\p"
+	.string "MUTTER AGNES: Sieben von acht.\n"
+	.string "Nur eins ist noch dunkel.\p"
+	.string "Noch etwas. Wenn du den\n"
+	.string "Kutten wieder begegnest, und\l"
+	.string "das wirst du, dann hol mich.\p"
+	.string "Ich habe mit ihm angefangen.\n"
+	.string "Ich will dabei sein, wenn es\l"
+	.string "aufhört.$"
 
-MossdeepCity_Gym_Text_BlakeIntro:
-	.string "Fufufufu… Watch me levitate a POKé\n"
-	.string "BALL telekinetically!\p"
-	.string "Wrooooooooaaaar!\n"
-	.string "… … … … … … …\p"
-	.string "Sometimes, I'm out of sync…$"
+Kreuzgang_Text_AgnesDanach:
+	.string "MUTTER AGNES: Das Licht brennt.\p"
+	.string "Geh mit Gott. Oder mit wem du\n"
+	.string "willst. Nur geh nicht allein.$"
 
-MossdeepCity_Gym_Text_BlakeDefeat:
-	.string "My POKéMON battling skills are out\n"
-	.string "of sync, too!$"
+Kreuzgang_Text_AlmutIntro:
+	.string "Still. Hörst du das Wasser?\n"
+	.string "Wir hören es jede Nacht.$"
 
-MossdeepCity_Gym_Text_BlakePostBattle:
-	.string "A POKé BALL was too heavy to lift\n"
-	.string "psychically. But this dust bunny…\p"
-	.string "Whoooooooooooooooh!\n"
-	.string "… … … … … …\p"
-	.string "No, I'm not cheating!\n"
-	.string "I didn't blow on it! Honestly!$"
+Kreuzgang_Text_AlmutSieg:
+	.string "Das Schweigen ist gebrochen.$"
 
-MossdeepCity_Gym_Text_HannahIntro:
-	.string "When you lose to me, don't be too hard\n"
-	.string "on yourself.\p"
-	.string "It's not that you're weak--I'm just\n"
-	.string "too strong!$"
+Kreuzgang_Text_AlmutDanach:
+	.string "Seit die Kutten kamen, beten\n"
+	.string "wir lauter. Es hilft nicht.$"
 
-MossdeepCity_Gym_Text_HannahDefeat:
-	.string "You're just too strong!$"
+Kreuzgang_Text_VeitIntro:
+	.string "Ich habe die Kutte getragen.\n"
+	.string "Drei Winter lang.$"
 
-MossdeepCity_Gym_Text_HannahPostBattle:
-	.string "I'm not going to get down on myself for\n"
-	.string "losing. I just need to train harder.\p"
-	.string "Positive thinking--that's my strong\n"
-	.string "point!$"
+Kreuzgang_Text_VeitSieg:
+	.string "Du kämpfst wie einer, der\n"
+	.string "etwas sucht.$"
 
-MossdeepCity_Gym_Text_SamanthaIntro:
-	.string "I see it…\n"
-	.string "I see your future…\p"
-	.string "If you can beat me, I will tell you\n"
-	.string "your future!$"
+Kreuzgang_Text_VeitDanach:
+	.string "Die Kutte habe ich verbrannt.\n"
+	.string "Der Geruch von Salz bleibt.$"
 
-MossdeepCity_Gym_Text_SamanthaDefeat:
-	.string "I surrender!$"
+Kreuzgang_Text_HildeIntro:
+	.string "Die Heiligen drehen sich.\n"
+	.string "Aber nur, wenn du es willst.$"
 
-MossdeepCity_Gym_Text_SamanthaPostBattle:
-	.string "You will wage a terrifically intense\n"
-	.string "battle with our GYM LEADERS…\p"
-	.string "The result…\n"
-	.string "You won't hear it from me!$"
+Kreuzgang_Text_HildeSieg:
+	.string "Mir dreht sich der Kopf.$"
 
-MossdeepCity_Gym_Text_MauraIntro:
-	.string "The roads you have traveled…\n"
-	.string "What you have experienced…\p"
-	.string "Come at me with everything you've\n"
-	.string "learned!$"
+Kreuzgang_Text_HildeDanach:
+	.string "Verlier die Richtung nicht.\n"
+	.string "Das ist das ganze Rätsel.$"
 
-MossdeepCity_Gym_Text_MauraDefeat:
-	.string "You've traveled a path of greatness!$"
+Kreuzgang_Text_LambertIntro:
+	.string "Wer zu MUTTER AGNES will, muss\n"
+	.string "an mir vorbei. So steht es in\l"
+	.string "der Regel.$"
 
-MossdeepCity_Gym_Text_MauraPostBattle:
-	.string "A bright future awaits those who have\n"
-	.string "worked diligently.\p"
-	.string "For those who lazed idly, there is\n"
-	.string "only despair at the end.\p"
-	.string "What goes around comes around…$"
+Kreuzgang_Text_LambertSieg:
+	.string "Über Niederlagen sagt die\n"
+	.string "Regel nichts.$"
 
-MossdeepCity_Gym_Text_SylviaIntro:
-	.string "Even at the risk of life, I will win\n"
-	.string "this battle!$"
+Kreuzgang_Text_LambertDanach:
+	.string "Geh nur. Ich bete für deine\n"
+	.string "POKéMON. Für dich auch.$"
 
-MossdeepCity_Gym_Text_SylviaDefeat:
-	.string "What you do…\n"
-	.string "It horrifies me…$"
+Kreuzgang_Text_OdaIntro:
+	.string "Ich höre deine Gedanken. Sie\n"
+	.string "sind laut.$"
 
-MossdeepCity_Gym_Text_SylviaPostBattle:
-	.string "How dare you beat me…\p"
-	.string "It won't be my fault if something\n"
-	.string "horrible befalls you…$"
+Kreuzgang_Text_OdaSieg:
+	.string "Laut, aber klar.$"
 
-MossdeepCity_Gym_Text_NateIntro:
-	.string "Hohoho.\p"
-	.string "You need me to show you how tenacious\n"
-	.string "the PSYCHIC type can be.$"
+Kreuzgang_Text_OdaDanach:
+	.string "In der KÜCHE kocht WALBURGA\n"
+	.string "den besten Tee. Sag ihr, ODA\l"
+	.string "schickt dich.$"
 
-MossdeepCity_Gym_Text_NateDefeat:
-	.string "Oh! My, my!\n"
-	.string "Your battle style is fantastic!$"
+Kreuzgang_Text_ClemensIntro:
+	.string "Mein Bruder ist ertrunken.\n"
+	.string "Sein Stein steht in der\l"
+	.string "Kirche, ganz hinten.$"
 
-MossdeepCity_Gym_Text_NatePostBattle:
-	.string "I… I don't let defeat rattle m-me,\n"
-	.string "however b-badly.$"
+Kreuzgang_Text_ClemensSieg:
+	.string "Er hätte dich gemocht.$"
 
-MossdeepCity_Gym_Text_KathleenIntro:
-	.string "Let me show you a perfectly awful,\n"
-	.string "horrifying time!$"
+Kreuzgang_Text_ClemensDanach:
+	.string "Ich glaube nicht, dass das\n"
+	.string "Meer etwas zurückgibt. Aber\l"
+	.string "ich höre trotzdem hin.$"
 
-MossdeepCity_Gym_Text_KathleenDefeat:
-	.string "N-nooooo!$"
+Kreuzgang_Text_ImmaIntro:
+	.string "Du bist fast bei MUTTER AGNES.\n"
+	.string "Fast ist nicht genug.$"
 
-MossdeepCity_Gym_Text_KathleenPostBattle:
-	.string "Your vitality is contagious!\n"
-	.string "Get away from me quickly!$"
+Kreuzgang_Text_ImmaSieg:
+	.string "Dann eben ganz.$"
 
-MossdeepCity_Gym_Text_CliffordIntro:
-	.string "I may be past my prime, but I suggest\n"
-	.string "you not patronize me.$"
+Kreuzgang_Text_ImmaDanach:
+	.string "MUTTER AGNES war die Erste.\n"
+	.string "Das trägt sie jeden Tag.$"
 
-MossdeepCity_Gym_Text_CliffordDefeat:
-	.string "Ah, you overflow with the power\n"
-	.string "of youth!$"
+Kreuzgang_Text_Novizin:
+	.string "Ich bin Novizin. Kämpfen darf\n"
+	.string "ich noch nicht.\p"
+	.string "MUTTER AGNES kämpft mit\n"
+	.string "PSYCHO-POKéMON. KÄFER, GEIST\l"
+	.string "und UNLICHT tun ihnen weh.\p"
+	.string "Tritt auf die Schalter im\n"
+	.string "Boden, dann drehen sich die\l"
+	.string "Heiligen. Die Kreise im Boden\l"
+	.string "tragen dich weiter.$"
 
-MossdeepCity_Gym_Text_CliffordPostBattle:
-	.string "It seems that I could not overcome\n"
-	.string "your youthful energy.$"
+Kreuzgang_Text_NovizinDanach:
+	.string "Du hast MUTTER AGNES besiegt?\n"
+	.string "Dann lächelt sie heute Abend.\l"
+	.string "Das ist selten.$"
 
-MossdeepCity_Gym_Text_MaceyIntro:
-	.string "You're not getting through to the end!\n"
-	.string "Not if I can help it!$"
+Kreuzgang_Text_Figur:
+	.string "Eine Heiligenfigur aus Stein.\n"
+	.string "Sie blickt nach Westen, zum\l"
+	.string "Meer.$"
 
-MossdeepCity_Gym_Text_MaceyDefeat:
-	.string "How could you be so ludicrously\n"
-	.string "strong?$"
-
-MossdeepCity_Gym_Text_MaceyPostBattle:
-	.string "Humph! You may be strong, but you're\n"
-	.string "not suitable for the PSYCHIC type!\p"
-	.string "The way you battle is somehow brutal!$"
-
-MossdeepCity_Gym_Text_NicholasIntro:
-	.string "Wroooar! Have a taste of my super\n"
-	.string "POKéMON hard-battling power!$"
-
-MossdeepCity_Gym_Text_NicholasDefeat:
-	.string "Oh!\n"
-	.string "Done in!$"
-
-MossdeepCity_Gym_Text_NicholasPostBattle:
-	.string "All right! I think I'll develop a special\n"
-	.string "invincible POKéMON power next.$"
-
-MossdeepCity_Gym_Text_TateAndLizaIntro:
-	.string "TATE: Hehehe… Were you surprised?\p"
-	.string "LIZA: Fufufu… Were you surprised?\p"
-	.string "TATE: That there are two GYM LEADERS?\n"
-	.string "LIZA: That there are two GYM LEADERS?\p"
-	.string "TATE: We're twins!\n"
-	.string "LIZA: We're twins!\p"
-	.string "TATE: We don't need to talk because…\n"
-	.string "LIZA: We can each determine what…\p"
-	.string "TATE: The other is thinking…\n"
-	.string "LIZA: All in our minds!\p"
-	.string "TATE: This combination of ours…\n"
-	.string "LIZA: Can you beat it?$"
-
-MossdeepCity_Gym_Text_TateAndLizaDefeat:
-	.string "TATE: What?! Our combination…\n"
-	.string "LIZA: Was shattered!\p"
-	.string "TATE: It can't be helped. You've won…\n"
-	.string "LIZA: So, in recognition, take this.$"
-
-MossdeepCity_Gym_Text_ReceivedMindBadge:
-	.string "{PLAYER} received the MIND BADGE\n"
-	.string "from TATE and LIZA.$"
-
-MossdeepCity_Gym_Text_ExplainMindBadgeTakeThis:
-	.string "TATE: The MIND BADGE enhances the\n"
-	.string "SP. ATK and SP. DEF of POKéMON.\p"
-	.string "LIZA: It also lets you use the HM move\n"
-	.string "DIVE outside of battle.\p"
-	.string "TATE: You should also take this, too.$"
-
-MossdeepCity_Gym_Text_ExplainCalmMind:
-	.string "TATE: That TM04 contains…\n"
-	.string "LIZA: CALM MIND!\p"
-	.string "TATE: It raises SP. ATK and…\n"
-	.string "LIZA: It raises SP. DEF!\p"
-	.string "TATE: It's a move that's perfect…\n"
-	.string "LIZA: For PSYCHIC POKéMON!\p"
-	.string "… … … … … …$"
-
-MossdeepCity_Gym_Text_RegisteredTateAndLiza:
-	.string "Registered GYM LEADERS TATE & LIZA\n"
-	.string "in the POKéNAV.$"
-
-MossdeepCity_Gym_Text_TateAndLizaPostBattle:
-	.string "TATE: Looks like the bond between you\n"
-	.string "and your POKéMON is far stronger than\l"
-	.string "the bond that we share as twins.\p"
-	.string "LIZA: You will become even stronger!\n"
-	.string "We've battled you, so we know.$"
-
-MossdeepCity_Gym_Text_TateAndLizaNeedTwoMons:
-	.string "TATE: Hehehe… Were you surprised?\p"
-	.string "LIZA: That there are two GYM LEADERS?\p"
-	.string "TATE: Oops, you have only one…\n"
-	.string "LIZA: POKéMON that can battle.\p"
-	.string "TATE: We can't battle that way!\p"
-	.string "LIZA: If you want to challenge us,\n"
-	.string "bring some more POKéMON.$"
-
-MossdeepCity_Gym_Text_GymStatue:
-	.string "MOSSDEEP CITY POKéMON GYM$"
-
-MossdeepCity_Gym_Text_GymStatueCertified:
-	.string "MOSSDEEP CITY POKéMON GYM\p"
-	.string "LIZA AND TATE'S CERTIFIED TRAINERS:\n"
-	.string "{PLAYER}$"
-
-MossdeepCity_Gym_Text_TateAndLizaPreRematch:
-	.string "TATE: POKéMON…\n"
-	.string "LIZA: POKéMON…\p"
-	.string "TATE: By changing the party's mix…\n"
-	.string "LIZA: The battle style changes.\p"
-	.string "TATE: But me…\n"
-	.string "LIZA: But me…\p"
-	.string "TATE: I'll always be with LIZA!\n"
-	.string "LIZA: I'll always be with TATE!\p"
-	.string "TATE: Our combination…\n"
-	.string "LIZA: We'll show you again and again!$"
-
-MossdeepCity_Gym_Text_TateAndLizaRematchDefeat:
-	.string "TATE: You and your POKéMON…\n"
-	.string "LIZA: It's as if you were siblings!$"
-
-MossdeepCity_Gym_Text_TateAndLizaPostRematch:
-	.string "TATE: You can knock us down,\n"
-	.string "but we'll never stay down!\p"
-	.string "LIZA: Because the two of us,\n"
-	.string "we always support each other!$"
-
-MossdeepCity_Gym_Text_TateAndLizaRematchNeedTwoMons:
-	.string "TATE: You're back again…\n"
-	.string "LIZA: You're back again…\p"
-	.string "TATE: To give us a rematch.\n"
-	.string "LIZA: To give us a rematch.\p"
-	.string "TATE: But…\n"
-	.string "LIZA: For our match…\p"
-	.string "TATE: You brought just one POKéMON!\n"
-	.string "LIZA: You brought just one POKéMON!\p"
-	.string "TATE: We need you to bring at least…\n"
-	.string "LIZA: Two POKéMON when you come back.$"
+Kreuzgang_Text_FigurKerze:
+	.string "Eine Heiligenfigur aus Stein.\n"
+	.string "Zu ihren Füßen brennt eine\l"
+	.string "frische Kerze.$"

@@ -4259,43 +4259,49 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Hidden Power
 
 === TRAINER_PRESTON ===
-Name: PRESTON
-Class: Psychic
-Pic: Psychic M
-Gender: Male
-Music: Intense
+Name: ALMUT
+Class: Channeler Frlg
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Kirlia
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Chimecho
+Level: 37
+
+Musharna
+Level: 38
 
 === TRAINER_VIRGIL ===
-Name: VIRGIL
-Class: Psychic
-Pic: Psychic M
+Name: LAMBERT
+Class: Psychic Frlg
+Pic: Psychic M Frlg
 Gender: Male
 Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Ralts
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Medicham
+Level: 38
+
+Slowbro
+Level: 39
 
 === TRAINER_BLAKE ===
-Name: BLAKE
-Class: Psychic
-Pic: Psychic M
-Gender: Male
-Music: Intense
+Name: HILDE
+Class: Channeler Frlg
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Girafarig
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Gothorita
+Level: 38
+
+Sigilyph
+Level: 38
 
 === TRAINER_WILLIAM ===
 Name: ONNO
@@ -4438,17 +4444,19 @@ Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_SAMANTHA ===
-Name: SAMANTHA
-Class: Psychic
-Pic: Psychic F
-Gender: Female
+Name: VEIT
+Class: Psychic Frlg
+Pic: Psychic M Frlg
+Gender: Male
 Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Xatu
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Hypno
+Level: 38
+
+Bronzong
+Level: 38
 
 === TRAINER_MAURA ===
 Name: MAURA
@@ -5058,46 +5066,47 @@ IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 - Headbutt
 
 === TRAINER_NORMAN_1 ===
-Name: NORMAN
+Name: AGNES
 Class: Leader
-Pic: Leader Norman
-Gender: Male
-Music: Male
-Items: Hyper Potion / Hyper Potion
+Pic: Elite Four Agatha Frlg
+Gender: Female
+Music: Female
+Items: Super Potion / Hyper Potion
 Double Battle: No
 AI: Basic Trainer
 
-Spinda
-Level: 27
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Teeter Dance
+Hatenna @ Eviolite
+Level: 40
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
 - Psybeam
-- Facade
-- Encore
+- Dazzling Gleam
+- Life Dew
+- Calm Mind
 
-Vigoroth
-Level: 27
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Slash
-- Facade
-- Encore
-- Feint Attack
+Grumpig
+Level: 41
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Psychic
+- Power Gem
+- Shadow Ball
+- Confuse Ray
 
-Linoone
-Level: 29
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Slash
-- Belly Drum
-- Facade
-- Headbutt
+Malamar
+Level: 42
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+Ability: Contrary
+- Psycho Cut
+- Night Slash
+- Superpower
+- Hypnosis
 
-Slaking @ Sitrus Berry
-Level: 31
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Counter
-- Yawn
-- Facade
-- Feint Attack
+Hatterene
+Level: 43
+IVs: 14 HP / 14 Atk / 14 Def / 14 SpA / 14 SpD / 14 Spe
+- Psychic
+- Dazzling Gleam
+- Mystical Fire
+- Calm Mind
 
 === TRAINER_WINONA_1 ===
 Name: EIK
@@ -10818,17 +10827,19 @@ Level: 13
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 
 === TRAINER_SYLVIA ===
-Name: SYLVIA
-Class: Hex Maniac
-Pic: Hex Maniac
+Name: ODA
+Class: Channeler Frlg
+Pic: Channeler Frlg
 Gender: Female
 Music: Suspicious
 Double Battle: No
 AI: Check Bad Move
 
-Meditite
-Level: 36
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Beheeyem
+Level: 39
+
+Espeon
+Level: 39
 
 === TRAINER_LEONARDO ===
 Name: LEONARDO
@@ -10945,30 +10956,37 @@ Level: 36
 IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 
 === TRAINER_CLIFFORD ===
-Name: CLIFFORD
-Class: Gentleman
-Pic: Gentleman
-Gender: Male
-Music: Rich
-Double Battle: No
-AI: Check Bad Move
-
-Girafarig
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
-
-=== TRAINER_NICHOLAS ===
-Name: NICHOLAS
-Class: Psychic
-Pic: Psychic M
+Name: CLEMENS
+Class: Psychic Frlg
+Pic: Psychic M Frlg
 Gender: Male
 Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Wobbuffet
-Level: 36
-IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
+Girafarig
+Level: 39
+
+Claydol
+Level: 39
+
+Xatu
+Level: 40
+
+=== TRAINER_NICHOLAS ===
+Name: IMMA
+Class: Channeler Frlg
+Pic: Channeler Frlg
+Gender: Female
+Music: Suspicious
+Double Battle: No
+AI: Check Bad Move
+
+Meowstic
+Level: 39
+
+Gardevoir
+Level: 40
 
 === TRAINER_GRUNT_SPACE_CENTER_3 ===
 Name: KNUDSEN

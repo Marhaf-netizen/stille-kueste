@@ -254,8 +254,15 @@ Ankerbrueck_Labor_EventScript_MapFeuer4::
 
 @ v2.7: das Glockenlicht in RUNGHOLT brennt wieder
 Ankerbrueck_Labor_EventScript_MapFeuer5::
+	goto_if_ge VAR_UNUSED_0x404E, 50, Ankerbrueck_Labor_EventScript_MapFeuer6
 	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
 	msgbox Ankerbrueck_Labor_Text_MapFeuer5, MSGBOX_SIGN
+	end
+
+@ v2.9: das Klosterlicht in STILLWASSER brennt wieder
+Ankerbrueck_Labor_EventScript_MapFeuer6::
+	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
+	msgbox Ankerbrueck_Labor_Text_MapFeuer6, MSGBOX_SIGN
 	end
 
 Ankerbrueck_Labor_EventScript_Bookshelf::
@@ -552,6 +559,13 @@ Ankerbrueck_Labor_Text_MapFeuer4:
 	.string "blinkt! {STR_VAR_1} von 8.”\p"
 	.string "Daneben, dick unterstrichen:\n"
 	.string "“Grünes Licht = LANTURN?”$"
+
+Ankerbrueck_Labor_Text_MapFeuer6:
+	.string "Die Karte der acht Leuchtfeuer.\p"
+	.string "Jetzt hat auch das KLOSTER\n"
+	.string "STILLWASSER eine Flamme.\p"
+	.string "Darunter: “Das Klosterlicht!\n"
+	.string "{STR_VAR_1} von 8. Nur noch eins.”$"
 
 Ankerbrueck_Labor_Text_MapFeuer5:
 	.string "Die Karte der acht Leuchtfeuer.\p"

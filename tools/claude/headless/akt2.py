@@ -349,6 +349,22 @@ def kloster(g):                                    # v2.8: zurück zur FUNKHÖHE
     g.cmd('F /tmp/kloster.state'); status('v2.8 fertig (KLOSTER, MUTTER AGNES)')
 
 
+def kreuzgang(g):                                  # v2.9: AGNES öffnet den KREUZGANG (49), Arena 6 (50)
+    # (noch nicht gelaufen) Der Weg durch das Drehfiguren-Rätsel (Arena von Moosbach) ist noch nicht
+    # eingetragen; bis zum Prüfpaket v2.9.3 nur bis in den KREUZGANG. kreuzgang_test.py springt per
+    # Spielstand vor den Kreis (13,32), der zum Podest (21,10) führt, und kämpft dort gegen AGNES (23,7).
+    def talk(x, y, k):
+        g.goto(x, y); g.run(20)
+        for _ in range(3):
+            g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+            if g.scripting(): break
+        g.mash()
+    if g.var(STORY) == 48: talk(15, 5, UP)          # Frage: Ja = um zu retten
+    assert g.var(STORY) == 49, g.var(STORY)
+    g.goto(4, 7); cross(g, UP, 'MossdeepCity_Gym'); g.run(60); g.mash()
+    raise NotImplementedError('Weg durch den KREUZGANG fehlt noch (Prüfpaket v2.9.3)')
+
+
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck
     g.cmd('G /tmp/salzhoeft.state'); g.run(10)
     print('Stand', g.var(STORY), g.map(), g.pos())

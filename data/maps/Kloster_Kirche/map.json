@@ -27,7 +27,7 @@
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
       "script": "Kloster_EventScript_Agnes",
-      "flag": "0"
+      "flag": "FLAG_KL_AGNES_WEG"
     },
     {
       "local_id": "LOCALID_KL_TURMSCHWESTER",
@@ -99,6 +99,20 @@
       "elevation": 3,
       "dest_map": "MAP_KLOSTER",
       "dest_warp_id": "0"
+    },
+    {
+      "x": 3,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_MOSSDEEP_CITY_GYM",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 4,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_MOSSDEEP_CITY_GYM",
+      "dest_warp_id": "1"
     }
   ],
   "coord_events": [],

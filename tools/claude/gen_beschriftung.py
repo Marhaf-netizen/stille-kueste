@@ -196,3 +196,28 @@ im = Image.open(p)
 for y, z in enumerate(GLOCKE):
     for x, ch in enumerate(z): im.putpixel((64 + x, y), 0 if ch == '.' else int(ch, 16))
 im.save(p); print('Glockenorden gezeichnet')
+
+# ---------------------------------------------------------------- Schweigeorden (v2.9, statt Federorden): Kirchenfenster mit Kerze
+FENSTER = [
+    '......4444......',
+    '....44cccc44....',
+    '...4cccbbccc4...',
+    '..4ccbbbbbbcc4..',
+    '..4cbbb99bbbc4..',
+    '.4cbbb9aa9bbbc4.',
+    '.4cbbb9aa9bbbc4.',
+    '.4cbbbb99bbbbc4.',
+    '.4cbbbb11bbbbc4.',
+    '.4cbbbb11bbbbc4.',
+    '.4cbbbb11bbbbc4.',
+    '.4cbbbb11bbbbc4.',
+    '.4ccccccccccccc4',
+    '.43333333333333.',
+    '4222222222222224',
+    '.44444444444444.',
+]
+assert all(len(z) == 16 for z in FENSTER)
+im = Image.open(p)
+for y, z in enumerate(FENSTER):
+    for x, ch in enumerate(z): im.putpixel((80 + x, y), 0 if ch == '.' else int(ch, 16))
+im.save(p); print('Schweigeorden gezeichnet')

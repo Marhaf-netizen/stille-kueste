@@ -2605,5 +2605,6 @@
 #define FLAG_BASIS_WANDLER          FLAG_UNUSED_0x4B3   // FAEHIGKEITSWANDLER eingebaut
 #define FLAG_KL_RIEKE_WEG           FLAG_UNUSED_0x4B4   // gesetzt = RIEKE im GAESTEHAUS versteckt (zugesagt, noch nicht eingebaut)
 #define FLAG_BASIS_RIEKE_WEG        FLAG_UNUSED_0x4B5   // gesetzt = RIEKE in der Basis versteckt (nur zwischen Zusage und Einbau sichtbar)
+#define FLAG_KL_AGNES_WEG           FLAG_UNUSED_0x4B6   // v2.9: gesetzt = MUTTER AGNES in der KLOSTERKIRCHE versteckt (sie steht ab Stand 49 im KREUZGANG)
 
 #endif // GUARD_CONSTANTS_FLAGS_H
