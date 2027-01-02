@@ -2589,4 +2589,7 @@
 #define FLAG_RUNG_LOECHRIGE_KANNE   FLAG_UNUSED_0x4A7   // Ball (33,8)
 #define FLAG_RUNG_SCHOENSCHUPPE     FLAG_UNUSED_0x4A8   // Ball (25,12) am Tuempel
 
+// v2.7: KIRCHTURM von RUNGHOLT (Arena 5, SMILLA)
+#define FLAG_KT_ZAUBERWASSER        FLAG_UNUSED_0x4A9   // Ball (12,13) in der Seitenkammer (nur bei Ebbe)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

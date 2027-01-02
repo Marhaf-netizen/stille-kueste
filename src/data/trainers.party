@@ -2239,30 +2239,19 @@ Level: 7
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_DAPHNE ===
-Name: DAPHNE
-Class: Lady
-Pic: Lady
+Name: ANTJE
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Female
-Items: Full Restore
+Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Luvdisc @ Nugget
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
-- Sweet Kiss
-- Flail
-- Water Pulse
+Wailmer
+Level: 34
 
-Luvdisc @ Nugget
-Level: 39
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
-- Attract
-- Safeguard
-- Take Down
-- Water Pulse
+Lumineon
+Level: 35
 
 === TRAINER_GRUNT_SPACE_CENTER_2 ===
 Name: TALKE
@@ -2454,17 +2443,22 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Baby-Doll Eyes
 
 === TRAINER_CONNIE ===
-Name: CONNIE
-Class: Beauty
-Pic: Beauty
-Gender: Female
-Music: Female
+Name: JENS
+Class: Swimmer M
+Pic: Swimmer M
+Gender: Male
+Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Goldeen
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Clauncher
+Level: 33
+
+Wiglett
+Level: 33
+
+Tentacruel
+Level: 34
 
 === TRAINER_BRIDGET ===
 Name: BRIDGET
@@ -5184,54 +5178,47 @@ IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
 - Flamethrower
 
 === TRAINER_JUAN_1 ===
-Name: JUAN
+Name: SMILLA
 Class: Leader
-Pic: Leader Juan
-Gender: Male
-Music: Male
-Items: Hyper Potion / Hyper Potion
+Pic: Leader Misty Frlg
+Gender: Female
+Music: Female
+Items: Super Potion / Super Potion
 Double Battle: No
 AI: Basic Trainer
 
-Luvdisc
-Level: 41
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
-- Attract
-- Sweet Kiss
-- Flail
+Wugtrio
+Level: 35
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Aqua Tail
+- Sucker Punch
+- Slam
+- Mud Shot
 
-Whiscash
-Level: 41
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Rain Dance
+Clawitzer
+Level: 36
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Ability: Mega Launcher
 - Water Pulse
-- Amnesia
-- Earthquake
+- Aura Sphere
+- Smack Down
+- Bubble Beam
 
-Sealeo
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Encore
-- Body Slam
-- Aurora Beam
-- Water Pulse
+Jellicent
+Level: 37
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Hex
+- Brine
+- Night Shade
+- Recover
 
-Crawdaunt
-Level: 43
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
-- Water Pulse
-- Crabhammer
-- Taunt
-- Leer
-
-Kingdra @ Chesto Berry
-Level: 46
-IVs: 30 HP / 30 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
-- Water Pulse
-- Double Team
-- Ice Beam
-- Rest
+Relicanth
+Level: 38
+IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+- Ancient Power
+- Aqua Tail
+- Rock Tomb
+- Take Down
 
 === TRAINER_JERRY_1 ===
 Name: JERRY
@@ -11462,17 +11449,19 @@ Level: 14
 IVs: 0 HP / 0 Atk / 0 Def / 0 SpA / 0 SpD / 0 Spe
 
 === TRAINER_ANDREA ===
-Name: ANDREA
-Class: Lass
-Pic: Lass
+Name: FREYA
+Class: Swimmer F
+Pic: Swimmer F
 Gender: Female
-Music: Female
+Music: Swimmer
 Double Battle: No
 AI: Check Bad Move
 
-Luvdisc
-Level: 40
-IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
+Frillish
+Level: 34
+
+Gastrodon
+Level: 35
 
 === TRAINER_CRISSY ===
 Name: CRISSY

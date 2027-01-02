@@ -9661,6 +9661,17 @@
       "border_filepath": "data/layouts/Rungholt/border.bin",
       "blockdata_filepath": "data/layouts/Rungholt/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_RUNGHOLT_KIRCHTURM",
+      "name": "Rungholt_Kirchturm_Layout",
+      "width": 15,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Rungholt",
+      "border_filepath": "data/layouts/Rungholt_Kirchturm/border.bin",
+      "blockdata_filepath": "data/layouts/Rungholt_Kirchturm/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

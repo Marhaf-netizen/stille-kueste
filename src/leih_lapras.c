@@ -12,21 +12,28 @@
 #include "constants/moves.h"
 #include "constants/species.h"
 #include "move.h"
+#include "item.h"
+#include "pokemon_storage_system.h"
 
 #define LEIH_LAPRAS_OTID 30461
 
 static const u8 sKlipp[] = _("KLIPP");
 
-bool32 LeihLapras_IstEs(struct Pokemon *mon)
+static bool32 LeihLapras_IstEsBox(struct BoxPokemon *mon)
 {
     u8 name[PLAYER_NAME_LENGTH + 1];
 
-    if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_LAPRAS || GetMonData(mon, MON_DATA_IS_EGG))
+    if (GetBoxMonData(mon, MON_DATA_SPECIES) != SPECIES_LAPRAS || GetBoxMonData(mon, MON_DATA_IS_EGG))
         return FALSE;
-    if ((GetMonData(mon, MON_DATA_OT_ID) & 0xFFFF) != LEIH_LAPRAS_OTID)
+    if ((GetBoxMonData(mon, MON_DATA_OT_ID) & 0xFFFF) != LEIH_LAPRAS_OTID)
         return FALSE;
-    GetMonData(mon, MON_DATA_OT_NAME, name);
+    GetBoxMonData(mon, MON_DATA_OT_NAME, name);
     return StringCompare(name, sKlipp) == 0;
+}
+
+bool32 LeihLapras_IstEs(struct Pokemon *mon)
+{
+    return LeihLapras_IstEsBox(&mon->box);
 }
 
 bool32 LeihLapras_ImTeam(void)
@@ -72,4 +79,100 @@ void LeihLapras_Geben(void)
 void LeihLapras_PruefeTeam(void)
 {
     gSpecialVar_Result = LeihLapras_ImTeam();
+}
+
+// v2.7: Nach dem fuenften Orden fragt KLIPP, ob das LAPRAS beim Spieler bleiben soll.
+// Sucht das Leih-LAPRAS im Team und in den Boxen. *box/*pos: Fundort (box = TOTAL_BOXES_COUNT = Team).
+static bool32 LeihLapras_Finde(u32 *box, u32 *pos)
+{
+    u32 i, j;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) == SPECIES_NONE)
+            break;
+        if (LeihLapras_IstEs(&gParties[B_TRAINER_PLAYER][i]))
+        {
+            *box = TOTAL_BOXES_COUNT;
+            *pos = i;
+            return TRUE;
+        }
+    }
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+    {
+        for (j = 0; j < IN_BOX_COUNT; j++)
+        {
+            if (LeihLapras_IstEsBox(GetBoxedMonPtr(i, j)))
+            {
+                *box = i;
+                *pos = j;
+                return TRUE;
+            }
+        }
+    }
+    return FALSE;
+}
+
+static struct BoxPokemon *LeihLapras_Ptr(u32 box, u32 pos)
+{
+    if (box == TOTAL_BOXES_COUNT)
+        return &gParties[B_TRAINER_PLAYER][pos].box;
+    return GetBoxedMonPtr(box, pos);
+}
+
+// special: VAR_RESULT = 0 nicht gefunden, 1 im Team, 2 in einer Box;
+// VAR_0x8004 = TRUE, wenn es das einzige POKeMON im Team ist (dann kann es nicht zurueck).
+void LeihLapras_Suchen(void)
+{
+    u32 box, pos;
+
+    gSpecialVar_0x8004 = FALSE;
+    if (!LeihLapras_Finde(&box, &pos))
+    {
+        gSpecialVar_Result = 0;
+        return;
+    }
+    gSpecialVar_Result = (box == TOTAL_BOXES_COUNT) ? 1 : 2;
+    if (box == TOTAL_BOXES_COUNT && CalculatePlayerPartyCount() <= 1)
+        gSpecialVar_0x8004 = TRUE;
+}
+
+// special: Das LAPRAS bleibt beim Spieler und wird ein normales POKeMON: Originaltrainer ist jetzt der Spieler.
+void LeihLapras_Behalten(void)
+{
+    u32 box, pos, otId, gender;
+    struct BoxPokemon *mon;
+
+    if (!LeihLapras_Finde(&box, &pos))
+        return;
+    mon = LeihLapras_Ptr(box, pos);
+    otId = gSaveBlock2Ptr->playerTrainerId[0] | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
+         | (gSaveBlock2Ptr->playerTrainerId[2] << 16) | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
+    gender = gSaveBlock2Ptr->playerGender;
+    SetBoxMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
+    SetBoxMonData(mon, MON_DATA_OT_ID, &otId);
+    SetBoxMonData(mon, MON_DATA_OT_GENDER, &gender);
+}
+
+// special: Das LAPRAS schwimmt zu KLIPP zurueck. Ein getragenes Item kommt in den Beutel.
+void LeihLapras_Zurueckgeben(void)
+{
+    u32 box, pos;
+    u16 item;
+
+    if (!LeihLapras_Finde(&box, &pos))
+        return;
+    item = GetBoxMonData(LeihLapras_Ptr(box, pos), MON_DATA_HELD_ITEM);
+    if (item != ITEM_NONE)
+        AddBagItem(item, 1);
+    if (box == TOTAL_BOXES_COUNT)
+    {
+        ZeroMonData(&gParties[B_TRAINER_PLAYER][pos]);
+        CompactPartySlots();
+        CalculatePlayerPartyCount();
+    }
+    else
+    {
+        ZeroBoxMonAt(box, pos);
+    }
 }

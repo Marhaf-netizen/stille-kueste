@@ -409,4 +409,7 @@
 #define VAR_PFLEGE VAR_UNUSED_0x40F9
 #define VAR_AUFTRAG_SCHWALBINI VAR_UNUSED_0x40FA   // v2.5.20: SCHWALBINI von ROLF (0 unbekannt, 1 Zettel, 2 heimgeflogen, 3 FAHRRAD erhalten)
 
+#define VAR_KIRCHTURM_EBBE VAR_UNUSED_0x40FB   // v2.7: Kirchturm von RUNGHOLT (0 Flut, 1 Ebbe; Sielräder)
+#define VAR_LAPRAS_WAHL VAR_UNUSED_0x40FC      // v2.7: Leih-LAPRAS nach Orden 5 (0 offen, 1 behalten, 2 an KLIPP zurück, 3 nicht gefunden)
+
 #endif // GUARD_CONSTANTS_VARS_H

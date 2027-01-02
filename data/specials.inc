@@ -656,6 +656,10 @@ gSpecials::
 	def_special Glumanda_Geben
 	def_special Salzgrotte_StilleStarten
 	def_special LeihLapras_PruefeTeam
+	def_special LeihLapras_Suchen
+	def_special LeihLapras_Behalten
+	def_special LeihLapras_Zurueckgeben
+	def_special Kirchturm_Gezeiten
 	def_special Trittbrett_HatKrabby
 	def_special VaterMon_Markiere
 	def_special VaterMon_ImTeam

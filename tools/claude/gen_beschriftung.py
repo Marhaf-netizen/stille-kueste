@@ -171,3 +171,28 @@ im = Image.open(p)
 for y in range(16):
     for x in range(16): im.putpixel((48 + x, y), FUNK[y][x])
 im.save(p); print('Funkorden gezeichnet')
+
+# ---------------------------------------------------------------- Glockenorden (v2.7, statt Balance-Orden): Glocke über Wellen
+GLOCKE = [
+    '.......ff.......',
+    '......f99f......',
+    '.....ffaaff.....',
+    '....f19999af....',
+    '....f19999af....',
+    '...f199999aaf...',
+    '...f199999aaf...',
+    '..f1999999aaaf..',
+    '..f9999999aaaf..',
+    '.ffffffffffffff.',
+    '.faaaaaaaaaaaaf.',
+    '.ffffff99ffffff.',
+    '.......ff.......',
+    '.77..77..77..77.',
+    '7887788778877887',
+    '8..88..88..88..8',
+]
+assert all(len(z) == 16 for z in GLOCKE)
+im = Image.open(p)
+for y, z in enumerate(GLOCKE):
+    for x, ch in enumerate(z): im.putpixel((64 + x, y), 0 if ch == '.' else int(ch, 16))
+im.save(p); print('Glockenorden gezeichnet')

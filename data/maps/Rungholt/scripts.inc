@@ -2,18 +2,29 @@
 @ Westrand des Watts erreichbar (Trigger in WATTENHAVEN, Stand ab 42). Karte aus tools/claude/gen_rungholt.py.
 @ Stand 42: SMILLA hat im TAUCHERHAUS von der Furt erzählt; beim ersten Betreten Szene mit SMILLA (-> 43).
 @ Stand 43: TEDE, der frühere Trainer von ZOBIRIS, erzählt von seiner Flucht und von TIEFHOLM (-> 44).
-@ Kirchturm (Tür (5,9)) bis v2.7 verschlossen. Ausgang rechts (x 35, y 11-16) zurück nach WATTENHAVEN.
+@ Stand 44: SMILLA öffnet die Kirchentür von innen (-> 45, v2.7); ab 45 ist die Tür (5,9) Warp in den
+@ KIRCHTURM (Arena 5, MAP_RUNGHOLT_KIRCHTURM), SMILLA steht dort. Ausgang rechts (x 35, y 11-16) nach WATTENHAVEN.
 @ Bälle: DÜSTERUMHANG, RISSIGE KANNE, LÖCHRIGE KANNE, SCHÖNSCHUPPE (FLAG_RUNG_*).
 
 Rungholt_MapScripts::
+	map_script MAP_SCRIPT_ON_LOAD, Rungholt_OnLoad
 	map_script MAP_SCRIPT_ON_TRANSITION, Rungholt_OnTransition
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, Rungholt_OnFrame
 	.byte 0
+
+Rungholt_OnLoad:
+	call_if_ge VAR_UNUSED_0x404E, 45, Rungholt_EventScript_TuerAuf
+	end
+
+Rungholt_EventScript_TuerAuf::
+	setmetatile 5, 9, 0x38C, FALSE
+	return
 
 Rungholt_OnTransition:
 	call Grauwasser_EventScript_SetTime
 	call_if_lt VAR_UNUSED_0x404E, 42, Rungholt_EventScript_SmillaVerstecken
 	call_if_ge VAR_UNUSED_0x404E, 42, Rungholt_EventScript_SmillaZeigen
+	call_if_ge VAR_UNUSED_0x404E, 45, Rungholt_EventScript_SmillaVerstecken
 	call_if_eq VAR_UNUSED_0x404E, 42, Rungholt_EventScript_SmillaAnkunft
 	end
 
@@ -87,8 +98,24 @@ Rungholt_EventScript_Smilla::
 	release
 	end
 
+@ v2.7: SMILLA taucht durch das alte Kryptafenster und öffnet die Kirchentür von innen (-> 45)
 Rungholt_EventScript_SmillaNachTede:
 	msgbox Rungholt_Text_SmillaNachTede, MSGBOX_DEFAULT
+	msgbox Rungholt_Text_SmillaFenster, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_RUNG_SMILLA
+	setflag FLAG_RUNG_SMILLA_WEG
+	playse SE_M_DIVE
+	waitse
+	delay 60
+	playse SE_UNLOCK
+	waitse
+	call Rungholt_EventScript_TuerAuf
+	special DrawWholeMapView
+	setvar VAR_UNUSED_0x404E, 45
+	fadescreen FADE_FROM_BLACK
+	msgbox Rungholt_Text_TuerOffen, MSGBOX_DEFAULT
 	release
 	end
 
@@ -120,7 +147,12 @@ Rungholt_EventScript_TedeDanach:
 @ ---------------------------------------------------------------
 @ Dinge in den Ruinen
 Rungholt_EventScript_Kirchentuer::
+	goto_if_ge VAR_UNUSED_0x404E, 45, Rungholt_EventScript_KirchentuerOffen
 	msgbox Rungholt_Text_Kirchentuer, MSGBOX_SIGN
+	end
+
+Rungholt_EventScript_KirchentuerOffen:
+	msgbox Rungholt_Text_KirchentuerOffen, MSGBOX_SIGN
 	end
 
 Rungholt_EventScript_Spuren::
@@ -184,6 +216,24 @@ Rungholt_Text_SmillaNachTede:
 	.string "Die Taucher leben!\p"
 	.string "Ich bring den Turm auf.\n"
 	.string "Und dann hol ich sie da raus.$"
+
+Rungholt_Text_SmillaFenster:
+	.string "SMILLA: Unter dem Turm ist\n"
+	.string "ein altes Kryptafenster.\p"
+	.string "Bei Ebbe komm ich da durch.\n"
+	.string "Dann mach ich dir von innen\l"
+	.string "auf. Warte hier.$"
+
+Rungholt_Text_TuerOffen:
+	.string "Hinter der Kirchentür wird ein\n"
+	.string "schwerer Riegel zurückgezogen.\p"
+	.string "SMILLA: Offen! Komm rein.\p"
+	.string "Aber pass auf. Der Turm ist\n"
+	.string "jetzt meine ARENA!$"
+
+Rungholt_Text_KirchentuerOffen:
+	.string "Die Kirchentür steht offen.\n"
+	.string "Drinnen rauscht Wasser.$"
 
 Rungholt_Text_Tede1:
 	.string "Bleib weg! … Moment.\n"

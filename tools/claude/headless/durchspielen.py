@@ -1,4 +1,4 @@
-# Spielt ohne Fenster vom Intro bis zum aktuellen Story-Ende durch (Demo, dann akt1.py und akt2.py; seit v2.6 bis RUNGHOLT).
+# Spielt ohne Fenster vom Intro bis zum aktuellen Story-Ende durch (Demo, dann akt1.py und akt2.py; seit v2.7 bis zum Kirchturm in RUNGHOLT).
 # Screenshots landen in /home/claude/shots. usage: durchspielen.py [ROM]
 import sys, random
 from gba import *

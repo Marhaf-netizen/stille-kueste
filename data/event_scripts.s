@@ -220,6 +220,7 @@ gStdScripts_End::
 	.include "data/maps/Windheide_Huette/scripts.inc"
 	.include "data/maps/Wattenhaven_Pflegestation/scripts.inc"
 	.include "data/maps/Wattenhaven_Schule/scripts.inc"
+	.include "data/maps/Rungholt_Kirchturm/scripts.inc"
 	.include "data/maps/Ankerbrueck_Fahrradladen/scripts.inc"
 	.include "data/maps/Fennhusen_Safari/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"

@@ -277,6 +277,41 @@ def rungholt(g):                                   # v2.6: SMILLA und die Furt, 
     talk(31, 9, LEFT, 6, 'tede')
     assert g.var(STORY) == 44, g.var(STORY)
     status('v2.6 fertig (RUNGHOLT, TEDE)')
+    kirchturm(g)
+
+
+def kirchturm(g):                                  # v2.7: SMILLA öffnet die Kirche, Sielräder, Arena 5 (Stand 47)
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    import struct, types
+    alt = g.grid
+    def grid(self):                                # im Kirchturm die Karte aus dem RAM (Ebbe/Flut)
+        if self.map() != 'Rungholt_Kirchturm': return alt()
+        a = self.sym['gBackupMapLayout']; bw = self.u(a, 4); ptr = self.u(a + 8, 4); v = []
+        for y in range(22): v += list(struct.unpack('<15H', self.mem(ptr + ((y + 7) * bw + 7) * 2, 30)))
+        return 15, 22, tuple(v)
+    g.grid = types.MethodType(grid, g)
+    def talk(x, y, k):
+        g.goto(x, y); g.run(20)
+        for _ in range(3):
+            g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+            if g.scripting(): break
+        g.mash()
+    def rad(x, y, k, ebbe):                        # Sielrad drehen (Ja ist vorgewaehlt)
+        for _ in range(3):
+            if g.var(0x40FB) == ebbe: break
+            talk(x, y, k)
+    talk(7, 11, LEFT)                              # SMILLA öffnet die Kirchentür (45)
+    assert g.var(STORY) == 45, g.var(STORY)
+    g.goto(5, 10); cross(g, UP, 'Rungholt_Kirchturm'); g.run(60); g.mash()
+    assert g.var(STORY) == 46, g.var(STORY)
+    g.goto(8, 15); rad(8, 15, RIGHT, 1)            # Flut: über die Bohlen, dann Ebbe
+    g.goto(2, 8); rad(2, 8, LEFT, 0)               # Ebbe: durchs Becken (JENS), dann Flut
+    g.goto(7, 4)                                   # Flut: über die Bohlen (ANTJE)
+    for _ in range(3):
+        if g.flag(0x86B): break
+        talk(7, 4, UP)                             # SMILLA, danach LAPRAS: Ja (behalten)
+    assert g.flag(0x86B) and g.var(STORY) == 47, (g.flag(0x86B), g.var(STORY))
+    g.cmd('F /tmp/kirchturm.state'); status('v2.7 fertig (Orden 5, Glockenlicht)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

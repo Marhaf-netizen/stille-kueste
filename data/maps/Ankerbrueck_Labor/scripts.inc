@@ -247,8 +247,15 @@ Ankerbrueck_Labor_EventScript_MapFeuer3::
 
 @ v2.3: das Funkfeuer in der Funkhöhe brennt wieder
 Ankerbrueck_Labor_EventScript_MapFeuer4::
+	goto_if_ge VAR_UNUSED_0x404E, 47, Ankerbrueck_Labor_EventScript_MapFeuer5
 	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
 	msgbox Ankerbrueck_Labor_Text_MapFeuer4, MSGBOX_SIGN
+	end
+
+@ v2.7: das Glockenlicht in RUNGHOLT brennt wieder
+Ankerbrueck_Labor_EventScript_MapFeuer5::
+	buffernumberstring STR_VAR_1, VAR_UNUSED_0x408B
+	msgbox Ankerbrueck_Labor_Text_MapFeuer5, MSGBOX_SIGN
 	end
 
 Ankerbrueck_Labor_EventScript_Bookshelf::
@@ -545,6 +552,16 @@ Ankerbrueck_Labor_Text_MapFeuer4:
 	.string "blinkt! {STR_VAR_1} von 8.”\p"
 	.string "Daneben, dick unterstrichen:\n"
 	.string "“Grünes Licht = LANTURN?”$"
+
+Ankerbrueck_Labor_Text_MapFeuer5:
+	.string "Die Karte der acht Leuchtfeuer.\p"
+	.string "Neben FENNHUSEN, SALZHÖFT,\n"
+	.string "der FUNKHÖHE und RUNGHOLT hat\l"
+	.string "KLIPP Flammen gemalt.\p"
+	.string "Darunter: “Das Glockenlicht\n"
+	.string "leuchtet! {STR_VAR_1} von 8.”\p"
+	.string "Daneben ein kleines LAPRAS\n"
+	.string "mit einem Fragezeichen.$"
 
 Ankerbrueck_Labor_Text_MapFeuer:
 	.string "Die Karte der acht Leuchtfeuer.\n"

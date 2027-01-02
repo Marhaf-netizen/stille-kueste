@@ -56,6 +56,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 49_safari.sav | FENNHUSEN (17,22) vor der Tür der MOOR-SAFARI, Eingangshaus einmal besucht (v2.5.21, aus `safari_test.py`, Start 03) | 18 |
 | 50_rungholt.sav | WATTENHAVEN (2,12) am Westrand des Watts bei Ebbe, aus RUNGHOLT zurück: SMILLA kennt die Furt, Ankunftsszene gespielt, TEDE hat erzählt, DÜSTERUMHANG aufgehoben (v2.6, aus `rungholt_test.py`, Start 47) | 44 |
 | 51_ilka_regirock.sav | WANDERDÜNEN (26,11) vor der Ruine nach ILKAs Abschied: ILKA am Eingang getroffen, Doppelkampf mit ILKA gegen HARK und FENNA gewonnen, REGIROCK geraubt (v2.6.2, aus `ilka_regirock_test.py` A, Start 18; Test-ROM, KINGLER kann ZERTRÜMMERER) | 41 |
+| 52_kirchturm.sav | KIRCHTURM von RUNGHOLT (7,4) vor SMILLA nach dem Sieg: Kirchentür offen, alle drei Trainer besiegt, ZAUBERWASSER, GLOCKENORDEN, VM SURFER, Glockenlicht („6 von 8“), LAPRAS behalten (Originaltrainer = Spieler); Tide bei Flut (v2.7, aus `kirchturm_test.py`, Start 50) | 47 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

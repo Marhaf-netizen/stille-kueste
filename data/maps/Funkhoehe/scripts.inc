@@ -505,9 +505,22 @@ Funkhoehe_EventScript_Klipp::
 	end
 
 Funkhoehe_EventScript_KlippDanach:
+	goto_if_eq VAR_LAPRAS_WAHL, 1, Funkhoehe_EventScript_KlippLaprasBehalten
+	goto_if_eq VAR_LAPRAS_WAHL, 2, Funkhoehe_EventScript_KlippLaprasZurueck
 	special LeihLapras_PruefeTeam
 	goto_if_eq VAR_RESULT, FALSE, Funkhoehe_EventScript_KlippOhneLapras
 	msgbox Funkhoehe_Text_KlippDanach, MSGBOX_DEFAULT
+	release
+	end
+
+@ v2.7: nach der Frage im Kirchturm von RUNGHOLT
+Funkhoehe_EventScript_KlippLaprasBehalten:
+	msgbox Funkhoehe_Text_KlippLaprasBehalten, MSGBOX_DEFAULT
+	release
+	end
+
+Funkhoehe_EventScript_KlippLaprasZurueck:
+	msgbox Funkhoehe_Text_KlippLaprasZurueck, MSGBOX_DEFAULT
 	release
 	end
 
@@ -544,6 +557,19 @@ Funkhoehe_Movement_KlippKommt:
 	walk_up
 	walk_up
 	step_end
+
+Funkhoehe_Text_KlippLaprasBehalten:
+	.string "KLIPP: Und? Wie geht es\n"
+	.string "deinem LAPRAS?\p"
+	.string "Es hat dich ausgesucht. Das\n"
+	.string "passiert nicht oft.$"
+
+Funkhoehe_Text_KlippLaprasZurueck:
+	.string "KLIPP: Mein LAPRAS ist gut\n"
+	.string "heimgekommen.\p"
+	.string "Manchmal schaut es aufs Meer\n"
+	.string "hinaus. Ich glaube, es\l"
+	.string "vermisst dich.$"
 
 Funkhoehe_Text_KlippFunk1:
 	.string "Der Empfänger piept schon\n"

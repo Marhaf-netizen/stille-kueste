@@ -213,7 +213,7 @@ hin(12, 15); ansprechen(UP)
 check(g.flag(0x4A5), 'DUESTERUMHANG aufgehoben')
 hin(11, 13); ansprechen(UP)
 hin(5, 10); ansprechen(UP)
-hin(7, 11); ansprechen(LEFT)
+# v2.7: SMILLA nach TEDE öffnet jetzt die Kirche (kirchturm_test.py), hier nicht ansprechen
 g.shot('kirche')
 SHOTS_AN = False
 for i in range(4):

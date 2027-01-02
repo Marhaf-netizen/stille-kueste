@@ -39,8 +39,13 @@ for m in KIRCHE:                                          # Moorboden (Kacheln 5
     for k in range(4):
         if e[k] & 0x3FF in (513, 514): e[k] = SAND_UNTEN[k]
     struct.pack_into('<8H', mt, 16 * (m - 0x200), *e)
+# v2.7: 0x300 = Sand mit MB_SOUTH_ARROW_WARP (Ausgang unten im KIRCHTURM, gen_kirchturm.py)
+struct.pack_into('<8H', mt, 16 * (0x300 - 0x200), *struct.unpack_from('<8H', GMT, 16 * 0x124))
 open(ZIEL + '/metatiles.bin', 'wb').write(mt)
-shutil.copy(QUELLE + '/metatile_attributes.bin', ZIEL + '/metatile_attributes.bin')
+att = bytearray(open(QUELLE + '/metatile_attributes.bin', 'rb').read())
+GATT = open(GEN + '/metatile_attributes.bin', 'rb').read()
+struct.pack_into('<H', att, 2 * (0x300 - 0x200), (struct.unpack_from('<H', GATT, 2 * 0x124)[0] & 0xFF00) | 0x65)
+open(ZIEL + '/metatile_attributes.bin', 'wb').write(att)
 
 # ---------------------------------------------------------------- Karte
 W, H = 36, 28
