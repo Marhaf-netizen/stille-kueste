@@ -349,6 +349,14 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_LINDENHAG",
+      "map": "MAP_FORTREE_CITY",
+      "x": 3,
+      "y": 7,
+      "respawn_map": "MAP_FALLARBOR_TOWN_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_FALLARBOR_NURSE"
     }
   ]
 }

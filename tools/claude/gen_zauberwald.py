@@ -101,6 +101,18 @@ def mit_oben(bild, pal, unten, attr):
     return meta(unten + oben, attr)
 # Weg mit Pfeil-Warp am Kartenrand (NEBELGANG): 98 = MB_EAST_ARROW_WARP, 99 = MB_WEST_ARROW_WARP
 PFEIL = {(r, m): meta(gmeta(m)[0], 98 if r == 'O' else 99) for r in 'OW' for m in (0x119, 0x129)}
+# Blumentor an den Wegenden (tools/claude/tor.py): Girlande über den Warp-Feldern, Pfosten darüber und darunter
+import tor
+TB = tor.bilder()
+TOR = {(r, m): mit_oben(TB['girlande_oben' if m == 0x119 else 'girlande_unten'], 10, gmeta(m)[0][:4], 98 if r == 'O' else 99)
+       for r in 'OW' for m in (0x119, 0x129)}
+PFOSTEN_O, PFOSTEN_U = mit_oben(TB['pfosten_oben'], 10, WIESE_UNTEN, 0x1000), mit_oben(TB['pfosten_unten'], 10, WIESE_UNTEN, 0x1000)
+SCHILD = {r: mit_oben(tor.schild(r == 'W'), 10, WIESE_UNTEN, 0x1000) for r in 'OW'}
+def tor_setzen(K, x, y, r):
+    """Tor am Kartenrand x, Weg in den Zeilen y und y+1, Richtung r ('W' = Ausgang links, 'O' = rechts)."""
+    K[x, y], K[x, y + 1] = TOR[r, 0x119], TOR[r, 0x129]
+    K[x, y - 1], K[x, y + 2] = PFOSTEN_O | C, PFOSTEN_U | C
+    K[x + (1 if r == 'W' else -1), y - 1] = SCHILD[r] | C
 FUNKELN = [meta(WIESE_UNTEN + [FUNKEL_A | 7 << 12, 0, 0, FUNKEL_B | 7 << 12], 0x1000),
            meta(WIESE_UNTEN + [0, FUNKEL_B | 7 << 12, FUNKEL_A | 7 << 12, 0], 0x1000)]
 
@@ -180,9 +192,9 @@ TTTT....T..T....TTTT
 TTTT,,........,,,TTT
 TTTT,,..TTTT..,,,,TT
 TTTT,..TTTTTT...,,TT
-TTTT...TT..TT.....TT
+.TTT...TT..TT.....TT
 ====........,,,...TT
-TTTT,,,TT..TT,,,..TT
+.,,.,,,TT..TT,,,..TT
 TTTT,,,,....,,,,.TTT
 TTTT,,,,TTTT,,,,TTTT
 TTTTT..TTTTTT..TTTTT
@@ -225,7 +237,7 @@ for by in range(BH):
                     M[x + dx, y + dy] = (0x00D if k == ',' else 0x001) if gen else (HOCH if k == ',' else GRAS)
             if baum(bx, by + 1) and k != 'S' and not gen:
                 M[x, y + 1], M[x + 1, y + 1] = (BAUM_GRAS[0x1C6], BAUM_GRAS[0x1C7]) if k == ',' else (BAUM_GRAS[0x1CE], BAUM_GRAS[0x1CF])
-M[0, 24], M[0, 25] = PFEIL['W', 0x119], PFEIL['W', 0x129]          # Warp in den NEBELGANG
+tor_setzen(M, 0, 24, 'W')                                          # Warp in den NEBELGANG, Schild (1,23)
 SZENE = {(x, y) for y in range(H) for x in range(W) if blk(x // 2, y // 2) == 'S'}
 
 # ---------------------------------------------------------------- Szene malen (Felder x 10-29, y 0-13)
@@ -428,9 +440,9 @@ N12[1], N12[15] = WIESE2[13], WIESE2[15]
 schreib_pal(NZ + '/palettes/12.pal', N12)
 GANG = [
     'TTTTTTTTTT',
-    'TT.,,TT..T',
+    '..,,.TT...',
     '==========',
-    'T..TT,,.TT',
+    '.,,..,.,,.',
     'TTTTTTTTTT']
 GW, GH = 20, 10
 def gblk(bx, by):
@@ -453,8 +465,7 @@ for by in range(5):
             for dx in (0, 1):
                 for dy in (0, 1): G[x + dx, y + dy] = HOCH if k == ',' else GRAS
             if gb(bx, by + 1): G[x, y + 1], G[x + 1, y + 1] = (BAUM_GRAS[0x1C6], BAUM_GRAS[0x1C7]) if k == ',' else (BAUM_GRAS[0x1CE], BAUM_GRAS[0x1CF])
-G[0, 4], G[0, 5] = PFEIL['W', 0x119], PFEIL['W', 0x129]
-G[GW - 1, 4], G[GW - 1, 5] = PFEIL['O', 0x119], PFEIL['O', 0x129]
+tor_setzen(G, 0, 4, 'W'); tor_setzen(G, GW - 1, 4, 'O')         # Schilder (1,3) und (18,3)
 for (x, y), m in ((( 5, 2), FUNKELN[0]), ((15, 3), FUNKELN[1]), ((3, 7), LEUCHTPILZ), ((14, 7), PILZE[0]),
                   ((8, 3), BLUME['v']), ((12, 6), FUNKELN[0]), ((2, 6), BLUME['p']), ((17, 6), FUNKELN[1])):
     if G[x, y] == GRAS: G[x, y] = m

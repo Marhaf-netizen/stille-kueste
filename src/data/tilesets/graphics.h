@@ -618,7 +618,7 @@ const u16 gTilesetPalettes_Nebelgang[][16] =
     INCGFX_U16("data/tilesets/secondary/nebelgang/palettes/15.pal", ".gbapal"),
 };
 
-const u32 gTilesetTiles_Feenwald[] = INCGFX_U32("data/tilesets/secondary/feenwald/tiles.png", ".4bpp.fastSmol", "-num_tiles 192 -Wnum_tiles");
+const u32 gTilesetTiles_Feenwald[] = INCGFX_U32("data/tilesets/secondary/feenwald/tiles.png", ".4bpp");   // seit 02.01.2027 unkomprimiert (Blumentor angehängt)
 
 const u16 gTilesetPalettes_Feenwald[][16] =
 {

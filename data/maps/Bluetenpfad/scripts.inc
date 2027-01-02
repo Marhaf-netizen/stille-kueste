@@ -113,3 +113,10 @@ Bluetenpfad_Text_FineDanach:
 	.string "die man sonst nirgends sieht.\p"
 	.string "Sie sind scheu. Aber wer\n"
 	.string "leise ist, sieht sie.$"
+
+Bluetenpfad_EventScript_SchildWeg::
+	msgbox Bluetenpfad_Text_SchildWeg, MSGBOX_SIGN
+	end
+
+Bluetenpfad_Text_SchildWeg:
+	.string "Osten: NEBELGANG, FEENWALD$"

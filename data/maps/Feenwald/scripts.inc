@@ -28,8 +28,14 @@ Feenwald_EventScript_Teich::
 	end
 
 Feenwald_EventScript_Chanti::
-	trainerbattle_single TRAINER_ANGELICA, Feenwald_Text_ChantiIntro, Feenwald_Text_ChantiDefeat
+	trainerbattle_single TRAINER_ANGELICA, Feenwald_Text_ChantiIntro, Feenwald_Text_ChantiDefeat, Feenwald_EventScript_ChantiBesiegt
 	msgbox Feenwald_Text_ChantiDanach, MSGBOX_NPC
+	end
+
+@ 02.01.2027 (Wunsch des Nutzers): direkt nach dem Sieg erzählt CHANTI von der Melodie
+Feenwald_EventScript_ChantiBesiegt::
+	msgbox Feenwald_Text_ChantiDanach, MSGBOX_DEFAULT
+	release
 	end
 
 @ ---------------------------------------------------------------
@@ -61,9 +67,22 @@ Feenwald_Text_ChantiDefeat:
 	.string "sogar TOGETIC dabei!$"
 
 Feenwald_Text_ChantiDanach:
-	.string "CHANTI: Es soll am Wasserfall\n"
-	.string "erscheinen. Aber nicht jetzt.\p"
-	.string "Die alten Leute sagen, man\n"
-	.string "braucht eine Melodie dafür.\p"
-	.string "Ich finde sie. Du wirst\n"
-	.string "schon sehen!$"
+	.string "CHANTI: Pff. Gut, du hast\n"
+	.string "gewonnen. Aber hör zu!\p"
+	.string "Das rosa POKéMON soll am\n"
+	.string "Wasserfall erscheinen, auf dem\l"
+	.string "flachen Stein im Teich.\p"
+	.string "Die alten Leute sagen, es\n"
+	.string "kommt nur, wenn man ihm eine\l"
+	.string "ganz bestimmte Melodie\l"
+	.string "vorspielt.\p"
+	.string "Die suche ich jetzt. Und wenn\n"
+	.string "ich sie finde, bin ich die\l"
+	.string "Erste hier. Du wirst sehen!$"
+
+Feenwald_EventScript_SchildWeg::
+	msgbox Feenwald_Text_SchildWeg, MSGBOX_SIGN
+	end
+
+Feenwald_Text_SchildWeg:
+	.string "Westen: NEBELGANG,\nBLÜTENPFAD$"

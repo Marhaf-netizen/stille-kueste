@@ -318,7 +318,7 @@ const struct Tileset gTileset_Salzhoeft =
 
 const struct Tileset gTileset_Feenwald =   // v2.5.17: BLÜTENPFAD und FEENWALD
 {
-    .isCompressed = TRUE,
+    .isCompressed = FALSE,
     .isSecondary = TRUE,
     .tiles = gTilesetTiles_Feenwald,
     .palettes = gTilesetPalettes_Feenwald,

@@ -58,7 +58,32 @@ def blume(pal):
     e = e[:4] + [(x & 0x0FFF) | pal << 12 for x in e[4:]]
     return neues_meta(e, a)
 BLUME = {'f': 0x004, 'p': blume(10), 'v': blume(11)}
-PFEIL_O = [neues_meta(gmeta(m)[0], 98) for m in (0x119, 0x129)]   # Weg mit MB_EAST_ARROW_WARP (NEBELGANG, 02.01.2027)
+# 02.01.2027: Blumentor am Weg in den NEBELGANG (tools/claude/tor.py): Girlande über den Warp-Feldern
+# (MB_EAST_ARROW_WARP), Pfosten darüber/darunter, Holzschild. Die Kacheln werden an tiles.png angehängt.
+import tor
+from PIL import Image
+_im = Image.open(ZIEL + '/tiles.png'); _alt = _im.width // 8 * (_im.height // 8)
+_neu = []; _nr = {}
+def _kachel(t):
+    if not any(t): return 0
+    if t in _nr: return _nr[t]
+    i = 512 + _alt + len(_neu); _neu.append(t); _nr[t] = i; return i
+def _mit_oben(bild, unten, attr):
+    oben = []
+    for ky in (0, 8):
+        for kx in (0, 8):
+            k = _kachel(tuple(bild[ky + y][kx + x] for y in range(8) for x in range(8)))
+            oben.append(k | 10 << 12 if k else 0)
+    return neues_meta(unten + oben, attr)
+_TB = tor.bilder(); _GRAS = gmeta(0x001)[0][:4]
+PFEIL_O = [_mit_oben(_TB['girlande_oben'], gmeta(0x119)[0][:4], 98), _mit_oben(_TB['girlande_unten'], gmeta(0x129)[0][:4], 98)]
+PFOSTEN = [_mit_oben(_TB['pfosten_oben'], _GRAS, 0x1000), _mit_oben(_TB['pfosten_unten'], _GRAS, 0x1000)]
+TORSCHILD = _mit_oben(tor.schild(False), _GRAS, 0x1000)
+_h = _im.height + (len(_neu) + 15) // 16 * 8
+_t = Image.new('P', (128, _h)); _t.putpalette(_im.getpalette()); _t.paste(_im, (0, 0))
+for _i, _d in enumerate(_neu):
+    _s = Image.new('P', (8, 8)); _s.putdata(_d); _t.paste(_s, ((_alt + _i) % 16 * 8, (_alt + _i) // 16 * 8))
+_t.save(ZIEL + '/tiles.png', bits=4)
 open(ZIEL + '/metatiles.bin', 'wb').write(ALT_MT + b''.join(struct.pack('<8H', *m) for m in MT_NEU))
 open(ZIEL + '/metatile_attributes.bin', 'wb').write(ALT_AT + b''.join(struct.pack('<H', a) for a in AT_NEU))
 
@@ -141,9 +166,9 @@ TTTTT.....,,,..TTTTT.,,,,.TTTT
 TTTT..TT..,,,,...TT....,,.TTTT
 ......TT...,,...........TTTTTT
 TTTT......TTT.....,,,TT...TTTT
-TTTTTT,,..TTTT...,,,,TT...TTTT
+TTTTTT,,..TTTT...,,,,TT...TTT.
 TTTTTT,,,....TT.......TT..====
-TTTTTTT,,,........TT.....,TTTT
+TTTTTTT,,,........TT.....,.,,.
 TTTTTTTTT....TT,,,,....TTTTTTT
 TTTTTTTTTTTTTTTT,,TTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
@@ -153,6 +178,8 @@ W1, H1, M1 = baue(BLUETEN, FB, general_bis=8, name='Bluetenpfad', rate=0.14, see
 for y in range(H1):                                      # Übergang: nur General-Metatiles
     for x in range(8): assert M1[x, y] & 0x3FF < 0x200, ('Bluetenpfad Rand', x, y)
 M1[59, 14], M1[59, 15] = PFEIL_O
+M1[59, 13], M1[59, 16] = PFOSTEN[0] | 1 << 10, PFOSTEN[1] | 1 << 10
+M1[58, 13] = TORSCHILD | 1 << 10
 schreibe('Bluetenpfad', W1, H1, M1, [0x1D4 | 0x400 | 0x3000, 0x1D5 | 0x400 | 0x3000, 0x1DC | 0x400 | 0x3000, 0x1DD | 0x400 | 0x3000])
 
 # ---------------------------------------------------------------- FEENWALD (40 x 36)
