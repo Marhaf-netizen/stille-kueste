@@ -150,8 +150,35 @@ void LeihLapras_Behalten(void)
          | (gSaveBlock2Ptr->playerTrainerId[2] << 16) | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
     gender = gSaveBlock2Ptr->playerGender;
     SetBoxMonData(mon, MON_DATA_OT_NAME, gSaveBlock2Ptr->playerName);
-    SetBoxMonData(mon, MON_DATA_OT_ID, &otId);
+    SetBoxMonOtIdSicher(mon, otId);      // v2.8: vorher MON_DATA_OT_ID direkt, das zerstoerte die Daten
     SetBoxMonData(mon, MON_DATA_OT_GENDER, &gender);
+}
+
+// v2.8: Spielstaende aus v2.7, in denen das behaltene LAPRAS durch den alten Fehler verschluesselt
+// kaputt ist (unlesbare Attacken, Absturz beim Heilen): beim Laden reparieren. Betroffen sind nur
+// POKeMON mit dem Spieler als Originaltrainer, deren Daten noch mit LEIH_LAPRAS_OTID verschluesselt sind.
+static void LeihLapras_RepariereEins(struct BoxPokemon *mon, u32 otId)
+{
+    u32 gender = gSaveBlock2Ptr->playerGender;
+
+    if (mon->otId != otId || !RepariereBoxMonOtId(mon, LEIH_LAPRAS_OTID))
+        return;
+    SetBoxMonData(mon, MON_DATA_OT_GENDER, &gender);
+}
+
+void LeihLapras_Reparieren(void)
+{
+    u32 i, j, otId;
+
+    if (VarGet(VAR_LAPRAS_WAHL) != 1)
+        return;
+    otId = gSaveBlock2Ptr->playerTrainerId[0] | (gSaveBlock2Ptr->playerTrainerId[1] << 8)
+         | (gSaveBlock2Ptr->playerTrainerId[2] << 16) | (gSaveBlock2Ptr->playerTrainerId[3] << 24);
+    for (i = 0; i < PARTY_SIZE; i++)
+        LeihLapras_RepariereEins(&gParties[B_TRAINER_PLAYER][i].box, otId);
+    for (i = 0; i < TOTAL_BOXES_COUNT; i++)
+        for (j = 0; j < IN_BOX_COUNT; j++)
+            LeihLapras_RepariereEins(GetBoxedMonPtr(i, j), otId);
 }
 
 // special: Das LAPRAS schwimmt zu KLIPP zurueck. Ein getragenes Item kommt in den Beutel.

@@ -7040,3 +7040,44 @@ bool32 IsMonValidForBattle(struct Pokemon *mon)
     enum Species species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
     return species != SPECIES_NONE && species != SPECIES_EGG;
 }
+
+// Stille Kueste v2.8: Originaltrainer-ID aendern, ohne die verschluesselten Daten zu zerstoeren
+// (SetBoxMonData mit MON_DATA_OT_ID tauscht nur den Schluessel, die Daten blieben mit dem alten verschluesselt).
+void SetBoxMonOtIdSicher(struct BoxPokemon *boxMon, u32 otId)
+{
+    bool8 shiny = GetBoxMonData(boxMon, MON_DATA_IS_SHINY);
+
+    DecryptBoxMon(boxMon);
+    boxMon->otId = otId;
+    EncryptBoxMon(boxMon);
+    SetBoxMonData(boxMon, MON_DATA_IS_SHINY, &shiny);
+}
+
+// Stille Kueste v2.8: repariert ein POKeMON, dessen otId ohne Umschluesseln von altOtId geaendert wurde
+// (v2.7, behaltenes Leih-LAPRAS). Die Daten sind dann mit altOtId verschluesselt, nur das Ei-Bit in
+// Teil 3 wurde beim Versuch, MON_DATA_OT_GENDER zu setzen, verfaelscht. TRUE, wenn repariert.
+bool32 RepariereBoxMonOtId(struct BoxPokemon *boxMon, u32 altOtId)
+{
+    struct BoxPokemon kopie = *boxMon;
+    u32 neuOtId = boxMon->otId;
+    bool32 shiny;
+
+    if (neuOtId == altOtId)
+        return FALSE;
+    if (!boxMon->isBadEgg && CalculateBoxMonChecksumDecrypt(&kopie) == kopie.checksum)
+        return FALSE;                                          // mit dem jetzigen Schluessel heil
+    kopie = *boxMon;
+    kopie.otId = altOtId;
+    DecryptBoxMon(&kopie);
+    GetSubstruct3(&kopie)->isEgg = FALSE;
+    if (CalculateBoxMonChecksum(&kopie) != kopie.checksum)
+        return FALSE;                                          // nicht dieser Fehler
+    shiny = (GET_SHINY_VALUE(altOtId, kopie.personality) < SHINY_ODDS) ^ kopie.shinyModifier;
+    kopie.isBadEgg = FALSE;
+    kopie.isEgg = FALSE;
+    kopie.otId = neuOtId;
+    EncryptBoxMon(&kopie);
+    *boxMon = kopie;
+    SetBoxMonData(boxMon, MON_DATA_IS_SHINY, &shiny);
+    return TRUE;
+}

@@ -9,5 +9,6 @@ void LeihLapras_PruefeTeam(void);
 void LeihLapras_Suchen(void);
 void LeihLapras_Behalten(void);
 void LeihLapras_Zurueckgeben(void);
+void LeihLapras_Reparieren(void);
 
 #endif // GUARD_LEIH_LAPRAS_H

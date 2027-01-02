@@ -846,6 +846,8 @@ u32 GetSpeciesHeight(enum Species species);
 u32 GetSpeciesWeight(enum Species species);
 enum Type GetSpeciesType(enum Species species, u8 slot);
 enum Ability GetSpeciesAbility(enum Species species, u8 slot);
+void SetBoxMonOtIdSicher(struct BoxPokemon *boxMon, u32 otId);   // Stille Kueste v2.8
+bool32 RepariereBoxMonOtId(struct BoxPokemon *boxMon, u32 altOtId);
 u32 GetSpeciesBaseHP(enum Species species);
 u32 GetSpeciesBaseAttack(enum Species species);
 u32 GetSpeciesBaseDefense(enum Species species);

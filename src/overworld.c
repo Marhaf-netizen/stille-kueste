@@ -1,4 +1,5 @@
 #include "global.h"
+#include "leih_lapras.h"
 void Vermisst_SpielstandUmziehen(void);
 #include "overworld.h"
 #include "battle_pyramid.h"
@@ -2133,6 +2134,7 @@ void CB2_ContinueSavedGame(void)
     LoadSaveblockMapHeader();
     ClearDiveAndHoleWarps();
     VaterMon_Nachruesten();          // Stille Kueste v2.3.17: Form mit Kerbe fuer alte Spielstaende
+    LeihLapras_Reparieren();         // Stille Kueste v2.8: behaltenes LAPRAS aus v2.7 reparieren
     if (IsNationalPokedexEnabled())
         Pokedex_EigeneEintragen();   // Stille Kueste v2.4.4: eigene POKeMON zaehlen im Pokedex
     trainerHillMapId = GetCurrentTrainerHillMapId();
