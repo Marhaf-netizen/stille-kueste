@@ -55,6 +55,7 @@ anders als die Savestates (/tmp/*.state). Laden mit `spielstand.py` (`lade`, `si
 | 48_fahrrad.sav | ANKERBRÜCK (10,20) auf dem FAHRRAD (registriert), Auftrag SCHWALBINI erledigt, FAHRRAD von ROLF im Beutel (v2.5.20, aus `fahrrad_test.py`, Start 24) | 28 |
 | 49_safari.sav | FENNHUSEN (17,22) vor der Tür der MOOR-SAFARI, Eingangshaus einmal besucht (v2.5.21, aus `safari_test.py`, Start 03) | 18 |
 | 50_rungholt.sav | WATTENHAVEN (2,12) am Westrand des Watts bei Ebbe, aus RUNGHOLT zurück: SMILLA kennt die Furt, Ankunftsszene gespielt, TEDE hat erzählt, DÜSTERUMHANG aufgehoben (v2.6, aus `rungholt_test.py`, Start 47) | 44 |
+| 51_ilka_regirock.sav | WANDERDÜNEN (26,11) vor der Ruine nach ILKAs Abschied: ILKA am Eingang getroffen, Doppelkampf mit ILKA gegen HARK und FENNA gewonnen, REGIROCK geraubt (v2.6.2, aus `ilka_regirock_test.py` A, Start 18; Test-ROM, KINGLER kann ZERTRÜMMERER) | 41 |
 
 Erzeugt am 26.12.2026 aus den Zuständen des vollen Durchlaufs von v2.3.14.
 Jedes neue Paket legt am Ende seiner neuen Inhalte einen weiteren Stand an (nächste Nummer,

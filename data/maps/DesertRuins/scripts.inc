@@ -34,10 +34,19 @@ DesertRuins_OnTransition:
 	setflag FLAG_LANDMARK_DESERT_RUINS
 	setflag FLAG_RUINE_KUTTEN_WEG   @ v2.5.2: Kutten nur in der Szene sichtbar
 	setvar VAR_TEMP_1, 1
+	setflag FLAG_HIDE_ILKA_RUINE   @ v2.6.2: ILKA nur, wenn sie mitgekommen ist
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaDa
 	goto_if_set FLAG_REGIROCK_GERAUBT, DesertRuins_EventScript_RegirockFort
 	call_if_unset FLAG_DEFEATED_REGIROCK, DesertRuins_EventScript_ShowRegirock
 	call_if_set FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, DesertRuins_EventScript_SzeneBereit
 	end
+
+DesertRuins_EventScript_IlkaDa::
+	goto_if_set FLAG_REGIROCK_GERAUBT, Common_EventScript_NopReturn
+	clearflag FLAG_HIDE_ILKA_RUINE
+	setobjectxyperm LOCALID_RUINE_ILKA, 12, 26
+	setobjectmovementtype LOCALID_RUINE_ILKA, MOVEMENT_TYPE_FACE_LEFT
+	return
 
 @ v2.5.2: Pforte offen, REGIROCK noch da: die Szene startet am Eingang der Kammer (Zeile 10)
 DesertRuins_EventScript_SzeneBereit::
@@ -257,12 +266,27 @@ DesertRuins_EventScript_PforteIstOffen::
 	end
 
 @ ---------------------------------------------------------------- v2.5.2: REGIROCK erwacht, DIE TIEFE schlägt zu
+@ v2.6.2: ILKA ist mitgekommen (FLAG_ILKA_RUINE). Sie tritt neben den Spieler, und statt zweier Einzelkämpfe
+@ gibt es einen Doppelkampf: Spieler und ILKA (PARTNER_ILKA) gegen HARK und FENNA. REGIROCK wird trotzdem geraubt.
 DesertRuins_EventScript_Erwachen::
 	lockall
+	callnative Skript_FigurenVorlagenNeu
 	setflag FLAG_FLUGSPERRE
 	hidefollower
+	@ Der Spieler tritt vor: eine Reihe hoch und in die Mitte (8,9), vor REGIROCK
+	applymovement OBJ_EVENT_ID_PLAYER, DesertRuins_Movement_Hoch
+	waitmovement 0
+	getplayerxy VAR_0x8004, VAR_0x8005
+DesertRuins_EventScript_ZurMitte:
+	goto_if_eq VAR_0x8004, 8, DesertRuins_EventScript_InDerMitte
+	call_if_lt VAR_0x8004, 8, DesertRuins_EventScript_SchrittRechts
+	call_if_gt VAR_0x8004, 8, DesertRuins_EventScript_SchrittLinks
+	getplayerxy VAR_0x8004, VAR_0x8005
+	goto DesertRuins_EventScript_ZurMitte
+DesertRuins_EventScript_InDerMitte:
 	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceUp
 	waitmovement 0
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaKommtNach
 	delay 30
 	playmoncry SPECIES_REGIROCK, CRY_MODE_ENCOUNTER
 	special DoSealedChamberShakingEffect_Short
@@ -279,11 +303,34 @@ DesertRuins_EventScript_Erwachen::
 	addobject LOCALID_RUINE_FENNA
 	msgbox DesertRuins_Text_Schritte, MSGBOX_DEFAULT
 	closemessage
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaDreht
 	applymovement OBJ_EVENT_ID_PLAYER, DesertRuins_Movement_Erschrecken
 	waitmovement 0
 	msgbox DesertRuins_Text_HarkDanke, MSGBOX_DEFAULT
 	msgbox DesertRuins_Text_FennaGefolgt, MSGBOX_DEFAULT
 	closemessage
+	goto_if_unset FLAG_ILKA_RUINE, DesertRuins_EventScript_Einzeln
+	@ v2.6.2: Doppelkampf mit ILKA
+	msgbox DesertRuins_Text_IlkaFrequenz, MSGBOX_DEFAULT
+	msgbox DesertRuins_Text_HarkBeide, MSGBOX_DEFAULT
+	msgbox DesertRuins_Text_IlkaDrei, MSGBOX_DEFAULT
+	closemessage
+	special SavePlayerParty
+	setmultitrainerbattle TRAINER_HARK, DesertRuins_Text_HarkNiederlage, TRAINER_FENNA, DesertRuins_Text_FennaNiederlage, PARTNER_ILKA
+	callnative Ruine_WaehleErsteDrei
+	multi_do MULTI_BATTLE_2_VS_2
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, DesertRuins_EventScript_DoppelGewonnen
+	fadescreen FADE_TO_BLACK
+	special SetCB2WhiteOut
+	end
+
+DesertRuins_EventScript_DoppelGewonnen:
+	settrainerflag TRAINER_HARK
+	settrainerflag TRAINER_FENNA
+	goto DesertRuins_EventScript_Geraet
+
+@ Ohne ILKA (nur falls sie nicht mitgekommen ist): zwei Einzelkämpfe wie in v2.5.2
+DesertRuins_EventScript_Einzeln:
 	goto_if_defeated TRAINER_HARK, DesertRuins_EventScript_KampfFenna
 	msgbox DesertRuins_Text_HarkKampf, MSGBOX_DEFAULT
 	closemessage
@@ -292,6 +339,7 @@ DesertRuins_EventScript_KampfFenna:
 	msgbox DesertRuins_Text_FennaKampf, MSGBOX_DEFAULT
 	closemessage
 	trainerbattle_no_intro TRAINER_FENNA, DesertRuins_Text_FennaNiederlage
+DesertRuins_EventScript_Geraet:
 	msgbox DesertRuins_Text_HarkGeraet, MSGBOX_DEFAULT
 	closemessage
 	@ Die beiden stellen HINNERKs Gerät vor REGIROCK auf
@@ -300,12 +348,15 @@ DesertRuins_EventScript_KampfFenna:
 	setobjectxy LOCALID_RUINE_FENNA, 9, 8
 	turnobject LOCALID_RUINE_HARK, DIR_EAST
 	turnobject LOCALID_RUINE_FENNA, DIR_WEST
+	turnobject OBJ_EVENT_ID_PLAYER, DIR_NORTH
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaHoch
 	playse SE_PC_ON
 	delay 30
 	fadescreen FADE_FROM_BLACK
 	waitse
 	msgbox DesertRuins_Text_Geraet, MSGBOX_DEFAULT
 	closemessage
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaLanturn
 	playse SE_M_CHARGE
 	waitse
 	playmoncry SPECIES_REGIROCK, CRY_MODE_ENCOUNTER
@@ -319,6 +370,7 @@ DesertRuins_EventScript_KampfFenna:
 	waitse
 	playmoncry SPECIES_REGIROCK, CRY_MODE_WEAK
 	waitmoncry
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaZittert
 	msgbox DesertRuins_Text_Erlischt, MSGBOX_DEFAULT
 	msgbox DesertRuins_Text_FennaSchleppen, MSGBOX_DEFAULT
 	closemessage
@@ -342,9 +394,101 @@ DesertRuins_EventScript_KampfFenna:
 	delay 40
 	fadescreen FADE_FROM_BLACK
 	msgbox DesertRuins_Text_Leer, MSGBOX_DEFAULT
+	call_if_set FLAG_ILKA_RUINE, DesertRuins_EventScript_IlkaDanach
 	clearflag FLAG_FLUGSPERRE
 	releaseall
 	end
+
+@ v2.6.2: ILKA kommt durch die Pforte nach und stellt sich links neben den Spieler (7,9)
+DesertRuins_EventScript_IlkaKommtNach::
+	@ Sie stand im unteren Raum, außerhalb der Sicht; dort ist sie nicht geladen
+	setobjectxyperm LOCALID_RUINE_ILKA, 8, 11
+	setobjectmovementtype LOCALID_RUINE_ILKA, MOVEMENT_TYPE_FACE_UP
+	clearflag FLAG_HIDE_ILKA_RUINE
+	addobject LOCALID_RUINE_ILKA
+	setobjectxy LOCALID_RUINE_ILKA, 8, 11
+	turnobject LOCALID_RUINE_ILKA, DIR_NORTH
+	applymovement LOCALID_RUINE_ILKA, DesertRuins_Movement_IlkaNeben
+	waitmovement 0
+	msgbox DesertRuins_Text_IlkaHier, MSGBOX_DEFAULT
+	closemessage
+	return
+
+DesertRuins_EventScript_IlkaDreht::
+	applymovement LOCALID_RUINE_ILKA, DesertRuins_Movement_Erschrecken
+	return
+
+DesertRuins_EventScript_IlkaHoch::
+	turnobject LOCALID_RUINE_ILKA, DIR_NORTH
+	return
+
+DesertRuins_EventScript_IlkaLanturn::
+	msgbox DesertRuins_Text_IlkaLanturn, MSGBOX_DEFAULT
+	closemessage
+	return
+
+DesertRuins_EventScript_IlkaZittert::
+	msgbox DesertRuins_Text_IlkaZittert, MSGBOX_DEFAULT
+	closemessage
+	return
+
+@ v2.6.2: Nach dem Raub redet ILKA mit dem Spieler und geht voraus nach draußen (sie wartet vor der Ruine)
+DesertRuins_EventScript_IlkaDanach::
+	closemessage
+	applymovement LOCALID_RUINE_ILKA, Common_Movement_FaceRight
+	applymovement OBJ_EVENT_ID_PLAYER, Common_Movement_FaceLeft
+	waitmovement 0
+	msgbox DesertRuins_Text_IlkaDanach, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_RUINE_ILKA
+	setflag FLAG_HIDE_ILKA_RUINE
+	delay 20
+	fadescreen FADE_FROM_BLACK
+	return
+
+@ v2.6.2: ILKA im unteren Raum der Ruine
+DesertRuins_EventScript_Ilka::
+	lock
+	faceplayer
+	goto_if_set FLAG_SYS_REGIROCK_PUZZLE_COMPLETED, DesertRuins_EventScript_IlkaOffen
+	msgbox DesertRuins_Text_IlkaPunkte, MSGBOX_DEFAULT
+	release
+	end
+
+DesertRuins_EventScript_IlkaOffen:
+	msgbox DesertRuins_Text_IlkaOffen, MSGBOX_DEFAULT
+	release
+	end
+
+DesertRuins_Movement_Hoch:
+	walk_up
+	step_end
+
+DesertRuins_Movement_Rechts:
+	walk_right
+	step_end
+
+DesertRuins_Movement_Links:
+	walk_left
+	step_end
+
+DesertRuins_EventScript_SchrittRechts:
+	applymovement OBJ_EVENT_ID_PLAYER, DesertRuins_Movement_Rechts
+	waitmovement 0
+	return
+
+DesertRuins_EventScript_SchrittLinks:
+	applymovement OBJ_EVENT_ID_PLAYER, DesertRuins_Movement_Links
+	waitmovement 0
+	return
+
+DesertRuins_Movement_IlkaNeben:
+	walk_up
+	walk_left
+	walk_up
+	face_right
+	step_end
 
 DesertRuins_EventScript_KutteNachher::
 	end
@@ -445,3 +589,58 @@ DesertRuins_Text_Leer:
 	.string "Nur die Spuren im Sand und\n"
 	.string "ein Geruch nach heißem Metall\l"
 	.string "sind geblieben.$"
+
+@ ---------------------------------------------------------------- v2.6.2: Texte mit ILKA
+DesertRuins_Text_IlkaPunkte:
+	.string "ILKA: Lauter Punkte. Für mich\n"
+	.string "ist das nur Rauschen.\p"
+	.string "Du liest, ich pass auf die\n"
+	.string "Tür auf. Wie abgemacht.$"
+
+DesertRuins_Text_IlkaOffen:
+	.string "ILKA: Die Wand ist offen.\p"
+	.string "Geh vor. Ich bin direkt\n"
+	.string "hinter dir.$"
+
+DesertRuins_Text_IlkaHier:
+	.string "ILKA: Bin da. Ist das …\n"
+	.string "ist das ein POKéMON?$"
+
+DesertRuins_Text_IlkaFrequenz:
+	.string "ILKA: Gefolgt, ja. Und dabei\n"
+	.string "auf meiner Frequenz gequatscht.\p"
+	.string "Zwei Tage lang. Ihr seid echt\n"
+	.string "die miesesten Spione der Küste.$"
+
+DesertRuins_Text_HarkBeide:
+	.string "HARK: Die Funkerin aus der\n"
+	.string "FUNKHÖHE. Auch gut.\p"
+	.string "Dann gehen eben zwei von euch\n"
+	.string "zu Boden.$"
+
+DesertRuins_Text_IlkaDrei:
+	.string "ILKA: Zwei gegen zwei.\n"
+	.string "Nimm deine ersten drei, ich\l"
+	.string "mach den Rest!$"
+
+DesertRuins_Text_IlkaLanturn:
+	.string "ILKA: Weg da von ihm!\n"
+	.string "LANTURN, Donnerwelle!$"
+
+DesertRuins_Text_IlkaZittert:
+	.string "ILKA: LANTURN? Es zittert …\p"
+	.string "Das Ding zieht an allem, was\n"
+	.string "Strom hat! Ich komm nicht ran!$"
+
+DesertRuins_Text_IlkaDanach:
+	.string "ILKA: Verdammt. Ich hab sie\n"
+	.string "im Funk gehört und konnte\l"
+	.string "trotzdem nichts machen.\p"
+	.string "Der Kasten … so hat HINNERK\n"
+	.string "gebaut, oder? Der Apotheker.\p"
+	.string "Drei Wächter, steht auf der\n"
+	.string "Tafel. Stein, Eis und Erz.\p"
+	.string "Die holen sich alle drei.\n"
+	.string "Fragt sich nur: wofür?\p"
+	.string "Komm, raus hier. Ich bring\n"
+	.string "dich noch ein Stück.$"

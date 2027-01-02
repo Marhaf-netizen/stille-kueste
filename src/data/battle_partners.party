@@ -42,3 +42,28 @@ EVs: 252 Atk / 252 SpA / 6 SpD
 - Protect
 - Solar Beam
 - Dragon Claw
+
+=== PARTNER_ILKA ===
+Name: ILKA
+Class: Leader
+Pic: Leaf
+Gender: Female
+Music: Female
+AI: Basic Trainer
+
+Rotom
+Level: 33
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+- Shock Wave
+- Astonish
+- Thunder Wave
+- Confuse Ray
+
+Lanturn
+Level: 34
+IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
+Ability: Volt Absorb
+- Spark
+- Bubble Beam
+- Confuse Ray
+- Thunder Wave

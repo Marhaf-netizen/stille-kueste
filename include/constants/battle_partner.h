@@ -4,6 +4,7 @@
 
 #define PARTNER_NONE 0
 #define PARTNER_STEVEN 1
-#define PARTNER_COUNT 2
+#define PARTNER_ILKA 2   // v2.6.2: ILKA in der DUENENRUINE (Doppelkampf gegen HARK und FENNA)
+#define PARTNER_COUNT 3
 
 #endif  // GUARD_CONSTANTS_BATTLE_PARTNERS_H

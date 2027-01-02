@@ -556,3 +556,27 @@ void Script_GiveRandomBerry(struct ScriptContext *ctx)
 
     gSpecialVar_Result = BerryTypeToItemId(RandomUniform(RNG_RANDOM_BERRY, loBerry, hiBerry));
 }
+
+// v2.6.2: Doppelkampf mit ILKA in der DUENENRUINE. Statt des Auswahlmenues kaempfen die ersten
+// (bis zu) drei kampffaehigen POKeMON des Teams (kein Ei, KP > 0), in ihrer Reihenfolge im Team.
+void Ruine_WaehleErsteDrei(struct ScriptContext *ctx)
+{
+    u32 i, n = 0;
+
+    memset(gSelectedOrderFromParty, 0, sizeof(gSelectedOrderFromParty));
+    for (i = 0; i < PARTY_SIZE && n < 3; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE
+         && !GetMonData(mon, MON_DATA_IS_EGG)
+         && GetMonData(mon, MON_DATA_HP) != 0)
+            gSelectedOrderFromParty[n++] = i + 1;
+    }
+}
+
+// v2.6.2: Ein Spielstand, der auf der Karte gesichert wurde, bringt die alten Figuren-Vorlagen mit.
+// Vor Szenen mit neuen Figuren (ILKA in WANDERDUENEN und DUENENRUINE) die Vorlagen aus der Karte neu laden.
+void Skript_FigurenVorlagenNeu(struct ScriptContext *ctx)
+{
+    LoadObjEventTemplatesFromHeader();
+}
