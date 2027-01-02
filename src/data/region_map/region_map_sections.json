@@ -98,10 +98,10 @@
     },
     {
       "id": "MAPSEC_LILYCOVE_CITY",
-      "name": "LILYCOVE CITY",
-      "x": 18,
+      "name": "STILLWASSER",
+      "x": 22,
       "y": 3,
-      "width": 2,
+      "width": 1,
       "height": 1
     },
     {
@@ -290,10 +290,10 @@
     },
     {
       "id": "MAPSEC_ROUTE_121",
-      "name": "ROUTE 121",
-      "x": 14,
+      "name": "KLOSTERWEG",
+      "x": 17,
       "y": 3,
-      "width": 4,
+      "width": 5,
       "height": 1
     },
     {

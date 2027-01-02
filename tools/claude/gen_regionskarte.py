@@ -49,7 +49,7 @@ ORTE = [
     ('FUNKHÖHE', (16, 3), 'arena', 'MAPSEC_FORTREE_CITY'),
     ('WATTENHAVEN', (13, 2), 'ort', 'MAPSEC_MOSSDEEP_CITY'),   # v2.5, Hafen am Watt
     ('RUNGHOLT', (7, 4), 'arena', 'MAPSEC_SOOTOPOLIS_CITY'),   # v2.6, versunkene Stadt im Watt
-    ('KLOSTER STILLWASSER', (22, 3), 'arena', None),
+    ('KLOSTER STILLWASSER', (22, 3), 'arena', 'MAPSEC_LILYCOVE_CITY'),   # v2.8, Name im Spiel STILLWASSER
     ('KRÄHENKAI', (12, 1), 'arena', None),
     ('KAP NORDFEUER', (17, 0), 'arena', None),
     ('LINDENHAG', (20, 11), 'ort', 'MAPSEC_ROUTE_120'),   # v2.3.14, Baumdorf hinter dem Uhlenwald
@@ -69,11 +69,11 @@ ROUTEN = [
     ('FEENWALD', [(17, 9)], 'MAPSEC_ROUTE_116', 'weg'),   # v2.5.17
     ('SEEWEG', [(15, 3), (14, 3), (13, 3)], 'MAPSEC_ROUTE_105', 'wasser'),   # v2.4, mit KLIPPs LAPRAS
     ('WANDERDÜNEN', [(14, 2), (15, 2)], 'MAPSEC_ROUTE_111', 'strand'),   # v2.5.1, oestlich von Wattenhaven
+    ('KLOSTERWEG', [(17, 3), (18, 3), (19, 3), (20, 3), (21, 3)], 'MAPSEC_ROUTE_121', 'weg'),   # v2.8, östlich der FUNKHÖHE
     # geplant
     ('Watt bei Ebbe', [(13, 3), (12, 3), (11, 3), (10, 3), (9, 3), (8, 3), (8, 4), (7, 4)], None, 'wasser'),
     ('Weg nach Norden', [(16, 3), (16, 2), (16, 1), (15, 1), (14, 1), (13, 1), (12, 1)], None, 'weg'),
     ('Kapweg', [(16, 1), (17, 1), (17, 0)], None, 'weg'),
-    ('Weg zum Kloster', [(16, 3), (17, 3), (18, 3), (19, 3), (20, 3), (21, 3), (22, 3)], None, 'weg'),
     ('Überfahrt', [(12, 1), (11, 1), (10, 1), (9, 1), (8, 1), (7, 1), (6, 1), (5, 1), (4, 1), (3, 1)], None, 'wasser'),
     ('Rundweg übers Meer', [(7, 4)] + [(7, r) for r in range(5, 15)] + [(8, 14)], None, 'wasser'),
 ]

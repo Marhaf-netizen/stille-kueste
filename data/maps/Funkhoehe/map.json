@@ -18,6 +18,11 @@
       "map": "MAP_SEEWEG",
       "offset": -58,
       "direction": "left"
+    },
+    {
+      "map": "MAP_KLOSTERWEG",
+      "offset": 4,
+      "direction": "right"
     }
   ],
   "object_events": [

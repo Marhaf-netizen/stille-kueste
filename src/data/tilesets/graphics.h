@@ -550,6 +550,28 @@ const u16 gTilesetPalettes_Rungholt[][16] =
     INCGFX_U16("data/tilesets/secondary/rungholt/palettes/15.pal", ".gbapal"),
 };
 
+const u32 gTilesetTiles_Kloster[] = INCGFX_U32("data/tilesets/secondary/kloster/tiles.png", ".4bpp.fastSmol", "-num_tiles 192 -Wnum_tiles");
+
+const u16 gTilesetPalettes_Kloster[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/kloster/palettes/15.pal", ".gbapal"),
+};
+
 const u32 gTilesetTiles_Feenwald[] = INCGFX_U32("data/tilesets/secondary/feenwald/tiles.png", ".4bpp.fastSmol", "-num_tiles 192 -Wnum_tiles");
 
 const u16 gTilesetPalettes_Feenwald[][16] =

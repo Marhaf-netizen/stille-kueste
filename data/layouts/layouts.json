@@ -9672,6 +9672,28 @@
       "border_filepath": "data/layouts/Rungholt_Kirchturm/border.bin",
       "blockdata_filepath": "data/layouts/Rungholt_Kirchturm/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KLOSTERWEG",
+      "name": "Klosterweg_Layout",
+      "width": 44,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Fortree",
+      "border_filepath": "data/layouts/Klosterweg/border.bin",
+      "blockdata_filepath": "data/layouts/Klosterweg/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_KLOSTER",
+      "name": "Kloster_Layout",
+      "width": 28,
+      "height": 22,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Kloster",
+      "border_filepath": "data/layouts/Kloster/border.bin",
+      "blockdata_filepath": "data/layouts/Kloster/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

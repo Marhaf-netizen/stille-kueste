@@ -11,6 +11,7 @@
 @ aus ON_TRANSITION des Kellers: Figuren in den Säulen, Hinweise beim Betreten (VAR_TEMP_1/2)
 Basis_EventScript_Laden::
 	special Basis_Saeulen
+	call Basis_EventScript_LadenRieke
 	goto_if_lt VAR_TRITTBRETT, 4, Basis_EventScript_LadenEnde
 	setvar VAR_TEMP_1, 0
 	setvar VAR_TEMP_2, 0
@@ -18,6 +19,15 @@ Basis_EventScript_Laden::
 	specialvar VAR_TEMP_3, GetDaycareState
 	call_if_eq VAR_TEMP_3, DAYCARE_EGG_WAITING, Basis_EventScript_LadenEi
 Basis_EventScript_LadenEnde:
+	return
+
+@ v2.8: RIEKE steht in der Basis nur zwischen ihrer Zusage im KLOSTER und dem Einbau
+Basis_EventScript_LadenRieke:
+	setflag FLAG_BASIS_RIEKE_WEG
+	goto_if_unset FLAG_WANDLER_ZUGESAGT, Basis_EventScript_LadenRiekeEnde
+	goto_if_set FLAG_BASIS_WANDLER, Basis_EventScript_LadenRiekeEnde
+	clearflag FLAG_BASIS_RIEKE_WEG
+Basis_EventScript_LadenRiekeEnde:
 	return
 
 Basis_EventScript_LadenBenno:
@@ -30,6 +40,7 @@ Basis_EventScript_LadenEi:
 
 @ aus ON_LOAD des Kellers
 Basis_EventScript_Kacheln::
+	call_if_set FLAG_BASIS_WANDLER, Basis_EventScript_WandlerKacheln
 	goto_if_unset FLAG_BASIS_UMFORMER, Basis_EventScript_KachelnEnde
 	call Basis_EventScript_UmformerKacheln
 Basis_EventScript_KachelnEnde:
@@ -47,6 +58,21 @@ Basis_EventScript_UmformerKacheln:
 	setmetatile 29, 10, 0x22A, FALSE
 	setmetatile 30, 10, 0x22A, FALSE
 	setmetatile 31, 10, 0x2A9, FALSE
+	return
+
+@ v2.8: FAEHIGKEITSWANDLER auf dem Sockel (33-34,8-9), dieselbe Bauart wie der WESENSUMFORMER
+Basis_EventScript_WandlerKacheln:
+	setmetatile 33, 7, 0x282, FALSE
+	setmetatile 34, 7, 0x283, FALSE
+	setmetatile 33, 8, 0x288, TRUE
+	setmetatile 34, 8, 0x289, TRUE
+	setmetatile 35, 8, 0x2A1, FALSE
+	setmetatile 33, 9, 0x290, TRUE
+	setmetatile 34, 9, 0x291, TRUE
+	setmetatile 35, 9, 0x2A1, FALSE
+	setmetatile 33, 10, 0x22A, FALSE
+	setmetatile 34, 10, 0x22A, FALSE
+	setmetatile 35, 10, 0x2A9, FALSE
 	return
 
 @ ON_FRAME: BENNO arbeitet hinten (VAR_TEMP_1 = 1) bzw. ein Ei liegt bereit (VAR_TEMP_2 = 1)
@@ -444,7 +470,92 @@ Basis_EventScript_Benno::
 
 @ ---------------------------------------------------------------- Sockel, Kabel, Maschine
 Basis_EventScript_Wandler::
-	msgbox Basis_Text_Wandler, MSGBOX_SIGN
+	lockall
+	goto_if_unset FLAG_BASIS_WANDLER, Basis_EventScript_WandlerSockel
+	msgbox Basis_Text_WandlerIntro, MSGBOX_DEFAULT
+	checkmoney 10000
+	goto_if_eq VAR_RESULT, FALSE, Basis_EventScript_WandlerKeinGeld
+	msgbox Basis_Text_WandlerWelches, MSGBOX_DEFAULT
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Basis_EventScript_Ende
+	special Basis_IstEi
+	goto_if_eq VAR_RESULT, TRUE, Basis_EventScript_WandlerEi
+	special Basis_FaehigkeitNamen
+	message Basis_Text_WandlerWelche
+	waitmessage
+	dynmultichoice 14, 1, FALSE, 3, 0, DYN_MULTICHOICE_CB_NONE, Basis_Text_F1, Basis_Text_F2, Basis_Text_F3
+	goto_if_eq VAR_RESULT, MULTI_B_PRESSED, Basis_EventScript_UmformerAbbruch
+	copyvar VAR_0x8005, VAR_RESULT
+	special Basis_FaehigkeitPruefen
+	goto_if_eq VAR_RESULT, 1, Basis_EventScript_WandlerGleich
+	goto_if_eq VAR_RESULT, 2, Basis_EventScript_WandlerLeer
+	showmoneybox 0, 0
+	msgbox Basis_Text_WandlerFrage, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Basis_EventScript_UmformerNein
+	removemoney 10000
+	updatemoneybox
+	special Basis_FaehigkeitSetzen
+	playse SE_M_THUNDERBOLT
+	call Basis_EventScript_Blitz
+	waitse
+	hidemoneybox
+	msgbox Basis_Text_WandlerFertig, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Basis_EventScript_WandlerSockel:
+	msgbox Basis_Text_Wandler, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Basis_EventScript_WandlerKeinGeld:
+	msgbox Basis_Text_WandlerKeinGeld, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Basis_EventScript_WandlerEi:
+	msgbox Basis_Text_WandlerEi, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Basis_EventScript_WandlerGleich:
+	msgbox Basis_Text_WandlerGleich, MSGBOX_DEFAULT
+	releaseall
+	end
+
+Basis_EventScript_WandlerLeer:
+	msgbox Basis_Text_WandlerLeer, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ ---------------------------------------------------------------- v2.8: RIEKE baut den WANDLER ein
+Basis_EventScript_Rieke::
+	lock
+	faceplayer
+	msgbox Basis_Text_Rieke1, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_BASIS_RIEKE, Common_Movement_FaceUp
+	waitmovement 0
+	playse SE_M_ROCK_THROW
+	delay 30
+	playse SE_M_ROCK_THROW
+	delay 20
+	playse SE_PC_ON
+	call Basis_EventScript_WandlerKacheln
+	special DrawWholeMapView
+	setflag FLAG_BASIS_WANDLER
+	delay 20
+	applymovement LOCALID_BASIS_RIEKE, Common_Movement_FaceDown
+	waitmovement 0
+	msgbox Basis_Text_Rieke2, MSGBOX_DEFAULT
+	closemessage
+	fadescreen FADE_TO_BLACK
+	removeobject LOCALID_BASIS_RIEKE
+	setflag FLAG_BASIS_RIEKE_WEG
+	fadescreen FADE_FROM_BLACK
+	msgbox Basis_Text_RiekeWeg, MSGBOX_DEFAULT
+	release
 	end
 
 Basis_EventScript_Simulator::
@@ -909,6 +1020,83 @@ Basis_Text_Wandler:
 	.string "Ein leerer Sockel mit losen\n"
 	.string "Kabeln. Hier könnte noch ein\l"
 	.string "Gerät stehen.$"
+
+Basis_Text_WandlerIntro:
+	.string "FÄHIGKEITSWANDLER. RIEKE hat\n"
+	.string "mit Kreide auf das Blech\l"
+	.string "geschrieben:\p"
+	.string "“10.000 P je Wandlung. Auch\n"
+	.string "die versteckte. Strom ist\l"
+	.string "teuer. R.”$"
+
+Basis_Text_WandlerKeinGeld:
+	.string "Du hast keine 10.000 P.\n"
+	.string "Der WANDLER bleibt kalt.$"
+
+Basis_Text_WandlerWelches:
+	.string "Welches POKéMON wandeln?$"
+
+Basis_Text_WandlerWelche:
+	.string "Welche FÄHIGKEIT? Die dritte\n"
+	.string "ist die versteckte.$"
+
+Basis_Text_F1:
+	.string "{STR_VAR_1}$"
+
+Basis_Text_F2:
+	.string "{STR_VAR_2}$"
+
+Basis_Text_F3:
+	.string "{STR_VAR_3} (V)$"
+
+Basis_Text_WandlerGleich:
+	.string "{STR_VAR_1} hat diese\n"
+	.string "FÄHIGKEIT schon.$"
+
+Basis_Text_WandlerLeer:
+	.string "Diese FÄHIGKEIT gibt es für\n"
+	.string "{STR_VAR_1} nicht.$"
+
+Basis_Text_WandlerEi:
+	.string "Ein EI lässt sich nicht\n"
+	.string "wandeln.$"
+
+Basis_Text_WandlerFrage:
+	.string "{STR_VAR_1}: aus {STR_VAR_3}\n"
+	.string "wird {STR_VAR_2}.\l"
+	.string "Für 10.000 P wandeln?$"
+
+Basis_Text_WandlerFertig:
+	.string "Der WANDLER brummt. Das Licht\n"
+	.string "flackert. Dann ist es still.\p"
+	.string "{STR_VAR_1} hat jetzt\n"
+	.string "{STR_VAR_2}.$"
+
+Basis_Text_Rieke1:
+	.string "RIEKE: Da bist du. Schöner\n"
+	.string "Keller. Riecht nach HINNERK.\p"
+	.string "Der Sockel da hinten passt,\n"
+	.string "als hätte er auf mich\l"
+	.string "gewartet. Moment.$"
+
+Basis_Text_Rieke2:
+	.string "So. Er läuft.\p"
+	.string "Der WANDLER gibt einem POKéMON\n"
+	.string "eine andere FÄHIGKEIT, die es\l"
+	.string "von Natur aus haben kann.\p"
+	.string "Auch die versteckte. Die TIEFE\n"
+	.string "hat so ihre Taucher-POKéMON\l"
+	.string "gemacht. Jetzt machst du\l"
+	.string "damit, was du willst.\p"
+	.string "Jede Wandlung frisst Strom.\n"
+	.string "10.000 P. Nicht mein Preis,\l"
+	.string "der vom Zähler.\p"
+	.string "Ich geh zurück ins KLOSTER.\n"
+	.string "Da fragt keiner, wer ich war.$"
+
+Basis_Text_RiekeWeg:
+	.string "RIEKE ist gegangen. Der\n"
+	.string "FÄHIGKEITSWANDLER summt.$"
 
 Basis_Text_Simulator:
 	.string "Ein Bündel Kabel hängt aus\n"

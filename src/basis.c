@@ -172,3 +172,46 @@ void Basis_WesenSetzen(void)
     SetMonData(mon, MON_DATA_HIDDEN_NATURE, &wesen);
     CalculateMonStats(mon);
 }
+
+// v2.8: FAEHIGKEITSWANDLER (von RIEKE, KLOSTER STILLWASSER). VAR_0x8004 = Teamplatz, VAR_0x8005 = Platz
+// der Faehigkeit (0, 1 normal, 2 versteckt; MON_DATA_ABILITY_NUM).
+// Basis_FaehigkeitNamen: STR_VAR_1-3 = Faehigkeiten der drei Plaetze ("-" fuer leer).
+static const u8 sKeineFaehigkeit[] = _("-");
+void Basis_FaehigkeitNamen(void)
+{
+    u32 species = GetMonData(&gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004], MON_DATA_SPECIES);
+    u8 *ziel[3] = {gStringVar1, gStringVar2, gStringVar3};
+    u32 i;
+    for (i = 0; i < 3; i++)
+    {
+        enum Ability ab = GetSpeciesAbility(species, i);
+        StringCopy(ziel[i], ab == ABILITY_NONE ? sKeineFaehigkeit : gAbilitiesInfo[ab].name);
+    }
+}
+
+// Basis_FaehigkeitPruefen: VAR_RESULT 0 = moeglich, 1 = hat diese Faehigkeit schon, 2 = Platz leer;
+// STR_VAR_1 = Name, STR_VAR_2 = neue Faehigkeit, STR_VAR_3 = jetzige Faehigkeit.
+void Basis_FaehigkeitPruefen(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    u32 species = GetMonData(mon, MON_DATA_SPECIES);
+    enum Ability neu = GetSpeciesAbility(species, gSpecialVar_0x8005 % 3);
+    enum Ability alt = GetMonAbility(mon);
+    GetMonData(mon, MON_DATA_NICKNAME, gStringVar1);
+    StringGet_Nickname(gStringVar1);
+    StringCopy(gStringVar2, neu == ABILITY_NONE ? sKeineFaehigkeit : gAbilitiesInfo[neu].name);
+    StringCopy(gStringVar3, gAbilitiesInfo[alt].name);
+    if (neu == ABILITY_NONE)
+        gSpecialVar_Result = 2;
+    else if (neu == alt)
+        gSpecialVar_Result = 1;
+    else
+        gSpecialVar_Result = 0;
+}
+
+void Basis_FaehigkeitSetzen(void)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][gSpecialVar_0x8004];
+    u32 platz = gSpecialVar_0x8005 % 3;
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &platz);
+}

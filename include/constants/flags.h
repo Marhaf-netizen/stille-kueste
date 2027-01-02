@@ -2592,4 +2592,18 @@
 // v2.7: KIRCHTURM von RUNGHOLT (Arena 5, SMILLA)
 #define FLAG_KT_ZAUBERWASSER        FLAG_UNUSED_0x4A9   // Ball (12,13) in der Seitenkammer (nur bei Ebbe)
 
+// v2.8: KLOSTERWEG und KLOSTER STILLWASSER, FAEHIGKEITSWANDLER in der Basis
+#define FLAG_KW_SCHWESTER_WEG       FLAG_UNUSED_0x4AA   // gesetzt = Schwester MARTHE am KLOSTERWEG versteckt (ON_TRANSITION: ab Stand 47)
+#define FLAG_KW_OVALER_STEIN        FLAG_UNUSED_0x4AB   // Ball auf dem KLOSTERWEG
+#define FLAG_KW_HYPERTRANK          FLAG_UNUSED_0x4AC   // Ball auf dem KLOSTERWEG
+#define FLAG_KL_DUFTBEUTEL          FLAG_UNUSED_0x4AD   // Ball im Klostergarten
+#define FLAG_KL_SAHNEHAEUBCHEN      FLAG_UNUSED_0x4AE   // verstecktes Item im Klostergarten
+#define FLAG_KL_LEUCHTSTEIN         FLAG_UNUSED_0x4AF   // Ball in der KLOSTERKIRCHE
+#define FLAG_KL_SIMPLE_TEESCHALE    FLAG_UNUSED_0x4B0   // von Schwester WALBURGA in der KLOSTERKUECHE
+#define FLAG_KL_EDLE_TEESCHALE      FLAG_UNUSED_0x4B1   // verstecktes Item im Schrank der KLOSTERKUECHE
+#define FLAG_WANDLER_ZUGESAGT       FLAG_UNUSED_0x4B2   // RIEKE baut den FAEHIGKEITSWANDLER in die Basis ein
+#define FLAG_BASIS_WANDLER          FLAG_UNUSED_0x4B3   // FAEHIGKEITSWANDLER eingebaut
+#define FLAG_KL_RIEKE_WEG           FLAG_UNUSED_0x4B4   // gesetzt = RIEKE im GAESTEHAUS versteckt (zugesagt, noch nicht eingebaut)
+#define FLAG_BASIS_RIEKE_WEG        FLAG_UNUSED_0x4B5   // gesetzt = RIEKE in der Basis versteckt (nur zwischen Zusage und Einbau sichtbar)
+
 #endif // GUARD_CONSTANTS_FLAGS_H

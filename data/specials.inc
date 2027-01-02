@@ -672,3 +672,6 @@ gSpecials::
 	def_special Basis_Analyse
 	def_special Basis_WesenPruefen
 	def_special Basis_WesenSetzen
+	def_special Basis_FaehigkeitNamen
+	def_special Basis_FaehigkeitPruefen
+	def_special Basis_FaehigkeitSetzen

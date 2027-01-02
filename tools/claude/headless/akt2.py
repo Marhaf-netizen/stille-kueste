@@ -4,6 +4,7 @@
 # v2.5.13.9: der Umbau (Felsen, Felsstufen, neue Leitern) braucht hier nichts: Wegsuche, neue Leitern werden gemieden.
 # v2.3: danach die Funkstation (Arena 4): Aufnahmen, Schalter-Raetsel, fuenf Trainer, ILKA, Funkfeuer.
 # v2.6: danach zurueck nach WATTENHAVEN, SMILLA (Furt), Ebbe, RUNGHOLT mit Ankunft und TEDE (Stand 44).
+# v2.8: nach dem KIRCHTURM zurück zur FUNKHÖHE, KLOSTERWEG, KLOSTER, MUTTER AGNES (Stand 48; noch nicht gelaufen).
 # usage: akt2.py [ROM]            (startet ab /tmp/finale.state)
 #        akt2.py --station [ROM]  (startet ab /tmp/funkhoehe.state, nur die Funkstation)
 #        akt2.py --sperre [ROM]   (prueft ab /tmp/salzhoeft.state die Sperre oben in Salzhoeft vor Stand 33)
@@ -312,6 +313,40 @@ def kirchturm(g):                                  # v2.7: SMILLA öffnet die Ki
         talk(7, 4, UP)                             # SMILLA, danach LAPRAS: Ja (behalten)
     assert g.flag(0x86B) and g.var(STORY) == 47, (g.flag(0x86B), g.var(STORY))
     g.cmd('F /tmp/kirchturm.state'); status('v2.7 fertig (Orden 5, Glockenlicht)')
+    kloster(g)
+
+
+def kloster(g):                                    # v2.8: zurück zur FUNKHÖHE, KLOSTERWEG, KLOSTER, MUTTER AGNES (Stand 48)
+    # (noch nicht gelaufen) Rückweg: KIRCHTURM -> RUNGHOLT -> Furt -> WATTENHAVEN (Ebbe), GEZEITENUHR auf Flut,
+    # am Anleger (24,25) aufs Wasser, SEEWEG nach Süden bis an den rechten Rand (39,72) = LANDESTELLE der FUNKHÖHE.
+    def status(t): print(f'{t}: {g.map()} {g.pos()} Story={g.var(STORY)} Kaempfe={len(g.battles)} {g.battles[-1:]}', flush=True)
+    def talk(x, y, k):
+        g.goto(x, y); g.run(20)
+        for _ in range(3):
+            g.cmd(f'k {k} 3'); g.run(20); g.key(A, 3, 60)
+            if g.scripting(): break
+        g.mash()
+    if g.map() == 'Rungholt_Kirchturm': g.goto(7, 19); cross(g, DOWN, 'Rungholt'); g.run(60)
+    if g.map() == 'Rungholt': g.goto(35, 13); cross(g, RIGHT, 'Wattenhaven'); g.run(60); g.mash()
+    if g.flag(0x285): talk(20, 13, UP); g.run(60); g.mash()   # GEZEITENUHR: Flut
+    g.goto(24, 25); g.cmd(f'k {DOWN} 3'); g.run(20)
+    for _ in range(40):                            # SURFER (LAPRAS) am Anleger: Ja
+        if g.u(g.sym['gPlayerAvatar'], 1) & 8 and g.free(): break
+        g.key(A, 3, 30)
+    for _ in range(12):
+        if g.map() == 'Seeweg': break
+        g.step(DOWN); g.run(5)
+        if not g.free(): g.mash()
+    g.goto(39, 72); cross(g, RIGHT, 'Funkhoehe'); g.run(60); g.mash()
+    g.goto(23, 14); cross(g, RIGHT, 'Klosterweg'); g.run(40); g.mash()
+    for x, y in ((8, 10), (8, 15), (20, 15), (20, 4), (31, 4), (31, 10), (43, 10)): g.goto(x, y)
+    cross(g, RIGHT, 'Kloster'); g.run(40); g.mash()
+    g.goto(16, 9); cross(g, UP, 'Kloster_Kirche'); g.run(60); g.mash()
+    for _ in range(3):
+        if g.var(STORY) >= 48: break
+        talk(15, 5, UP)                            # MUTTER AGNES erzählt (48)
+    assert g.var(STORY) == 48, g.var(STORY)
+    g.cmd('F /tmp/kloster.state'); status('v2.8 fertig (KLOSTER, MUTTER AGNES)')
 
 
 def sperre(g):                                     # vor Stand 33 schickt der Trigger oben in Salzhoeft zurueck

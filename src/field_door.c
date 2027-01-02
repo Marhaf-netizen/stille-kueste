@@ -433,6 +433,14 @@ static const struct DoorGraphics sDoorAnimGraphicsTable[] =
         .palettes = sDoorAnimPalettes_FallarborLightRoof
     },
     {
+        .metatileNum = METATILE_Fallarbor_Door_LightRoof,
+        .tileset = &gTileset_Kloster,   // v2.8: Häuser im KLOSTER STILLWASSER
+        .sound = DOOR_SOUND_NORMAL,
+        .size = DOOR_SIZE_1x2,
+        .tiles = sDoorAnimTiles_FallarborLightRoof,
+        .palettes = sDoorAnimPalettes_FallarborLightRoof
+    },
+    {
         .metatileNum = METATILE_Petalburg_Door_Oldale,
         .tileset = &gTileset_Petalburg,
         .sound = DOOR_SOUND_NORMAL,

@@ -338,6 +338,17 @@ const struct Tileset gTileset_Rungholt =   // v2.6: RUNGHOLT
     .callback = NULL,
 };
 
+const struct Tileset gTileset_Kloster =   // v2.8: KLOSTER STILLWASSER
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Kloster,
+    .palettes = gTilesetPalettes_Kloster,
+    .metatiles = gMetatiles_Kloster,
+    .metatileAttributes = gMetatileAttributes_Kloster,
+    .callback = NULL,
+};
+
 const struct Tileset gTileset_Irrlichtmoor =
 {
     .isCompressed = TRUE,

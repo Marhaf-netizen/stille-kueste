@@ -208,7 +208,12 @@
     "Wattenhaven_Schule",
     "Ankerbrueck_Fahrradladen",
     "Fennhusen_Safari",
-    "Rungholt_Kirchturm"
+    "Rungholt_Kirchturm",
+    "Klosterweg",
+    "Kloster",
+    "Kloster_Kirche",
+    "Kloster_Gaestehaus",
+    "Kloster_Kueche"
   ],
   "gMapGroup_IndoorVerdanturf": [
     "VerdanturfTown_BattleTentLobby",
