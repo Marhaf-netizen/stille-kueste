@@ -10,6 +10,14 @@ Bluetenpfad_MapScripts::
 
 Bluetenpfad_OnTransition:
 	call Grauwasser_EventScript_SetTime
+	@ 02.01.2027 (Entscheidung des Nutzers): zwei Felsbrocken hinter dem Gestrüpp (5,8-9), erst mit STÄRKE
+	@ (Orden 3) zu schieben. Steht der Spieler schon weiter drinnen (Spielstand, aus dem NEBELGANG), sind
+	@ sie weg, damit niemand eingesperrt ist.
+	getplayerxy VAR_TEMP_0, VAR_TEMP_1
+	goto_if_lt VAR_TEMP_0, 6, Bluetenpfad_OnTransitionEnde
+	setflag FLAG_TEMP_13
+	setflag FLAG_TEMP_14
+Bluetenpfad_OnTransitionEnde:
 	end
 
 Bluetenpfad_EventScript_Paula::

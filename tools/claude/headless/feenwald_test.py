@@ -134,13 +134,18 @@ def tabelle(karte):
 
 g = lade(HIER + '/spielstaende/03_fennhusen.sav', ROM)
 print('Start:', g.map(), g.pos(), flush=True)
-setflag(0x868)                                              # Orden 2
-lehre(0, 15, 30)                                            # ZERSCHNEIDER
+setflag(0x868); setflag(0x869)                              # Orden 2 und 3 (seit 02.01.2027 ab Orden 3)
+lehre(0, 15, 30); lehre(1, 70, 15)                          # ZERSCHNEIDER, STÄRKE
 hin(21, 16); hin(23, 16); cross(RIGHT, 'Bluetenpfad')
 check(g.map() == 'Bluetenpfad', f'auf dem BLUETENPFAD: {g.map()} {g.pos()}')
 hin(2, 8); g.shot('gestruepp')
 g.cmd(f'k {RIGHT} 3'); g.run(20); g.key(A, 3, 60); g.mash(); g.run(60)
-check(hin(4, 8, tries=10), f'Gestruepp geschnitten, Weg frei: {g.pos()}')
+check(hin(4, 8, tries=10), f'Gestruepp geschnitten: {g.pos()}')
+g.cmd(f'k {RIGHT} 3'); g.run(20); g.key(A, 3, 60); g.mash(btn=A); g.run(30)   # Felsbrocken: STÄRKE einsetzen
+g.shot('felsbrocken')
+for _ in range(6):                                          # oberen Brocken nach rechts schieben
+    g.cmd(f'k {RIGHT} 20'); g.run(40)
+check(g.pos()[0] >= 7, f'Felsbrocken weggeschoben, Weg frei: {g.pos()}')
 heilen(); g.shot('bluetenpfad_eingang')
 TRAINER = [('PAULA', 'TRAINER_DIANA_2', 13, 11), ('MIA & LEA', 'TRAINER_MIU_AND_YUKI', 27, 8),
            ('ROSI', 'TRAINER_VANESSA', 41, 10), ('ELFI', 'TRAINER_JESSICA_1', 35, 15), ('FINE', 'TRAINER_PAT', 49, 14)]
@@ -164,7 +169,7 @@ check(not g.flag(flag), 'CHANTI im FEENWALD noch nicht besiegt')
 g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60)
 gegner, sieg = kampf_und_skript('chanti2'); g.mash(btn=B)
 print('CHANTI:', gegner, sieg, flush=True)
-check(sorted(gegner) == [(36, 20), (39, 19), (60, 20), (173, 19), (176, 21), (700, 22)], f'Gegner PUMMELUFF 19, PII 19, PIXI 20, QUAPSEL 20, TOGETIC 21, FEELINARA 22: {gegner}')
+check(sorted(gegner) == [(36, 25), (39, 24), (60, 25), (173, 24), (176, 26), (700, 27)], f'Gegner PUMMELUFF 24, PII 24, PIXI 25, QUAPSEL 25, TOGETIC 26, FEELINARA 27: {gegner}')
 check(sieg == 1 and g.flag(flag), 'CHANTI (Kampf 2) besiegt')
 g.cmd(f'k {UP} 3'); g.run(20); g.key(A, 3, 60); g.mash(btn=B)
 check(g.free(), 'Text danach, Spieler frei')
@@ -178,8 +183,8 @@ hin(19, 13)
 for karte, lid in (('Bluetenpfad', 'MAP_BLUETENPFAD'), ('Feenwald', 'MAP_FEENWALD')):
     tab = tabelle(lid); gef = wild.get(karte, [])
     print(karte, 'wild:', gef, flush=True)
-    check(all(x in tab for x in gef), f'{karte}: wilde POKeMON aus der Tabelle, hoechstens Lv 20: {gef}')
-    check(all(l <= 20 for a, l in gef), f'{karte}: Level hoechstens 20')
+    check(all(x in tab for x in gef), f'{karte}: wilde POKeMON aus der Tabelle, hoechstens Lv 25: {gef}')
+    check(all(l <= 25 for a, l in gef), f'{karte}: Level hoechstens 25')
 check(len(wild.get('Feenwald', [])) > 0, 'mindestens ein wildes POKeMON im FEENWALD')
 sichere(g, HIER + '/spielstaende/45_feenwald.sav')
 print('Spielstand gesichert:', g.map(), g.pos(), flush=True)

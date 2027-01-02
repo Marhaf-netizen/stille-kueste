@@ -2429,7 +2429,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Cutiefly (F)
-Level: 19
+Level: 24
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Fairy Wind
 - Struggle Bug
@@ -2437,7 +2437,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Draining Kiss
 
 Vulpix (F)
-Level: 20
+Level: 25
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Ember
 - Quick Attack
@@ -5748,7 +5748,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Skitty (F)
-Level: 19
+Level: 24
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Double Slap
 - Sing
@@ -5756,7 +5756,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Disarming Voice
 
 Snubbull (F)
-Level: 19
+Level: 24
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Bite
 - Charm
@@ -8163,7 +8163,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Jigglypuff (F)
-Level: 19
+Level: 24
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Sing
 - Pound
@@ -8171,7 +8171,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Rollout
 
 Cleffa (F)
-Level: 19
+Level: 24
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Pound
 - Charm
@@ -8179,7 +8179,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Disarming Voice
 
 Clefable (F)
-Level: 20
+Level: 25
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Disarming Voice
 - Metronome
@@ -8187,7 +8187,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Double Slap
 
 Togetic (F)
-Level: 21
+Level: 26
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Fairy Wind
 - Ancient Power
@@ -8195,7 +8195,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Metronome
 
 Poliwag (F)
-Level: 20
+Level: 25
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Bubble Beam
 - Hypnosis
@@ -8203,7 +8203,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Water Gun
 
 Sylveon (F)
-Level: 22
+Level: 27
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Draining Kiss
 - Quick Attack
@@ -8880,7 +8880,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Roselia (F)
-Level: 17
+Level: 22
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Absorb
 - Stun Spore
@@ -8888,7 +8888,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Poison Sting
 
 Flabebe (F)
-Level: 18
+Level: 23
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Fairy Wind
 - Vine Whip
@@ -9019,7 +9019,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Plusle
-Level: 18
+Level: 23
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Spark
 - Quick Attack
@@ -9027,7 +9027,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Encore
 
 Minun
-Level: 18
+Level: 23
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Spark
 - Quick Attack
@@ -14341,7 +14341,7 @@ Double Battle: No
 AI: Check Bad Move
 
 Happiny (F)
-Level: 19
+Level: 24
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Pound
 - Charm
@@ -14349,7 +14349,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Copycat
 
 Togepi (F)
-Level: 20
+Level: 25
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Metronome
 - Sweet Kiss
@@ -14357,7 +14357,7 @@ IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Yawn
 
 Clefairy (F)
-Level: 21
+Level: 26
 IVs: 8 HP / 8 Atk / 8 Def / 8 SpA / 8 SpD / 8 Spe
 - Disarming Voice
 - Sing

@@ -27,8 +27,8 @@ Erzeugt aus `src/data/wild_encounters.json` und den Story-Geschenken. Zum Gegenc
 | Deichweg | Voltilamm, Wolly, Kleptifux, Wuffels, Wingull | 9–12 (bis v2.4: 12–15) |
 | Wünschelwald (v2.3.13, freiwillig vom Deichweg) | Raupy, Hornliu, Waumpel, Myrapla, Knofensa, Samurzel, Volbeat, Illumise, selten Skaraborn und Pinsir | 10–13 (bis v2.4: 13–17) |
 | Irrlichtmoor | Lichtel, Paragoni, Shuppet, Felino, Flunschlik, Glibunkel | 14–17 |
-| Blütenpfad (v2.5.17, freiwillig östlich von Fennhusen, ZERSCHNEIDER) | Flabébé, Pummeluff, Wommel, Snubbull, Pii, selten Parfi und Flauschling | 15–19 |
-| Feenwald (v2.5.17, hinter dem Blütenpfad) | Piepi, Flauschling, Parfi, Togepi, Wonneira, Wommel, Flabébé, Pummeluff, selten Chaneira | 17–20 |
+| Blütenpfad (v2.5.17, freiwillig östlich von Fennhusen, ZERSCHNEIDER; seit 02.01.2027 erst ab Orden 3, STÄRKE) | Flabébé, Pummeluff, Wommel, Snubbull, Pii, selten Parfi und Flauschling | 20–24 |
+| Feenwald (v2.5.17, hinter dem Blütenpfad) | Piepi, Flauschling, Parfi, Togepi, Wonneira, Wommel, Flabébé, Pummeluff, selten Chaneira | 22–25 |
 | Rungholt (v2.6, im Gras der Salzwiesen) | Schalellos, Krebscorps, Driftlon, Nebulak, Bithora, Flunschlik, Algitt, Quabbel, selten Moruda | 32–35 |
 | Klosterweg (v2.8, östlich der Funkhöhe, ab Orden 5) | Natu, Brimova, Iscalar, Zwirrlicht, Pandir, Grumpig, selten Xatu und Brimano | 34–38 |
 | Kloster Stillwasser (v2.8, Klostergärten) | Zwirrlicht, Natu, Brimova, Iscalar, Shuppet, Meditie, selten Zwirrklop und Calamanero | 35–38 |
