@@ -184,7 +184,7 @@ Schule_EventScript_Tafel::
 
 @ ---------------------------------------------------------------
 Schule_Text_ZintlKinder:
-	.string "ZINTL: So, ihr Lieben.\n"
+	.string "HERR ZINTL: So, ihr Lieben.\n"
 	.string "Das habt ihr ganz toll gemacht.\p"
 	.string "Immer schön ruhig sprechen,\n"
 	.string "dann hört euer POKéMON zu.\p"
@@ -192,9 +192,9 @@ Schule_Text_ZintlKinder:
 	.string "bürsten. Ja, genau so. Super!$"
 
 Schule_Text_ZintlSpieler:
-	.string "ZINTL: … Und du? Kommst du\n"
+	.string "HERR ZINTL: … Und du? Kommst du\n"
 	.string "vom Amt? Nein? Gut.\p"
-	.string "Ich bin ZINTL. Ich bringe\n"
+	.string "Ich bin HERR ZINTL. Ich bringe\n"
 	.string "den Kindern hier bei, wie man\l"
 	.string "mit POKéMON umgeht.\p"
 	.string "Füttern, bürsten, ruhig\n"
@@ -218,7 +218,7 @@ Schule_Text_ZintlDefeat1:
 	.string "Die Kinder haben gejubelt.$"
 
 Schule_Text_ZintlGeld:
-	.string "ZINTL: Weißt du, was mich\n"
+	.string "HERR ZINTL: Weißt du, was mich\n"
 	.string "richtig ankotzt?\p"
 	.string "Die Schule kriegt kein Geld.\n"
 	.string "Keinen Cent. Alles wird\l"
@@ -234,7 +234,7 @@ Schule_Text_ZintlGeld:
 	.string "Hilfst du uns?$"
 
 Schule_Text_ZintlJa:
-	.string "ZINTL: Echt? Danke.\n"
+	.string "HERR ZINTL: Echt? Danke.\n"
 	.string "Sag JONTE noch nichts.\p"
 	.string "Im Laden hier in WATTENHAVEN\n"
 	.string "gibt es DONNERSTEINE.\l"
@@ -243,27 +243,27 @@ Schule_Text_ZintlJa:
 	.string "einen. Bring ihn einfach her.$"
 
 Schule_Text_ZintlNein:
-	.string "ZINTL: Schon gut. Ist ja\n"
+	.string "HERR ZINTL: Schon gut. Ist ja\n"
 	.string "nicht dein Problem.\p"
 	.string "Wenn du es dir anders\n"
 	.string "überlegst: Ich bin hier.\l"
 	.string "Ich bin immer hier.$"
 
 Schule_Text_ZintlOhneStein:
-	.string "ZINTL: Noch keinen DONNERSTEIN?\n"
-	.string "Der Laden hier hat welche,\l"
-	.string "für 3000.\p"
+	.string "HERR ZINTL: Noch keinen\n"
+	.string "DONNERSTEIN? Der Laden hier\l"
+	.string "hat welche, für 3000.\p"
 	.string "JONTE fragt jeden Tag, ob\n"
 	.string "PIKACHU heute groß wird.$"
 
 Schule_Text_ZintlHastStein:
-	.string "ZINTL: Moment. Ist das …\n"
+	.string "HERR ZINTL: Moment. Ist das …\n"
 	.string "ein DONNERSTEIN?\p"
 	.string "Du hast wirklich einen für\n"
 	.string "uns? Gibst du ihn uns?$"
 
 Schule_Text_ZintlJonteVor:
-	.string "ZINTL: JONTE, komm mal her.\n"
+	.string "HERR ZINTL: JONTE, komm mal her.\n"
 	.string "Und bring PIKACHU mit.\p"
 	.string "Halt ihm den Stein hin.\n"
 	.string "Ganz ruhig. Genau so.$"
@@ -277,11 +277,11 @@ Schule_Text_KinderJubeln:
 	.string "RAICHU! Guck mal, wie groß!\p"
 	.string "MERLE: Wooow!\n"
 	.string "PAUL: Darf ich es streicheln?\p"
-	.string "ZINTL: Ganz sanft, PAUL.\n"
+	.string "HERR ZINTL: Ganz sanft, PAUL.\n"
 	.string "Ja, so ist es gut.$"
 
 Schule_Text_ZintlNochmal:
-	.string "ZINTL: Danke. Ehrlich.\n"
+	.string "HERR ZINTL: Danke. Ehrlich.\n"
 	.string "Das vergessen die nie.\p"
 	.string "Und jetzt will ich wissen,\n"
 	.string "was unser RAICHU kann.\l"
@@ -296,23 +296,25 @@ Schule_Text_ZintlDefeat2:
 	.string "an, wie stark RAICHU ist!$"
 
 Schule_Text_ZintlLohn:
-	.string "ZINTL: Hier. Das hab ich mal\n"
-	.string "von einem alten Freund\l"
-	.string "bekommen. Nimm du es.$"
+	.string "HERR ZINTL: Hier. Das hab\n"
+	.string "ich mal von einem alten\l"
+	.string "Freund bekommen. Nimm du es.$"
 
 Schule_Text_ZintlDanke:
-	.string "ZINTL: Mit DONNERBLITZ macht\n"
-	.string "dein Team ordentlich Krach.\p"
+	.string "HERR ZINTL: Mit DONNERBLITZ\n"
+	.string "macht dein Team ordentlich\l"
+	.string "Krach.\p"
 	.string "Komm ruhig mal wieder vorbei.\n"
 	.string "Die Kinder reden nur noch\l"
 	.string "von dir.$"
 
 Schule_Text_ZintlVoll:
-	.string "ZINTL: Dein Beutel ist voll?\n"
-	.string "Dann hol es dir später ab.$"
+	.string "HERR ZINTL: Dein Beutel ist\n"
+	.string "voll? Dann hol es dir später\l"
+	.string "ab.$"
 
 Schule_Text_ZintlDanach:
-	.string "ZINTL: Nicht rennen, FINJA!\n"
+	.string "HERR ZINTL: Nicht rennen, FINJA!\n"
 	.string "… Ach, hallo.\p"
 	.string "Es läuft. Kein Geld, zu\n"
 	.string "wenig Zeit, zu viel Lärm.\p"
