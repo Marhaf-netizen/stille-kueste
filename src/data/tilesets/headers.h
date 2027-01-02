@@ -360,6 +360,17 @@ const struct Tileset gTileset_Zauberwald =   // 02.01.2027: FEENWALD als Zauberw
     .callback = InitTilesetAnim_Zauberwald,
 };
 
+const struct Tileset gTileset_Nebelgang =   // 02.01.2027: NEBELGANG (Kopie von Zauberwald, andere Farben)
+{
+    .isCompressed = FALSE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Nebelgang,
+    .palettes = gTilesetPalettes_Nebelgang,
+    .metatiles = gMetatiles_Nebelgang,
+    .metatileAttributes = gMetatileAttributes_Nebelgang,
+    .callback = InitTilesetAnim_Zauberwald,
+};
+
 const struct Tileset gTileset_Irrlichtmoor =
 {
     .isCompressed = TRUE,

@@ -18,11 +18,6 @@
       "map": "MAP_FENNHUSEN",
       "offset": -8,
       "direction": "left"
-    },
-    {
-      "map": "MAP_FEENWALD",
-      "offset": -10,
-      "direction": "right"
     }
   ],
   "object_events": [
@@ -149,7 +144,22 @@
       "flag": "FLAG_BLUETEN_HONIG"
     }
   ],
-  "warp_events": [],
+  "warp_events": [
+    {
+      "x": 59,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_NEBELGANG",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 59,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_NEBELGANG",
+      "dest_warp_id": "1"
+    }
+  ],
   "coord_events": [],
   "bg_events": []
 }

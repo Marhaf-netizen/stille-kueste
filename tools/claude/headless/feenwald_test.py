@@ -49,8 +49,8 @@ def team_auffuellen():
             g.cmd(f'w {p + i * 100 + k:x} {b:x}')
     g.cmd(f"w {g.u(g.sym['gPlayerPartyCountPtr'], 4):x} 6")
 
-def cross(k, ziel):
-    for _ in range(10):
+def cross(k, ziel):                                 # seit 02.01.2027 auch durch den NEBELGANG (Warps)
+    for _ in range(40):
         if g.map() == ziel: break
         g.step(k)
     g.run(40); g.mash()

@@ -9694,6 +9694,17 @@
       "border_filepath": "data/layouts/Kloster/border.bin",
       "blockdata_filepath": "data/layouts/Kloster/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_NEBELGANG",
+      "name": "Nebelgang_Layout",
+      "width": 20,
+      "height": 10,
+      "primary_tileset": "gTileset_General",
+      "secondary_tileset": "gTileset_Nebelgang",
+      "border_filepath": "data/layouts/Nebelgang/border.bin",
+      "blockdata_filepath": "data/layouts/Nebelgang/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

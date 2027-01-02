@@ -226,6 +226,7 @@ gStdScripts_End::
 	.include "data/maps/Kloster_Kirche/scripts.inc"
 	.include "data/maps/Kloster_Gaestehaus/scripts.inc"
 	.include "data/maps/Kloster_Kueche/scripts.inc"
+	.include "data/maps/Nebelgang/scripts.inc"
 	.include "data/maps/Ankerbrueck_Fahrradladen/scripts.inc"
 	.include "data/maps/Fennhusen_Safari/scripts.inc"
 	.include "data/maps/Funkhoehe/scripts.inc"

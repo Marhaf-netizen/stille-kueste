@@ -58,6 +58,7 @@ def blume(pal):
     e = e[:4] + [(x & 0x0FFF) | pal << 12 for x in e[4:]]
     return neues_meta(e, a)
 BLUME = {'f': 0x004, 'p': blume(10), 'v': blume(11)}
+PFEIL_O = [neues_meta(gmeta(m)[0], 98) for m in (0x119, 0x129)]   # Weg mit MB_EAST_ARROW_WARP (NEBELGANG, 02.01.2027)
 open(ZIEL + '/metatiles.bin', 'wb').write(ALT_MT + b''.join(struct.pack('<8H', *m) for m in MT_NEU))
 open(ZIEL + '/metatile_attributes.bin', 'wb').write(ALT_AT + b''.join(struct.pack('<H', a) for a in AT_NEU))
 
@@ -148,9 +149,10 @@ TTTTTTTTTTTTTTTT,,TTTTTTTTTTTT
 TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
 '''.strip('\n').split('\n')
 FB = {}
-W1, H1, M1 = baue(BLUETEN, FB, general_bis=8, name='Bluetenpfad', rate=0.14, seed=5, general_ab=52)   # rechts Waldsaum zum FEENWALD (02.01.2027)
+W1, H1, M1 = baue(BLUETEN, FB, general_bis=8, name='Bluetenpfad', rate=0.14, seed=5)   # rechts Waldweg in den NEBELGANG (Warp, 02.01.2027)
 for y in range(H1):                                      # Übergang: nur General-Metatiles
-    for x in list(range(8)) + list(range(52, 60)): assert M1[x, y] & 0x3FF < 0x200, ('Bluetenpfad Rand', x, y)
+    for x in range(8): assert M1[x, y] & 0x3FF < 0x200, ('Bluetenpfad Rand', x, y)
+M1[59, 14], M1[59, 15] = PFEIL_O
 schreibe('Bluetenpfad', W1, H1, M1, [0x1D4 | 0x400 | 0x3000, 0x1D5 | 0x400 | 0x3000, 0x1DC | 0x400 | 0x3000, 0x1DD | 0x400 | 0x3000])
 
 # ---------------------------------------------------------------- FEENWALD (40 x 36)

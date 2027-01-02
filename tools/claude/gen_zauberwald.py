@@ -99,6 +99,8 @@ def mit_oben(bild, pal, unten, attr):
             t = tuple(bild[ky + y][kx + x] for y in range(8) for x in range(8))
             k = kachel(t); oben.append(k | pal << 12 if k else 0)
     return meta(unten + oben, attr)
+# Weg mit Pfeil-Warp am Kartenrand (NEBELGANG): 98 = MB_EAST_ARROW_WARP, 99 = MB_WEST_ARROW_WARP
+PFEIL = {(r, m): meta(gmeta(m)[0], 98 if r == 'O' else 99) for r in 'OW' for m in (0x119, 0x129)}
 FUNKELN = [meta(WIESE_UNTEN + [FUNKEL_A | 7 << 12, 0, 0, FUNKEL_B | 7 << 12], 0x1000),
            meta(WIESE_UNTEN + [0, FUNKEL_B | 7 << 12, FUNKEL_A | 7 << 12, 0], 0x1000)]
 
@@ -187,7 +189,7 @@ TTTTT..TTTTTT..TTTTT
 TTTTTTTTTTTTTTTTTTTT
 '''.strip('\n').split('\n')
 BH, BW = len(FEEN), len(FEEN[0]); W, H = 2 * BW, 2 * BH
-GENERAL_BIS = 8
+GENERAL_BIS = 0   # seit 02.01.2027 kein Kartenübergang mehr zum BLÜTENPFAD, sondern der NEBELGANG (Warps)
 def blk(bx, by):
     if bx < 0 or by < 0 or bx >= BW or by >= BH: return 'T'
     return FEEN[by][bx]
@@ -223,6 +225,7 @@ for by in range(BH):
                     M[x + dx, y + dy] = (0x00D if k == ',' else 0x001) if gen else (HOCH if k == ',' else GRAS)
             if baum(bx, by + 1) and k != 'S' and not gen:
                 M[x, y + 1], M[x + 1, y + 1] = (BAUM_GRAS[0x1C6], BAUM_GRAS[0x1C7]) if k == ',' else (BAUM_GRAS[0x1CE], BAUM_GRAS[0x1CF])
+M[0, 24], M[0, 25] = PFEIL['W', 0x119], PFEIL['W', 0x129]          # Warp in den NEBELGANG
 SZENE = {(x, y) for y in range(H) for x in range(W) if blk(x // 2, y // 2) == 'S'}
 
 # ---------------------------------------------------------------- Szene malen (Felder x 10-29, y 0-13)
@@ -343,6 +346,8 @@ for (x, y) in sorted(SZENE):
     fest = sum(bild[py0 + j][px0 + i] is not None and not wasser[py0 + j][px0 + i] and
                (fels(*px_abs(px0 + i, py0 + j)) or stein(*px_abs(px0 + i, py0 + j))) for j in range(16) for i in range(16))
     if nass == 0 and all(bild[py0 + j][px0 + i] is None for j in range(16) for i in range(16)):
+        if y % 2 and baum(x // 2, y // 2 + 1):           # Krone des Baums darunter ragt ins Feld (02.01.2027)
+            M[x, y] = BAUM_GRAS[0x1CE if x % 2 == 0 else 0x1CF]; continue
         M[x, y] = GRAS; continue
     b = [[bild[py0 + j][px0 + i] or 0 for i in range(16)] for j in range(16)]
     if nass:                                              # Gras über dem Wasser muss deckend sein
@@ -395,5 +400,67 @@ open(ZIEL + '/metatile_attributes.bin', 'wb').write(struct.pack('<%dH' % len(AT)
 d = root + '/data/layouts/Feenwald'
 open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', M[x, y] | 3 << 12) for y in range(H) for x in range(W)))
 open(d + '/border.bin', 'wb').write(struct.pack('<4H', *[v | 0x400 | 0x3000 for v in (0x1D4, 0x1D5, 0x1DC, 0x1DD)]))
+# ---------------------------------------------------------------- NEBELGANG (20 x 10, eigenes Tileset)
+# Kurzer neblig-dämmriger Gang zwischen BLÜTENPFAD (links) und FEENWALD (rechts), nur über Warps (Pfeil-Wege
+# an beiden Enden), damit jede Karte ihre eigenen Farben behält. gTileset_Nebelgang = gTileset_Zauberwald
+# mit malvenfarbenen Bäumen (zwischen Rosa und Lila) und einer Wiese zwischen Grün und Silbergrün.
+import shutil
+NZ = root + '/data/tilesets/secondary/nebelgang'
+if os.path.isdir(NZ): shutil.rmtree(NZ)
+shutil.copytree(ZIEL, NZ)
+def mix(a, b, t=0.5): return tuple(int(a[k] + t * (b[k] - a[k])) for k in range(3))
+WIESE2 = {i: mix(P2[i], c) for i, c in WIESE.items()}
+for i, pal in ((8, P8), (9, P9), (10, P10), (11, P11), (6, P6), (7, P7)):
+    q = list(pal)
+    for k, c in WIESE2.items():
+        if pal in (P6,):
+            continue
+        if i == 7: continue
+        q[k] = c
+    if i == 6: q[9], q[10], q[11] = WIESE2[13], WIESE2[15], WIESE2[12]
+    if i == 7: q[14], q[15] = WIESE2[13], WIESE2[15]
+    schreib_pal(NZ + '/palettes/%02d.pal' % i, q)
+N12 = list(R12)
+for i in gruen:
+    t = (hell(R12[i]) - lo) / (hi - lo)
+    N12[i] = verlauf(t ** 0.72, (110, 44, 112), (244, 212, 244))
+N12[1], N12[15] = WIESE2[13], WIESE2[15]
+schreib_pal(NZ + '/palettes/12.pal', N12)
+GANG = [
+    'TTTTTTTTTT',
+    'TT.,,TT..T',
+    '==========',
+    'T..TT,,.TT',
+    'TTTTTTTTTT']
+GW, GH = 20, 10
+def gblk(bx, by):
+    if bx < 0 or bx >= 10: return '='  if 0 <= by < 5 and GANG[by][0] == '=' else 'T'
+    if by < 0 or by >= 5: return 'T'
+    return GANG[by][bx]
+G = {}
+for by in range(5):
+    for bx in range(10):
+        x, y = 2 * bx, 2 * by; k = gblk(bx, by)
+        gb = lambda a, b: gblk(a, b) == 'T'
+        if k == 'T':
+            fo, fu, fl, fr = not gb(bx, by - 1), not gb(bx, by + 1), not gb(bx - 1, by), not gb(bx + 1, by)
+            G[x, y] = (0x1D6 if fo and fl else 0x1D4) | C; G[x + 1, y] = (0x1D7 if fo and fr else 0x1D5) | C
+            if fu: G[x, y + 1] = (0x1E6 if fl else 0x1E4) | C; G[x + 1, y + 1] = (0x1E7 if fr else 0x1E5) | C
+            else: G[x, y + 1], G[x + 1, y + 1] = 0x1DC | C, 0x1DD | C
+        elif k == '=':
+            for dx in (0, 1): G[x + dx, y] = 0x119; G[x + dx, y + 1] = 0x129
+        else:
+            for dx in (0, 1):
+                for dy in (0, 1): G[x + dx, y + dy] = HOCH if k == ',' else GRAS
+            if gb(bx, by + 1): G[x, y + 1], G[x + 1, y + 1] = (BAUM_GRAS[0x1C6], BAUM_GRAS[0x1C7]) if k == ',' else (BAUM_GRAS[0x1CE], BAUM_GRAS[0x1CF])
+G[0, 4], G[0, 5] = PFEIL['W', 0x119], PFEIL['W', 0x129]
+G[GW - 1, 4], G[GW - 1, 5] = PFEIL['O', 0x119], PFEIL['O', 0x129]
+for (x, y), m in ((( 5, 2), FUNKELN[0]), ((15, 3), FUNKELN[1]), ((3, 7), LEUCHTPILZ), ((14, 7), PILZE[0]),
+                  ((8, 3), BLUME['v']), ((12, 6), FUNKELN[0]), ((2, 6), BLUME['p']), ((17, 6), FUNKELN[1])):
+    if G[x, y] == GRAS: G[x, y] = m
+d = root + '/data/layouts/Nebelgang'; os.makedirs(d, exist_ok=True)
+open(d + '/map.bin', 'wb').write(b''.join(struct.pack('<H', G[x, y] | 3 << 12) for y in range(GH) for x in range(GW)))
+open(d + '/border.bin', 'wb').write(struct.pack('<4H', *[v | 0x400 | 0x3000 for v in (0x1D4, 0x1D5, 0x1DC, 0x1DD)]))
+print('Nebelgang', GW, 'x', GH, 'Warps links (0,4-5), rechts (19,4-5)')
 print('Zauberwald: Kacheln', len(kacheln), 'Metatiles', len(MT), 'Ringe', RINGE, 'Leuchtpilze', len(LEUCHT),
       'MEW-Stein Felder (19-20, 9-10)')

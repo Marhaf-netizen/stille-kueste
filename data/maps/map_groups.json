@@ -213,7 +213,8 @@
     "Kloster",
     "Kloster_Kirche",
     "Kloster_Gaestehaus",
-    "Kloster_Kueche"
+    "Kloster_Kueche",
+    "Nebelgang"
   ],
   "gMapGroup_IndoorVerdanturf": [
     "VerdanturfTown_BattleTentLobby",
